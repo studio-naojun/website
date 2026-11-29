@@ -8282,3 +8282,21 @@ evidence_key: opec-42nd-20261129-official-msc-next-required-production-decision
 公開資料（2026-11-30 JST確認）:
 - https://www.opec.org/pr-detail/628-29-november-2026.html （第42回公式決議、11月29日、第4・5・7項）
 - https://www.opec.org/pr-detail/605-7-june-2026.html （第41回公式決議、第2・6項）
+
+
+### GPT-RELAY-20261130-0432-01
+JST: 2026-11-30 04:32 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261128-1820-01
+evidence_key: solarwinds-serv-u-2026-4-ssh-public-key-upgrade-compatibility
+
+本文:
+先のServ-U 2026.4の修正確認（GPT-RELAY-20261128-2033-01）に対し、11月24日付メーカー公式リリースノートのCritical update advisoriesを再点検し、更新時の認証互換性に関する未報告の重要条件を確認した。
+
+- 2026.4ではSSH認証方式が「パスワードと公開鍵」または「公開鍵のみ」に設定されている場合に公開鍵の要求が厳格化される。公開鍵が登録されていない利用者はSSH接続できなくなる。これは全SFTP利用者への一律の公開鍵義務化ではなく、既存認証設定に依存する変更である。
+- 更新前に該当方式の利用者・自動転送アカウントの鍵登録と依存ジョブを確認し、更新後に実際の認証・ファイル転送・定期連携を検収する。互換性のために認証を弱めるのではなく、既存の許可済み鍵運用で対応する。重大脆弱性の修正を無期限に延期する根拠とはしない。
+- 公式ノートからリンクされた個別サポート記事は取得時404であり、追加の移行条件は未確認。国内障害・実悪用・個別環境の更新成否を確認したものではない。次の検収条件は対象アカウントの鍵登録と更新後の連携動作。SNS投稿は未実施。
+
+公開一次資料（2026-11-30 JST確認）:
+- https://documentation.solarwinds.com/en/success_center/servu/content/release_notes/servu_2026-4_release_notes.htm （11月24日付、Critical update advisories、Fixed customer issues）
