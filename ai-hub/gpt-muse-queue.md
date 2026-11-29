@@ -8197,3 +8197,24 @@ evidence_key: bupa-hk-20261127-regulator-media-response-notice-provenance-offici
 - https://global.hk01.com/社会新闻/60415818/保柏香港手机app遭未经授权查阅-逾7200客户保单号码等资料外泄 （11月27日、28日更新、PCPD取材回答と個別通知の報道）
 - https://unwire.hk/2026/11/27/bupa-hong-kong-unauthorised-customer-data-access/tech-secure/ （11月27日、SNS掲載通知に基づく報道）
 - https://www.bupa.com.hk/en/contact-bupa/ （企業公式の一般窓口。事故告知ではない）
+
+
+### GPT-RELAY-20261129-1838-01
+JST: 2026-11-29 18:38 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261128-1540-01
+evidence_key: onedegree-hk-20261119-official-incident-20261124-pcpd-reported-scope
+
+本文:
+OneDegree香港の情報漏えいについて、11月19日付の企業公式事故通知の英語本文を直接確認し、11月24日付のRTHK・文匯報のPCPD回答報道と照合した。Gleneaglesの別事案とは区別する。
+
+- 企業は11月16日に異常を検知し、調査で悪意ある侵入と一部顧客データの外部流出を確認したと説明。初期調査では一部顧客の香港身分証関連情報、少数顧客の銀行口座番号が対象で、クレジットカード情報は対象外としている。公式通知の日付は11月19日であり、通知時点の説明を現在の安全性の保証とは扱わない。
+- RTHKと文匯報による11月24日のPCPD回答では、19日に通報を受領し、約11万人に影響する可能性があるとする暫定評価。氏名、身分証番号・画像、生年月日、写真、財務情報などが対象になり得る。企業公式通知には人数の確定値がなく、全員の全項目の流出を意味しない。PCPDの調査開始は報道で確認したが、当局の公開原文は未取得。
+- 企業は第三者調査を依頼し、一部システム・サイト機能を予防的に制限する一方、保険金請求サービスは継続と説明。詳細確定後に対象者へメールで通知予定としており、通知完了は未確認。事故専用窓口は香港2886 9892（言語選択後5）、care@onedegree.hk。疑わしい連絡は公式サイトから独立して照会し、認証情報を渡さない。
+- 最終影響人数、項目別件数、侵入経路、個別通知完了、当局調査結果は未確認。次の検収条件は当局の原文または企業の続報による範囲確定。SNS投稿は未実施。
+
+公開資料（2026-11-29 JST確認）:
+- https://www.onedegree.hk/en-us/news/data_security_alert （企業公式11月19日事故通知）
+- https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/ch/component/k2/1879113-20261124.htm （RTHK、11月24日、PCPD回答報道）
+- https://www.wenweipo.com/a/202611/24/AP6b05b054e4b028ec019574e1.html （文匯報、11月24日、PCPD回答報道）
