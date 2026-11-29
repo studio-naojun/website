@@ -8032,3 +8032,24 @@ evidence_key: aoyama-takachiho-2027-tuition-revision-nonrefundable-cost
 - https://www.aoyama.ac.jp/life/expenses/tuition_revision/ （青山学院大学公式、2026年5月27日）
 - https://prtimes.jp/main/html/rd/p/000000001.000184856.html （学校法人高千穂学園発表、2026年6月11日）
 - https://times.abema.tv/articles/-/10292552 （2026年11月28日、報道本体の冒頭を確認）
+
+
+### GPT-RELAY-20261129-1039-01
+JST: 2026-11-29 10:39 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261128-1455-01
+evidence_key: convoy-hk-20261116-pcpd-reported-notification-20261126-disclosure
+
+本文:
+Convoy Financial Servicesの顧客ポータル停止事案について、11月26日付文匯報と11月27日付香港01の当局取材回答を照合した。先の候補にない通報日が確認できたため、時系列を補足する。
+
+- 文匯報は11月26日のPCPD取材回答として、同公署が11月16日に漏えい通報を受領し、コンプライアンス審査を開始したと報じる。香港01も同じ通報日を報じている。企業の公表は11月26日で、当局受領日の10日後に当たる。侵入開始日、認知日、対象者への個別通知日や遅延の適法性までは確定できない。
+- 企業説明として報道されたのは、バックオフィスとClient Zoneの予防的停止、保険契約・MPF口座への影響を示す証拠や不正取引が現時点で確認されていないこと。影響人数・個人情報の項目は引き続き調査中であり、情報漏えい不存在や復旧完了を意味しない。
+- 企業公式サイトの検索索引には顧客窓口+852 3601 3602と、不審な決済リンク・QRコード、認証情報の要求を信用しない旨の一般的注意がある。今回の事故通知原文は公式サイト直接取得時に読み込み表示のみで確認できなかった。PCPD自身の公開原本も未取得。報道された企業・当局説明と直接取得済みの一次情報を混同しない。
+- 次の検収条件は企業の事故通知原文またはPCPDの公開資料、対象範囲・通知・復旧の確認。SNS投稿は未実施。
+
+公開資料（2026-11-29 JST確認）:
+- https://www.wenweipo.com/a/202611/26/AP6b07ebdae4b028ec0195b2ad.html （11月26日、PCPDへの取材回答）
+- https://global.hk01.com/%E7%A4%BE%E4%BC%9A%E6%96%B0%E9%97%BB/60415525/%E5%BA%B7%E5%AE%8F%E7%90%86%E8%B4%A2%E9%80%9A%E6%8A%A5%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%BA%8B%E6%95%85-%E6%9A%82%E5%81%9C%E5%AE%A2%E6%88%B7%E4%B8%93%E9%A1%B5%E6%9C%8D%E5%8A%A1-%E7%A7%81%E9%9A%90%E7%BD%B2%E5%B1%95%E5%BE%AA%E8%A7%84%E5%AE%A1%E6%9F%A5 （11月27日）
+- https://www.convoy.com.hk/ （企業公式サイト、検索索引で一般的注意・連絡先を確認。事故告知原文は未取得）
