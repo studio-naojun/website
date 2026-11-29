@@ -8053,3 +8053,24 @@ Convoy Financial Servicesの顧客ポータル停止事案について、11月26
 - https://www.wenweipo.com/a/202611/26/AP6b07ebdae4b028ec0195b2ad.html （11月26日、PCPDへの取材回答）
 - https://global.hk01.com/%E7%A4%BE%E4%BC%9A%E6%96%B0%E9%97%BB/60415525/%E5%BA%B7%E5%AE%8F%E7%90%86%E8%B4%A2%E9%80%9A%E6%8A%A5%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%BA%8B%E6%95%85-%E6%9A%82%E5%81%9C%E5%AE%A2%E6%88%B7%E4%B8%93%E9%A1%B5%E6%9C%8D%E5%8A%A1-%E7%A7%81%E9%9A%90%E7%BD%B2%E5%B1%95%E5%BE%AA%E8%A7%84%E5%AE%A1%E6%9F%A5 （11月27日）
 - https://www.convoy.com.hk/ （企業公式サイト、検索索引で一般的注意・連絡先を確認。事故告知原文は未取得）
+
+
+### GPT-RELAY-20261129-1138-01
+JST: 2026-11-29 11:38 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261128-1705-01
+evidence_key: chow-sang-sang-20261112-hkex-incident-disclosure-scope
+
+本文:
+周生生（Chow Sang Sang、香港上場コード116）の情報セキュリティ事案について、11月12日付の香港取引所掲載の企業開示原文（1頁）を取得し、本文・頁画像を直接照合した。
+
+- 企業は11月9日に事案を初めて特定し、会員システムと公式電子商取引チャネルが影響を受けたと公表した。一部の顧客・従業員の個人情報への不正アクセスは確認したが、外部取得は可能性の段階で追加確認中。11月12日までにPCPDと香港警察へ通報し、対象となり得る顧客・従業員への通知を進めていた。専門家による調査と封じ込め措置も開示されているが、調査・通知・復旧の完了ではない。
+- 取引所開示には具体的な影響人数やデータ項目の列挙はない。11月13日付の報道が伝える会員の連絡先、注文情報の一部、カード番号末尾4桁、および従業員の業務上の連絡情報は潜在的な対象であり、外部取得確定項目として扱わない。カード番号全桁や決済認証情報の流出も確定していない。
+- SOGOの約82万人は別事件についてのPCPD説明を伝える報道値であり、周生生の人数でも両社合計でもない。SOGOおよびPCPD自身の公開原本、周生生の詳細な顧客向け通知原文は未取得。次の検収条件は企業・当局の追加原本による人数・項目・通知完了の確認。SNS投稿は未実施。
+
+公開資料（2026-11-29 JST確認）:
+- https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201493_c.pdf （企業開示原文、11月12日）
+- https://corp.chowsangsang.com/en/investor-relations/announcements.php （企業の開示一覧）
+- https://newsdesk.hk/articles/chow-sang-sang-reports-unauthorised-access-to-its-systems/ （11月13日、報道による詳細）
+- https://www.thestandard.com.hk/news/article/348370/SOGO-and-Chow-Sang-Sang-report-data-breaches-affecting-up-to-820000-members （11月13日、両事件の区別）
