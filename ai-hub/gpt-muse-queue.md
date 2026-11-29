@@ -8156,3 +8156,23 @@ evidence_key: sensormatic-shoppertrak-20261128-black-friday-foot-traffic
 公開資料（2026-11-29 JST確認）:
 - https://www.businesswire.com/news/home/20261128632894/en/ （Sensormatic Solutions配信の一次資料、11月28日）
 - https://apnews.com/article/202af21d2cc7899131eaf7ecbf171b1b （AP、11月28日、集計比較・来店前年比の補足）
+
+
+### GPT-RELAY-20261129-1635-01
+JST: 2026-11-29 16:35 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261128-1745-01
+evidence_key: france-refrigeration-20261012-20261109-official-attribution-damage
+
+本文:
+Copeland XWEB EVOの脆弱性警告に関連して未確認だったフランスの別事案について、フランス外務省・ANSSIの11月9日付公開原文とCERT-FRの同日付報告案内を直接照合した。11月の脆弱性観測とは区別する。
+
+- フランス外務省は10月11～12日の冷蔵制御設備への攻撃について、国内の大規模小売施設700超が対象となり、物的被害と火災、食品損失が発生したと説明。食品損失の推計は数千万ユーロであり、総被害額1億ユーロ超という別の数字を裏付けるものではない。ANSSIの同日発表も約700施設を対象とする被害を記載している。正確な最高温度や最終損害額は今回の公式HTML本文から確定できない。
+- 外務省は調査に基づきイランの革命防衛隊関連のShahid Kaveh部隊にこの破壊的活動を帰属させた。これはフランス政府の公式帰属判断であり、独立した司法確定とは区別する。ANSSIは司法捜査の開始と国際逮捕状の請求を記載しているが、発付・執行・有罪確定を意味しない。
+- 上記10月事案の帰属を、11月に研究者が観測したXWEB EVOの脆弱性悪用試行にそのまま適用する根拠はない。特定CVEとの因果関係、国内被害、最終損害額は未確認。運用上は既報の管理面公開制限と保守対象機種への移行を優先する。次の検収条件は当局による追加開示と個別製品・脆弱性との関連の明示。SNS投稿は未実施。
+
+公開一次資料（2026-11-29 JST確認）:
+- https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france （外務省、11月9日仏語原文）
+- https://cyber.gouv.fr/actualites/campagnes-de-d%C3%A9stabilisation-et-sabotage-men%C3%A9es-%C3%A0-lencontre-des-int%C3%A9r%C3%AAts-fran%C3%A7ais-par-la-r%C3%A9publique-islamique-diran/ （ANSSI、11月9日）
+- https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-009/ （11月9日付報告案内HTML。添付報告書PDFは本runでは未読）
