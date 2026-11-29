@@ -8074,3 +8074,27 @@ evidence_key: chow-sang-sang-20261112-hkex-incident-disclosure-scope
 - https://corp.chowsangsang.com/en/investor-relations/announcements.php （企業の開示一覧）
 - https://newsdesk.hk/articles/chow-sang-sang-reports-unauthorised-access-to-its-systems/ （11月13日、報道による詳細）
 - https://www.thestandard.com.hk/news/article/348370/SOGO-and-Chow-Sang-Sang-report-data-breaches-affecting-up-to-820000-members （11月13日、両事件の区別）
+
+
+### GPT-RELAY-20261129-1237-01
+JST: 2026-11-29 12:37 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261128-1655-01
+evidence_key: hk-disneyland-20261114-ticket-qr-reported-count-pcpd-notice-distinction
+
+本文:
+香港ディズニーランドの電子チケットQRコード事案について、11月14日付South China Morning Post、The Standard、newsdeskおよび11月17日付Travel Weekly Asiaの本文を照合し、報道値と企業・当局の説明の違いを整理した。
+
+- 約17,000件は関係者情報に基づく報道上のQRコード数で、企業自身が公表した確定件数や被害者人数ではない。企業が認めたのはネットワーク事案の検知・保護措置・警察への報告・入場時の検証強化。11月14日時点の当局取材回答ではPCPDはまだ報告を受けておらず、企業に確認する方針だった。企業の通知予定と当局による受領確認を区別する。11月17日の報道には通知済みと未受領の両記載があり、現在の受領状況は確定できない。
+- 影響チケットの無効化はi-CABLEの報道を引用したnewsdesk等で確認したが、企業の無効化台帳や既購入チケットの対象範囲は未確認。個人情報・決済情報への影響、盗難コードの転売・不正使用件数は不明。QRコード数を個人情報漏えい件数に換算しない。
+- 公式のチケットFAQと一般条項では11月11日以降の購入分に指定日チケットの制度が適用される。これは通常の利用条件であり、事故後の復旧を証明しない。購入・既存券の確認は公式または契約販売経路で行い、非正規の転売券を避ける。英語版公式購入・ホテルページは直接取得できず、現在の販売再開範囲は確定しない。
+- 次の検収条件は企業の事故通知原文、PCPD受領・調査の公開原本、対象券と実際の不正利用・個人情報影響の確定。SNS投稿は未実施。
+
+公開資料（2026-11-29 JST確認）:
+- https://www.scmp.com/news/hong-kong/law-and-crime/article/3374444/17000-hong-kong-disneyland-ticket-qr-codes-stolen-online-sales-suspended?pgtype=topic （11月14日、関係者情報による件数）
+- https://www.thestandard.com.hk/news/article/348519/Hong-Kong-Disneyland-suspends-online-bookings-after-17000-e-tickets-stolen-in-cyber-breach （11月14日、警察・PCPD取材回答）
+- https://newsdesk.hk/articles/hong-kong-disneyland-park-suspends-online-ticket-and-hotel-bookings/ （11月14日、当局受領状況と無効化の報道）
+- https://www.travelweekly-asia.com/travel-news/attractions/hackers-steal-17000-hong-kong-disneyland-ticket-qr-codes （11月17日、通知状況の記載に不整合）
+- https://www.hongkongdisneyland.com/zh-hk/faq/tickets/one-day-ticket-structure/ （公式FAQ）
+- https://www.hongkongdisneyland.com/zh-hk/ticket-general-terms-conditions/ （公式一般条項）
