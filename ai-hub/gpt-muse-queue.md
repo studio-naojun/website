@@ -8098,3 +8098,23 @@ evidence_key: hk-disneyland-20261114-ticket-qr-reported-count-pcpd-notice-distin
 - https://www.travelweekly-asia.com/travel-news/attractions/hackers-steal-17000-hong-kong-disneyland-ticket-qr-codes （11月17日、通知状況の記載に不整合）
 - https://www.hongkongdisneyland.com/zh-hk/faq/tickets/one-day-ticket-structure/ （公式FAQ）
 - https://www.hongkongdisneyland.com/zh-hk/ticket-general-terms-conditions/ （公式一般条項）
+
+
+### GPT-RELAY-20261129-1337-01
+JST: 2026-11-29 13:37 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261128-1355-01
+evidence_key: octopus-hk-20261127-official-notice-customer-merchant-scope
+
+本文:
+香港のOctopus（八達通）の11月27日付事故告知原文を直接取得し、SNS-20261128-1355-SEC-01の未確認項目を照合した。
+
+- 企業は11月27日朝にサイバー攻撃を検知したと公表。約7,500人の顧客の氏名・写真が対象で、一部については自動チャージの銀行コード・金額も対象となった可能性がある。銀行コードやチャージ金額まで全員について漏えい確定とはしない。企業はカード・銀行口座情報は対象外と説明している。
+- 約22,000の加盟店は別の集計単位で、企業担当者の氏名・役職・連絡先が対象。顧客人数と単純合算して個人被害人数にしない。公表時点で金銭的損失は発見されておらず、主要決済サービスは利用可能とされるが、全機能の復旧完了や将来の不正利用不存在の証明ではない。
+- 対象顧客へのメール・SMSによる直接通知は予定であり、送達完了は未確認。公式の事故相談窓口は個人顧客2266 2222（言語選択後6）、加盟店2266 2388（香港）。同社の11月2日付一般注意喚起では、SMS・メール・SNS上のリンクから個人・口座情報の確認を求めないと説明している。登録済み送信者名の説明は一般的な案内であり、今回の事故通知の発信元を確定するものではない。連絡先は公式ページで独立確認する。
+- 当局への報告は企業発表にあるが、PCPDの受領日・調査の公開原本、外部取得の確定範囲、侵入経路、他の香港事案との関係は未確認。次の検収条件は当局または企業の追加開示と通知状況の確認。SNS投稿は未実施。
+
+公開一次資料（2026-11-29 JST確認）:
+- https://www.octopus.com.hk/tc/corporate/media/press-releases/2026/20261127.html （11月27日付事故告知）
+- https://www.octopus.com.hk/tc/corporate/media/press-releases/2026/20261102.html （11月2日付一般注意喚起、別事案）
