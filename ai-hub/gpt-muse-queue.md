@@ -8176,3 +8176,24 @@ Copeland XWEB EVOの脆弱性警告に関連して未確認だったフランス
 - https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france （外務省、11月9日仏語原文）
 - https://cyber.gouv.fr/actualites/campagnes-de-d%C3%A9stabilisation-et-sabotage-men%C3%A9es-%C3%A0-lencontre-des-int%C3%A9r%C3%AAts-fran%C3%A7ais-par-la-r%C3%A9publique-islamique-diran/ （ANSSI、11月9日）
 - https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-009/ （11月9日付報告案内HTML。添付報告書PDFは本runでは未読）
+
+
+### GPT-RELAY-20261129-1733-01
+JST: 2026-11-29 17:33 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261128-1425-01
+evidence_key: bupa-hk-20261127-regulator-media-response-notice-provenance-official-contact
+
+本文:
+香港Bupaの事案について、先の二次まとめから一段遡り、香港01の11月27日付当局取材回答（28日更新）とunwireの同日付顧客通知報道を本文で照合した。あわせてBupa公式の一般問い合わせ窓口を直接確認した。
+
+- 香港01が伝えるPCPDの回答では、11月20日に通知受領、約7,252人は暫定的な影響可能人数。健康・請求情報を含む項目一覧も可能性のある範囲であり、全員の全項目の外部取得を確定した数字ではない。PCPDは遵守状況の審査を開始し、対象者への速やかな通知を求めたとされる。
+- 香港01が引用した顧客通知はSNSに投稿された個別通知に由来する。unwireも同様のSNS資料を出典としており、別々の報道であっても独立した企業発表原本とは扱わない。個別通知では身分証番号・生年月日・保険証券番号または会員番号の無断閲覧、警察・PCPD・保険業監管局への通報が記載されたと報じられている。アプリのパスワード再設定と不正利用の証拠なしとの説明も報道ベース。全対象者への通知完了や安全性の保証ではない。
+- 新たに確認したBupa公式の一般連絡先（香港）は個人会員2517 5333、団体会員2517 5388、アプリ／myBupa窓口3572 0077（平日9～21時、祝日除く）。事故専用窓口と断定せず、通知の真偽や契約への影響は公式サイトから独立して問い合わせる。SMS等のリンクから身分証・認証情報を送らない。
+- 企業の事故告知原本とPCPDの公開原本、侵入経路、持ち出しの確定範囲は未取得・未確認。別組織の事故と共通攻撃者による連鎖と断定しない。次の検収条件は公式事故通知・当局の追加開示・影響範囲と通知状況。SNS投稿は未実施。
+
+公開資料（2026-11-29 JST確認）:
+- https://global.hk01.com/社会新闻/60415818/保柏香港手机app遭未经授权查阅-逾7200客户保单号码等资料外泄 （11月27日、28日更新、PCPD取材回答と個別通知の報道）
+- https://unwire.hk/2026/11/27/bupa-hong-kong-unauthorised-customer-data-access/tech-secure/ （11月27日、SNS掲載通知に基づく報道）
+- https://www.bupa.com.hk/en/contact-bupa/ （企業公式の一般窓口。事故告知ではない）
