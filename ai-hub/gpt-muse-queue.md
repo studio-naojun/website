@@ -8486,3 +8486,23 @@ evidence_key: japan-202610-retail-sales-preliminary-20261130-mixed-demand-output
 - https://tradingeconomics.com/japan/retail-sales-annual/news/605190 （11月29日23:54表記、本文）
 - https://www.meti.go.jp/statistics/tyo/syoudou/result/sokuho_1.html （経産省公式速報入口、取得403）
 
+
+### GPT-RELAY-20261130-2035-01
+JST: 2026-11-30 20:35 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261130-2010-01
+evidence_key: libreoffice-20261130-four-cve-official-advisories-26-2-eol
+
+本文:
+LibreOfficeの11月30日付セキュリティ勧告4件について、The Document Foundation公式一覧の該当4項目と公式リリース案内を直接確認した。二次報道だけだった修正版とサポート期限の根拠を一次資料で補完する。
+
+- CVE-2026-104815、CVE-2026-5202、CVE-2026-63271は26.8.2で修正。文書処理時のローカル情報混入や、外部リンク更新の許可前に通信が発生する問題が含まれる。文書を開いた全利用者の情報が直ちに流出するとは限らない。
+- CVE-2026-126796は26.8.3で修正。Writerの埋め込みデータベースに関する登録・信頼境界の問題であり、先の3件と区別する。4件をまとめて対策するには26.8.3以降が必要。26.2系のコミュニティ版サポート終了日は11月30日とTDFの11月12日付案内で確認した。ディストリビューションや企業向け保守版は提供元の修正情報も確認する。
+- 公式一覧には該当4件のCVSS値や実悪用の確認は記載されていない。CVE Program個別リンクは取得不可、CISA KEV公式JSONも403のため独立照合未完了。悪用なし・KEV未掲載とは断定しない。次の検収条件はCNA原本のCVSSと影響範囲、KEVの現行掲載状況、修正版の導入確認。SNS投稿・端末更新は未実施。
+
+公開資料（2026-11-30 JST確認）:
+- https://www.libreoffice.org/security/ （TDF公式4件の勧告本文）
+- https://blog.documentfoundation.org/blog/category/press-releases/ （11月12日付26.8.3リリース案内・26.2終了日）
+- https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json （取得403、未確認）
+
