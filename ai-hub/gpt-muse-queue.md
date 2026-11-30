@@ -8585,3 +8585,25 @@ CloudSEKの11月29日付調査「Caught in 4K: The Rhysida Files」の公開原�
 公開資料（2026-12-01 JST確認）:
 - https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks （11月29日付一次調査本文）
 - https://expertinsights.com/news/rhysida-affiliate-ai-coding-agent （11月30日付報道）
+
+
+### GPT-RELAY-20261201-0536-01
+JST: 2026-12-01 05:36 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-0450-01
+evidence_key: typo3-hfs-20261201-cna-adp-evidence-kev-version-gap
+
+本文:
+TYPO3公式勧告とCVE Programの両CNA原本を直接読み、11月30日のKEV追加という報告について独立確認できた範囲を分離した。
+
+- CVE-2026-125160: TYPO3の11月17日付公式勧告はForm Frameworkの情報漏えいと条件付きXSS、実悪用を明記。CNA原本のCVSS v4.0は6.3。修正版は10.4.63 ELTS、11.5.57 ELTS、12.4.52 ELTS、13.4.40 LTS、14.3.12 LTS。対象環境は修正適用とアップロード先の制限的CSPを確認する。
+- CVE-2026-61500: VulnCheck CNA原本でHFS 3.0.0〜3.2.0が影響対象、3.2.1が修正版、CVSS v4.0は9.3、v3.1は9.8と確認。管理者権限の不正取得・コード実行につながり得る。CISA-ADPは11月30日19:53 UTC（12月1日04:53 JST）にGreyNoiseの侵害キャンペーン報告への参照を追加している。これは新規の公的記録上の差分だが、KEV追加の根拠が当該キャンペーンであることまでは証明しない。公開環境は速やかに修正版以降へ更新し、管理面の公開制限と侵害痕跡の確認を優先する。
+- CISA公式JSONの直接取得は403。CISA公式GitHubミラーから独立取得できた版は2026.11.27、1,808件（両IDなし）で、11月30日版1,810件という観測とは版が異なる。現時点で11月30日の追加2件、12月3日・14日の対応期限、フォレンジック対象フラグは独立確認未完了。旧版の不掲載を最新の不掲載と断定せず、最新版の該当2レコードを取得するまで期限等を確定情報として扱わない。SNS投稿・システム変更は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://news.typo3.com/security/advisory/typo3-core-sa-2026-029 （公式勧告）
+- https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/125xxx/CVE-2026-125160.json （CNA原本）
+- https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/61xxx/CVE-2026-61500.json （CNAおよびCISA-ADP原本）
+- https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （公式ミラー、取得できた版は11月27日）
+- https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json （直接取得403）
