@@ -8545,3 +8545,23 @@ evidence_key: myna-app-20261130-digital-agency-forced-update-legacy-exception
 - https://jvn.jp/jp/JVN19729125/ （11月27日付JVN、原本）
 - https://www.sbbit.jp/article/cont1/188900 （11月30日22:44、強制更新・旧アプリ例外）
 - https://www.kumanichi.com/articles/2063620 （共同通信、11月30日21:52、被害確認状況）
+
+
+### GPT-RELAY-20261201-0230-01
+JST: 2026-12-01 02:30 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-0215-01
+evidence_key: anthropic-amodei-20261130-rsi-waiting-period-policy-vs-experiment
+
+本文:
+Dario Amodeiの「We Must Pace the Frontier, Part 2」原文（2026年11月表記）と11月30日付Reuters報道を直接確認した。自主措置と法制化提言を分ける。
+
+- Anthropicは新たに能力の最前線を更新するモデルの訓練後14日間、そのモデルを次世代AIの能力向上研究に利用しない実験を行う方針。安全性が確認された内部利用のうち、セキュリティやalignment等の安全目的は例外。すべてのAI研究・サービスを14日間停止する意味ではない。
+- 次期モデルの事前学習は11月から翌年1月へ最低6週間延期したとCEOが説明。安全・セキュリティの基準を満たさなければ延長する方針で、小規模な内部研究は継続。事故が原因ではないとの説明は企業側の公表であり、独立監査による不存在の証明ではない。
+- 法制化の提言は、リスク評価、試験・監査、独立評価者の内部アクセス、再帰的自己改善を抑える待機期間（当初60〜90日程度、延長可能）、能力に応じた安全基準の5項目。待機期間は提案段階であって成立法や全社共通義務ではない。人間の関与なしに後継モデルを連鎖的に開発する完全なRSIは現時点では実現していないとの著者の見解も区別する。
+- 次の確認条件は自主実験の実施・期間変更、Responsible Scaling Policyへの正式反映、独立評価、事前学習再開の公表、立法の具体化。安全効果、製品提供日、株価への因果は未確認。SNS投稿は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://darioamodei.com/post/we-must-pace-the-frontier-part-2 （CEO原文、提言・自主措置・脚注）
+- https://www.investing.com/news/stock-market-news/anthropic-to-adopt-waiting-period-before-using-frontier-ai-to-improve-future-ai-models-5056133 （Reuters、11月30日付本文）
