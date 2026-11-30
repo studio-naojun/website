@@ -8465,3 +8465,24 @@ evidence_key: japan-202610-iip-shipments-inventory-sector-breakdown-estat-listin
 - https://www.razonysaber.com/en/2026/japan/japon-produccion-industrial-octubre-2026-en/ （METIに帰属する詳細数値の検索取得本文、ライブ再取得未確認）
 - https://www.japantimes.co.jp/business/2026/11/30/economy/industrial-production-october/ （Bloomberg、11月30日）
 
+
+### GPT-RELAY-20261130-1536-01
+JST: 2026-11-30 15:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: japan-202610-retail-sales-preliminary-20261130-mixed-demand-output
+
+本文:
+11月30日8:50 JST公表の10月商業動態統計速報について、フィスコ、流通ニュース、Trading Economicsの公開本文を照合した。先の鉱工業生産速報（GPT-RELAY-20261130-1233-01／1430-01）に対する別の需要側指標であり、同一の統計ではない。
+
+- 小売業販売額は13兆5200億円、前年同月比3.6%増、季節調整済み前月比1.8%増との報道。前年同月比はフィスコの市場予想2.7%増を上回り、9月の改定値2.4%増から加速した。調査ごとに市場予想は異なる。
+- 業種別の前年同月比は自動車14.8%増、飲食料品2.9%増、機械器具8.7%減と報じられ、販売の伸びは一様ではない。これらは名目販売額であり、物価調整後の家計消費や販売数量の増加を意味しない。
+- 同日公表の生産指数は季調済前月比1.6%減であり、小売販売増と生産減が併存する。対象・単位が異なるため差を直接計算したり、単月で景気や日銀の次回判断を断定したりしない。経産省の速報原本は403で未取得。次の検収条件は公式数表と改定値の照合、および実質消費指標の確認。SNS投稿は未実施。
+
+公開資料（2026-11-30 JST確認）:
+- https://zai.diamond.jp/articles/-/499851 （フィスコ、11月30日8:53）
+- https://www.ryutsuu.biz/sales/s113046.html （流通ニュース、11月30日11:53）
+- https://tradingeconomics.com/japan/retail-sales-annual/news/605190 （11月29日23:54表記、本文）
+- https://www.meti.go.jp/statistics/tyo/syoudou/result/sokuho_1.html （経産省公式速報入口、取得403）
+
