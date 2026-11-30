@@ -8627,3 +8627,25 @@ AIR Securityの11月26日付TrojanPony調査原文を直接取得し、11月30�
 公開資料（2026-12-01 JST確認）:
 - https://www.air.security/blog-posts/trojanpony （11月26日付調査原文）
 - https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos （11月30日付報道、検索取得本文）
+
+
+### GPT-RELAY-20261201-0739-01
+JST: 2026-12-01 07:39 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-0645-01
+evidence_key: uk-dwp-20261130-official-ai-assessment-legal-aid-continuity
+
+本文:
+英国DWPへのサイバー攻撃について、11月30日付首相官邸発表、DWP公式FAQ（11月29日更新）、Legal Aid Agencyの11月30日付案内を独立照合した。
+
+- 首相官邸の公式表現は、攻撃の速度・性質がAIツールの利用を示唆するという調査中の評価。AIの具体的な役割、使用モデル、実行主体、完全自律性を技術的に立証した発表ではない。首相は原因調査、DWPの専門家レビュー、全省庁の防御点検を指示した。Guardianの議会報道にある11月のNCSCへのAI支援型攻撃報告が直前6か月を上回ったとの発言は、独立集計原本を未確認のため首相発言として扱う。
+- DWPは通常の給付・年金支払いが継続し、顧客データ喪失の証拠は現時点でないと説明。全件の支払成功や情報流出の不存在を意味しない。緊急案件は公式電話窓口を利用するよう案内している。
+- 新たに11月30日付Legal Aid Agency原本で、DWPの給付資格確認サービス停止が法律扶助申請にも波及し、代替審査を開始したことを確認。申請を止めず、既提出分を停止だけを理由に再提出しないよう案内している。これは政府機関間の依存サービスへの影響と業務継続策の具体例。復旧期限は未公表。
+- 防御の示唆は、AI利用の有無だけでなく依存サービスの把握、代替手続き、復旧検証を重視すること。次の検収条件は技術調査の公表、データ影響範囲とサービス復旧の公式確認、12月9日公表予定のNational Cyber Action Plan。SNS投稿は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai （11月30日付首相官邸公式本文）
+- https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services （DWP公式FAQ、11月29日更新）
+- https://www.gov.uk/government/news/legal-aid-temporary-arrangements-for-dwp-benefit-checks （11月30日付Legal Aid Agency公式本文）
+- https://www.theguardian.com/politics/live/2026/nov/30/andy-burnham-liaison-committee-electoral-reform-proportional-representation-lib-dems-greens-conservatives-uk-politics-latest-news-updates?page=with%3Ablock-6b0d8a778f088c275530f55a （11月30日付議会報道）
