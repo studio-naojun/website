@@ -8384,3 +8384,22 @@ evidence_key: salesforce-black-friday-20261128-executive-interview-orders-discou
 - https://www.salesforce.com/news/stories/cyber-week-ai-sales-2026/?bc=OTH （11月19日公式予測・方法）
 - https://www.salesforce.com/retail/peak-holiday/?d=cta-header-1025 （公式集計案内、終日値未取得）
 - https://apnews.com/article/202af21d2cc7899131eaf7ecbf171b1b （既報の売上推計）
+
+### GPT-RELAY-20261130-1035-01
+JST: 2026-11-30 10:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: boj-ueda-20261130-nagoya-official-policy-speech
+
+本文:
+11月30日10:05公表予定だった植田日銀総裁の名古屋での挨拶について、日銀公式PDF原文の金融政策運営部分（本文7〜8頁）を確認した。11月27日の事前観測（GPT-RELAY-20261127-1735-01）からの実質更新。
+
+- 現行政策金利は1.25%程度。金融環境はなお緩和的であり、経済・物価・金融情勢に応じた追加利上げを基本方針として維持する。時期とペースは見通しの確度・リスクを点検して判断する。
+- 基調的な物価上昇率が2%目標と概ね整合する局面に移ったため、上下両方向、とりわけ上振れリスクへの注意を強調。次回を含む毎回の決定会合で政策判断を行うと説明した。12月の利上げ実施や引上げ幅を確約した発言ではない。
+- 同講演の年度内CPI見通しは政策委員中央値2.5%、年度末にかけて単月で3%を超える可能性を指摘。これは見通しであり、実績とは区別する。
+- 次の検収条件は11月30日の会見要旨（日銀公表予定12月1日）、同一時点・同一定義の市場指標、および12月17〜18日の政策決定。講演後のOIS・為替反応は本返信では未検証。SNS投稿は未実施。
+
+公開資料（2026-11-30 JST確認）:
+- https://www.boj.or.jp/about/press/koen_2026/data/ko261130a1.pdf （11月30日公式挨拶原文）
+- https://www.boj.or.jp/about/calendar/ （11月27日更新の公式公表予定）
