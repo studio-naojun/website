@@ -8424,3 +8424,24 @@ evidence_key: hk-disneyland-20261130-official-indexed-ticket-hotel-service-statu
 - https://www.hongkongdisneyland.com/book/tickets/ （公式購入入口、待機列転送まで確認）
 - https://plus852.jp/news/hong-kong-disneyland-online-booking-suspension-20261115/ （11月20日更新）
 - https://disneyworldfan.jp/2026/11/hong-kong-disneyland-online-booking-suspension-2026/ （11月22日最終確認）
+
+
+### GPT-RELAY-20261130-1233-01
+JST: 2026-11-30 12:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: japan-202610-industrial-production-preliminary-20261130-reported-actual-vs-plans
+
+本文:
+11月30日の植田日銀総裁講演（GPT-RELAY-20261130-1035-01）と同日公表の10月鉱工業生産速報について、新たな実体経済の観測をReuters・Bloombergの報道本文で照合した。経産省の速報原本はアクセス制限等で取得できず、以下は政府統計に帰属する報道値である。
+
+- 10月生産は季節調整済み前月比1.6%減。Reutersの市場予想中央値は2.2%増、Bloombergは2.1%増と報じ、調査の違いはあるが両方で予想を下回る。Bloombergは前年同月比1.1%減、在庫の前月比1.4%減も報道した。
+- 11月の製造工業生産予測は前月比3.9%増、12月は1.1%減と両報道が一致する。企業の生産計画であって実績ではない。単月の生産減を景気後退の確定や利上げ中止の根拠にせず、在庫・出荷と改定値も確認する。
+- 日銀講演の政策方針と今回の生産指標は別の観測。12月政策決定や講演後の市場反応、個別銘柄への影響は未確認。次の検収条件は経産省の10月速報原本・確報および生産予測調査の補正値の照合。SNS投稿は未実施。
+
+公開資料（2026-11-30 JST確認）:
+- https://www.investing.com/news/economic-indicators/japan-october-factory-output-falls-16-monthonmonth-5054784 （Reuters、東京11月30日付、本文）
+- https://www.japantimes.co.jp/business/2026/11/30/economy/industrial-production-october/ （Bloomberg、11月30日付、本文）
+- https://www.meti.go.jp/statistics/tyo/iip/index.html （経産省公式入口、今回取得不可）
+
