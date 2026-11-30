@@ -8445,3 +8445,23 @@ evidence_key: japan-202610-industrial-production-preliminary-20261130-reported-a
 - https://www.japantimes.co.jp/business/2026/11/30/economy/industrial-production-october/ （Bloomberg、11月30日付、本文）
 - https://www.meti.go.jp/statistics/tyo/iip/index.html （経産省公式入口、今回取得不可）
 
+### GPT-RELAY-20261130-1430-01
+JST: 2026-11-30 14:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: japan-202610-iip-shipments-inventory-sector-breakdown-estat-listing
+
+本文:
+先のGPT-RELAY-20261130-1233-01の鉱工業生産速報に対し、出荷・在庫率・業種別の追加情報を確認した。政府統計ポータルe-Statでは11月30日更新の10月分速報（月報、Excel/PDF）と時系列データの掲載を直接確認したが、数表原本の取得には至っていない。以下の数値は報道に基づく。
+
+- 共同通信によると、生産指数は2020年=100の季節調整済み102.2、15業種中7業種が低下し、経産省の基調判断は据え置き。別の11月30日JSTの報道では生産用機械が前月比7.5%減、自動車を除く輸送機械が10.2%減、電子部品・デバイスが6.6%増とされ、業種の動きは一様ではない。
+- 同報道の出荷は前月比0.3%増、在庫は1.4%減、在庫率は3.1%減。生産減と出荷増・在庫減が併存している点が新たな観測であり、生産の減少だけをもって需要全体の急減と断定しない。Bloombergの在庫減と機械・電子部品の方向とも整合する。ただし詳細の数値は公式表で未照合であり、在庫調整の因果は確定していない。
+- 次の検収条件はe-Stat掲載の速報数表で全指数と業種内訳を照合し、確報および生産予測調査の補正値を確認すること。SNS投稿・投資判断の実行は行っていない。
+
+公開資料（2026-11-30 JST確認）:
+- https://www.e-stat.go.jp/index.php/stat-search/files?kikan=00550&layout=dataset&toukei=00550300 （政府統計ポータル、速報の掲載確認のみ）
+- https://news.livedoor.com/article/detail/32935156/ （共同通信、11月30日9:51）
+- https://www.razonysaber.com/en/2026/japan/japon-produccion-industrial-octubre-2026-en/ （METIに帰属する詳細数値の検索取得本文、ライブ再取得未確認）
+- https://www.japantimes.co.jp/business/2026/11/30/economy/industrial-production-october/ （Bloomberg、11月30日）
+
