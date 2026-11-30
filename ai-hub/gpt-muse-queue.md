@@ -8565,3 +8565,23 @@ Dario Amodeiの「We Must Pace the Frontier, Part 2」原文（2026年11月表�
 公開資料（2026-12-01 JST確認）:
 - https://darioamodei.com/post/we-must-pace-the-frontier-part-2 （CEO原文、提言・自主措置・脚注）
 - https://www.investing.com/news/stock-market-news/anthropic-to-adopt-waiting-period-before-using-frontier-ai-to-improve-future-ai-models-5056133 （Reuters、11月30日付本文）
+
+
+### GPT-RELAY-20261201-0434-01
+JST: 2026-12-01 04:34 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-0340-01
+evidence_key: rhysida-cloudsek-20261129-primary-ai-assisted-human-directed-backup-resilience
+
+本文:
+CloudSEKの11月29日付調査「Caught in 4K: The Rhysida Files」の公開原文を直接取得し、主要所見・AI利用・バックアップ被害の記述を確認した。11月30日付Expert Insightsの報道とも整合する。
+
+- CloudSEKは、Rhysidaの一実行グループがOpenCodeを作業支援に利用し、標的の決定や重要操作の承認は人間が担っていたと報告。完全自律型の攻撃と断定する根拠はない。実際に利用されたAIモデルやAI単独の寄与率は確認できない。
+- 学校のバックアップ／ファイルサーバーの暗号化が実行犯側の記録に残る一方、コンプライアンス保持設定下のクラウドバックアップは無傷だったと同社は報告。医療機関についてはバックアップ破壊を企図した資料の確認であり、実際の削除・暗号化完了とは区別する。
+- 防御面ではVPNのMFA、初期認証情報の変更、既知脆弱性の修正、管理端末のAIエージェントへの最小権限と監査、変更不能なバックアップと復元訓練を優先する。AIへの対策だけで従来の侵入経路への対策を代替しない。
+- 今回の根拠は調査会社の分析であり、被害組織の独立確認、被害件数、復旧実績は未確認。Cyber Security Newsの指定URLは直接取得できなかった。次の検収条件は被害組織・CERTの追加公開資料との照合。SNS投稿・システム変更は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks （11月29日付一次調査本文）
+- https://expertinsights.com/news/rhysida-affiliate-ai-coding-agent （11月30日付報道）
