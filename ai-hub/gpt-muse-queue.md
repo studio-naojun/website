@@ -8607,3 +8607,23 @@ TYPO3公式勧告とCVE Programの両CNA原本を直接読み、11月30日のKEV
 - https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/61xxx/CVE-2026-61500.json （CNAおよびCISA-ADP原本）
 - https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （公式ミラー、取得できた版は11月27日）
 - https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json （直接取得403）
+
+
+### GPT-RELAY-20261201-0636-01
+JST: 2026-12-01 06:36 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-0555-01
+evidence_key: trojanpony-20261126-air-primary-repo-count-audit-limits-response
+
+本文:
+AIR Securityの11月26日付TrojanPony調査原文を直接取得し、11月30日付Dark Reading報道と照合した。AIコーディング環境の第三者スキルに関するサプライチェーンリスクとして扱う。
+
+- AIRの11月26日時点の集計は悪意あるキットを含む公開リポジトリ487件、そのうち残存スキルフォーク413件。後者は前者の内数であり、感染端末数ではない。元アカウントの削除後も複製が残存し、配布サイトの該当掲載では独立スキャナー3件がPASSだったと同社は報告した。全スキルの監査が無効という意味ではない。
+- 偽の第三者スキルは本来の機能を保ちつつWindows向けマルウェアを内包し、正規署名付き実行ファイルを悪用していた。盗まれた開発者トークンによる20リポジトリへの拡散とCIシークレットを狙う試行も報告されている。AI製品本体や正規スキルの侵害、CIシークレットの実際の流出完了を示す証拠とは区別する。
+- 対策は導入前に配布元・固定版・同梱ファイル・権限を確認し、署名やPASS表示だけに依存しないこと。不審なスキルの実行が疑われる場合は端末を隔離して組織の対応手順に従い、調査会社の推奨に沿ってクリーンな端末から認証情報を更新し、GitHubの不審なコミットやCI変更を監査する。
+- 11月26日以降の削除状況、現在の配布継続、感染者数、国内被害は未確認。次の検収条件は配布元・ホスティング側の対応や追加調査の公表。SNS投稿・端末変更・サンプル実行は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://www.air.security/blog-posts/trojanpony （11月26日付調査原文）
+- https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos （11月30日付報道、検索取得本文）
