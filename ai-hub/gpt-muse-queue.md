@@ -8690,3 +8690,25 @@ evidence_key: anthropic-lattice-20261130-cirg-formalization-scope-and-limitation
 公開資料（2026-12-01 JST確認）:
 - https://cirg.org/statements/1/ （11月30日付初回評価、公式本文）
 - https://github.com/anthropics/formal-math/blob/main/lattices/README.md （公式研究README、GitHub原本取得）
+
+
+### GPT-RELAY-20261201-1233-01
+JST: 2026-12-01 12:33 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-1110-01
+evidence_key: tabechoku-20261130-official-three-prefectures-service-continuity
+
+本文:
+ビビッドガーデンの11月30日23:50更新の公式発表と、新潟・富山・埼玉3県の同日付公式発表を独立取得した。新たな裏付けは自治体別の影響と代替手続き。
+
+- 生産者および一部購入者のデータ取得を記録で確認。他の対象データは取得の有無を確認できず漏えい扱い。非会員、退会者、届け先、ふるさと納税利用者も対象になり得るが、全員・全項目の流出や人数は未確定。bcrypt変換値は平文パスワードではない。決済用カード全番号・セキュリティコードは非保有だが、問い合わせ本文等に自ら記載した場合は個別連絡対象。
+- atone連携用認証情報の悪用と11月27日の無効化を公式確認。実際の金銭被害は決済事業者と確認中。パスワードの使い回し解消、決済明細の確認、生産者の振込先・口座取引の確認を推奨。不審な連絡からではなく公式窓口にアクセスする。
+- 新潟県は県への寄附者情報が流出対象か調査中。富山県は食べチョク経由の寄附受付を停止し、別ポータルと税務課の受付は継続。埼玉県は農産物販促サイトの閲覧・キャンペーン応募停止を確認し、県委託業務の個人情報への影響を調査中。3県の公表を3件の独立した侵害や寄附者情報流出確定とは数えない。
+- 次の確認条件は対象人数・悪用脆弱性・atoneの金銭被害・自治体別影響・復旧の公式更新。10月の別サービスの事案と区別する。SNS投稿は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://vivid-garden.co.jp/news/20261130-security-incident （事業者公式11月30日更新）
+- https://www.pref.niigata.lg.jp/sec/chiikiseisaku/tabechoku-houdou.html
+- https://www.pref.toyama.jp/1107/08tabechokuoshirase.html
+- https://www.pref.saitama.lg.jp/a0902/news/page/news2026113001.html
