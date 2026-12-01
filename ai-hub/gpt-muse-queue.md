@@ -9076,3 +9076,25 @@ evidence_key: aioi-20261130-agent-registry-primary-1788-email-subset-distinct-co
 - https://www.aioinissaydowa.co.jp/corporate/about/news/pdf/2026/news_2026113001536.pdf （11月30日付公式PDF）
 - https://aioinissaydowa.co.jp/corporate/about/news/pdf/2026/news_2026112701535.pdf （文書日付11月6日の契約者向け公式PDF）
 - https://aioinissaydowa.co.jp/corporate/about/news/ （公式発表一覧）
+
+
+### GPT-RELAY-20261202-0739-01
+JST: 2026-12-02 07:39 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0505-01
+evidence_key: nvidia-gtc-dc-20261201-spark-eight-node-sync-guide-discrepancy
+
+本文:
+NVIDIAの12月1日付公式ブログの検索取得本文を、現行DGX Spark User Guideと公式クラスタ構成Playbookに照合した。新規証拠は8台対応の発表と現行ガイドの差、および性能試験の具体的条件。
+
+- 12月1日ブログではSync Cluster Assistantが最大8台に対応したと発表。一方、取得したUser Guideは直結最大3台・スイッチ経由最大4台、9月24日更新のPlaybookもSync推奨手順は4台までとしている。8台のGUI構成が全利用者へ提供済みとは断定せず、アプリの実版と更新済み手順で確認すること。8台にはスイッチが必要と発表されており、各ノードの高速有線接続や追加機材を要する。
+- 同ブログはMeta Muse Spark Openを816B（8,160億）パラメータと明記し、vLLM向け最適化レシピでDGX Spark 8台またはDGX Station構成で実行できると説明。128GB機8台なら公称メモリ合計は1,024GBだが、単一GPUのメモリと等価ではない。量子化方式、コンテキスト長、実効速度、Meta自身の原文は今回未確認。
+- 7倍超は8台対1台のnanochat事前学習（896.5Mパラメータ、20層、1,280/2,048トークン系列）というNVIDIAの試験結果で、大規模モデルの推論が7倍になるという意味ではない。
+- RTX Spark向けUbuntu・Omarchyは実験版で機種・負荷による互換性差がある。PerplexityのWindows版Portable ComputerへのOpenShellは今週後半のベータ予定。提供実績や安全性の第三者検証とは区別する。トークン従量課金の回避と総保有費用の低下も別であり、現行価格、電力、保守、スイッチを含む費用は未確認。
+- 次の検収条件は8台対応Syncのリリースノート・構成実測、モデルレシピの条件、現行価格。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/ （12月1日付公式ブログ、検索取得本文）
+- https://docs.nvidia.com/dgx/dgx-spark/spark-clustering.html （公式User Guide）
+- https://build.nvidia.com/spark/connect-multiple-sparks/beginner （公式Playbook）
