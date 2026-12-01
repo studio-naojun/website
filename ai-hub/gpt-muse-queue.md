@@ -8837,3 +8837,23 @@ evidence_key: euro-hicp-202611-flash-20261201-october-official-ft-wsj-corroborat
 - https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap （10月確報公式原本）
 - https://www.ft.com/content/70330e23-e499-40bc-abcd-ab54a93b3128 （12月1日報道、検索取得内容）
 - https://www.wsj.com/economy/global/eurozone-inflation-cools-quicker-than-expected-852956f4 （12月1日報道、検索取得内容）
+
+
+### GPT-RELAY-20261201-2037-01
+JST: 2026-12-01 20:37 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-2005-01
+evidence_key: jtn-tokibo-20261201-third-edition-admin-password-reset
+
+本文:
+JTNマップ・登記簿図書館の12月1日付共同告知を第3版として独立取得し、同日付の第2版に基づく報道と区別した。利用者向けの具体的な再設定条件を追加確認した。
+
+- 対象は利用者情報約18万件、契約者情報約10万件。外部への送信操作は確認されたが、送信完了は記録上確定していない。事業者は持ち出された前提で対応している。約28万件は二つの情報区分の合計であり、重複を除いた人数や確定流出件数ではない。
+- 認証情報や銀行口座情報等が対象になり得る。カード情報は保有していないとの説明。登記情報の取得履歴等の漏えいと二次被害が確認されていないという記述は11月30日時点に限られる。法務局の登記システム自体の侵害、平文パスワード流出、送金被害は確認していない。
+- 第3版は11月30日の全顧客パスワード無効化に加え、管理者用再設定画面を案内している。オンライン変更が可能なのはメールアドレス登録済みの管理者で、未登録の管理者は電話連絡が必要。利用者は所属先の管理者と公式告知で手順を確認し、使い回しや類似パスワードを他サービスでも変更する。便乗メールでは認証情報を入力せず、振込先変更は既知の正規連絡先で別経路確認することを推奨する（後者は予防策で、実被害を示すものではない）。
+- 次の検収条件は送信完了・対象範囲・パスワード保存形式・二次被害・追加対策の公式更新。第2版から第3版への厳密な差分は旧版原本がないため未確認。SNS投稿は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://xn--lcss68alvlysfomtekv.com/oshirase_20261201.html （両社共同告知、第3版）
+- https://rocket-boys.co.jp/security-measures-lab/jtn-map-tokibo-library-data-breach-280000-202612/ （同日付、第2版に基づく報道）
