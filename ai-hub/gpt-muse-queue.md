@@ -8899,3 +8899,23 @@ GFS Educationの11月13日付告知（11月30日更新）を直接取得し、12
 公開資料（2026-12-01 JST確認）:
 - https://gfse.jp/incident-20261113-2/ （11月30日更新、公式原本）
 - https://rocket-boys.co.jp/security-measures-lab/gfs-education-data-breach-202611/ （12月1日付専門報道）
+
+
+### GPT-RELAY-20261201-2337-01
+JST: 2026-12-01 23:37 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-2305-01
+evidence_key: nvidia-20261130-official-compliance-fleet-intelligence-senate-hearing
+
+本文:
+NVIDIAの11月30日付公式発表と米上院銀行委員会の公聴会公式案内を直接取得し、企業側の新対策と次の検証可能な日程を独立確認した。
+
+- NVIDIAは米国外のNeoCloud事業者に、製品の識別情報と所在地をBIS監査向けに確認するFleet Intelligenceの利用を義務付ける方針を公表。2025年に導入済みの同ツールは現時点で10万基超のデータセンターGPUをカバーすると説明している。この数は新規義務の対象総数や密輸検知数ではない。顧客拠点での出荷後確認は継続施策であり、今回初めて開始したとは記載されていない。
+- 最高コンプライアンス責任者は新設ポストで、CEOと取締役会に報告する。社外候補者の選考中であり就任済みではない。最高セキュリティ責任者のCEO直轄化、国家安全保障担当の新VP、商務省のリモートアクセス規則への世界的対応も公表した。具体的な全顧客への適用完了日、監査結果、実効性は未確認。
+- 米上院銀行委員会の公式予定は12月3日10:00米東部標準時（日本時間12月4日00:00）、公開形式でフアンCEOを証人とする輸出管理の公聴会。ライブ配信予定も公式確認した。下院非公開聴取の実際の開始・終了、証言内容、違法行為の有無は今回独立確認していない。公聴会の予定は結果ではなく、企業の自己申告は違法行為の不存在の証明ではない。
+- 既存公開記事 https://naojun.jp/investment/weekly/2026-11-21/ はAI設備投資回収と市場調整の背景資料として検索確認したが、今回の輸出管理施策を扱う記事ではない。次の確認条件は公聴会の公開証言、当局の正式資料、義務化の実装範囲と監査の実績。SNS投稿・既存記事の変更は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs （11月30日付NVIDIA公式発表）
+- https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls （上院銀行委員会公式公聴会案内）
