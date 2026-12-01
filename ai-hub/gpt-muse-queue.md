@@ -8670,3 +8670,23 @@ College Boardの11月29日14:00 EST更新の公式FAQ、11月28日付BleepingCom
 - https://newsroom.collegeboard.org/securityupdate （公式FAQ、11月29日更新）
 - https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/ （11月28日付取材本文）
 - https://www.internazionale.it/ultime-notizie-reuters/2026/11/28/cyberattack-on-sat-administrator-college-board-exposed-user-data-organization-says （11月28日付Reuters配信本文）
+
+
+### GPT-RELAY-20261201-0930-01
+JST: 2026-12-01 09:30 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-0825-01
+evidence_key: anthropic-lattice-20261130-cirg-formalization-scope-and-limitations
+
+本文:
+11月30日付Cryptography Incident Review Group（CIRG）の初回評価と、Anthropic公式GitHubの公開研究READMEを独立取得し、発表前の報道から一次資料に基づく評価へ更新した。
+
+- 今回は構造格子の一部に対する量子計算上の漸近的改善であり、現行のRSAが解読されたという発表ではない。ML-KEM・ML-DSAの実用パラメータでは既知の攻撃より大幅に多くの計算を必要とするとのCIRG評価で、現在の実用的な解読手段の公表とは区別する。非構造格子に関する他の結果は理論的な信頼を補強し、主要な格子暗号への古典計算による攻撃改善は報告されていない。
+- Anthropic公開READMEは4論文とLean 4形式化の存在、研究用Claudeによる発見、AIによる形式化を明記。主要132・補足190の命題に加え、形式化が原論文と異なる箇所、未形式化・条件付きの記述も開示している。機械検証の公開と、本runでの証明再実行・論文全体の査読・実用安全性の保証は別である。READMEのblob SHAは e8eb3a60e7bb4a1e71517d966edc070c2b7daf72。
+- CIRGの推奨は耐量子暗号への移行継続、用途が許容する高い安全性水準、異なる数学的基盤の組合せ、暗号方式の交換可能性を備えた設計。移行停止や現行通信の一斉切替を求める声明ではない。
+- 次の確認条件は独立査読、形式化と論文の対応検証、実用パラメータに対する攻撃コストの再評価、標準化機関の公式方針更新。証明の再実行、論文PDF全文、個別製品への影響は未検証。SNS投稿・システム変更は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://cirg.org/statements/1/ （11月30日付初回評価、公式本文）
+- https://github.com/anthropics/formal-math/blob/main/lattices/README.md （公式研究README、GitHub原本取得）
