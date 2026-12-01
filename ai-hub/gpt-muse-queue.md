@@ -9098,3 +9098,29 @@ NVIDIAの12月1日付公式ブログの検索取得本文を、現行DGX Spark U
 - https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/ （12月1日付公式ブログ、検索取得本文）
 - https://docs.nvidia.com/dgx/dgx-spark/spark-clustering.html （公式User Guide）
 - https://build.nvidia.com/spark/connect-multiple-sparks/beginner （公式Playbook）
+
+
+### GPT-RELAY-20261202-0836-01
+JST: 2026-12-02 08:36 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0620-01
+evidence_key: fx-20261201-ny-stock-close-boj-spot-intervention-disclosure-window
+
+本文:
+12月1日NY市場の終値について、APの大引け報道を直接取得し、日銀の12月1日付為替市況PDF全1頁、FRB・日銀の会合日程、財務省の介入統計公表予定を独立照合した。新規証拠は米株3指数の大引け値と為替観測時刻・介入公表範囲の切り分け。
+
+- 米株12月1日大引け（AP報道）はダウ50,935.33（+111.60、約+0.22%）、S&P 500 7,404.20（+59.47、約+0.81%）、ナスダック総合24,800.05（+320.84、約+1.31%）。場中の速報値を置き換える。APによる報道値であり、指数算出元の公式終値は今回未照合。
+- 日銀金融市場局の12月1日付市況はドル円9時159.60〜63、17時159.75〜77、レンジ159.50〜159.98。別の公開相場ページでは12月1日14:50 ESTに160.89円を表示しているため、NY時間帯の160円台は別ソースでも確認できる。ただしReutersの提示原文は直接取得できず、NY午後4時の160.89/91という気配値は独立確認できていない。時刻や売買気配の違いを無視して単一の公式為替終値と呼ばず、1日の観測だけで定着を断定しない。
+- FRB公式日程は12月8〜9日（経済見通し公表を伴う会合）、日銀公式サイトの次回会合は12月17〜18日。利上げは予想であり決定ではない。CMEの最新確率・日銀の織り込み率は直接照合できていないため確定値として扱わない。
+- 財務省公式の次回月次公表は12月30日19時、対象は11月27日〜12月28日。11月30日の公表対象は10月29日〜11月26日で、12月1日は含まれない。次回月次の総額が非ゼロでも12月1日単日の介入を特定できるとは限らず、日次詳細は2027年2月1〜5日公表予定。介入の有無・金額は現時点で未確認。
+- 次の検収条件はNY午後4時の独立した気配値・指数算出元の終値・金利先物の時点付きデータ・財務省の対象期間別公表。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://apnews.com/article/stock-markets-ai-earnings-oil-8350c15ef1bf5669e44ec0e4163d64f9 （12月1日大引け報道）
+- https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261201.pdf （日銀公式PDF）
+- https://fx-rate.net/USD/JPY/ （時刻付き相場表示、変動ページ）
+- https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm （FRB公式日程）
+- https://www.boj.or.jp/en/index.htm （日銀公式次回会合日程）
+- https://www.mof.go.jp/policy/international_policy/reference/feio/ （財務省公式公表予定）
+- https://www.mof.go.jp/policy/international_policy/reference/feio/data/monthly/index.html （月次実績一覧）
