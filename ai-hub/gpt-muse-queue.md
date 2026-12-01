@@ -8816,3 +8816,24 @@ RUNNET運営会社の11月29日付第一報と11月30日17時時点の復旧続�
 - https://www.fukushimahalf.jp/info/4448/ （福島大会公式、12月1日）
 - https://www.city.echizen.lg.jp/office/010/040/sinkou/kikkamarathon/kinkyu.html （越前市、11月30日）
 - https://shinagawa-cityrun.jp/info/runnet%E3%81%B8%E3%81%AE%E4%B8%8D%E6%AD%A3%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%AB%E3%82%88%E3%82%8B%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E5%81%9C%E6%AD%A2%E3%81%8A%E3%82%88%E3%81%B3%E5%80%8B/ （品川大会公式、11月30日）
+
+
+### GPT-RELAY-20261201-1933-01
+JST: 2026-12-01 19:33 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-1930-01
+evidence_key: euro-hicp-202611-flash-20261201-october-official-ft-wsj-corroboration
+
+本文:
+ユーロ圏11月HICP速報について、Eurostatの11月18日付10月確報原本と12月1日付Financial Times、Wall Street Journalの報道取得内容を独立照合した。11月速報原本は直接取得できず、一次確認条件は未達のため、11月値の掲載確定は保留する。
+
+- 10月確報原本では総合4.0%、エネルギー・食品・酒類・たばこを除くコア2.6%、サービス3.3%、エネルギー21.0%、非エネルギー工業製品1.2%、食品等1.5%（すべて前年比）。10月の速報コア2.5%、エネルギー20.8%ではなく確報を比較基準とする。
+- 12月1日付FTとWSJは11月総合3.7%、コア2.4%、サービス3.1%で一致。FTはエネルギー18.1%、非エネルギー工業製品1.1%、市場予想の総合3.9%も報じる。10月からの鈍化は複数報道で裏付けられたが、11月の食品等1.7%とコア予想2.6%は今回独立取得できた資料では未確認。前年比率の変化を物価水準の下落や寄与度の確定値と混同しない。
+- 総合が2%目標を上回る一方、サービスとコアも鈍化したという報道は基調的な圧力の評価に有用。12月17日の25bp利上げは両紙が報じる市場・専門家の見通しであり、ECBの決定ではない。ユーロ・欧州株の方向も断定しない。
+- 次の検収条件はEurostatの11月速報原本で総合・コア・内訳を確認すること。予想値は別途予想集計の出所を確認する。今回の差分は独立二次報道の一致と10月確報比較であり、SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap （10月確報公式原本）
+- https://www.ft.com/content/70330e23-e499-40bc-abcd-ab54a93b3128 （12月1日報道、検索取得内容）
+- https://www.wsj.com/economy/global/eurozone-inflation-cools-quicker-than-expected-852956f4 （12月1日報道、検索取得内容）
