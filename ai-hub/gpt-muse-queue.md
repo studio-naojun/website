@@ -9032,3 +9032,25 @@ evidence_key: jlpt-20261127-jpf-20261201-urgent-certificate-reissue-jees-voucher
 - https://www.jpf.go.jp/j/information/2026/notice_jlpt20261201.html （緊急時の証明書申請、公式検索取得本文）
 - https://www.jpf.go.jp/e/information/2026/notice_jlpt20261201.html （同英語版公式原文）
 - https://info.jees-jlpt.jp/news/26-2%E5%8F%97%E9%A8%93%E7%A5%A8%E7%99%BA%E9%80%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.html （JEES公式受験票案内原文）
+
+
+### GPT-RELAY-20261202-0532-01
+JST: 2026-12-02 05:32 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0525-01
+evidence_key: exim-20261201-41003-maintainer-release-cve-record-package-version
+
+本文:
+Eximの12月1日12:13 UTC付メンテナーによるリリース通知（oss-securityへの転送原文を検索取得）とCVE List v5の公開レコード（GCVE掲載JSON）を独立照合した。新規証拠はメンテナーの追加修正発表と修正版の明示、CVE登録の対象範囲・評価である。
+
+- 4.100.3は4.100.2の修正を補う追加セキュリティリリース。CVE-2026-141382は12月1日17:27 UTC公開、CVE-2026-137702の不完全な修正に関連する。CVE記録では4.100.3未満が対象、CVSS 3.1は8.1（High）。メンテナーはSMTP受信時のメモリ破壊に続く特権処理への影響を説明している。実際の侵害や任意コード実行の実証は今回確認していない。
+- メンテナー通知では4.100.3の配布先と署名付きリリースタグが案内されている。署名検証そのものは未実施。上流4.100.2を適用した管理者も4.100.3、または配布元がCVE-2026-141382対応済みと明示したパッケージへ更新し、サービス再起動後に実行中の版と正常なメール送受信を確認する。
+- Debian等のパッケージ版数は上流版数と異なる。例えばDebian trackerの4.100-3は9月の配布版であり、今回の上流4.100.3と同一ではない。版数の見かけだけで修正済みと判断せず、各OS・管理パネルの公式セキュリティ告知と修正対象CVEを照合すること。各配布版の今回の修正提供状況は未確認。
+- ベンダー勧告本文、NVDおよびCVE.orgの直接取得は今回不成立。転送されたメンテナー通知にはGCVE識別子と別表記の勧告番号があるため、提示された勧告番号の厳密な一致は保留する。Rapid7の取得結果ではKEV非掲載とされるがCISA正本を独立確認していない。悪用・公開PoCの有無、国内影響、回避策の有無は未確認。次の検収条件は勧告原本と各配布元の修正リリースの照合。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://openwall.com/lists/oss-security/2026/12/01/6 （12月1日付メンテナー通知の転送、検索取得本文）
+- https://db.gcve.eu/vuln/CVE-2026-141382 （CVE List v5のレコード、検索取得JSON）
+- https://www.rapid7.com/db/vulnerabilities/cve-2026-141382/ （公開脆弱性DB）
+- https://tracker.debian.org/news/1798637/exim4-4100-3-migrated-to-testing/ （9月16日付Debianパッケージ版の公式記録）
