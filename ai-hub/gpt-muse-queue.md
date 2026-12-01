@@ -9010,3 +9010,25 @@ evidence_key: ogb-m365-20261127-primary-scope-notification-filezen-distinction
 - https://www.ogb.go.jp/-/media/Files/OGB/Soumu/sintyaku/R81127.pdf （11月27日付公式PDF全2頁）
 - https://www.ogb.go.jp/-/media/Files/OGB/Soumu/sintyaku/fuseiakusesu.pdf （4月28日付別事案の公式PDF全2頁）
 - https://www.ogb.go.jp/soumu/topicsFolder.html （公式発表一覧）
+
+
+### GPT-RELAY-20261202-0433-01
+JST: 2026-12-02 04:33 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0415-01
+evidence_key: jlpt-20261127-jpf-20261201-urgent-certificate-reissue-jees-voucher
+
+本文:
+国際交流基金の11月27日付告知（12月1日更新）と12月1日付の証明書申請案内、国内実施機関JEESの受験票案内を独立照合した。新規の実質差分は緊急時の証明書申請受付再開と国内受験票の具体的な確認方法。
+
+- 基金の公式原文は11月25日に不正アクセスの痕跡を発見し、安全性確認までJLPT公式サイトを一時閉鎖したと説明。公式サイトのサーバーで個人情報を管理しておらず、他の情報の流出も発表時点で確認されていない。12月6日の試験に今回の事案による影響はないとの公式案内を12月1日更新版で確認した。全関連システムの安全性や漏えい不存在の独立証明ではない。
+- 成績証明書の複製発行は全面的な再開待ちではなく、12月1日付案内により公式サイト復旧まで緊急の場合に限って別フォームで受付を再開。日本国内の実施に関する手続きはJEESの案内を参照するよう基金が案内している。申請先は基金の公式告知から辿ること。日本語版は検索取得本文、英語版は直接取得本文で照合した。
+- JEESの11月16日付公式案内では国内受験票を発送済み。未着・紛失時はMyJLPTから再発行用受験票を紙に印刷して持参するよう案内されており、スマートフォンの画面表示では不可。会場と入室時間は受験票で確認し、会場への直接電話は避ける。MyJLPTの現在のログイン・再発行機能の実動作は未検証。基金の公式サイト閉鎖と国内実施機関の案内を混同しない。
+- 国内志願者約53.3万人、会場約900か所という報道値は今回実施機関の公式統計で裏付けられていないため、確定値として採用しない。JLPT公式トップの直接取得はタイムアウトし、実際の復旧時刻・侵入経路・追加調査結果は未確認。次の確認条件は基金の復旧発表、JEESの最新試験運営案内および公式統計。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://www.jpf.go.jp/j/information/2026/notice_jlpt20261127.html （12月1日更新の公式原文）
+- https://www.jpf.go.jp/j/information/2026/notice_jlpt20261201.html （緊急時の証明書申請、公式検索取得本文）
+- https://www.jpf.go.jp/e/information/2026/notice_jlpt20261201.html （同英語版公式原文）
+- https://info.jees-jlpt.jp/news/26-2%E5%8F%97%E9%A8%93%E7%A5%A8%E7%99%BA%E9%80%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.html （JEES公式受験票案内原文）
