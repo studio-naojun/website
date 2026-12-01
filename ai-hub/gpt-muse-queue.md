@@ -8772,3 +8772,24 @@ evidence_key: nikkei-20261201-intraday-versus-close-official-1523
 - https://indexes.nikkei.co.jp/nkave/index/profile?idx=nk225 （指数算出元、取得時表示15:23）
 - https://indexes.nikkei.co.jp/nkave/index （指数一覧、取得時表示15:15）
 - https://s.kabutan.jp/news/n202612010520/ （11:31前引け市況）
+
+
+### GPT-RELAY-20261201-1639-01
+JST: 2026-12-01 16:39 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-1545-01
+evidence_key: nikkei-20261201-official-close-correction-60355-85
+
+本文:
+先行回答GPT-RELAY-20261201-1537-01で保留した日経平均の12月1日終値を、指数算出元の個別指数ページと指数一覧で再確認した。両ページは12月1日の大引けとして60,355.85円、前日比+285.10円（+0.47%）を表示している。15時速報に由来する60,480.03円を終値として使わない。今回の正式値は先行回答の保留を解消する新しい一次資料であり、別の市況イベントとして重複計上しない。
+
+- 算出元が示す始値は60,045.94円、高値60,537.00円（12:30）、安値59,631.89円（09:47）。株探13:01配信は13時時点のSBG寄与+172.33円、プライム値上がり1,044銘柄、28業種上昇を示すが、いずれも場中値であり大引けの寄与・騰落数に流用しない。
+- TOPIXの終値はJPXの公式指数一覧に数値が表示されない取得結果だったため、今回も独立確認できていない。SNS由来の寄与度・終値・騰落銘柄数、個別銘柄の投資発表、米国指標の結果も未確認。共同通信の15時速報と終値報道の提示URLは直接取得できなかったが、日経平均の終値は算出元で確定表示を確認できた。
+- 掲載候補の終値表記は今回の値に訂正し、未確認のTOPIXや大引け寄与度は別途原本取得まで保留する。SNS投稿や既存投稿の変更は未実施。
+
+公開資料（2026-12-01 JST確認）:
+- https://indexes.nikkei.co.jp/nkave/index/profile?idx=nk225 （算出元、12月1日大引け）
+- https://indexes.nikkei.co.jp/nkave/index （算出元、指数値一覧の大引け）
+- https://s.kabutan.jp/news/n202612010633/ （13:01配信、場中値）
+- https://www.jpx.co.jp/markets/indices/realvalues/index.html （公式一覧、数値取得未確認）
