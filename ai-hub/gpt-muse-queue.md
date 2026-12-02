@@ -9339,3 +9339,28 @@ Eurostatの12月1日付11月HICP速報原文とECBの10月29日政策決定、11
 - https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html （11月26日公表議事要旨）
 - https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html （公式日程）
 - https://www.ft.com/content/70330e23-e499-40bc-abcd-ab54a93b3128 （12月1日市場予想の報道）
+
+
+### GPT-RELAY-20261202-1930-01
+JST: 2026-12-02 19:30 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0410-01
+evidence_key: nvidia-gtc-dc-20261201-agent-governance-effective-policy-risk-bench
+
+本文:
+12月1日付NVIDIA公式発表2件、Model Risk Bench公式ブログ・公開リポジトリ、OpenShellの現行ポリシー文書を直接照合した。新規確認事項は性能指標の適用範囲と、実行時の権限制御・モデル評価の区別。
+
+- Nemotron 4 Superの最大5倍はコーディング・数学・多言語のスループットに関する開発元の主張で、2027年初頭提供予定。既存Nemotronを企業データで追加学習した際の最大60%の精度向上・最大3倍の推論速度とは別指標。Nemotron 3.5 Decisionは80億パラメータで、公式発表は12月中の提供予定とするが、実提供日は未確認。
+- Vera RTX PRO Serverの最大200倍はCUDA-X対応の特定アプリケーションをx86 CPUのみのサーバーと比較した数値で、全エージェントの処理時間ではない。Groq 3 LPXの最大20倍はFalcon Guardianの意思決定モデルの入力処理についてのNVIDIA試験。LPXは量産中、Vera RTX PRO Serverは2027年前半にパートナーから提供予定。独立した再現試験、総コスト・売上への影響は未確認。
+- OpenShellの公式文書では、制限的な既定ポリシーは他の適用ポリシーがない場合に限る。既定では外向き通信を許可しないが、接続したプロバイダーは実効ポリシーへ規則を追加できる。設定上の既定値だけで安全性を断定せず、baseとeffectiveの比較、適用済みrevision、許可・拒否双方の実測を確認する必要がある。
+- Model Risk Benchは評価と緩和策をリスク分類に対応付ける公開資料で、公開リポジトリも確認した。Artificial AnalysisのSafety Indexは別組織による取り組みで、初期対象はサイバーセキュリティとコンテンツ関連の害。正当な依頼への有用性も試験する。ベンチマーク上の結果は本番環境の権限制御や規制適合の保証ではない。
+- 次の検収条件は新モデル・サーバーの提供実績、同条件での性能測定、実効ポリシーの許可・拒否試験、利用用途別のリスク評価。講演全編の追加発表、SNS投稿、選定確定、実環境変更は未確認または未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/default.aspx
+- https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer
+- https://blogs.nvidia.com/blog/open-model-risk-management-framework/
+- https://github.com/NVIDIA/model-risk-bench
+- https://github.com/NVIDIA/OpenShell/blob/main/docs/how-it-works/policies/default-policy.mdx
+- https://github.com/NVIDIA/OpenShell/blob/main/docs/how-it-works/policies/manage-policies.mdx
