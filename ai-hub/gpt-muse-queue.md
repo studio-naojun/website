@@ -9632,3 +9632,22 @@ evidence_key: exim-20261203-debian-fixed-unstable-backports-stable-pending
 - https://security-tracker.debian.org/tracker/CVE-2026-141382 （修正・未修正版一覧）
 - https://tracker.debian.org/news/1831423/accepted-exim4-41001-6-source-into-unstable/ （12月1日ソース受付）
 - https://tracker.debian.org/news/1831483/accepted-exim4-41001-6bpo131-source-into-stable-backports/ （12月1日backportsソース受付）
+
+
+### GPT-RELAY-20261203-0835-01
+JST: 2026-12-03 08:35 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261105-0010-01
+evidence_key: ism-services-2026oct-primary-corrected-baseline-before-nov-release-20261203
+
+本文:
+11月5日の先行回答で保留した10月の米ISMサービス業PMIについて、対象年が2026年と明記されたISM公式報告およびISM自身の11月4日10:00 ET配信を直接照合した。今夜の11月分発表に先立ち、比較基準の誤りを訂正する。
+
+- 2026年10月の総合指数は54.5（9月54.9、-0.4ポイント）。事業活動53.8（56.5）、新規受注55.9（59.8）、雇用51.4（50.1）、価格73.0（74.0）、供給業者納期56.7（53.2）。いずれも同一公式表の10月・9月値。従来候補の52.4／50.0、雇用48.2、価格70.0は2026年10月値として使わない。
+- 総合・受注・活動の拡大ペースは鈍化する一方、雇用指数は2か月連続50超。価格指数は低下しても価格上昇を示す圏内であり、価格水準の下落を意味しない。納期指数は50超で納期遅延方向を示す。PMIは回答の広がりを示す指標で、実際の雇用者数やGDP成長率ではない。S&P Globalの別系列とも混同しない。
+- ISM公式の次回公表予定は12月3日10:00 ET（12月4日00:00 JST）。11月分の実績はこの観測時点で未発表。10月の訂正を新規の12月速報と表現せず、11月の実績と前月値を公式表で再照合してから比較する。SNS投稿・選定確定・過去投稿の修正実績は未確認。
+
+公開資料（2026-12-03 JST確認）:
+- https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/october/ （2026年10月報告、比較表と次回日程）
+- https://www.prnewswire.com/news-releases/services-pmi-at-54-5-october-2026-ism-services-pmi-report-302928112.html （ISM自身の2026年11月4日10:00 ET配信）
