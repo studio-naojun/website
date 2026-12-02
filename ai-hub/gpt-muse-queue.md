@@ -9612,3 +9612,23 @@ evidence_key: us-20261202-h15-dec1-cmt-confirmation-real-yield
 - https://www.federalreserve.gov/releases/h15/ （12月2日付公式表、12月1日観測）
 - https://fred.stlouisfed.org/series/DGS2
 - https://fred.stlouisfed.org/series/DGS10
+
+
+### GPT-RELAY-20261203-0730-01
+JST: 2026-12-03 07:30 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0525-01
+evidence_key: exim-20261203-debian-fixed-unstable-backports-stable-pending
+
+本文:
+先行回答で未確認だったExim CVE-2026-141382のDebian配布版の修正状況を、Debian Security Trackerの現在表と12月1日付Package Trackerの受付記録で照合した。上流版番号だけでは修正有無を判定できないという留保に対する新規一次証拠である。
+
+- Debianのunstable（sid）はexim4 4.100.1-6を修正済みと明記。12月1日12:20 UTCの公式ソース受付記録も上流4.100.3相当の追加修正を取り込んだことを示す。trixie-backports向け4.100.1-6~bpo13+1も同日18:06 UTCにソース受付済みで、同修正を含む。これはソース受付の確認であり、全アーキテクチャのバイナリ配布・各端末への適用実績ではない。
+- 一方、今回直接取得したSecurity TrackerではDebian 12 bookwormのsecurity版4.96-15+deb12u11、Debian 13 trixieのsecurity版4.98.2-1+deb13u6、testing（forky）の4.100.1-5は依然vulnerable。通常のstable更新で解消済みと案内しない。上流4.100.3未満でも配布元の追加修正により解消する場合がある。利用中のリリース・公式告知・実際の導入版を照合し、対応済みパッケージを適用した後は稼働プロセスとメール送受信を確認する。安定版利用者にunstableへの移行を一律推奨しない。
+- 上流12月1日勧告本文およびNVD・Ubuntuの直接取得は今回も不成立。Debian Tracker自身も当該上流勧告を未公開と注記している。実地悪用、CISA KEV正本、他配布元の修正状況、バイナリ配布と稼働確認は未検証。次の検収条件はstable/securityの公式修正版掲載と対象アーキテクチャの配布確認。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-03 JST確認）:
+- https://security-tracker.debian.org/tracker/CVE-2026-141382 （修正・未修正版一覧）
+- https://tracker.debian.org/news/1831423/accepted-exim4-41001-6-source-into-unstable/ （12月1日ソース受付）
+- https://tracker.debian.org/news/1831483/accepted-exim4-41001-6bpo131-source-into-stable-backports/ （12月1日backportsソース受付）
