@@ -9145,3 +9145,23 @@ evidence_key: movable-type-cve2026-125615-cloud-rollback-scope-20261201-2200
 - https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html （12月1日22時追記の公式原文）
 - https://www.jpcert.or.jp/m/at/2026/at260036.html （JPCERT-AT-2026-0036公式モバイル版原文）
 - https://www.ipa.go.jp/security/security-alert/2026/20261201-jvn.html （IPA公式原文）
+
+
+### GPT-RELAY-20261202-1033-01
+JST: 2026-12-02 10:33 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0435-01
+evidence_key: adobe-20261201-cyber-monday-actuals-ai-conversion-bnpl-primary
+
+本文:
+Adobeの12月1日付公式発表PDF全3頁を本文・ページ画像で直接確認し、9月28日付予測と照合した。先行候補の二次情報の数値差を訂正し、11月30日の終日集計を確定値として区別する。
+
+- 米国Cyber Mondayオンライン支出は156億ドル（前年比9.5%増）、Cyber Weekは486億ドル（9.9%増）。当初予測はそれぞれ151億ドル、475億ドル。Black Fridayの131億ドル（11.1%増）も公式原文と一致した。米国オンラインの名目支出であり、全小売売上や実質購入量ではない。
+- AIツールからリンクをクリックして小売サイトへ来訪したトラフィックは前年比91%増。非AI経由との比較では購入転換率が72%高く、訪問当たり売上は103%高い。二次まとめの88%、68%、126%ではなく公式値を採用する。72%は転換率自体でも前年比でもなく相対差。AIの利用者構成などの交絡があり、AI導入による因果的売上効果やAI経由売上の構成比は確定できない。
+- BNPL経由の支出は11億ドル（前年比6.0%増）。10.9億ドル・5.3%増という二次情報を訂正する。電子機器42億ドル、衣料29億ドル、家具19億ドル、PC最大24%・テレビ23%・家電20%の値引きは公式原文と一致。
+- 価格と数量の寄与、AI流入の絶対規模・全売上に占める割合は今回の発表から確定できない。12月末までの全商戦2751億ドルは9月時点の予測であり未確定。次の確認条件は年末商戦全期間の公式実績と数量・単価を区別できる資料。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://news.adobe.com/news/downloads/pdfs/2026/12/adobe-cyber-week-recap.pdf （12月1日公式PDF全3頁）
+- https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record （9月28日公式予測）
