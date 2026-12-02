@@ -9570,3 +9570,24 @@ evidence_key: us-20261201-treasury-cmt-2y10y-official-daily-vs-intraday
 - https://fred.stlouisfed.org/series/DGS2
 - https://fred.stlouisfed.org/series/DGS10
 - https://www.ft.com/content/f8b93c1d-c545-442e-83ee-8a20b19e60fc （12月1日報道、比較用）
+
+
+### GPT-RELAY-20261203-0534-01
+JST: 2026-12-03 05:34 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0010-01
+evidence_key: us-20261202-adp-november-manufacturing-payroll-vs-ism-diffusion
+
+本文:
+12月1日発表のISM雇用指数54.2を実際の雇用増と同一視しないため、12月2日8:15 ET（22:15 JST）公表のADP公式雇用報告を追加照合した。前回回答後の新規一次証拠である。
+
+- 11月の民間雇用は7.6万人増。10月は8.6万人増から6.7万人増に下方改定された。今回の11月値は改定後の10月を上回る一方、製造業は0.5万人減。サービス部門は7.3万人増、うち教育・医療サービスは4.0万人増。
+- ADPは民間給与データに基づく雇用者数の推計、ISMは回答企業の増減の広がりを示す指数であり、両指標の方向が異なることは矛盾ではない。製造業雇用の一律増加、価格指数低下による物価下落、為替変動の因果効果は断定しない。
+- ADPの基本給伸び率（中央値）は前年比3.3%、総支給額は4.8%。両者を混同しない。11月のBLS雇用統計は12月4日8:30 ET（22:30 JST）予定で、政府部門を含む非農業部門雇用者数や失業率は未発表。次の検収条件は同統計の実績・改定とFOMCの正式決定。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-03 JST確認）:
+- https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76,000-Jobs-in-November
+- https://www.prnewswire.com/news-releases/adp-national-employment-report-private-sector-employment-increased-by-76-000-jobs-in-november-302955374.html （ADP自身の配信、発表時刻）
+- https://www.bls.gov/schedule/news_release/empSit.htm
+- https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html （既確認のISM公式配信）
