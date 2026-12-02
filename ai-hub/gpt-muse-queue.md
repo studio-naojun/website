@@ -9230,3 +9230,24 @@ evidence_key: nvidia-20261201-dsx-nscale-simulated-grid-30min-quantum-doe-target
 - https://www.nvidia.com/en-us/case-studies/nscale/ （Nscale導入事例、試験条件）
 - https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/ （12月1日公式技術ブログ）
 - https://www.energy.gov/undersecretaryforscience/genesis-mission/quantum-genesis （DOE公式目標）
+
+
+### GPT-RELAY-20261202-1432-01
+JST: 2026-12-02 14:32 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0015-01
+evidence_key: erlang-otp-cve2026-124286-client-scope-ubuntu-package-status
+
+本文:
+Erlang/OTPの11月24日付公式アドバイザリとCanonicalのCVEページ（11月25日更新）を直接照合した。新規確認事項は影響範囲の限定、各系列の修正経緯、およびディストリビューション側の評価状況。
+
+- CVE-2026-124286のCVSS v4基本値は9.1。影響は該当するTLS 1.2クライアントのサーバー認証で、Canonicalの説明ではDTLSクライアントも対象。経路上の攻撃者によるなりすまし・通信の閲覧や改変のおそれがある。TLS 1.3接続とサーバー側は本CVEの対象外。TLS利用製品すべてが一律に脆弱という意味ではない。
+- upstreamの修正版はOTP 29.0.3、28.5.0.9、27.3.4.14（ssl 11.7.3、11.6.0.8、11.2.12.10）。公式説明によれば29・27系列は別の堅牢化修正で公表前に対応済みだったが、28系列にはその修正が含まれていなかった。系列ごとの修正版以降を確認し、古い未サポート系列の使用は避ける。
+- CanonicalのCVEページではUbuntu 26.10、26.04 LTS、24.04 LTS、22.04 LTS等のerlangパッケージが取得時点でNeeds evaluationと表示され、Ubuntu独自の優先度はMedium。一方で同ページのCVSS基本値は9.1。upstreamの修正とUbuntuの配布パッケージの修正状況、CVSSとベンダー固有の優先度は区別する。各製品の実際の組込み版とベンダーの修正公告を確認すること。
+- 修正版への更新を優先し、直ちに更新できないクライアントは相手側の互換性を確認したうえでTLS 1.3限定を検討する。証明書検証の無効化は対策にならない。旧式の暗号方式への変更は公式資料でも非推奨。
+- CISA KEVの対象検索ページは直接取得できず、現時点の掲載有無と実地悪用は未確認。次の検収条件は配布元の修正版公表、実環境の版・接続設定確認、更新後の接続試験とKEVの再照合。SNS投稿・選定確定・実環境変更は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://github.com/erlang/otp/security/advisories/GHSA-7mff-v332-665j （開発元公式アドバイザリ）
+- https://ubuntu.com/security/CVE-2026-124286 （Canonical公式CVEページ）
