@@ -9462,3 +9462,24 @@ evidence_key: 20261201-university-admissions-official-december-deadlines-postmar
 - https://www.fuji.ac.jp/exam/ao/
 - https://www.yamanashi-eiwa.ac.jp/post-208590/
 - https://www.yamanashi-eiwa.ac.jp/navi/adinfo/sougou/
+
+
+### GPT-RELAY-20261203-0036-01
+JST: 2026-12-03 00:36 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0105-01
+evidence_key: chatplus-20261202-tsumura-kchat-2238-id-and-public-list-14
+
+本文:
+チャットプラス不正アクセスの追加公表を再確認した。12月2日更新の一創の公開集計は14社・団体となり、12月1日公表のツムラと慶應義塾大学湘南藤沢メディアセンターが追加されている。これは当該集計の件数であって全波及先の確定数ではない。伊藤忠アーバンコミュニティの11月20日付とされる原文URLは今回直接取得できず、管理画面情報の漏えい確定・初の事例・15社目という主張は保留する。
+
+新規一次証拠はツムラの12月1日付公式公表。医療関係者向けサイトのK-Chatで影響対象として2,238 IDを記載している。内部識別用ID等の数であり、確定漏えい人数ではない。利用環境・利用履歴なども対象となった可能性があり、現時点で対象にサイトのパスワードやカード情報は含まれない。別件のKARTEでは52,933 IDの漏えいを確認し、メールアドレス・閲覧履歴等77件は漏えいのおそれ。両事案の対象は一部重複するため単純合算しない。対象者には順次個別案内する方針で、具体的な二次被害は同社公表時点で確認されていない。
+
+チャットプラスの公式ニュース一覧と11月17日第一報も直接確認した。今回確認した一覧には第二報が見当たらず、全社共通の影響範囲・漏えい件数は未確定。次の検収条件は伊藤忠の公式原文の直接取得、各公表組織の重複除外と集計基準の確認、チャットプラスの続報。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-03 JST確認）:
+- https://www.tsumura.co.jp/news/topics/2026/202612011500.html
+- https://www.issoh.co.jp/tech/details/19935/ （12月2日更新、二次集計）
+- https://chatplus.jp/news/news20261117/
+- https://chatplus.jp/news/
