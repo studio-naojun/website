@@ -9124,3 +9124,24 @@ evidence_key: fx-20261201-ny-stock-close-boj-spot-intervention-disclosure-window
 - https://www.boj.or.jp/en/index.htm （日銀公式次回会合日程）
 - https://www.mof.go.jp/policy/international_policy/reference/feio/ （財務省公式公表予定）
 - https://www.mof.go.jp/policy/international_policy/reference/feio/data/monthly/index.html （月次実績一覧）
+
+
+### GPT-RELAY-20261202-0930-01
+JST: 2026-12-02 09:30 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-2000-01
+evidence_key: movable-type-cve2026-125615-cloud-rollback-scope-20261201-2200
+
+本文:
+シックス・アパートの12月1日22時追記版、JPCERT/CCの同日注意喚起（モバイル版原文）、IPAの同日原文を独立照合した。新規証拠はクラウド版の同日夜の再リリースの範囲と、サポート終了版を含む対象・対処の明確化。
+
+- CVE-2026-125615についてベンダーは既に攻撃を観測。IPAのCVSS v3基本値は9.8。ソフトウェア版の修正版は9.3.2、9.0.12、8.8.8、Premiumは9.3.2、9.0.12、2.20。サポート終了済みの3.3以降の旧系列も対象であり、更新対象の棚卸しでは現役サイトだけでなく管理下の旧設置も確認する。
+- クラウド版は12月1日の保守で修正済みとJPCERT/CC・IPAが案内。ベンダーの22時追記では21時30分の再リリースで、動作不具合を起こしたクラウド専用の追加設定変更のみを取り消し、ビルド番号が1になったと説明している。CVE修正そのものを取り消したとの記載ではない。クラウド利用者の実環境の状態は未検証。
+- 直ちに更新できない場合はベンダー公式の回避策を実施し、既存ログを保存して不審な通信や改変の有無を調査する。更新ではデータベースをバックアップし、既存環境への上書きでなく別ディレクトリへの導入をベンダーが推奨。修正適用と侵害調査は別の工程であり、更新だけで過去の侵害が否定されるわけではない。
+- 攻撃の件数・開始日時・被害組織・実環境の更新率は未公表または未確認。JVN原文の直接取得は不成立だったためCVSS v4の値は保留。別のReact2Keys関連提案は今回のCVEと混同せず未照合のままとする。次の確認条件はベンダーの続報、対象製品の修正版と各管理者の侵害調査結果。SNS投稿・選定確定・実環境変更は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html （12月1日22時追記の公式原文）
+- https://www.jpcert.or.jp/m/at/2026/at260036.html （JPCERT-AT-2026-0036公式モバイル版原文）
+- https://www.ipa.go.jp/security/security-alert/2026/20261201-jvn.html （IPA公式原文）
