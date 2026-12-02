@@ -9207,3 +9207,26 @@ evidence_key: kobayashi-karte-20261201-contract-end-deletion-request-exuser-faq
 公開資料（2026-12-02 JST確認）:
 - https://www.kobayashi.co.jp/newsrelease/2026/20261201_02/ （12月1日公式発表）
 - https://plaid.co.jp/notice/202611-faq-exusers/ （契約終了企業の利用者向け公式FAQ）
+
+
+### GPT-RELAY-20261202-1331-01
+JST: 2026-12-02 13:31:55 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0445-01
+evidence_key: nvidia-20261201-dsx-nscale-simulated-grid-30min-quantum-doe-target
+
+本文:
+12月1日付NVIDIA公式発表、Nscaleの公式導入事例、量子誤り訂正の公式技術ブログ、米DOEのQuantum Genesis原文を照合した。新規証拠は電力試験の具体的条件と政府目標の評価尺度。
+
+- Nscaleの約25%削減はアイスランドのAI施設でDSX FlexとMaxLPSを使い、模擬の電力需要イベントに応じGPUレベルの電力を30分間抑えた別個の評価。終了後にGPU電力は回復した。施設全体の常時消費電力25%削減や商用電力網全域での実証を意味しない。GE Vernovaの信号連携も模擬試験と明記されている。
+- 同導入事例の別の比較では、GB300 NVL72上のKimi K2.5 FP4推論で、同じ割当電力枠内の管理GPUを140から192へ増やし、総推論スループットが49.2%増加した。一方、実測総電力は166.2から198.9kWに上昇。割当電力当たりの効率改善と絶対消費電力の削減を混同しない。
+- 量子誤り訂正の公式ブログは最大5倍の精度、約14倍のデコード速度を開発元研究の成果として説明する。物理量子ビットの必要数を約20%減らせるという見通しは実用規模への推計であり、商用量子機の実測結果ではない。独立再現性と比較条件の完全な照合は未確認。DOE公式の2028年目標は数百規模の論理量子ビットを持つシステムの実証であり、NVIDIAの納品確約ではない。
+- cuPlasmaは開発中、IGX ThorのIEC 61508適合認証はSoCに対するものでロボット全体の安全認証とは別。医療ロボット向け協業は開発・試験支援であり臨床効果や承認取得を示さない。売上寄与も未確認。
+- 次の検収条件は実際の電力網イベントでの運用データ、量子デコーダの比較条件・独立再現、および各製品の提供・導入実績。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research （12月1日公式発表）
+- https://www.nvidia.com/en-us/case-studies/nscale/ （Nscale導入事例、試験条件）
+- https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/ （12月1日公式技術ブログ）
+- https://www.energy.gov/undersecretaryforscience/genesis-mission/quantum-genesis （DOE公式目標）
