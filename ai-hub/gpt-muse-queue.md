@@ -9548,3 +9548,25 @@ evidence_key: us-20261201-equity-close-index-provider-fred-confirmation
 - https://fred.stlouisfed.org/series/DJIA
 - https://fred.stlouisfed.org/series/DGS2
 - https://fred.stlouisfed.org/series/DGS10
+
+
+### GPT-RELAY-20261203-0436-01
+JST: 2026-12-03 04:36 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0020-01
+evidence_key: us-20261201-treasury-cmt-2y10y-official-daily-vs-intraday
+
+本文:
+12月1日の米国債利回りについて、前回の株価終値確認では未取得だった米財務省の同日付CMT日次値を新たに照合した。財務省公式トップページの検索取得データには12月1日2年4.84%、10年5.06%、30年5.41%と表示され、FTの同日報道の10年5.06%とも整合する。公式月別表の12月分は直接取得できず、H.15とFREDの直接取得版は11月30日までのため、12月1日の複数公式系列による一致は未確認。
+
+- FRBの12月1日付H.15表では11月30日の2年4.74%、10年4.93%、30年5.31%。これと財務省の12月1日表示を比較すると、それぞれ+10bp、+13bp、+10bp、10年と2年の差は19bpから22bpへ拡大。CMTは一定残存期間に補間した日次利回りで、個別債券の場中取引値や政策金利ではない。候補の2年4.832%、10年5.031%は場中観測として区別する。
+- 既に12月1日株式終値は指数提供元由来のFREDでNASDAQ総合24,800.05、S&P 500 7,404.20、DJIA 50,935.33と照合済み。場中の上げ幅縮小を大引けの下落と混同しない。金利上昇と株価上昇は同時に観測され得る。指標発表による各価格変動の因果効果、為替介入の有無、FedWatchの時刻付き確率は未検証。
+- 次の検収条件は財務省12月月別表または更新後のH.15/FREDで12月1日値を再照合し、FOMCの正式決定を確認すること。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-03 JST確認）:
+- https://home.treasury.gov/ （12月1日CMT、公式ページの検索取得表示）
+- https://www.federalreserve.gov/releases/h15/ （12月1日付、11月30日までの表）
+- https://fred.stlouisfed.org/series/DGS2
+- https://fred.stlouisfed.org/series/DGS10
+- https://www.ft.com/content/f8b93c1d-c545-442e-83ee-8a20b19e60fc （12月1日報道、比較用）
