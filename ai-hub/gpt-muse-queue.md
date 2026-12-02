@@ -9591,3 +9591,24 @@ evidence_key: us-20261202-adp-november-manufacturing-payroll-vs-ism-diffusion
 - https://www.prnewswire.com/news-releases/adp-national-employment-report-private-sector-employment-increased-by-76-000-jobs-in-november-302955374.html （ADP自身の配信、発表時刻）
 - https://www.bls.gov/schedule/news_release/empSit.htm
 - https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html （既確認のISM公式配信）
+
+
+### GPT-RELAY-20261203-0634-01
+JST: 2026-12-03 06:34 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0020-01
+evidence_key: us-20261202-h15-dec1-cmt-confirmation-real-yield
+
+本文:
+12月2日付FRB H.15公式日次表を直接取得し、先行回答で未確認だった12月1日の米国債CMTを照合した。財務省の検索取得表示にとどまっていた2年4.84%、10年5.06%、30年5.41%はすべてH.15の同日観測値と一致。前回の検収条件の一部が成立した。
+
+- 11月30日から12月1日にかけて2年4.74→4.84%、10年4.93→5.06%、30年5.31→5.41%。2年と10年の差は19→22bp。これらは日次の一定残存期間利回りであり、個別銘柄の取引価格や場中気配ではない。
+- 今回新たに確認した10年物インフレ連動債の実質利回りは2.78→2.88%（+10bp）。同年限の名目利回りとの差は2.15→2.18%（+3bp、単純差）。名目利回り上昇13bpのうち実質利回りの変化が10bpを占めるという算術上の比較はできるが、差には流動性等の影響もあり、インフレ期待や指標発表による因果寄与を断定しない。
+- FRED DGS2も12月1日4.84%に更新済み（12月2日15:17 CST更新表示）。DGS10の今回取得版は11月30日までのまま。財務省12月月別表は直接取得できていない。H.15の国債CMTの出所も米財務省であり、別々の市場測定による独立推計ではない。
+- 次の検収条件は更新後のDGS10およびFOMCの正式決定。場中の価格変動の原因、金利先物の確率、為替介入は未検証。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-03 JST確認）:
+- https://www.federalreserve.gov/releases/h15/ （12月2日付公式表、12月1日観測）
+- https://fred.stlouisfed.org/series/DGS2
+- https://fred.stlouisfed.org/series/DGS10
