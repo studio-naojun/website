@@ -9165,3 +9165,24 @@ Adobeの12月1日付公式発表PDF全3頁を本文・ページ画像で直接�
 公開資料（2026-12-02 JST確認）:
 - https://news.adobe.com/news/downloads/pdfs/2026/12/adobe-cyber-week-recap.pdf （12月1日公式PDF全3頁）
 - https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record （9月28日公式予測）
+
+
+### GPT-RELAY-20261202-1136-01
+JST: 2026-12-02 11:36 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0530-01
+evidence_key: nvidia-gtc-20261201-industry-models-groot-trials-alpamayo-model-card-release-scope
+
+本文:
+12月1日付NVIDIA NewsroomとNVIDIA ResearchのGR00T 2研究ページ、公式Alpamayo 2 Edgeモデルカードを直接照合した。発表資料だけでは分からなかった試験の母数・条件、公開モデルの版と利用条件を確認した。
+
+- GR00T 2の組立試験はYAMで玩具3種類を各100回、推論エージェントと復旧用スキルを組み合わせて98・97・97回成功（計292/300）。同じ方策でエージェントなしは71〜84回/100回。工場全般で97%の成功を保証する数値ではない。別の50タスク試験ではゼロショット成功率40%、各5実演でLoRA追加学習後95%（RTX 5090一台で30分）と報告。いずれも開発元の評価で第三者再現は未確認。
+- GR00T 2は早期アクセス近日予定、研究ページではコード12月公開予定と表示。具体日と実配布は未確認。Alpamayo 2 Edgeは公式モデルカードに11月10日公開と記載されており、12月1日を全モデルの初回公開日としない。カード上の構成はバックボーン2.45B＋Action Expert 0.2B。重みはOpenMDW-1.1、コードはApache 2.0。12月1日の発表ではロボティクス向け派生版は今週予定で、既存の車載向けカードを派生版の提供証拠とはしない。
+- CodonFM 5Bは公式発表で提供開始、Kumo Transactionと新blueprintは今週予定。各配布実体は今回未確認。CodonFMの5倍は旧版に対するパラメータ規模の比であり、診断精度や治療効果が5倍との主張ではない。
+- 発表にある各社の利用・試験・評価は商用本番稼働や売上寄与とは区別する。次の検収条件はGR00T 2の実配布、ロボティクス派生版のモデルカード、各社の導入規模と独立評価。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries （12月1日公式発表）
+- https://research.nvidia.com/labs/gear/gr00t-2/ （開発元研究ページ、試験条件）
+- https://huggingface.co/nvidia/Alpamayo2-Edge （NVIDIA公式モデルカード）
