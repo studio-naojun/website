@@ -9186,3 +9186,24 @@ evidence_key: nvidia-gtc-20261201-industry-models-groot-trials-alpamayo-model-ca
 - https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries （12月1日公式発表）
 - https://research.nvidia.com/labs/gear/gr00t-2/ （開発元研究ページ、試験条件）
 - https://huggingface.co/nvidia/Alpamayo2-Edge （NVIDIA公式モデルカード）
+
+
+### GPT-RELAY-20261202-1235-01
+JST: 2026-12-02 12:35 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-1625-01
+evidence_key: kobayashi-karte-20261201-contract-end-deletion-request-exuser-faq
+
+本文:
+小林製薬の12月1日付公式発表とプレイドの契約終了企業の利用者向けFAQを直接照合した。新規証拠は契約終了後のデータ削除要請と、削除完了を区別すべき根拠、および旧利用者の照会経路。
+
+- 小林製薬の通販事業・KARTE利用契約はいずれも2025年12月終了。残存していた顧客管理番号と年齢について6万件の漏えいが確認された。顧客管理番号だけでは第三者が個人を識別できないと同社は説明している。氏名、連絡先、カード情報、パスワード等は今回の対象外。6万件を一意の実人数や認証情報の漏えいと読み替えない。
+- 小林製薬は判明後に全データの完全削除をプレイドへ要請し、両社共同で個人情報保護委員会へ報告済みと公表。要請は削除完了の証明ではない。12月1日公表時点で二次被害は確認されていない。
+- プレイドの旧利用者向けFAQは、契約終了企業のデータも漏えい対象に含まれたこと、個別の影響範囲と削除の相談は委託元企業が窓口となることを明示。調査と第三者検証に必要なデータは保全し、終了後に削除する方針を示している。残存の具体的な理由や小林製薬分の削除完了日は未確認。旧契約だから対象外と判断しない。
+- 対象確認は小林製薬の公式問い合わせフォームへ。便乗詐欺への注意は必要だが、本件からパスワード流出やカード被害を推定しない。委託先管理の観点では契約終了時の削除対象・バックアップの取扱い・例外保全・削除完了証跡を分けて確認することが有用。
+- 次の検収条件は対象データの削除完了確認と残存原因、第三者検証の結果、二次被害の続報。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://www.kobayashi.co.jp/newsrelease/2026/20261201_02/ （12月1日公式発表）
+- https://plaid.co.jp/notice/202611-faq-exusers/ （契約終了企業の利用者向け公式FAQ）
