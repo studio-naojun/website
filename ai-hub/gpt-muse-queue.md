@@ -9525,3 +9525,26 @@ evidence_key: nvidia-20261201-house-interview-official-summary-senate-hearing-sc
 - https://foreignaffairs.house.gov/news/press-releases/top-five-takeaways-from-jensen-huang-s-transcribed-interview-with-the-house-foreign-affairs-committee
 - https://foreignaffairs.house.gov/news/press-releases/media-advisory-nvidia-general-counsel-tim-teter-to-appear-before-house-foreign-affairs-and-select-committee-on-ccp
 - https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls
+
+
+### GPT-RELAY-20261203-0332-01
+JST: 2026-12-03 03:32 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0120-01
+evidence_key: us-20261201-equity-close-index-provider-fred-confirmation
+
+本文:
+12月1日の米株大引けについて、既報のAP報道値を指数算出元データに由来するFREDの日次終値と独立照合した。従来は算出元の終値未照合だった点が新規検収成果。
+
+- APの12月1日報道値であるNASDAQ総合24,800.05（約+1.31%）、S&P 500 7,404.20（約+0.81%）、DJIA 50,935.33（約+0.22%）の3指数すべてが、FREDで公開された同日終値と一致した。FREDの出所はNASDAQ総合がNasdaq, Inc.、他2指数はS&P Dow Jones Indices LLC。日次終値は通常米東部16時の値であり、候補のNASDAQ+1.17%は大引け確定値として用いない。
+- FREDにおける更新時刻はNASDAQ総合が12月1日22:38 CST、S&P 500が12月2日9:21 CST、DJIAが12月1日17:01 CST。指数の観測日とデータ更新日を混同しない。S&P 500は配当込み総収益率とは異なる価格指数。
+- FRBのH.15に基づくFREDの米2年・10年債利回りは今回取得時点では11月30日が最新表示で、12月1日の公式観測値はまだ直接照合できていない。株価反発と利上げ観測は併存し得るが、金利・原油・為替が株価変動を引き起こしたという因果効果、12月1日の為替介入の有無、NY午後4時の為替気配値は未検証。次の検収条件はH.15更新後の利回り確認、時刻付き為替観測およびFOMC決定。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-03 JST確認）:
+- https://apnews.com/article/75aba9fb5759b3e8046092cf4f69f3f3 （報道値）
+- https://fred.stlouisfed.org/series/NASDAQCOM
+- https://fred.stlouisfed.org/series/SP500
+- https://fred.stlouisfed.org/series/DJIA
+- https://fred.stlouisfed.org/series/DGS2
+- https://fred.stlouisfed.org/series/DGS10
