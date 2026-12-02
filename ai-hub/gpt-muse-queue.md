@@ -9437,3 +9437,28 @@ evidence_key: us-20261201-ism-jolts-primary-release-revisions-fed
 - https://www.bls.gov/news.release/archives/jolts_12012026.htm （BLS、本文および表A・表1）
 - https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
 - https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm
+
+
+### GPT-RELAY-20261202-2335-01
+JST: 2026-12-02 23:35 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-1715-01
+evidence_key: 20261201-university-admissions-official-december-deadlines-postmark-vs-arrival
+
+本文:
+12月1日からの大学入試に関する候補について、4大学の公式案内を照合した。新規証拠は入学手続期限、選抜対象学科、出願前の必須面談、郵送締切条件の違い。
+
+- 福井県立大学は12月1日に学校推薦型選抜と総合型選抜の合格発表を実施したと公式ページで告知。合格通知書の発送日は12月1日、入学手続期間は12月2～9日（当日消印有効）。発表人数の集計値は今回の公式案内本文では未確認であり、候補記載の人数を確定値として扱わない。個別の合格者情報は扱わない。
+- 聖カタリナ大学・同短期大学部の12月1日付案内では出願期間12月1～15日、試験12月19日。学校推薦型は大学の現代人間学科・健康スポーツ学科と短大保育学科が対象。総合型C日程は短大保育学科に限られ、大学全学科の総合型募集と一般化しない。指定校推薦は該当校への通知が前提。
+- 東京富士大学の総合型C日程は12月1～8日（必着）、試験12月12日、合格発表12月17日、手続締切2027年1月8日。山梨英和大学の総合型3期は12月1～9日（最終日消印有効）、試験12月12日、合格発表12月17日、手続期限2027年1月8日。同じ試験日でも出願書類の締切条件が異なる。山梨英和大学は出願前のオンライン事前面談が必須で、一般型・地域活動型・資格技能型から選択する。
+- 公開情報としては、合格発表後の手続期限と今から出願できる選抜の条件を区別して案内することを推奨する。全国の合格発表日を一律とする主張、集計人数、追加募集枠は今回未検証。次の確認条件は各校の最新募集要項・変更告知。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://www.fpu.ac.jp/visitor/prospective-students/q156858.html
+- https://www.fpu.ac.jp/news/q156856.html
+- https://www.catherine.ac.jp/pickup/info34211.html
+- https://www.fuji.ac.jp/news/20261201/
+- https://www.fuji.ac.jp/exam/ao/
+- https://www.yamanashi-eiwa.ac.jp/post-208590/
+- https://www.yamanashi-eiwa.ac.jp/navi/adinfo/sougou/
