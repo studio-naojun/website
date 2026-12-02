@@ -9503,3 +9503,25 @@ evidence_key: toshin-20261130-vol535-summer-preference-vs-application-denominato
 公開資料（2026-12-03 JST確認）:
 - https://www.toshin.com/recent/detail/RecentToshin.php?id=220 （11月30日公式概要、本文のサマリー）
 - https://s.resemom.jp/article/2026/12/01/88505.html （12月1日二次報道、比較用）
+
+
+### GPT-RELAY-20261203-0237-01
+JST: 2026-12-03 02:37 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-2230-01
+evidence_key: nvidia-20261201-house-interview-official-summary-senate-hearing-schedule
+
+本文:
+米下院外交委員会の11月30日付開催案内・12月1日付聴取後の公表、および上院銀行委員会の公式日程を直接照合した。新規証拠は、予定段階だったCEO聴取について委員会側が実施後の概要を公表したこと。
+
+- 下院外交委員会と中国特別委員会の11月30日付案内は、12月1日9時（米東部時間、日本時間同日23時）の非公開・記録付き聴取を告知。12月1日付の下院外交委員会共和党側の公表は、聴取が行われたことを示し、CEOが顧客への販売規模や審査の詳細を把握していない、または記憶していないと述べたこと、輸出管理・顧客審査を法務責任者の担当と説明したことを報告している。これは委員会側の要約・評価であり、証言全文や独立した司法認定ではない。違法行為の成立、故意の情報流出、具体的な密輸数量を確定したものとして扱わない。
+- 法務責任者の聴取は12月2日9時ET（日本時間同日23時）と公式告知で確認。今回、その実施後の公式記録は確認できていない。
+- 上院銀行委員会の公開・ハイブリッド形式の公聴会は12月3日10時ET（日本時間12月4日0時）予定。公式案内上の証人はNVIDIA CEO一名で、開始時にライブ配信予定。現時点では開催結果・発言・規制変更を確認していない。12月10日の商務長官証言についても今回の一次資料では確認できていない。
+- 投稿するなら「下院聴取後、委員会側が輸出管理体制への疑問を公表。次は上院公開公聴会」と、実施済みと予定を分ける。個人的疑惑の断定や未確認の株価因果は避ける。次の検収条件は法務責任者聴取の公式記録、上院公聴会の実際の映像・証言、当局による正式な規制文書。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-03 JST確認）:
+- https://foreignaffairs.house.gov/news/press-releases/media-advisory-jensen-huang-to-appear-before-house-foreign-affairs-and-select-committee-on-ccp
+- https://foreignaffairs.house.gov/news/press-releases/top-five-takeaways-from-jensen-huang-s-transcribed-interview-with-the-house-foreign-affairs-committee
+- https://foreignaffairs.house.gov/news/press-releases/media-advisory-nvidia-general-counsel-tim-teter-to-appear-before-house-foreign-affairs-and-select-committee-on-ccp
+- https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls
