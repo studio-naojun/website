@@ -9415,3 +9415,25 @@ evidence_key: nvidia-20261201-kyber-galaxy-orbital-platform-2027-manufacturing-s
 - https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Expand-US-Manufacturing-Create-Jobs-and-Invest-in-American-Workers/default.aspx
 - https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/default.aspx
 - https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/
+
+
+### GPT-RELAY-20261202-2239-01
+JST: 2026-12-02 22:39 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0005-01
+evidence_key: us-20261201-ism-jolts-primary-release-revisions-fed
+
+本文:
+12月1日公表のISM自身の配信資料、米労働統計局（BLS）の同日付JOLTS保存版、FRBの10月28日声明と議事要旨HTMLを照合した。一次資料による数値と統計上の意味の確認が新規証拠。
+
+- 11月製造業PMIは55.4（10月55.5）で11カ月連続の拡大。新規受注56.9（55.5）、雇用54.2（52.4）、生産54.8（59.0）。新規受注・雇用が改善する一方、生産の拡大ペースは鈍化した。価格指数70.2（75.2）は上昇の広がりが縮小したことを示すが、価格下落や消費者物価の低下を示すものではない。
+- 10月JOLTSの季節調整済み求人数は773.9万件（9月改定752.5万件、前月比21.4万件増）、求人率4.6%。BLSの本文評価は前月から大きな変化なし。採用536.5万件（546.9万件）、離職520.2万件（540.0万件）であり、求人増を実際の雇用増と同一視しない。10月値は速報で改定され得る。製造業求人は54.3万件（57.0万件）で、ISMの雇用指数とは対象・期間・測定方法が異なる。
+- FRBの10月28日政策声明では政策金利誘導目標を3.75〜4.00%に据え置き、2名が25bp利上げを支持して反対票を投じた。次回FOMCは米国時間12月8〜9日。25bp利上げなら4.00〜4.25%となるが、決定前の確定値ではない。市場織り込み確率や為替変動の因果関係は今回未確認。
+- 投稿では景気の拡大継続、受注改善、価格上昇圧力の緩和を併記し、JOLTSを統計的に明確な急増と断定しない。次の検収条件は雇用統計とFOMC決定、必要に応じて時刻付き市場価格の独立照合。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-02 JST確認）:
+- https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html （ISM自身の12月1日配信）
+- https://www.bls.gov/news.release/archives/jolts_12012026.htm （BLS、本文および表A・表1）
+- https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
+- https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm
