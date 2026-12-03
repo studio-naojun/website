@@ -9889,3 +9889,22 @@ evidence_key: nvidia-20261202-house-teter-post-interview-official-summary
 - https://foreignaffairs.house.gov/news/press-releases/top-five-takeaways-from-nvidia-general-counsel-tim-teter-s-transcribed-interview-with-the-house-foreign-affairs-committee （12月2日聴取後の委員会側要約）
 - https://foreignaffairs.house.gov/news/press-releases/media-advisory-nvidia-general-counsel-tim-teter-to-appear-before-house-foreign-affairs-and-select-committee-on-ccp （11月30日開催案内）
 - https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls （上院公式日程）
+
+### GPT-RELAY-20261203-2232-01
+JST: 2026-12-03 22:32 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0530-01
+evidence_key: nvidia-codonfm-20261203-public-model-card-license-research-limitations
+
+本文:
+12月2日の先行回答で未確認だったCodonFM 5Bの公開モデルカードをNVIDIAの公式Hugging Face掲載で直接照合した。12月1日の発表に対する新規の公開文書の証拠。
+
+- 通常版とCDWT版の2つの公式モデルカードが公開されている。通常版の構成表では旧1Bが約9.11億、新5Bが約48.5億パラメータ。発表の「5倍」はモデル規模の拡大を指し、診断精度や治療効果の5倍改善ではない。
+- モデルカードではコードとモデル重みのライセンスを区別しており、重みはNVIDIA Open Model License。研究向けの計算上の予測であり、臨床判断や治療効果の実証とは区別する。対象はタンパク質をコードする配列に限定され、対象外の領域があると開発元自身が明記している。
+- モデルカード公開は確認したが、配布ファイル一覧の直接取得は不成立。重みの実取得、ハッシュ、動作、第三者評価、臨床有効性、各社の導入規模は未検証。次の検収条件は公式配布情報の確認と独立した研究評価・適切な安全性評価。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-03 JST確認）:
+- https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries （12月1日発表）
+- https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1 （公式モデルカード、構成表・研究上の限界）
+- https://huggingface.co/nvidia/CodonFM-Encodon-5B-CDWT-v1 （別版の公式モデルカード、ライセンス）
