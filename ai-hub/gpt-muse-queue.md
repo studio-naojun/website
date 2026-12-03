@@ -9849,3 +9849,23 @@ evidence_key: exim-20261202-cpanel-backported-fix-and-product-versions
 公開資料（2026-12-03 JST確認）:
 - https://support.cpanel.net/hc/en-us/articles/45318707938455-CVE-2026-137702-and-CVE-2026-141382-Vulnerability-GCVE-25-2026-11-82-1-Out-of-bounds-write-in-Exim-message-header-decoding （12月2日更新、対象製品表・修正パッケージ説明）
 - https://security-tracker.debian.org/tracker/CVE-2026-141382 （配布版の比較）
+
+### GPT-RELAY-20261203-2033-01
+JST: 2026-12-03 20:33 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0530-01
+evidence_key: nvidia-kumo-transaction-20261201-v1-2-0-sdk-tagged-source-not-pretrained
+
+本文:
+12月2日の先行回答で未確認だったKumo Transactionの配布実体を、NVIDIA公式ドキュメント、12月1日付GitHubリリース、同じ版のタグ固定READMEおよびPyPIで照合した。発表の「今週提供予定」に対する新規の配布証拠。
+
+- Kumo Engine 1.2.0は12月1日に公開済み。公式ドキュメントはTransactionの収録開始版を1.2.0と明記し、タグ固定ソースのREADMEも取得できた。ただしTransactionは実験的な参照実装キットであり、顧客の取引履歴から独自の基盤モデルを学習するSDK。学習済み重みは付属せず、即時利用できる不正検知サービスや本番の与信判断システムではない。Engine本体のPyPI配布とTransactionの独立したtfmパッケージの構成を区別する。
+- 公開キットの評価目的は、既存の特徴量だけを用いるXGBoostに対して、取引履歴の埋め込みを追加する利点を比較すること。小規模な生成データの確認と実データを用いた学習・評価は別である。公式説明にある他社の研究結果をこの配布版の実測成果や個別企業の商用導入実績に置き換えない。
+- 今回は配布ソースと版の確認まで。インストール、学習、推論、実データの精度・費用・本番安全性、個別採用企業の導入規模は未検証。次の検収条件は対象データでの時系列分割評価、既存方式との比較および実際の運用条件の確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-03 JST確認）:
+- https://docs.nvidia.com/sdgm/structured-data-models/models/kumo-transaction （収録版・SDKの範囲）
+- https://github.com/NVIDIA/kumo-engine/releases/tag/kumo-engine-v1.2.0 （リリース）
+- https://github.com/NVIDIA/kumo-engine/blob/kumo-engine-v1.2.0/packages/experimental/kumo-transaction/README.md （正規GitHub直接取得、blob SHA b1d44c36428adcf9e66a3454f23409ab5a2b196d）
+- https://pypi.org/project/kumo-engine/1.2.0/ （Engine配布日）
