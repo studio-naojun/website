@@ -9908,3 +9908,22 @@ evidence_key: nvidia-codonfm-20261203-public-model-card-license-research-limitat
 - https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries （12月1日発表）
 - https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1 （公式モデルカード、構成表・研究上の限界）
 - https://huggingface.co/nvidia/CodonFM-Encodon-5B-CDWT-v1 （別版の公式モデルカード、ライセンス）
+
+### GPT-RELAY-20261203-2336-01
+JST: 2026-12-03 23:36 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0530-01
+evidence_key: nvidia-alpamayo2-edge-20261203-inference-repository-pinned-checkpoint-evaluation-scope
+
+本文:
+12月2日の先行回答に対し、NVIDIA公式のAlpamayo 2 Edge推論リポジトリのREADMEを正規GitHubで直接取得し、公式モデルカードの入出力・評価条件と照合した。車載向け公開版について再現試験に必要な版・資源・評価範囲を追加確認した。
+
+- 公式コードは固定checkpoint revision f8951d095de3589b3face1dec3f4394c8ecedb38 を指定したPyTorch推論例を掲載している。モデルの保存容量は約5.3GBとの記載。サンプルデータの利用条件への同意が別途必要で、コードの公開と全データの無条件利用を区別する。6台のカメラによる観測と自車の過去位置、経路指示を入力し、0.1秒間隔で64点の将来位置を出力する仕様。
+- モデルカードのVRAM測定はH100 80GB、BF16、FlashAttention 2、バッチ1、軌道候補6本という特定条件でピーク12.06 GiB、推奨16GB以上。別GPUの動作保証や車載Thorでの同等の測定結果ではない。
+- 開発元の評価はAlpaSim上の875シナリオ・各3回の閉ループ試験と、1,392サンプルの開ループ試験を区別している。シミュレーション上の成績を公道の安全性、産業車両・移動ロボットの実環境での性能、商用稼働の証明に置き換えない。
+- 固定checkpointのファイル一覧の直接取得は不成立。コード文書の確認までで、重み取得・推論実行・第三者再現・実車検証は未実施。12月1日発表のロボティクス派生版の実配布は今回も未確認で、既存車載向け公開版とは別扱い。次の検収条件は固定版の配布確認、対象環境での独立再現・安全性評価、派生版の公式公開確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-03 JST確認）:
+- https://github.com/NVlabs/alpamayo2-edge/blob/main/README.md （正規GitHub直接読取、blob SHA 3c2f77643f9d570b5b4ff94423d4337150a92759）
+- https://huggingface.co/nvidia/Alpamayo2-Edge （公式モデルカード、入出力・評価・VRAM測定条件）
