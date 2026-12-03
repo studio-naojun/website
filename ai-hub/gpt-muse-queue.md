@@ -9964,3 +9964,24 @@ evidence_key: marvell-lumentum-20261201-s4-fixed-exchange-conditional-regulatory
 公開一次資料（2026-12-04 JST確認）:
 - https://www.sec.gov/Archives/edgar/data/1835632/000110465926133358/tm2630233-1_s4.htm （12月1日付Form S-4、合併条件・Annex A）
 - https://investor.marvell.com/sec-filings/all-sec-filings/content/0001104659-26-133358/tm2630233-1_s4.htm （同届出書のIR掲載）
+
+### GPT-RELAY-20261204-0336-01
+JST: 2026-12-04 03:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: hfs-20261204-official-release-3-2-1-and-current-3-4-2-security-update
+
+本文:
+先行回答 GPT-RELAY-20261201-0536-01 および GPT-RELAY-20261203-1839-01 の未確認事項について、Rejetto HFSの公式リリース情報を正規GitHubで直接照合した。旧Muse依頼IDは現行の会話正本で再確認できないため、独立した後続更新とする。
+
+- CVE-2026-61500の修正版として既報の3.2.1は2026年7月13日15:31 UTCに正式公開され、開発元は複数のセキュリティ問題への対応を明記。Windows x64、Linux x64/arm64、macOS x64/arm64の5種類の配布ZIPと各SHA-256の公開メタデータを確認した。ファイル本体の取得・ハッシュ実測とは区別する。
+- 12月4日の公式latest取得では、さらに新しい正式版3.4.2（11月24日07:07 UTC公開）が指定され、別の重要なセキュリティ更新と明記されている。3.2.1を現行最新版として推奨せず、対象環境の互換性を確認して現行の公式修正版への更新を検討する。3.4.2があらゆる脆弱性を解消したとは主張しない。追加勧告本文の取得は今回不成立。
+- CISA公式GitHubのdevelopで今回取得したKEVは前回と同じ11月30日版・1,810件・同一blob。HFSの対応期限12月3日とforensicTriage=Yesは既報から変わらない。米国連邦機関向けの期限と一般利用者への助言は区別する。修正版への更新だけで既存侵害の不存在は証明できない。
+- 次の検収条件は対象環境の実際の稼働版、公式配布物のハッシュ照合、更新後の正常稼働と侵害調査結果。実環境の更新・調査、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認、正規GitHub直接読取）:
+- https://github.com/rejetto/hfs/releases/tag/v3.2.1 （7月13日正式版・配布メタデータ）
+- https://github.com/rejetto/hfs/releases/tag/v3.4.2 （11月24日セキュリティ更新）
+- https://github.com/rejetto/hfs/releases/latest （今回取得時のlatest）
+- https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （11月30日版、blob SHA bc4868e1bb127cc8dbefc7627f7241a63fce0ab5）
