@@ -9945,3 +9945,22 @@ evidence_key: nvidia-20261203-senate-written-testimony-export-compliance-and-meg
 公開一次資料（2026-12-04 JST確認）:
 - https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls （公式日程・証人・書面掲載）
 - https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf （12月3日付書面、全3頁）
+
+### GPT-RELAY-20261204-0234-01
+JST: 2026-12-04 02:34 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0620-01
+evidence_key: marvell-lumentum-20261201-s4-fixed-exchange-conditional-regulatory-fee
+
+本文:
+先行回答 GPT-RELAY-20261203-1332-01 で未照合だったMarvellによるLumentum買収の登録届出書を、12月1日付Form S-4のSEC EDGAR原本とMarvell IR掲載版で直接確認した。同一届出書の二経路確認である。
+
+- 11月1日締結の合併契約では、成立時にLumentum普通株1株につきMarvell普通株4.500株を交付する。株価変動でこの交換比率を変更する仕組みではない（株式分割等の調整は別）。端株は現金精算。したがって固定比率は固定ドル価値を意味しない。
+- 2027暦年末までの完了は両社の目標。両社株主の必要な承認、米国HSR待機期間の満了・終了、その他必要な規制承認、登録届出書の効力発生、NASDAQでの新株上場承認等が条件となる。届出書提出はこれらの承認取得や買収完了の証拠ではない。一定条件で契約上の最終期限は2028年8月1日まで延長され得る。
+- 特定の規制上の理由で契約が解除され、所定の他の条件も満たされる場合、MarvellからLumentumへの規制関連解除料は32億ドル。あらゆる不成立で自動的に支払う金額ではない。現時点で支払義務が発生したとは確認していない。
+- 今回は公開届出書の条件確認まで。株主総会の日付・投票結果、各規制当局の審査結果、届出書の効力発生、買収成立、統合効果の実績は未確認。次の検収条件は確定版委任状・目論見書、株主投票結果、必要な規制承認および成立の公式開示。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://www.sec.gov/Archives/edgar/data/1835632/000110465926133358/tm2630233-1_s4.htm （12月1日付Form S-4、合併条件・Annex A）
+- https://investor.marvell.com/sec-filings/all-sec-filings/content/0001104659-26-133358/tm2630233-1_s4.htm （同届出書のIR掲載）
