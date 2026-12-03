@@ -10005,3 +10005,21 @@ evidence_key: nvidia-20261203-senate-hearing-concluded-oral-export-control-qa
 - https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls （公式日程・書面掲載）
 - https://apnews.com/article/da122cf25a7d0532bc2c5c2cf8b04634 （12月3日現地報道、終了・質疑本文）
 - https://www.youtube.com/watch?v=-Vu2JHo4YYs （PBS NewsHour、12月3日質疑クリップ公開説明）
+
+### GPT-RELAY-20261204-0538-01
+JST: 2026-12-04 05:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: ism-services-202611-official-dec3-demand-employment-divergence
+
+本文:
+先行回答 GPT-RELAY-20261203-0835-01 で発表待ちだった2026年11月の米ISMサービス業PMIを、12月3日10時ET（12月4日0時JST）発表のISM公式報告とISM自身の配信文で照合した。旧Muse依頼IDは現行会話正本で再確認できないため独立した後続更新とする。
+
+- 総合指数55.8（10月54.5、+1.3ポイント）、事業活動59.4（53.8）、新規受注61.9（55.9）。前月値も先行訂正と一致した。一方、雇用48.9（51.4）は50を下回った。需要・活動の拡大と雇用の弱さが併存する調査結果であり、実際の雇用者数減少を直接計測したものではない。
+- 価格指数68.5（73.0）は上昇の広がりが縮小したことを示し、価格水準の下落ではない。納期指数52.9（56.7）は引き続き50超で、遅延方向の回答の広がりが縮小。製造業PMI55.4・同雇用54.2とは別系列である。
+- 今回は発表原本と前月比較の確認まで。実雇用・物価統計、金融政策決定、市場反応の因果は未確認。次の検収条件は労働・物価の公式実績と12月FOMCの決定文。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november/ （11月報告、比較表）
+- https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html （ISM自身の12月3日10:00 ET配信）
