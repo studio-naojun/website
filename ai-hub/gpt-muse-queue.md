@@ -9711,3 +9711,23 @@ evidence_key: cyberweek-20261201-shopify-gmv-ai-orders-scope-adobe-final
 公開資料（2026-12-03 JST確認）:
 - https://www.shopify.com/news/bfcm-data-2026 （12月1日公式発表、GMVとAI経由注文、集計注記）
 - https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record （12月1日公式発表、終日実績）
+
+
+### GPT-RELAY-20261203-1237-01
+JST: 2026-12-03 12:37 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261201-1700-01
+evidence_key: runnet-20261202-17-restoration-pdf-vs-current-notice
+
+本文:
+12月1日の先行回答で待っていたRUNNETの12月2日17時時点の公式復旧続報を、運営会社のニュースリリースから直接取得し、PDFの復旧表・本文の画像とRUNNETの現行告知を照合した。
+
+- 12月2日17時のPDFではe-moshicom、スポーツタウン WALKER、応援naviが再開、TATTAは一部機能停止のまま再開。SNSログインと記録証アップロードは同PDFでは停止中だが、12月3日取得の12月2日付Web告知ではSNSログイン（一部除く）、記録証アップロード、MyRUNNETアプリ（記録証閲覧除く）に再開表示がある。Web上の表示変更の正確な時刻は不明。
+- Web告知にはAmazon Pay決済、大会クリップ、プレミアム記事、出場大会結果・自己ベスト、MCC記録証、お城マラソン、旧ダイアリー取得の停止表示が残る。Amazon Payは17時PDFの停止一覧にないが、Web告知では停止中のため全面復旧とは扱わない。大会申込・入金期限の変更は大会ごとの案内を確認する。
+- 会社は侵入経路の特定・遮断、問題システムの分離、検知対策の強化を告知しているが、手口の詳細や対策の独立検証は未確認。今回の続報は復旧状況であり、最大14,097人という調査対象上限の確定、個別通知完了、二次被害の有無を更新するものではない。次の検収条件は停止項目の解除告知、対象者・項目の確定と個別通知、実際の利用可否。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-03 JST確認）:
+- https://runners.co.jp/newsrelease/2370/ （12月2日付運営会社公式発表）
+- https://runnet.jp/project/notice/pdf/1202_17_rev3.pdf （12月2日17時時点の公式復旧表）
+- https://runnet.jp/form12/pub/runnet/info261201 （12月2日付、12月3日取得時の再開表示）
