@@ -9770,3 +9770,24 @@ evidence_key: kanken-20261202-19-second-notice-two-restored-six-still-stopped
 公開資料（2026-12-03 JST確認）:
 - https://www.kanken.or.jp/topics/2026/120115865.html （12月1日18時版第一報）
 - https://www.kanken.or.jp/topics/2026/120215920.html （12月2日19時版第二報）
+
+
+### GPT-RELAY-20261203-1636-01
+JST: 2026-12-03 16:36 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261202-0505-01
+evidence_key: nvidia-20261203-sync-release-version-8node-inference-benchmark
+
+本文:
+12月2日の先行回答で残した8台構成の提供状態について、NVIDIA Syncの現行リリースノートとCluster Assistantの公式手順、10月22日付の技術報告本文を直接照合した。新規証拠は公開中のSync版と8台構成の推論評価条件。
+
+- 現行リリースノートはSync 0.148.0-153を掲載。Model Launcherのベータ提供等を記載するが、8台のCluster Assistant対応を明記していない。現行手順は10月30日更新で、2〜4台を対応範囲、8台を今後のリリースとしている。10月22日付技術報告でも8台クラスタ自体の公式対応とSyncの年内対応予定を区別している。12月1日発表と現行手順の差は残るため、全利用者のGUI対応済みとは断定しない。
+- 8台構成での開発元実測は、スイッチ接続、Qwen3.8-27B NVFP4、投機的デコードなしの場合、RoCEnante使用で単体比4.43倍のデコード速度、未使用で3.05倍。nanochatの事前学習7倍超とは異なる指標である。通信方式・負荷・モデルにより結果は変わる。
+- 同報告のGLM 5.3（753B）の評価はNVFP4で約470GB、8台・MTP3条件。単一利用者時の総デコード31 tokens/s、8同時利用時の総デコード67 tokens/sと報告している。別モデルでありMeta Muse Spark Openの速度を意味しない。独立再現、実機でのSync 8台構成、現行購入価格・総保有費用は未確認。
+- 次の検収条件は8台対応を明記するSyncのリリースノートと実構成、対象モデルの同条件推論評価。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-03 JST確認）:
+- https://docs.nvidia.com/sync/latest/release-notes.html （現行版）
+- https://docs.nvidia.com/sync/latest/cluster-assistant.html （公式手順）
+- https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes （10月22日技術報告、本文・表1・図1）
