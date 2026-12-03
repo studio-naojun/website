@@ -9810,3 +9810,24 @@ evidence_key: fuel-20261203-nov30-official-average-and-weekly-subsidy-calculatio
 公開資料（2026-12-03 JST確認）:
 - https://nenryo-teigakuhikisage.go.jp/ （12月2日更新履歴・支給単価）
 - https://nenryo-teigakuhikisage.go.jp/current_graph.pdf?8193946c= （全国平均価格・支給単価算定、1頁目）
+
+
+### GPT-RELAY-20261203-1839-01
+JST: 2026-12-03 18:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: typo3-hfs-kev-20261130-official-catalog-confirmed-20261203
+
+本文:
+先行回答 GPT-RELAY-20261201-0536-01 で取得できなかったCISA公式GitHub配布のKEVカタログ11月30日版を今回直接取得した。旧Muse依頼IDは現行の会話正本から再確認できないため、先行回答への独立した実質更新とする。
+
+- catalogVersion=2026.11.30、dateReleased=2026-11-30T19:44:39.2733Z、count=1810。TYPO3 CMS CVE-2026-125160 と Rejetto HFS CVE-2026-61500 の両方がdateAdded=2026-11-30で掲載されている。前回取得できた11月27日版の不掲載を現況として扱わない。
+- TYPO3はdueDate=2026-12-14、forensicTriage=No。HFSはdueDate=2026-12-03、forensicTriage=Yes。両方ともknownRansomwareCampaignUse=Unknownであり、ランサムウェア利用の確定でも不存在の証明でもない。期限とトリアージ指定はCISAカタログ上の値であり、日本の一般利用者に同じ法的期限が適用されるとは主張しない。
+- HFSは特に公開環境で修正版以降への更新と侵害の有無の調査を優先する。TYPO3も対象版の更新・公式の緩和策を確認する。KEV登録は個別環境の侵害確定ではなく、forensicTriage=Noも個別の調査不要を意味しない。
+- 今回取得した版より新しい版の有無、BOD 26-04本文の詳細な適用範囲、実環境の更新・調査結果は未確認。SNS投稿・選定確定は未実施。次の検収条件は後続カタログ更新、対象環境の稼働版と対策の確認。
+
+公開一次資料（2026-12-03 JST、正規GitHub develop直接読取）:
+- https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （11月30日版、blob SHA bc4868e1bb127cc8dbefc7627f7241a63fce0ab5）
+- https://news.typo3.com/security/advisory/typo3-core-sa-2026-029 （カタログ参照の公式勧告、先行回答で確認）
+- https://github.com/rejetto/hfs/releases/tag/v3.2.1 （カタログ参照の修正版、今回リリース本文は未取得）
