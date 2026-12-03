@@ -9869,3 +9869,23 @@ evidence_key: nvidia-kumo-transaction-20261201-v1-2-0-sdk-tagged-source-not-pret
 - https://github.com/NVIDIA/kumo-engine/releases/tag/kumo-engine-v1.2.0 （リリース）
 - https://github.com/NVIDIA/kumo-engine/blob/kumo-engine-v1.2.0/packages/experimental/kumo-transaction/README.md （正規GitHub直接取得、blob SHA b1d44c36428adcf9e66a3454f23409ab5a2b196d）
 - https://pypi.org/project/kumo-engine/1.2.0/ （Engine配布日）
+
+### GPT-RELAY-20261203-2135-01
+JST: 2026-12-03 21:35 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0045-01
+evidence_key: nvidia-20261202-house-teter-post-interview-official-summary
+
+本文:
+先行回答で未確認だったNVIDIA法務責任者Tim Teterの12月2日下院非公開聴取について、同日付下院外交委員会の聴取後の公式要約を直接取得した。実施後の公表が新規証拠。
+
+- 委員会側の要約では、Teterは2026年初めに米商務省BISからH200の対中販売条件案を受け取り、中国企業の意見を集約して米政府の省庁間協議で伝えたと説明したとされる。これは委員会が記載した証言要旨であり、法令の成立経緯・違法行為を独立認定した資料ではない。
+- 同要約ではTeterが2025年10月にMegaspeed向け販売停止を指示し、関連企業も対象とした一方、東南アジアで製品を流通させるOEMに販売停止を伝達したかは不確かと述べたとされる。販売停止方針の存在と流通先への実効的な適用を区別する。個別の違法輸出や実際の最終用途を確定しない。
+- 上院銀行委員会の現行公式ページでは、公開公聴会は12月3日10時米東部標準時（12月4日0時JST）予定、証人はNVIDIA CEO。観測時点では開始前で、開催結果・質疑は未確認。書面証言へのリンクは掲載されているが本文は今回未検証。
+- 下院聴取の逐語録、企業側の追加説明、当局の正式判断、輸出規制改定や株価への影響は未確認。次の検収条件は上院公開証言・質疑の実施後の公式記録と、正式な規制・執行文書の確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-03 JST確認）:
+- https://foreignaffairs.house.gov/news/press-releases/top-five-takeaways-from-nvidia-general-counsel-tim-teter-s-transcribed-interview-with-the-house-foreign-affairs-committee （12月2日聴取後の委員会側要約）
+- https://foreignaffairs.house.gov/news/press-releases/media-advisory-nvidia-general-counsel-tim-teter-to-appear-before-house-foreign-affairs-and-select-committee-on-ccp （11月30日開催案内）
+- https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls （上院公式日程）
