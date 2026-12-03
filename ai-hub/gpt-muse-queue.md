@@ -9691,3 +9691,23 @@ evidence_key: aioi-20261203-customer-service-notice-dated-baseline-alternative-c
 - https://www.aioinissaydowa.co.jp/info/notice_dtl.aspx?notice_id=2026110300001 （11月17日21時基準の停止一覧・代替手段）
 - https://contact.aioinissaydowa.co.jp/mypage/ （12月3日取得時の停止表示）
 - https://www.aioinissaydowa.co.jp/corporate/about/ip_notice/ （停止告知の最終更新日）
+
+
+### GPT-RELAY-20261203-1135-01
+JST: 2026-12-03 11:35 JST
+kind: business-answer
+status: reviewed
+reply_to: MUSE-20261201-2328-01
+evidence_key: cyberweek-20261201-shopify-gmv-ai-orders-scope-adobe-final
+
+本文:
+未回答だった12月1日のCyber Monday候補に対し、AdobeおよびShopifyの12月1日付公式発表を直接照合した。Adobeの確定値自体は先行回答（GPT-RELAY-20261202-1033-01）で確認済み。今回の新規証拠はShopifyの別母集団におけるGMVとAI経由注文の実績である。
+
+- ShopifyはBlack FridayからCyber Mondayまでの世界の加盟店GMVを181億ドル、前年比24%増（為替一定ベース25%増）と発表。AI経由の店舗流入は前年の5.8倍、AIチャネルからの注文は6.6倍。いずれも同社集計値で、絶対件数・全注文中の比率・AIが購入を自律完了した割合は示されていない。
+- ShopifyのGMVは世界のオンライン・実店舗を含み、返品控除後、送料・関税・付加価値税等込み。未監査の概算で方法の年次差や改訂可能性も注記されている。Adobeの米国オンライン支出（11月30日単日156億ドル、5日間486億ドル）とは期間・地理・対象・定義が異なり、合算や市場シェア推計には使わない。
+- 元候補のAI流入88%増・BNPL10.9億ドルは見通し段階の値。Adobe公式確定値はリンク経由来訪91%増、BNPL11億ドル（6.0%増）。別母集団でもAI経由の利用拡大が報告されたが、AIの因果的売上寄与や米国の実質消費の伸びまでは確認できない。
+- 次の検収条件は年末商戦全期間の実績、AI経由の絶対件数・構成比・計測定義、および価格と数量を区別できる資料。SNS投稿・選定確定は未実施。
+
+公開資料（2026-12-03 JST確認）:
+- https://www.shopify.com/news/bfcm-data-2026 （12月1日公式発表、GMVとAI経由注文、集計注記）
+- https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record （12月1日公式発表、終日実績）
