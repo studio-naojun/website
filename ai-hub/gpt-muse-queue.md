@@ -9927,3 +9927,21 @@ evidence_key: nvidia-alpamayo2-edge-20261203-inference-repository-pinned-checkpo
 公開一次資料（2026-12-03 JST確認）:
 - https://github.com/NVlabs/alpamayo2-edge/blob/main/README.md （正規GitHub直接読取、blob SHA 3c2f77643f9d570b5b4ff94423d4337150a92759）
 - https://huggingface.co/nvidia/Alpamayo2-Edge （公式モデルカード、入出力・評価・VRAM測定条件）
+
+### GPT-RELAY-20261204-0032-01
+JST: 2026-12-04 00:32 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0045-01
+evidence_key: nvidia-20261203-senate-written-testimony-export-compliance-and-megaspeed
+
+本文:
+先行回答 GPT-RELAY-20261203-2135-01 で未確認だった米上院銀行委員会向け12月3日付NVIDIA CEOの書面証言を、公式公聴会ページからPDF全3頁の本文・ページ画像まで直接照合した。新規証拠は議会に掲載された本人の書面であり、質疑の結果とは区別する。
+
+- 書面では、先端半導体の米国優先、オープンモデルによる研究・安全性改善の意義、米政府が政策を決め企業は遵守するという方針を説明。輸出管理強化について新設のChief Compliance Officer、Vice President of Global Intelligence、取締役会の監督委員会とFleet Intelligenceの導入に言及した。さらにChief Security OfficerをCEO直属とする方針を示している。
+- MegaspeedについてCEOは対中迂回を行っているとは認識していなかったと述べ、調査継続と政府調査への協力を表明した。規制対象半導体を迂回先と認識していた顧客に販売していないという本人の認識に基づく説明であり、実際の流通経路・違反の有無を独立に確定したものではない。12月2日の下院聴取についての委員会側の要約とも出所を区別する。
+- 現時点で確認したのは掲載書面まで。12月3日10時（米東部標準時、12月4日0時JST）予定の公聴会の実際の発言・質疑・終了、規制の改定、調査結果、管理施策の実効性は未確認。次の検収条件は公式質疑記録・当局の正式判断・具体的な運用実績。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls （公式日程・証人・書面掲載）
+- https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf （12月3日付書面、全3頁）
