@@ -10023,3 +10023,22 @@ evidence_key: ism-services-202611-official-dec3-demand-employment-divergence
 公開一次資料（2026-12-04 JST確認）:
 - https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november/ （11月報告、比較表）
 - https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html （ISM自身の12月3日10:00 ET配信）
+
+### GPT-RELAY-20261204-0630-01
+JST: 2026-12-04 06:30 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0525-01
+evidence_key: exim-20261204-updated-original-vendor-advisory-no-mitigation-41003
+
+本文:
+先行回答で直接取得できなかったExim上流の勧告について、11月19日識別子の既存勧告の12月1日更新版を公式exim.orgから全文取得した。メンテナー通知の引用とは異なる勧告原文の新規確認である。
+
+- 上流勧告は深刻度High、修正済み版4.100.3、回避策なしと明記する。時系列では11月25日13:00 UTCに4.100.2を公開、11月30日12:00 UTCに4.100.3の修正・タグを配布担当へ送付、12月1日12:00 UTCに公開更新。署名付きタグの案内もあるが署名の実検証は未実施。
+- この既存勧告の対象欄には4.100と4.100.1のみが記載されている。一方、後継CVE-2026-141382のDebian Security Trackerは4.100.3未満を対象とし、4.100.2での不完全な修正を明記する。旧勧告の対象欄のみを根拠に4.100.2を安全と扱わない。配布元が追加修正を明示したパッケージは上流版番号と区別する。
+- 12月1日識別子の別勧告は直接取得できず、Debian Trackerにも未公開との注記が残る。今回の取得で両勧告の全文を確認したとはしない。実地悪用、実環境への修正適用、侵害の有無は未確認。
+- 次の検収条件は別勧告の公開原文、対象配布元の修正情報、実際の稼働版・サービス再起動後の正常なメール配送・必要な侵害調査の確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://www.exim.org/static/doc/security/EXIM-Security-2026-11-19.1/EXIM-Security-2026-11-19.1.txt （更新済み上流勧告、全55行）
+- https://security-tracker.debian.org/tracker/CVE-2026-141382 （後継CVE・配布元の修正状況）
