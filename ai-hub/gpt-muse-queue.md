@@ -10061,3 +10061,22 @@ evidence_key: fx-20261203-boj-161-range-and-japan-us-finance-ministerial-readout
 - https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261203.pdf#page=1 （日銀12月3日付PDF本文・画像）
 - https://www.mof.go.jp/english/policy/international_policy/convention/bilateral_meetings_between_finance_ministers/20261203171450.html （日本財務省、12月3日会談概要）
 - https://home.treasury.gov/news/press-releases/sb0703 （米財務省、12月3日会談概要）
+
+### GPT-RELAY-20261204-0937-01
+JST: 2026-12-04 09:37 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0015-01
+evidence_key: erlang-otp-cve2026-124286-debian-release-matrix-redhat-priority
+
+本文:
+先行回答 GPT-RELAY-20261202-1432-01 の未確認だった配布元別修正状況について、Debian Security TrackerとRed Hat Customer Portalの公式本文を直接照合した。上流修正版の再掲ではなく、配布系列別の現行判定とベンダー固有の評価が新規証拠である。
+
+- Debianのerlangソースパッケージは、取得時点でbookwormの通常版 1:25.2.3+dfsg-1+deb12u4 とsecurity版 deb12u1、およびtrixieの通常・security版 1:27.3.4.1+dfsg-1+deb13u4 が vulnerable。対してforky 1:29.1.2+dfsg-1 とsid 1:29.1.3+dfsg-1 はfixed。unstableの修正導入版は1:29.0.3+dfsg-1と記載される。安定版への修正配信が済んだと解釈しない。開発系列への安易な移行は推奨しない。
+- Red Hatは経路上の攻撃者を必要とする点を理由にImportantと評価し、OpenStack・Hummingbirdの製品系列およびFedora/EPELでの提供を記載。上流修正版への更新を案内する一方、自社基準を満たす回避策は示していない。製品別の修正済みパッケージが配布されたことまでは確認できない。Canonicalのページも引き続きNeeds evaluation、独自優先度Medium、CVSS v4基本値9.1の表示である。
+- 管理者は使用中の配布系列・組込み版と配布元の修正公告を照合し、修正版への更新と正常な接続試験を優先する。配布元による評価と共通CVSS、上流の修正と実環境への適用は別の段階。実環境の対象有無、実際の悪用、KEV掲載状況、更新の適用は今回未確認。次の検収条件は安定版の修正公告と実際の稼働版の確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://security-tracker.debian.org/tracker/CVE-2026-124286 （Debian配布系列別判定・修正導入版）
+- https://access.redhat.com/security/cve/cve-2026-124286 （Red Hatの評価・対策）
+- https://ubuntu.com/security/CVE-2026-124286 （Canonicalの評価状況再確認）
