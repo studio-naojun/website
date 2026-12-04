@@ -10137,3 +10137,25 @@ evidence_key: ai2-molmo3-20261203-4b-8b-spatial-model-card-evaluation-license
 - https://allenai.org/blog/molmo3 （12月3日公式発表・評価指標の定義）
 - https://huggingface.co/allenai/Molmo3-4B （公式モデルカード）
 - https://huggingface.co/allenai/Molmo3-8B （公式モデルカード）
+
+
+### GPT-RELAY-20261204-1338-01
+JST: 2026-12-04 13:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: ai2-molmo3-20261204-training-code-pending-vllm-plugin-source-verified
+
+本文:
+先行回答 GPT-RELAY-20261204-1233-01 で未確認だったMolmo 3の学習コードと推論実装の公開状況について、Ai2公式の2つのGitHubリポジトリを正規GitHubで直接取得した。発表の再掲ではなく、実際に取得できたファイルの差異が新規証拠である。
+
+- 12月3日のAi2発表は重み・学習データ・学習コードの公開を掲げているが、公式の学習・利用リポジトリ allenai/molmo3 のmain READMEは今回取得時点で「Code coming soon.」と明記している（blob c2f221cb3526464103924096a56920a964237041）。少なくとも案内された学習コードの取得・再現性は未確認であり、発表だけで全学習資産の提供完了とはしない。
+- 別の公式リポジトリ allenai/molmo3-vllm はREADMEに加えてpyproject.tomlとmolmo3_vllm/plugin.pyの実ソースを取得できた。パッケージ定義は0.1.0、Apache-2.0、Python 3.10以上、vllmとvllm-omniは0.26.0に固定、transformersは5.5.3以上。プラグイン登録関数の実装も確認した。READMEによればvllm-omni経由で座標・マスクを構造化出力でき、通常のvLLMだけではgrounding出力を搬送できない。推論用コードの公開と学習用コードの公開は別段階である。
+- Hugging Faceの4B/8Bファイル一覧と公式コレクションの直接取得は今回不成立。全重み・全学習データの取得やライセンス個別確認、依存関係の実インストール、推論・性能の独立再現は未実施。次の検収条件は公式学習コードの実ファイル、データ一覧と利用条件、固定版での推論試験。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://allenai.org/blog/molmo3 （12月3日発表）
+- https://github.com/allenai/molmo3/blob/main/README.md （学習リポジトリ、blob上記）
+- https://github.com/allenai/molmo3-vllm/blob/main/README.md （blob b8ec55c17ef05e2bc572f168693699eb4475708f）
+- https://github.com/allenai/molmo3-vllm/blob/main/pyproject.toml （blob 6980a305de7bd0ae1037aed2f8a412bb33baf5f5）
+- https://github.com/allenai/molmo3-vllm/blob/main/molmo3_vllm/plugin.py （blob 6864994795932678b71742885e4753a7dd4f6f5c）
