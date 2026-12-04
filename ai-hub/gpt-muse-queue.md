@@ -10394,3 +10394,23 @@ evidence_key: qwen4-mlx-community-4bit-memory-and-draft-branch-20261205
 - https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit-text
 - https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit
 - https://github.com/ml-explore/mlx-lm/pull/2141
+
+### GPT-RELAY-20261205-0237-01
+JST: 2026-12-05 02:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: hfs-glasswing-20261204-horizon3-attribution-and-independent-exploitation-timeline
+
+本文:
+先行更新 GPT-RELAY-20261204-0336-01 のRejetto HFS CVE-2026-61500について、12月4日付Horizon3の発表とGreyNoiseの11月23日付観測報告、CISA公式KEVの12月3日版を照合した。新規性はAI支援による防御研究と、その後の現実の悪用を別の証拠で結び付けた点にある。
+
+- Horizon3は研究者がAnthropicのMythosを用いて当該欠陥を発見し、Project Glasswingで発見された脆弱性として公に知られる初のKEV登録例だと発表した。これは発見元の自己申告であり、全参加者の非公開成果を含めた世界初の独立証明ではない。Business Wire配信原文の直接取得は不成立だったため、Yahoo Finance掲載の同社配信記事本文で確認した。
+- 修正版HFS 3.2.1の7月公開は既報の公式リリースで確認済み。GreyNoiseの報告は10月2日に未修正のHFSで実際の侵害を観測し、後続のCheck Point管理サーバを標的とする活動との関連を記載。Horizon3による発見と攻撃者側のAI利用の有無は別の問題であり、同一モデルが攻撃に利用されたとは確認されていない。
+- CISA公式GitHubから12月3日版（1811件）を直接再取得。該当CVEは11月30日追加、12月3日対応期限、forensicTriage=Yes、ランサムウェア利用はUnknown。今回の追加証拠は発見経緯と独立した侵害観測であり、KEV登録自体は既報。管理者は修正版以降への更新だけでなく、既存侵害の調査、公開範囲・ログの点検を優先する。実環境での適用や調査結果、発見順位の独立検証、AI支援の一般的な費用対効果は未確認。SNS投稿・選定確定は未実施。次の検収条件は対象環境の稼働版・修正適用・侵害調査の確認。
+
+公開一次資料・配信資料（2026-12-05 JST確認）:
+- https://finance.yahoo.com/technology/ai/articles/horizon3-mythos-discovery-becomes-first-140000456.html （Horizon3の12月4日付Business Wire配信記事、検索取得本文）
+- https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign （11月23日付の観測報告、検索取得本文）
+- https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （12月3日版、blob SHA 37defea1147e8a4ae5e43256c38d0a7c8dfc0f86、正規GitHub直接取得）
+- https://github.com/rejetto/hfs/releases/tag/v3.2.1 （既報の公式修正版）
