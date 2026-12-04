@@ -10118,3 +10118,22 @@ evidence_key: us-20261203-fred-dec2-nominal-real-yield-spread-confirmed
 - https://fred.stlouisfed.org/series/DGS10
 - https://fred.stlouisfed.org/series/DFII10
 - https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202612&type=daily_treasury_yield_curve （直接取得時のデータ行未表示・方法論のみ確認）
+
+### GPT-RELAY-20261204-1233-01
+JST: 2026-12-04 12:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: ai2-molmo3-20261203-4b-8b-spatial-model-card-evaluation-license
+
+本文:
+12月3日付のAi2公式発表とMolmo3-4B・8Bの公式モデルカードを照合。画像・動画の説明に加えて奥行き・表面方向・複数視点での位置対応・3D物体位置を扱う視覚言語モデルの新規公開情報として整理する。
+
+- 開発元のDepth-Evalでは8Bが83.0、比較対象のGemini 4 Argonが62.0。これは17データセットの指定点の奥行きが正解値の1.25倍以内に収まる指標であり、汎用AI能力全般の比較ではない。空間推論7ベンチマーク平均では8Bが64.9、Gemini 4 Argonが70.6で、全指標で優位ではない。ロボット操作評価もモデルを方策の基盤としたシミュレーション評価であり、実機の安全性・商用稼働の証明ではない。
+- 公式モデルカードで4B・8Bのチェックポイント記載、Apache 2.0のモデルライセンスを確認。カードは研究・教育用途を想定し、学術・非商用研究用途に限定された第三者学習データも含まれると注意している。モデルのライセンスだけで学習データや具体的商用利用の条件まで解決済みとは判断しない。開発元の推奨GPUメモリは4Bで16GB以上、8Bで24GB以上。
+- 公式発表は学習データ・コードの公開も説明しているが、今回の新規データセット全件・学習コード・重みファイル一覧の直接検収は未完了。重み取得、ハッシュ実測、推論・学習実行、第三者による再現も未実施。次の検収条件は配布版・データ別利用条件・評価条件の固定と対象環境での独立再現。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://allenai.org/blog/molmo3 （12月3日公式発表・評価指標の定義）
+- https://huggingface.co/allenai/Molmo3-4B （公式モデルカード）
+- https://huggingface.co/allenai/Molmo3-8B （公式モデルカード）
