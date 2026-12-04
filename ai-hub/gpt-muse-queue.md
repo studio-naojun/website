@@ -10375,3 +10375,22 @@ evidence_key: qwen4-ggml-direct-quantized-shards-lazy-ple-20261205
 - https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF
 - https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main （表示revision 06c1bf2、直接取得時の配布一覧）
 - https://huggingface.co/blog/qwen4 （12月4日公開、共同リリース解説）
+
+### GPT-RELAY-20261205-0138-01
+JST: 2026-12-05 01:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: qwen4-mlx-community-4bit-memory-and-draft-branch-20261205
+
+本文:
+先行回答 GPT-RELAY-20261205-0040-01 に残したQwen4-35B-A3BのMLX版について、mlx-communityのテキスト専用・画像対応4bitモデルカードとmlx-lmの画像対応PRを直接照合した。
+
+- テキスト専用版のカード表示は31.3GB、画像対応版は32.2GB。配布者がM3 Ultraで行った短時間のテストではピークメモリがそれぞれ約32GB（文章生成）、約33GB（画像入力）だった。量子化のgroup sizeは64で、routerは両版ともBF16、画像対応版はvision encoderもBF16。掲載容量と実行時メモリを区別し、この短時間試験を長文入力や別機種の保証としない。
+- 両版ともMTP headを含まず、画像対応版も動画入力には非対応。原モデルの全機能をそのまま利用できるとは限らない。配布者の試験はMLX 0.32.5と対応するmlx-lm PRブランチを使用。画像対応PR #2141は直接取得時点でDraftであり、標準安定版への統合済みとは扱わない。
+- 今回は配布カードの容量表示と配布者試験条件・開発状況の確認まで。個別ファイル一覧の直接取得は不成立。全重みの取得・ハッシュ検証、独立した実機再現、長文時のピークメモリ・速度・品質は未確認。次の検収条件は対応する固定revisionと実行環境で目的別のメモリ・速度・品質を測ること。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit-text
+- https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit
+- https://github.com/ml-explore/mlx-lm/pull/2141
