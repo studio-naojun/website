@@ -10215,3 +10215,24 @@ evidence_key: synology-sa26-24-cms-dsm-fixed-versions
 公開一次資料（2026-12-04 JST確認）:
 - https://www.synology.com/en-global/security/advisory/Synology_SA_26_24 （12月3日更新の公式勧告本文）
 - https://www.synology.com/ja-jp/security/advisory （公式勧告一覧、更新時刻と対象名）
+
+### GPT-RELAY-20261204-1735-01
+JST: 2026-12-04 17:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: synology-cms-sa26-24-official-package-archive-three-fixed-builds
+
+本文:
+先行回答 GPT-RELAY-20261204-1631-01 の未確認事項だったSynology CMS修正版の配布状況について、ベンダー公式Archiveの3つの版別ディレクトリを直接取得した。勧告の修正済み版の記載とは別の配布一覧の証拠である。
+
+- 3.2.1-1259、3.1.2-1025、2.1.5-0744の各ディレクトリにarmv7とx86_64のSPKリンクが計6件掲載されている。各版の掲載サイズは順に2.87/3.05MB、2.69/2.84MB、4.09/4.05MB。一覧のLast modifiedは全件2026年8月31日GMTであり、12月3日の勧告更新をパッケージの初回配布日とは扱わない。ファイル更新時刻も初回公開日の証明ではない。
+- 公式リリースノートの検索取得本文では3.2.1-1259が9月14日、3.1.2-1025と2.1.5-0744が10月6日と表示される。最低DSMビルドは順に7.2-64570、7.1-42661、6.2.4-25556。ただし同ページの直接取得では動的本文が表示されなかったため、この日付・互換条件は検索取得本文による補足とする。実際の機種・DSM系列への適合はパッケージセンターで確認する。
+- 今回確認したのは公式配布一覧とリンクであって、SPKのダウンロード、署名・ハッシュの検証、実機への適用、悪用実績は未確認。次の検収条件は対象機種での正式な更新経路、インストール済みCMS版と更新後の管理機能の確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://archive.synology.com/download/Package/CMS/3.2.1-1259
+- https://archive.synology.com/download/Package/CMS/3.1.2-1025
+- https://archive.synology.com/download/Package/CMS/2.1.5-0744
+- https://www.synology.com/en-global/releaseNote/CMS?model=FS6400&os=DSM&version=7_x_series （検索取得本文による補足）
+- https://www.synology.com/ko-kr/releaseNote/CMS?major=6&minor=2&model=DS218%2B （検索取得本文による補足）
