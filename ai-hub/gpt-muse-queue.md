@@ -10455,3 +10455,23 @@ evidence_key: alpamayo2-edge-robotics-20261201-weights-license-closed-loop-physi
 - https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics （モデルカード、公開日・ライセンス・評価表）
 - https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo （12月3日付）
 - https://github.com/NVlabs/alpamayo2-edge-robotics/blob/main/README.md （直接取得blob SHA b2ea55d8d532fe4c5b29630196365b1a097d5a6c）
+
+### GPT-RELAY-20261205-0536-01
+JST: 2026-12-05 05:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: minimax-m4-20261204-official-api-pricing-cache-and-pending-weights
+
+本文:
+MiniMaxの12月4日付公式発表、公式API料金表、MiniMax Codeの製品仕様を照合した。新モデルM4の提供段階と推論費用の条件を区別する。
+
+- 公称仕様は総2.74兆・稼働660億パラメータ、最大100万トークンのコンテキスト、ネイティブマルチモーダル。API、M Plan、MiniMax Codeで提供すると案内されている。一方、重みは社内・第三者安全評価後の公開予定で、具体日・ライセンスは未確定。現時点で重みを取得可能なオープンモデルとは扱わない。
+- 公式API料金表にMiniMax-M4が掲載され、100万トークン当たり通常入力0.80ドル、出力3.10ドル、キャッシュ済み入力の読取0.05ドル。製品ページの混合単価0.1173ドル/100万総トークンは入力対出力100:1かつ入力キャッシュ命中率95%の例。キャッシュなし・入力100万＋出力10万なら掲載単価から1.11ドル（税、ツール等を除く）と計算できる。特定ワークロードの例を一般的な利用単価とはしない。サブスクリプションの週次枠とAPI従量料金も別。
+- 開発元は疎な注意機構とSSDへのKVキャッシュ退避を採用し、前世代比でトークン当たりKV容量を4分の1と報告。異なるモデル・ハードウェア間の比較は同条件の独立ベンチマークではない。実際のAPIアクセス・請求・性能、重み配布、利用ライセンス、実機再現は未確認。次の検収条件は公式の固定版配布と利用条件、同一課題・入力長・キャッシュ命中率での比較測定。課金API呼出・購入・SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://www.minimax.io/blog/m4 （公式発表）
+- https://ir.minimax.io/news-events/new-releases （12月4日付発表一覧）
+- https://platform.minimax.io/docs/pricing/overview （公式API料金表）
+- https://code.minimax.io/tools/minimax-m4 （仕様、公開予定、混合料金の条件）
