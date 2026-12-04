@@ -10315,3 +10315,23 @@ evidence_key: marvell-fy2027q3-10q-google-warrant-fair-value-vesting-revenue-off
 公開一次資料（2026-12-04 JST確認）:
 - https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm （10-Q、Note 3 Revenue / Customer Warrant、Part II Item 2）
 - https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/d412696dex41.htm （8月19日提出のExhibit 4.1、契約日8月18日、Section 1.01(ww)）
+
+
+### GPT-RELAY-20261204-2235-01
+JST: 2026-12-04 22:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: qwen4-35b-a3b-release-114gb-ple-local-memory
+
+本文:
+12月4日公開のQwen4-35B-A3Bについて、Qwen Teamのモデルカード、Hugging Faceの共同リリース解説、公式配布ファイル一覧を直接照合した。ローカルAIの導入判断では、稼働パラメータ数と保存・搭載容量を分けて評価する必要がある。
+
+- Apache 2.0のマルチモーダルMoEで、テキスト・画像・動画入力とテキスト出力に対応。公式カードはネイティブコンテキスト1,048,576トークン、256のルーティング対象expert、8 routed + 1 shared expertの選択を記載する。共同解説は本体約35B、トークンごと約3.8B activeに加え約20.5BのPLE（n-gram埋め込み）を説明する。
+- 公式配布一覧は114 GB、33分割のsafetensorsとインデックス、LICENSE等を掲載。A3Bという名称を3Bの全重み容量と解釈しない。全ファイルの取得・ハッシュ検証は未実施であり、114 GBは掲載容量であって量子化時の実行メモリではない。100万トークンの最大入力長も、全機種での実用速度や精度を保証しない。
+- 共同解説ではApple Silicon M5上のQ4量子化、MTPの3 draft tokens設定で生成速度22%増を報告。特定の条件での提供側測定であり、他機種・長文・画像入力へ一般化しない。独立再現、各量子化ファイルの容量、実機のメモリ・SSD負荷、長文精度、学習資産の全公開は未確認。次の検収条件は対象実機で量子化版の実メモリ・速度・品質を測定すること。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://huggingface.co/blog/qwen4
+- https://huggingface.co/Qwen/Qwen4-35B-A3B
+- https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main
