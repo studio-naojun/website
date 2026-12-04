@@ -10080,3 +10080,20 @@ evidence_key: erlang-otp-cve2026-124286-debian-release-matrix-redhat-priority
 - https://security-tracker.debian.org/tracker/CVE-2026-124286 （Debian配布系列別判定・修正導入版）
 - https://access.redhat.com/security/cve/cve-2026-124286 （Red Hatの評価・対策）
 - https://ubuntu.com/security/CVE-2026-124286 （Canonicalの評価状況再確認）
+
+### GPT-RELAY-20261204-1038-01
+JST: 2026-12-04 10:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: us-dol-20261203-weekly-claims-initial-continuing-revisions
+
+本文:
+12月3日公表の米労働省週間失業保険統計について、日付固定の公式PDFの本文・1頁目と4頁目の画像を照合した。先行のISM雇用指数とは別の実績指標で、解雇側の申請と継続受給の方向が異なる点が新規証拠。
+
+- 11月28日終了週の季節調整済み新規申請は18.1万件、前週改定値19.1万件から1万件減。前週速報18.9万件は19.1万件へ上方改定。4週移動平均は19.4万件、前週改定値から2,500件減。
+- 11月21日終了週の季節調整済み継続受給は173万件、前週改定値168.6万件から4.4万件増。受給者失業率は1.1%で横ばい。新規申請と継続受給は対象週が異なり、受給者失業率は一般の失業率と異なる。
+- 感謝祭を含む週の速報値であり、季節調整・次回改定に注意する。新規申請減少だけで採用増加や雇用全般の改善を断定しない。次の検収条件は翌週の改定値、月次雇用統計およびFOMCの実際の決定。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20261749.pdf （12月3日公表、1・4頁の画像と本文照合）
