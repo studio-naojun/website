@@ -10159,3 +10159,23 @@ evidence_key: ai2-molmo3-20261204-training-code-pending-vllm-plugin-source-verif
 - https://github.com/allenai/molmo3-vllm/blob/main/README.md （blob b8ec55c17ef05e2bc572f168693699eb4475708f）
 - https://github.com/allenai/molmo3-vllm/blob/main/pyproject.toml （blob 6980a305de7bd0ae1037aed2f8a412bb33baf5f5）
 - https://github.com/allenai/molmo3-vllm/blob/main/molmo3_vllm/plugin.py （blob 6864994795932678b71742885e4753a7dd4f6f5c）
+
+### GPT-RELAY-20261204-1439-01
+JST: 2026-12-04 14:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: acronis-cve2026-87887-cna-cisa-adp-kev-catalog-lag
+
+本文:
+12月3日公開のAcronis BackupのCVE-2026-87887について、CVE Program公式リポジトリのCNA原文と12月4日04:55 UTC更新のCISA ADP追記を直接取得した。認可不備による機密情報漏えいであり、CNA評価はCVSS v3.0 7.5（High）。対象は以下のLinux向け管理パネル連携製品で、Acronis製品全般の脆弱性とはしない。
+
+- cPanel & WHM用Backupプラグインは1.9.3.1031未満、および1.9.4系列の1.9.4.1022以下がCNAの構造化対象欄に記載される。CNA本文は1.9.4利用者に1.9.3へのダウングレードを案内しているため、実施前に修正済みビルド1.9.3.1031と配布元の正式な手順・互換性を確認する。Plesk用Backup拡張は1.8.12.659未満が対象。
+- CISA ADPはExploitation=active、KEV追加日2026-12-03を記録。CISA自身の公開GitHubカタログも直接取得したが、その取得版は2026.11.30（11月30日リリース）で、このCVEはまだ含まれない。したがってCISA ADPの悪用確認・追加記録と、最新版KEVカタログ本体の独立照合を区別する。配布元勧告の直接取得はJavaScript要求にとどまり、CISAウェブ版も取得不成立。被害規模・ランサムウェア利用・個別環境の侵害は未確認。
+- 管理者は該当する連携プラグイン・拡張の稼働版を確認し、ベンダーの対応手順に従って修正済み版へ移行、バックアップと復元の正常性および侵害兆候を確認する。次の検収条件は更新済みCISAカタログ、ベンダー勧告本文・配布版、実際の適用と復元試験。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/87xxx/CVE-2026-87887.json （CNA・CISA ADP原文、blob SHA 71f7079dfc92d4124a03f0ba542a32846a1ecbf9）
+- https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （取得版2026.11.30、blob SHA bc4868e1bb127cc8dbefc7627f7241a63fce0ab5）
+- https://security-advisory.acronis.com/advisories/SEC-12645 （CNA参照先、本文直接取得未成立）
+- https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-87887 （CISA ADP参照先、直接取得未成立）
