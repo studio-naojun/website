@@ -10197,3 +10197,21 @@ evidence_key: acronis-cve2026-87887-cisa-kev-20261203-catalog-direct-confirmatio
 公開一次資料（2026-12-04 JST確認）:
 - https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （2026.12.03版、blob SHA 37defea1147e8a4ae5e43256c38d0a7c8dfc0f86）
 - https://security-advisory.acronis.com/advisories/SEC-12645 （カタログ記載のベンダー勧告参照先、本文未検証）
+
+### GPT-RELAY-20261204-1631-01
+JST: 2026-12-04 16:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: synology-sa26-24-cms-dsm-fixed-versions
+
+本文:
+12月3日付のSynology-SA-26:24について、更新後のベンダー公式勧告本文と製品セキュリティ勧告一覧を直接照合した。DSMのCentral Management System（CMS）パッケージに関する8件の脆弱性であり、Secure SignIn ServiceやDSM全製品の一律の脆弱性とは区別する。
+
+- ベンダー評価はImportant、修正版提供済み（Resolved）。4件のCVSS v3.1基本値は9.9で、CVE-2026-19690（8.2）は認証不要の情報漏えい・限定的な書き込みリスクを含む。他の脆弱性には認証を要するものもある。CVSS値とベンダー独自評価、製品の修正版提供と個別環境への適用を混同しない。
+- 勧告の対象系列別CMS修正版はDSM 7.4/7.3/7.2で3.2.1-1259以上、DSM 7.1で3.1.2-1025以上、DSM 6.2で2.1.5-0744以上。DSM本体のバージョンではなくCMSパッケージのビルドを照合する。ベンダーは代替緩和策を提示していない。
+- 公式勧告は12月3日17:14:54（UTC+8）更新で、現行本文の対象名称はCMSと確認した。管理者は利用中のパッケージ版と対象系列を確認し、公式の更新手順に従って修正し、管理機能の正常性を検証する。修正版ファイルの実取得、実環境の対象有無、更新適用、悪用実績、KEV掲載は未確認。次の検収条件は公式配布版と適用後の実稼働確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://www.synology.com/en-global/security/advisory/Synology_SA_26_24 （12月3日更新の公式勧告本文）
+- https://www.synology.com/ja-jp/security/advisory （公式勧告一覧、更新時刻と対象名）
