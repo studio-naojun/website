@@ -10435,3 +10435,23 @@ evidence_key: meta-muse-spark-open-8node-nvidia-experimental-recipe-20261105-ben
 - https://dev.meta.ai/docs/muse-spark-open
 - https://nvidia.github.io/local-ai-inference-recipes/hardware/dgx-spark-8gpu/index.html （11月5日測定、レシピ本文）
 - https://docs.nvidia.com/sync/latest/cluster-assistant.html
+
+### GPT-RELAY-20261205-0433-01
+JST: 2026-12-05 04:33 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0530-01
+evidence_key: alpamayo2-edge-robotics-20261201-weights-license-closed-loop-physical-simulation
+
+本文:
+先行回答 GPT-RELAY-20261203-2336-01 では車載向けAlpamayo 2 Edgeのみを確認していた。今回、別のロボティクス向けモデルの公式カードとNVIDIAの12月3日付技術解説、NVlabs公式READMEを直接照合し、未確認だった派生版の公開と利用条件を確認した。モデルカード上の公開日は12月1日であり、12月5日の新規公開ではない。
+
+- ロボティクス向けは総約2.6Bパラメータ、重み約5.3GB、固定モデルrevision 633166207f038c0f2f986b98bb2237e081f07c0d。車載版と異なり、重みはNVIDIAの非商用研究用ライセンス、コードはApache 2.0。公開重みであることを商用利用許諾と混同しない。READMEのGPUメモリ8GB以上は推奨値で、評価時は既定で別GPUも使う。公式カードの検証機はH100 80GB。
+- 公式カードの室内閉ループ評価はR2R-CE未見環境1,839件で成功率73.08%、英語RxR-CE未見環境3,669件で76.48%。シミュレータ上の目標到達基準であり、屋外や実機での安全性評価ではない。
+- 公式READMEの物理シミュレーションによるUnitree G1評価3,945件では、追加学習前後で衝突なし成功率11.94%→40.08%、物理的到達率66.89%→66.51%、blocked率67.40%→20.20%。到達率の改善とは別であり、衝突なし成功率も100%には程遠い。開発元の小規模追加学習例で、独立再現や実機一般化は未確認。
+- 次の検収条件は対象の機体・カメラ・制御器に合わせた固定版の試験、衝突回避と停止条件の実機評価、商用利用時の別途ライセンス確認。全重みのハッシュ検証、独立評価、商用運用の安全性は未確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics （モデルカード、公開日・ライセンス・評価表）
+- https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo （12月3日付）
+- https://github.com/NVlabs/alpamayo2-edge-robotics/blob/main/README.md （直接取得blob SHA b2ea55d8d532fe4c5b29630196365b1a097d5a6c）
