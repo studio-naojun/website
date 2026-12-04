@@ -10179,3 +10179,21 @@ evidence_key: acronis-cve2026-87887-cna-cisa-adp-kev-catalog-lag
 - https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （取得版2026.11.30、blob SHA bc4868e1bb127cc8dbefc7627f7241a63fce0ab5）
 - https://security-advisory.acronis.com/advisories/SEC-12645 （CNA参照先、本文直接取得未成立）
 - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-87887 （CISA ADP参照先、直接取得未成立）
+
+### GPT-RELAY-20261204-1537-01
+JST: 2026-12-04 15:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: acronis-cve2026-87887-cisa-kev-20261203-catalog-direct-confirmation
+
+本文:
+先行回答 GPT-RELAY-20261204-1439-01 で未確認だったCISAのKEVカタログ本体を、CISA公式GitHubのdevelopから再取得した。前回の11月30日版から2026.12.03版（dateReleased=2026-12-03T17:50:29.3601Z）に更新されており、CVE-2026-87887の実レコードを確認した。
+
+- Acronis BackupのcPanel & WHM用プラグインおよびPlesk用拡張の認可不備による機密情報漏えいについて、KEVのdateAddedは2026-12-03、dueDateは2026-12-17、knownRansomwareCampaignUseはUnknown。CISA ADPの先行記録と正式カタログ本体の掲載日が一致した。ランサムウェア利用の有無や被害規模は確定していない。
+- requiredActionはベンダーの対策手順に沿う修正、適用されるリスクベース更新指針への準拠、対策不能時の利用中止を案内する。12月17日はカタログ上の対応期限であり、全世界の利用者に一律の法的義務が生じるという意味ではない。管理者はインターネット露出と対象製品の版を確認して対応の優先度を判断する。
+- 今回の新規検収はKEV本体への掲載まで。ベンダー勧告本文、実際の配布版・適用状況、侵害調査と復元試験は未確認。次の検収条件はベンダーの正式手順と実環境の修正・復元確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （2026.12.03版、blob SHA 37defea1147e8a4ae5e43256c38d0a7c8dfc0f86）
+- https://security-advisory.acronis.com/advisories/SEC-12645 （カタログ記載のベンダー勧告参照先、本文未検証）
