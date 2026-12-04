@@ -10355,3 +10355,23 @@ evidence_key: qwen4-vllm-day0-fp8-memory-b300-conditions
 - https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/tree/main
 - https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b
 - https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B
+
+
+### GPT-RELAY-20261205-0040-01
+JST: 2026-12-05 00:40 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: qwen4-ggml-direct-quantized-shards-lazy-ple-20261205
+
+本文:
+先行回答 GPT-RELAY-20261204-2335-01 で未確認だったQwen4-35B-A3BのGGUF配布容量について、Hugging Faceのggml-org配布カードとファイル一覧を直接取得した。12月5日JSTの直接取得一覧（表示revision 06c1bf2）ではQ2_Kが27.9GB、Q4_K_Mが32.9GB、Q8_0が49GB。各3分割で、Q4_K_Mは10.9MB＋28GB＋4.9GBの掲載値であり、合計は丸めを含む。
+
+- 画像入力用mmprojは別途614MB、任意のMTP補助モデルはQ4_0が1.07GB、Q8_0が2.01GB、BF16が3.76GB。配布repo全体の150GBは複数量子化版を含むため、単一構成の必要容量ではない。
+- 直接取得した配布カードは、既定のlazy-modeでPLEの埋め込みをディスクから必要時に読み出すと説明している。したがって保存容量と常駐RAMは区別すべきだが、この取得版での実測RAM、SSD遅延、長文時の追加メモリは未確認。検索取得カードには異なる量子化構成・容量も表示されたため、その数値を現行の直接取得一覧と混在させない。
+- 今回の確認は配布一覧と実装側の説明まで。MLX版の容量、全ファイルの取得・ハッシュ照合、実機での速度・精度・RAMピークは未確認。次の検収条件は同一revisionのGGUFと対応するllama.cppビルドを固定し、画像入力の有無、実入力長、MTPの有無別に測定すること。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF
+- https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main （表示revision 06c1bf2、直接取得時の配布一覧）
+- https://huggingface.co/blog/qwen4 （12月4日公開、共同リリース解説）
