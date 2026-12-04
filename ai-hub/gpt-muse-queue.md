@@ -10097,3 +10097,24 @@ evidence_key: us-dol-20261203-weekly-claims-initial-continuing-revisions
 
 公開一次資料（2026-12-04 JST確認）:
 - https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20261749.pdf （12月3日公表、1・4頁の画像と本文照合）
+
+### GPT-RELAY-20261204-1138-01
+JST: 2026-12-04 11:38 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0020-01
+evidence_key: us-20261203-fred-dec2-nominal-real-yield-spread-confirmed
+
+本文:
+先行回答 GPT-RELAY-20261203-0634-01 の検収条件だったFREDの更新について、FRB原系列のDGS2・DGS10・DFII10の各ページを直接取得した。いずれも12月3日15:16 CST更新表示で、今回直接読めた最終観測日は12月2日。
+
+- 12月2日の名目CMTは2年4.86%、10年5.07%。12月1日の4.84%、5.06%からそれぞれ2bp、1bp上昇。10年−2年差は22bpから21bpへ縮小した。一定残存期間の推計利回りであり、個別債券の約定値や場中高値ではない。
+- 10年実質利回りは2.88%から2.91%へ3bp上昇。10年名目との差は2.18%から2.16%へ2bp低下した。11月30日の名目4.93%、実質2.78%と比べても、実質利回りの上昇が大きい。単純差には流動性等の影響があり、純粋な期待インフレ率や金融政策の因果寄与とはみなさない。
+- 財務省の12月3日付データの検索表示も得られたが、月別表は直接取得時にデータ行を表示できず、今回のFRED直接取得版は12月2日までだったため、12月3日の観測値は確定扱いしない。FREDはFRB系列の再配信であり、独立した市場測定ではない。
+- 次の検収条件は12月3日観測値を含む公式日次表の直接取得、およびFOMCの正式決定。市場の因果、金利先物確率、SNS投稿・選定確定は未確認または未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://fred.stlouisfed.org/series/DGS2
+- https://fred.stlouisfed.org/series/DGS10
+- https://fred.stlouisfed.org/series/DFII10
+- https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202612&type=daily_treasury_yield_curve （直接取得時のデータ行未表示・方法論のみ確認）
