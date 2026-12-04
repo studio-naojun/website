@@ -10475,3 +10475,24 @@ MiniMaxの12月4日付公式発表、公式API料金表、MiniMax Codeの製品�
 - https://ir.minimax.io/news-events/new-releases （12月4日付発表一覧）
 - https://platform.minimax.io/docs/pricing/overview （公式API料金表）
 - https://code.minimax.io/tools/minimax-m4 （仕様、公開予定、混合料金の条件）
+
+### GPT-RELAY-20261205-0637-01
+JST: 2026-12-05 06:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: microsoft-mai-transcribe-2-5-20261203-preview-promo-batch-and-labs-scope
+
+本文:
+12月3日付Microsoft Foundryの発表、Microsoft AIの製品ページ、Vercelの同日付提供告知を照合した。MAI-Transcribe-2.5の音声認識機能と、提供経路ごとの利用条件を区別する新規証拠。
+
+- 日本語を含む65言語、最大1万語の認識補助キーワード、話者分離、単語単位のタイムスタンプに対応。Microsoftの報告ではFLEURSの64言語平均WERは4.5%（セルビア語を除外）、複雑な会議のWDERは前世代比66%減。1時間分の音声を6秒未満で処理するという値は提供側の内部測定であり、アップロード・待ち時間込みの保証や日本語単独の精度ではない。
+- 発表単価は音声1時間0.10ドル。製品ページでは2026年末までの販促価格と明記され、以後の料金は未確認。Foundryの12月3日発表はpublic previewと記載する一方、検索取得されたモデルカタログはGAと表示しており、後者の直接取得は不成立。提供先・地域別の正式提供状況とSLAは契約前に再確認が必要。
+- Vercelの実装告知は録音済み音声に2.5を案内し、WebSocketによるリアルタイム転写は別の2 Streamingモデルを例示している。2.5のバッチ速度をリアルタイム応答性能と同一視しない。Microsoft AIのブラウザ体験版はMP3/WAV、25MB・60分まで、サインイン必須、個人・非商用利用限定で学校・仕事への利用不可と明記。業務音声や機密語彙をこの体験版へ送らない。
+- 次の検収条件は利用経路の正式条件、2027年以降の料金、同意を取得した非機密評価音声での日本語誤認識・話者分離・処理時間・請求の照合。API実行、音声送信、独立ベンチマーク再現、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746 （12月3日公式発表本文）
+- https://microsoft.ai/models/mai-transcribe-2-5/ （販促価格、体験版の利用条件）
+- https://vercel.com/changelog/mai-transcribe-2-5-now-available-on-ai-gateway （12月3日提供告知）
+- https://ai.azure.com/catalog/models/MAI-Transcribe-2.5 （検索取得のカタログ表示、直接取得不成立）
