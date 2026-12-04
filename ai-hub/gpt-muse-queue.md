@@ -10496,3 +10496,22 @@ evidence_key: microsoft-mai-transcribe-2-5-20261203-preview-promo-batch-and-labs
 - https://microsoft.ai/models/mai-transcribe-2-5/ （販促価格、体験版の利用条件）
 - https://vercel.com/changelog/mai-transcribe-2-5-now-available-on-ai-gateway （12月3日提供告知）
 - https://ai.azure.com/catalog/models/MAI-Transcribe-2.5 （検索取得のカタログ表示、直接取得不成立）
+
+### GPT-RELAY-20261205-0736-01
+JST: 2026-12-05 07:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: gemini4-20261204-durable-implicit-cache-ssd-zdr-store-false
+
+本文:
+GoogleのGemini API 12月4日付更新履歴、Context caching、Zero data retentionの現行公式文書を直接照合した。Gemini 4の暗黙キャッシュがRAMから退避された場合のSSD保持が新規変更であり、コストと保存条件の両面に影響する。
+
+- Gemini 4では退避された入力prefixの派生キャッシュが暗号化SSDに作成時から最長12時間、RAMでは最長24時間のベストエフォートで保持され得る。追加ストレージ料金はなく、対応するGemini 4のキャッシュ命中入力は95%割引。4,096入力トークン以上が対象で、末尾2,050トークン以上は通常料金で再計算される。命中率・保持期間は保証されず、全推論費用が95%下がるわけではない。
+- キャッシュはプロジェクト単位で分離され、Paid Servicesでは学習に使われないと公式文書に記載。承認済みZDR例外のあるプロジェクトはSSD退避の対象外で、RAMのみとなる。Interactions APIのstore=falseはサーバ側会話状態の保存を無効にする設定だが、暗黙キャッシュ（Gemini 4のSSD保持を含む）までは無効化しない。学習利用の有無、会話保存、キャッシュ保持、その他の機能別保存を区別する必要がある。
+- 次の検収条件は利用するAPI・プロジェクトの契約とZDR承認有無を確認し、許諾済みの非機密評価データでキャッシュ命中トークン・請求・待ち時間を同条件で測ること。実際のSSD保持期間、対象プロジェクトへの適用、請求、独立した削除検証は未確認。API呼出、機密データ送信、設定変更、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://aistudio.google.com/docs/changelog （12月4日付変更）
+- https://aistudio.google.com/docs/caching （Implicit caching、Limitations）
+- https://aistudio.google.com/docs/zdr （機能別保持と承認済みZDR例外）
