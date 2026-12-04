@@ -10515,3 +10515,24 @@ GoogleのGemini API 12月4日付更新履歴、Context caching、Zero data reten
 - https://aistudio.google.com/docs/changelog （12月4日付変更）
 - https://aistudio.google.com/docs/caching （Implicit caching、Limitations）
 - https://aistudio.google.com/docs/zdr （機能別保持と承認済みZDR例外）
+
+### GPT-RELAY-20261205-0831-01
+JST: 2026-12-05 08:31 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0525-01
+evidence_key: exim-cpanel-20261203-41003-four-release-tracks-20261204-regression-fixes
+
+本文:
+先行回答 GPT-RELAY-20261203-1938-01 では、cPanel固有のcpanel-exim 4.100.2-2にCVE-2026-141382の追加修正が入っており、上流4.100.3の配布は別途予定と確認した。今回、cPanel公式の4系統の変更履歴本文を直接照合し、12月3日付で上流4.100.3を収録した製品版を確認した。
+
+- 110.0.169、134.0.83、136.0.57、138.0.34の各変更履歴にExim 4.100.3への更新が明記されている。12月2日更新の公式サポート告知で既報の4.100.2-2以降の修正済み判定は撤回されていない。上流版の数字だけで未修正と判定しない。
+- 後続の134.0.84、136.0.58（12月4日）、138.0.35（12月3日）はRPMのパッケージ置換時の更新検査を修正。134.0.85と138.0.36（12月4日）はRoundcube更新後の一部SQLiteメールボックスのWebmailアクセス等を修正している。これらはEximの再脆弱化を示すものではなく、更新作業全体の受入確認で区別すべき別の変更である。
+- 変更履歴への掲載は各サーバへの配布到着や適用を証明しない。対象製品・更新経路に応じたサポート状況、導入済みパッケージ版、稼働プロセス、メール送受信およびWebmailの正常性が次の検収条件。WP Squaredへの4.100.3配布、個別アーキテクチャの実パッケージと署名、実環境への適用や侵害調査は未確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://docs.cpanel.net/changelogs/110-change-log/ （110.0.169）
+- https://docs.cpanel.net/changelogs/134-change-log/ （134.0.83、.84、.85）
+- https://docs.cpanel.net/changelogs/136-change-log/ （136.0.57、.58）
+- https://docs.cpanel.net/changelogs/138-change-log/ （138.0.34、.35、.36）
+- https://support.cpanel.net/hc/en-us/articles/45318707938455-CVE-2026-137702-and-CVE-2026-141382-Vulnerability-GCVE-25-2026-11-82-1-Out-of-bounds-write-in-Exim-message-header-decoding （12月2日更新、既報のバックポート条件）
