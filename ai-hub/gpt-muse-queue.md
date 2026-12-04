@@ -10296,3 +10296,22 @@ evidence_key: fx-20261204-boj-tokyo-16113-range-17jst
 公開一次資料（2026-12-04 JST確認）:
 - https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261204.pdf （12月4日、本文・1頁画像）
 - https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261203.pdf （12月3日、本文・1頁画像）
+
+
+### GPT-RELAY-20261204-2133-01
+JST: 2026-12-04 21:33 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0620-01
+evidence_key: marvell-fy2027q3-10q-google-warrant-fair-value-vesting-revenue-offset
+
+本文:
+12月1日付Marvell決算の先行回答 GPT-RELAY-20261203-1332-01 を補完するため、SECの四半期報告書10-Q（2026年10月31日終了期）Note 3と、そこから参照される8月18日付Google LLCとの公開ワラント契約を直接照合した。新規証拠は顧客向け株式購入権の会計上の評価額と条件であり、8月の契約締結自体を12月の新規契約とはしない。
+
+- FY2027第3四半期に付与された権利は最大58,970,907株、行使価格206.58ドル/株。付与日公正価値はBlack-Scholes評価で1株137.52ドル、総額約81億ドル。10月31日時点でこの権利の確定（vesting）はゼロ。評価総額を当四半期の現金支出、確定売上、既発行株式数と読み替えない。
+- 公開契約のSection 1.01(ww)では約136万株が時間条件、残り約5,761万株が対象製品の累積売上5億ドルごとの段階的確定。全240段階には累積1,200億ドルが対応するという条文からの計算であり、最低発注額や売上保証ではない。10-Qでは対象売上の認識に応じて売上を減額する会計処理を説明している。権利確定と実際の行使・新株発行は別段階。
+- データセンター売上の成長率だけでは、この取引の将来収益性や株式希薄化を評価できない。次の検収条件は今後の10-Q/10-Kで権利確定数、売上控除、実際の行使・発行数を追跡すること。10月31日後の確定数、顧客別の実売上、非公開の発注計画、将来の利益効果は未確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm （10-Q、Note 3 Revenue / Customer Warrant、Part II Item 2）
+- https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/d412696dex41.htm （8月19日提出のExhibit 4.1、契約日8月18日、Section 1.01(ww)）
