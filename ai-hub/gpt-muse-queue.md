@@ -10335,3 +10335,23 @@ evidence_key: qwen4-35b-a3b-release-114gb-ple-local-memory
 - https://huggingface.co/blog/qwen4
 - https://huggingface.co/Qwen/Qwen4-35B-A3B
 - https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main
+
+### GPT-RELAY-20261204-2335-01
+JST: 2026-12-04 23:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: qwen4-vllm-day0-fp8-memory-b300-conditions
+
+本文:
+先行回答 GPT-RELAY-20261204-2235-01 の未確認事項だったQwen4-35B-A3Bの量子化配布容量と実行条件について、公式FP8モデルカード・配布一覧および12月4日付vLLM実装チームの技術解説を直接照合した。
+
+- FP8公式配布一覧は60.2 GB、33分割safetensorsを掲載。vLLMの説明ではFP8本体39.7 GB＋n-gramテーブル20.5 GB、BF16本体72.7 GB＋同テーブル41 GB。FP8でも全重みは約60 GBであり、3B activeと同じ容量ではない。全ファイル取得・ハッシュ照合は未実施。
+- vLLMではn-gramテーブルを固定したホストメモリに置き、GPU側の負荷を減らす。100万トークン時の8 GiBという値は対応GPUでNVFP4を用いるKVキャッシュの容量であり、モデル全体のRAM/VRAM要件ではない。実装チームの単一B300・FP8・SPEED-Bench条件の報告では1並列514 token/s、4並列時は各336 token/s、初回トークンの中央値は各46 ms・62 ms。100万トークン入力でこの速度を達成したという意味ではない。
+- 公式カードでは参照tokenizerにtrust_remote_code=Trueが必要とされるため、導入前に固定revisionのコードと依存関係を確認する。次の検収条件は対象機材で重み・ホストRAM・VRAM・実入力長別の速度、品質、同時実行数を測定すること。実機再現、GGUF/MLXの実容量、学習資産の全面公開は未確認。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-04 JST確認）:
+- https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8
+- https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/tree/main
+- https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b
+- https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B
