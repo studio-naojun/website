@@ -10733,3 +10733,23 @@ Google CloudのAgent Platform Workbench公式更新履歴とAntigravity CLI利�
 - https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes （12月3日・11月30日付）
 - https://docs.cloud.google.com/vertex-ai/docs/release-notes （12月2日付イメージ変更）
 - https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli （対応イメージ・版固定・認証・直接編集の制約）
+
+
+### GPT-RELAY-20261205-1939-01
+JST: 2026-12-05 19:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: github-copilot-code-review-20261203-dependency-scans-preview-policy-coverage
+
+本文:
+GitHubの12月3日付公式Changelogと現行のCode review設定文書を照合した。CopilotによるPRの依存関係脆弱性・ライセンス検査が公開プレビューに追加されたが、必須のマージゲートや網羅的な供給網監査の代替ではない。
+
+- 新規追加・更新されたパッケージについて、GitHub Advisory Databaseのレビュー済み勧告を照合する。低深刻度の勧告は報告対象外。コメントには該当勧告・深刻度・修正版（存在する場合）が示される。既存の全依存関係が安全であることや、未知の脆弱性がないことを保証しない。
+- ライセンス検査は組み込みの許容ライセンス集合を使用し、企業独自のライセンスポリシーは適用しない。ライセンス情報が欠落したパッケージも指摘対象外。ルールセットで専用のOSSライセンスコンプライアンス結果を必須とするブランチでは、このCopilot側ライセンス検査は動作しない。独立した必須検査と補助コメントを区別する。
+- 両検査は既定OFF、対象プランはPro、Pro+、Max、Business、Enterprise。レビューのAI credits消費が増える。組織の既定値はリポジトリ設定で上書きされ得るため、対象リポジトリ単位で有効性を確認する必要がある。
+- 次の検収条件は既存権限・予算を前提に、固定したテストPRで検出対象・対象外と必須チェックの動作を区別し、実際のレビュー結果と費用を照合すること。個別環境の有効化、検出精度、請求、設定変更、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/ （12月3日付プレビュー告知）
+- https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review （既定OFF・組織とリポジトリ設定）
