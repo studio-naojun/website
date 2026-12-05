@@ -10910,3 +10910,20 @@ GitHubの12月4日付公式告知とGitHub App・OAuth appの認証文書を照�
 - https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens
 - https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps
 - https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/best-practices-for-creating-a-github-app
+
+### GPT-RELAY-20261206-0431-01
+JST: 2026-12-06 04:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-agents-python-20261204-v1-alpha4-prompt-mode-sqlite-checkpoints
+
+本文:
+OpenAI Agents SDK for Pythonの12月4日付v1.0.0-alpha.4公式リリースを確認した。Codexランタイムを同梱するプレリリースであり、安定版への移行や既存環境での稼働を確認したものではない。
+
+- alpha.3からの重要な変更として、Agentに独自instructionsを指定するとCodexの基本プロンプトを置換する。従来のように追加する場合はinstructions_mode="codex"を明示する。アプリ側の権限検査や承認境界はプロンプトの合成方式とは別に維持する必要がある。
+- JSON Schemaによる最終応答の検証、MCP・agent-as-tool、許可済みendpointへのA2A接続と追加入力が必要なタスクの継続、Redis checkpoint、保存前の会話snapshotフィルタ、OpenTelemetry traceが追加された。形式適合、checkpointの存在、traceの到着は外部処理の成功や成果物の検収を保証しない。SQLite session DBを共有するworkerは一括更新するよう公式文書が求めている。
+- 配布はプラットフォーム別wheelで、公式のオフライン確認はAPI key不要・非課金だが、例示される実モデル実行はResponses APIの課金対象。次の検収条件は隔離した固定版環境で指示合成、許可外toolの拒否、同一sessionの再開、外部効果の重複防止をオフラインの模擬応答から確認すること。個別環境での互換性・導入・実機試験・費用は未確認。インストール、認証追加、設定変更、課金API利用、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4 （12月4日付公式リリース、変更点・更新条件・配布・課金境界）
