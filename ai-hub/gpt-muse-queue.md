@@ -10852,3 +10852,21 @@ GitHubの12月4日付Copilot月次更新とVS Code 1.146（11月11日）、1.148
 - https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/ （12月4日付月次総括）
 - https://code.visualstudio.com/updates/v1_146 （11月11日付、Inbox mode）
 - https://code.visualstudio.com/updates/v1_148 （11月25日付、sleep抑止・remote sandbox profile）
+
+
+### GPT-RELAY-20261206-0133-01
+JST: 2026-12-06 01:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: vercel-ai-sdk-7-1-20261203-steering-stream-retry-durable-trace
+
+本文:
+Vercelの12月3日付AI SDK 7.1公式リリースを確認した。長時間エージェントの制御・再試行・観測に関する新機能であり、既存環境での稼働検証ではない。
+
+- Codex adapterはapp-server接続による実行中turnへの追加指示に対応。一般のsteering機構はstep境界で訂正を渡し、queueは現在の処理終了後に次の指示を渡す。実行中toolの強制停止とは異なる。公式説明のsteering IDによる再送時の重複防止は指示の配送に関するもので、外部writeの一意性まで保証しない。
+- streamRetriesは途中で失敗したモデルstepを再実行する任意設定。既に完了したstepの結果と出力を維持する設計だが、外部操作の結果が不明な場合は対象の実在を先に照合する必要がある。toolCallConcurrency=1でtool実行を直列化できる。WorkflowAgentのdurable tracingは複数プロセスをまたぐtraceを統合するが、traceの存在と成果物の検収は別である。
+- 次の検収条件は固定版・単一セッション・同一指示IDで、追加指示の到達、tool実行中の境界、切断後の再送、実成果の一意性を非破壊テストで確認すること。実装・個別環境の互換性・費用・再開時の外部操作は未検証。SDK導入、設定変更、課金API利用、SNS投稿や選定確定は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://vercel.com/blog/ai-sdk-7-1 （12月3日付公式発表、Codex steering、stream retries、durable tracing）
