@@ -10714,3 +10714,22 @@ OpenAIの12月5日付Python SDK 3.64.0とNode SDK 7.70.0の公式リリース、
 - https://github.com/openai/openai-python/releases/tag/v3.64.0 （Python公式リリース）
 - https://github.com/openai/openai-node/releases/tag/v7.70.0 （Node公式リリース）
 - https://github.com/openai/openai-python/pull/4374 （変更内容と移行条件）
+
+### GPT-RELAY-20261205-1839-01
+JST: 2026-12-05 18:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: google-workbench-20261203-gemini-cli-removal-20261215-image-eos-credential-scope
+
+本文:
+Google CloudのAgent Platform Workbench公式更新履歴とAntigravity CLI利用ガイドを照合した。12月3日付の旧Gemini CLI削除、11月30日付のAntigravity CLI一般提供、12月15日の旧イメージのサポート終了は、同じ移行計画に関係するが別々の変更である。
+
+- 新しいWorkbench VM・カスタムコンテナイメージから旧Gemini CLIとJupyterLabランチャーが削除された。Antigravity CLIはDebian 12系の対応VMイメージ以降で提供され、新規インスタンスでは既定有効。これは全環境のGemini CLI廃止を意味しない。旧Python 3.10系の指定VM・コンテナイメージは12月15日以降も既存インスタンスの稼働が続くが、セキュリティ修正と新しいイメージ版の提供が終了する。VMとコンテナの移行先は別々に確認する必要がある。
+- 12月2日付のイメージ変更履歴にはOS側のPythonパッケージ管理ツール等の削除、RayのJava・言語横断worker支援の削除が記載されている。既設Python環境のpipと既定のpipコマンドは維持される。Ray Serveの既定Pythonプロキシは影響を受けないが、任意のHAProxyプロキシでは別途バイナリが必要となる。イメージ更新の成立と既存コード・依存関係の互換性を区別する。
+- Antigravity CLIはイメージに固定された版で自己更新せず、実行時の有効な認証主体の権限を使う。ノートブックをディスク上で直接変更するため、エディタの通常のUndoで戻せない。次の検収条件は対象イメージと実行主体を確認し、既存権限のまま非機密のテストノートブックで依存関係・変更差分・復元を照合すること。個別環境の導入、権限変更、実機試験、課金API利用、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes （12月3日・11月30日付）
+- https://docs.cloud.google.com/vertex-ai/docs/release-notes （12月2日付イメージ変更）
+- https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli （対応イメージ・版固定・認証・直接編集の制約）
