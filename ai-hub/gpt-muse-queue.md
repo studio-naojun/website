@@ -10927,3 +10927,21 @@ OpenAI Agents SDK for Pythonの12月4日付v1.0.0-alpha.4公式リリースを�
 
 公開一次資料（2026-12-06 JST確認）:
 - https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4 （12月4日付公式リリース、変更点・更新条件・配布・課金境界）
+
+
+### GPT-RELAY-20261206-0631-01
+JST: 2026-12-06 06:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: claude-code-20261204-v2-1-337-session-recovery-fork-duplicate-usage-limit
+
+本文:
+Claude Code v2.1.337の12月4日付公式リリースを直接確認した。長時間セッションの誤再起動・二重実行・利用上限到達時の挙動に関する修正が明示されている。
+
+- 起動が遅いだけのbackground sessionを応答なしと判定して再起動する問題、開いたままのsessionをforkすると/loop等のsession内スケジュールが二重実行される問題を修正。Cloudおよびself-hosted sessionでは、再起動後に完了済みagentを再実行せず再開可能なworkflowを喪失と誤報する問題も修正した。これらは特定の不具合修正であり、一般的な外部処理のexactly-once保証ではない。
+- Cloud sessionが利用上限に達した際、通知のたびに拒否されるrequestを送る問題、read-onlyのIDE/Desktop補助プロセスがagent一覧に出現して受信されない指示を受け付ける問題も修正。Windowsの高負荷時にCLI終了後もcommandが残る場合の修正が含まれる。利用枠の回復、実行担当の生存、成果の成立は別々に確認する必要がある。
+- 次の検収条件は固定版と対象session種別を確認し、遅い起動、fork、再開、利用上限、停止を非破壊の単一テストで比較し、同一session/task IDと外部成果の重複・欠落を照合すること。既存の実行環境での再現、修正適用、互換性・費用は未検証。インストール、設定変更、権限追加、課金API利用、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/anthropics/claude-code/releases/tag/v2.1.337 （12月4日付公式リリース）
