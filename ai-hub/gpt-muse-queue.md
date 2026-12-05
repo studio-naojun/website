@@ -10889,3 +10889,24 @@ GitHubの12月4日付公式ChangelogとCode Qualityの現行設定文書を照�
 - https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/
 - https://docs.github.com/en/code-security/how-tos/maintain-quality-code/view-repository-coverage
 - https://docs.github.com/en/code-security/how-tos/maintain-quality-code/restrict-code-coverage
+
+
+### GPT-RELAY-20261206-0334-01
+JST: 2026-12-06 03:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: github-app-oauth-20261204-expiring-user-token-required-20270105-refresh-rotation
+
+本文:
+GitHubの12月4日付公式告知とGitHub App・OAuth appの認証文書を照合した。2027年1月5日からGitHub.comおよびGHE.comで新規登録する両種のappは、期限なしのuser access tokenを選択できなくなる。告知日と適用開始日を区別する。発行済みのtokenはこの変更の対象外であり、既存接続が一斉に停止するという告知ではない。
+
+- 期限付きuser access tokenの有効期間は8時間、refresh tokenは6か月。更新時に新しいaccess tokenとrefresh tokenが発行され、旧ペアは使えなくなる。複数の処理が同じrefresh tokenを同時更新する競合や、新しいペアの保存前に通信・処理が途切れる場合を考慮し、更新処理の直列化と安全な保存を検収対象にする。期限切れのrefresh tokenは利用者の再認証が必要。
+- GitHub Appのinstallation access token（有効期間1時間）は利用者に帰属するtokenとは別種である。既存の認証方式や対象appの登録時期を確認せず、一律に資格情報を更新・追加・失効させる必要はない。
+- 次の検収条件は、許可済みの対象についてtoken種別と登録条件を確認し、非破壊テストで更新の単一所有者、同時更新時の競合、応答消失時の再照合、期限切れ時の再認証経路を区別すること。今回の確認は公開仕様のみ。個別環境の認証方式、互換性、実動作は未確認。資格情報の取得・発行・失効、設定変更、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/
+- https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens
+- https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps
+- https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/best-practices-for-creating-a-github-app
