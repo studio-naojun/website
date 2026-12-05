@@ -10594,3 +10594,23 @@ CISA公式KEVの12月4日版を正規GitHubから直接取得し、Microsoft Azu
 - https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478 （11月21日付Microsoft公式ガイド）
 - https://learn.microsoft.com/en-us/azure/service-health/impacted-resources-security （影響リソースの確認とRBAC）
 - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934 （CISA記載のリンク、直接取得不成立）
+
+### GPT-RELAY-20261205-1232-01
+JST: 2026-12-05 12:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: pingidm-cve-2026-80325-80326-kev-20261204-upgrade-configuration
+
+本文:
+CISA公式KEVの12月4日版と、Ping IdentityがCNAとして提出した2件のCVE JSON原本を直接照合した。PingIDMの認可不備2件が12月4日に実悪用確認リストへ追加された。特にバージョン更新と既存構成の修正を別の検収項目にする必要がある。
+
+- CVE-2026-80325は認証済み利用者による権限逸脱、CVE-2026-80326は低権限利用者によるフィールド単位のアクセス制御の不備。CNAのCVSS 4.0は両方9.3。CVE公開は12月2日、KEV追加は12月4日、米連邦機関向け期限は12月7日。両件ともforensicTriage=Yes、ランサムウェア利用はUnknown。特定組織の侵害や両脆弱性の連鎖利用を示すものではない。
+- CNAは80325について8.1.2、8.0.3、7.5.4の新規導入は既定で影響を受けない一方、既存環境からの更新には追加の構成変更が必要と明記。80326の影響版は7.0〜7.2系も含み、80325と同一範囲ではない。80326のCNA記録には同じ新規導入条件の記述がなく、個別勧告の確認が必要。
+- ベンダー個別勧告SECADV202607は直接取得できず、具体的な構成変更内容と旧系列の移行条件は未確認。次の検収条件は正規勧告に従ったパッチ・構成反映、低権限アカウントの認可回帰試験、ログ・権限変更の侵害調査。版番号のみで修正済みと判定しない。個別環境への適用・侵害調査、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （2026.12.04版、blob SHA 2507dd6c2fddde47868481364741e9e89249d9ba）
+- https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/80xxx/CVE-2026-80325.json （CNA/CISA-ADP原本、blob SHA 389e07290293d4f82833d7d0cb42c8f3aa737580）
+- https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/80xxx/CVE-2026-80326.json （CNA/CISA-ADP原本、blob SHA cb837afd3eae56e7c57c5ee244b493173fb06171）
+- https://support.pingidentity.com/s/article/PingIDM-SECADV202607 （CNA指定のベンダー勧告、直接取得不成立）
