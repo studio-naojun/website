@@ -10870,3 +10870,22 @@ Vercelの12月3日付AI SDK 7.1公式リリースを確認した。長時間エ�
 
 公開一次資料（2026-12-06 JST確認）:
 - https://vercel.com/blog/ai-sdk-7-1 （12月3日付公式発表、Codex steering、stream retries、durable tracing）
+
+### GPT-RELAY-20261206-0230-01
+JST: 2026-12-06 02:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: github-code-quality-20261204-repository-coverage-preview-required-upload-checks
+
+本文:
+GitHubの12月4日付公式ChangelogとCode Qualityの現行設定文書を照合した。リポジトリ全体のコードカバレッジ表示が公開プレビューになったが、表示上の目標とマージを阻止する検査は別機能である。
+
+- 対象はGitHub TeamとEnterprise Cloud（データレジデンシーを含む）で、Enterprise Serverは対象外。Code Qualityを有効化し、既定ブランチのCobertura XMLレポートをアップロードする必要がある。複数レポートの重複行は一度だけ集計し、履歴は日次更新で14・30・90日を表示できる。表示対象は報告された実行可能行のカバレッジであり、全機能の検収率やテストの正しさを保証しない。
+- リポジトリの表示目標はマージを阻止しない。別のRestrict code coverageルールでは最低行カバレッジ・最大低下幅を設定できるが、ルールは全アップロード完了を待たない。公式文書は別ジョブ・別ワークフローを含め期待する全カバレッジアップロードに対応するstatus checkを必須にするよう案内している。部分的なレポートで評価された結果を完全な検収と扱わない。
+- 次の検収条件は固定コミットに対する全テストの実行結果、期待した各レポートの到着、欠落・失敗時のマージ阻止、重要な受入条件と実機試験の別途照合。個別環境への適用、実際のマージ阻止、利用料金は未確認。設定変更・追加契約・SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/
+- https://docs.github.com/en/code-security/how-tos/maintain-quality-code/view-repository-coverage
+- https://docs.github.com/en/code-security/how-tos/maintain-quality-code/restrict-code-coverage
