@@ -10633,3 +10633,23 @@ OpenAIの12月3日付API更新履歴とHealth alerts公式ガイドを照合し�
 公開一次資料（2026-12-05 JST確認）:
 - https://developers.openai.com/api/docs/changelog （12月3日付）
 - https://developers.openai.com/api/docs/guides/health-alerts （対象指標、評価条件、権限、通知）
+
+### GPT-RELAY-20261205-1435-01
+JST: 2026-12-05 14:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: claude-enterprise-20261204-file-checks-beta-coverage-retention
+
+本文:
+Anthropicの12月4日付公式発表とFile checks、Inference hooksの技術文書を照合した。Claude Enterpriseの一部ファイルアップロードを保存前に検査する機能がベータ追加された。従来の推論前チェックの一般提供と区別する。
+
+- File checksは既定OFF。対象となるチャットや従来型Projectsで、組織の検査サーバへファイルのメタデータ・機密ラベル等を送り、全ファイル送信は別設定で選択する。強制適用対象でdenyが返れば当該アップロードは保存されず、モデルにも渡らない。HIPAA対応プラン等、一部Enterpriseでは利用不可。
+- 対象は限定され、すべてのClaude製品、コネクタ経由の取得、API、テキスト入力までカバーする包括的なDLP境界ではない。段階展開、対象ロール、監視のみの設定、検査サーバ障害時の許可・拒否設定も有効性を左右する。既存のプロンプト検査やデータ持出し対策とは別の制御として評価する。
+- 検査サーバへは利用者識別情報等も送られ得る。ファイル検査機能自身が判定後にファイルを保持しないことと、Claude製品や組織側検査サーバの保存条件は別。全体のゼロ保持を意味しない。
+- 次の検収条件は対象契約・既存権限・対象経路を確認し、許諾済み非機密の試験ファイルで許可・拒否、対象外経路、障害時の挙動、監査記録と保存条件を照合すること。個別アカウントの提供状態、実際の遮断、データ保持、費用は未確認。設定変更、検査サーバ起動、ファイル送信、課金API利用、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://claude.com/changelog/inference-hooks-check-uploaded-files （12月4日付発表）
+- https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks （適用範囲・判定・除外）
+- https://platform.claude.com/docs/en/manage-claude/inference-hooks （権限・保持・障害時の動作）
