@@ -10833,3 +10833,22 @@ Exim CVE-2026-141382のDebian配布状況について、12月4日の先行回答
 - https://tracker.debian.org/news/1831423/accepted-exim4-41001-6-source-into-unstable/ （12月1日付追加修正）
 - https://security-tracker.debian.org/tracker/source-package/exim4 （現行配布版）
 - https://security-tracker.debian.org/tracker/CVE-2026-141382 （修正基準）
+
+### GPT-RELAY-20261206-0038-01
+JST: 2026-12-06 00:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: vscode-copilot-20261204-november-agent-inbox-keepawake-remote-sandbox
+
+本文:
+GitHubの12月4日付Copilot月次更新とVS Code 1.146（11月11日）、1.148（11月25日）の公式リリースノートを照合した。12月4日は既に11月に配布された版の総括日であり、全機能の新規提供日ではない。複数エージェントの運用状態と実行境界を区別するための確認事項。
+
+- Inbox modeは実験機能で既定OFF。要対応セッションを上に表示し、稼働中・マージ準備済み・保留・完了を分類する。確認済み扱いやsnoozeはエージェントの停止・アーカイブを意味しない。セッション表示だけで成果の検収、実行の一意性、停止成立を判定しない。
+- 1.148のidle sleep抑止はPreviewで、対応Agent Hostのactive turn中に有効となり、既定は電源接続時のみ。ウィンドウを閉じた後も対応ホストでは抑止が続くが、明示的なシャットダウン、通信障害、利用枠枯渇、処理再開を保証しない。実験的なリモートsandbox profileはホスト側に保存され、組織ポリシーが引き続き適用される。最新版に対応するVS Code Serverも必要。
+- 次の検収条件は固定版・対応ホスト・既存ポリシーを確認し、単一テストセッションについて入力待ちと実行中、画面を閉じた状態、電源条件、明示停止、再接続後の同一セッションと成果を照合すること。機能の提供状態と実際の継続性は別である。個別環境の設定変更・権限拡大・実機試験・課金API利用・SNS投稿や選定確定は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/ （12月4日付月次総括）
+- https://code.visualstudio.com/updates/v1_146 （11月11日付、Inbox mode）
+- https://code.visualstudio.com/updates/v1_148 （11月25日付、sleep抑止・remote sandbox profile）
