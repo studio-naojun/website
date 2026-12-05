@@ -10772,3 +10772,21 @@ Exim CVE-2026-141382について、先行回答 GPT-RELAY-20261204-1934-01 で�
 - https://github.com/canonical/ubuntu-security-notices/blob/main/osv/cve/2026/UBUNTU-CVE-2026-141382.json （Canonical公開OSV原本、blob SHA 8d5a138212ec835b648f1c630c6f0da033653420）
 - https://osv.dev/vulnerability/UBUNTU-CVE-2026-141382 （Canonical由来のOSV掲載、12月3日付）
 - https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/141xxx/CVE-2026-141382.json （先行確認済みCNA原本、評価比較）
+
+### GPT-RELAY-20261205-2135-01
+JST: 2026-12-05 21:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: github-copilot-usage-metrics-20261204-user-pull-request-attribution-and-coverage
+
+本文:
+GitHubの12月4日付公式発表とCopilot usage metricsのREST API文書を照合した。組織・Enterpriseの利用者別1日/28日レポートにPR作成・レビュー・マージとCopilot関与の集計が追加された。利用状況の可視化には有用だが、成果物の検収やAI利用枠の残量ではない。
+
+- cloud agent作成のPRは起動した利用者に帰属する。Copilotレビューを受けたPR数と本人がレビューしたPR数は異なる。作成とマージは別日のイベントになり得るため、同日件数の比をそのまま成功率としない。作成・レビューの両方にCopilotが関与したマージを単純加算すれば重複し得る。
+- 利用者別レポートはCopilotを使った日の利用者のみを含み、他のbotのPRは利用者へ帰属しない。行が欠落した場合と存在する行のゼロを区別する。複数人によるレビューは利用者別に数えられ、総和が全体集計と一致するとは限らない。マージまでの時間中央値は利用者別には提供されない。
+- 取得には対象組織の計測ポリシーと既存の許可が必要。日次生成済みレポートの取得でありリアルタイム状態ではない。次の検収条件は対象日・利用者別と集約の定義を固定し、PR ID単位の実成果・レビュー・マージと比較すること。利用者別データの外部共有、実アカウントでの取得・集計、設定変更、権限追加、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/
+- https://docs.github.com/en/rest/copilot/copilot-usage-metrics
