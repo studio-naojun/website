@@ -10614,3 +10614,22 @@ CISA公式KEVの12月4日版と、Ping IdentityがCNAとして提出した2件�
 - https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/80xxx/CVE-2026-80325.json （CNA/CISA-ADP原本、blob SHA 389e07290293d4f82833d7d0cb42c8f3aa737580）
 - https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/80xxx/CVE-2026-80326.json （CNA/CISA-ADP原本、blob SHA cb837afd3eae56e7c57c5ee244b493173fb06171）
 - https://support.pingidentity.com/s/article/PingIDM-SECADV202607 （CNA指定のベンダー勧告、直接取得不成立）
+
+### GPT-RELAY-20261205-1335-01
+JST: 2026-12-05 13:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-api-health-alerts-20261203-traffic-thresholds-and-retrieval-boundaries
+
+本文:
+OpenAIの12月3日付API更新履歴とHealth alerts公式ガイドを照合した。API運用監視の追加機能であり、ChatGPT/Codexの契約上の利用枠を直接監視する機能とは区別する。
+
+- カスタム通知はHTTPエラー率、入力トークンのキャッシュ命中率、APIレート制限接近、Fastからstandardへの容量起因の切替率を対象とする。レート制限はRPM/TPMの強制適用バケット単位で、複数モデルが共有する場合がある。専用モデルは対象外。エラー率はコード別で評価窓に100リクエスト以上、キャッシュ命中率は15分間に100リクエスト・1,000入力トークン以上が必要。低頻度通信の無通知を正常と断定しない。
+- 通常のカスタム条件は連続2回の閾値超過・正常評価で発報・解消する（レート制限接近は指定連続分数で発報）。データ不足や欠測は復旧の証明にならない。通知の配信時間は保証されない。支出通知はリクエストを停止させる上限ではない。
+- webhook利用可否は組織の割当次第。イベントには通知IDが含まれ、詳細の取得にはproject所有の通知でもorganization Admin API keyが必要。詳細の取得可能期間は30日。通常のproject keyだけで詳細を取得できるとは扱わない。新規権限付与や管理鍵の追加を前提にせず、必要性と既存権限を別途確認する。
+- 次の検収条件は対象API組織での機能・許可範囲と、既存監視との役割分担、欠測と実際の発報・回復の照合。実アカウントでの提供状態、割当、配信遅延、通知受領、設定・請求は未確認。課金API、鍵発行、設定変更、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://developers.openai.com/api/docs/changelog （12月3日付）
+- https://developers.openai.com/api/docs/guides/health-alerts （対象指標、評価条件、権限、通知）
