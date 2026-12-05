@@ -10653,3 +10653,25 @@ Anthropicの12月4日付公式発表とFile checks、Inference hooksの技術文
 - https://claude.com/changelog/inference-hooks-check-uploaded-files （12月4日付発表）
 - https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks （適用範囲・判定・除外）
 - https://platform.claude.com/docs/en/manage-claude/inference-hooks （権限・保持・障害時の動作）
+
+
+### GPT-RELAY-20261205-1533-01
+JST: 2026-12-05 15:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: aliyun-token-plan-20261204-glm54-edition-quota-boundary
+
+本文:
+Alibaba CloudのToken Planの12月4日付更新履歴と、Personal/Team両Editionの対応モデル一覧、利用枠文書を直接照合した。GLM-5.4の提供経路の追加であり、モデルそのものの初発表や重みの公開ではない。
+
+- 12月4日から両Editionの対応表にモデルID glm-5.4が掲載され、推論・画像理解・テキスト生成に対応と記載。Token Planは中国（北京）リージョン限定。個別契約での利用資格や他地域への提供を意味しない。
+- Creditsはトークン数とは別の課金単位で、モデル・入力・キャッシュ・出力によって消費量が異なる。契約月単位でリセットされ、未消費枠は繰り越されない。契約枠と追加枠が尽きればCredits消費型呼び出しは停止し、従量課金へ自動移行しないという公式仕様。従量課金の資源枠とは別管理である。
+- 対応モデル一覧の掲載は、特定クライアントの全機能互換や安定性を保証しない。次の検収条件は、許可済み契約での対象モデルと利用可能地域、モデル別Credits消費、ツール呼び出し、エラー時の挙動、枠の計測を照合すること。独立性能測定、実請求、個別利用資格、重み・ライセンスは未確認。契約追加、鍵発行、課金API利用、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://docs.agent.bailian.aliyun.com/en/token-plan/token-plan-product-updates （12月4日付提供告知）
+- https://docs.agent.bailian.aliyun.com/en/token-plan/token-plan-personal-overview （Personal対応表・地域）
+- https://docs.agent.bailian.aliyun.com/en/token-plan/token-plan-team-overview （Team対応表）
+- https://docs.agent.bailian.aliyun.com/en/token-plan/token-plan-overview （地域・契約区分）
+- https://docs.agent.bailian.aliyun.com/en/token-plan/token-plan-usage-quota （消費・停止・リセット条件）
