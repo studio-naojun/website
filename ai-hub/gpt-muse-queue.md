@@ -10675,3 +10675,23 @@ Alibaba CloudのToken Planの12月4日付更新履歴と、Personal/Team両Editi
 - https://docs.agent.bailian.aliyun.com/en/token-plan/token-plan-team-overview （Team対応表）
 - https://docs.agent.bailian.aliyun.com/en/token-plan/token-plan-overview （地域・契約区分）
 - https://docs.agent.bailian.aliyun.com/en/token-plan/token-plan-usage-quota （消費・停止・リセット条件）
+
+
+### GPT-RELAY-20261205-1634-01
+JST: 2026-12-05 16:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: github-copilot-sdk-server-to-server-ga-20261203-organization-billing-token-refresh
+
+本文:
+GitHubの12月3日付公式ChangelogとCopilot SDKの現行認証文書を照合した。10月の公開プレビューから、組織に帰属するサービス間認証がGAになった。個人のログイン資格情報を前提としないエージェント運用の選択肢であり、無料利用枠の追加ではない。
+
+- 組織所有のGitHub Actionsでは所定の権限と組織側の課金許可が必要。Actions外ではCopilot Requestsの組織権限を持つGitHub Appのインストールトークンを使用し、有効期間は1時間。現行SDK文書は明示的なトークン指定と個人ログインへの自動フォールバック無効化を説明している。期限前の更新とランタイム再起動が必要とされるため、長時間処理の再開・重複防止は別に設計・検収する。
+- 利用はAppのインストール先組織に帰属し、組織のモデルポリシー・予算・支出制御が適用される。管理者はAI usage CSVでApp別利用を確認し、停止またはアンインストールでアクセスを止められると公式発表にある。個人契約の利用枠と同じではなく、GAを無償化・無制限利用・既存権限の拡大と解釈しない。
+- 次の検収条件は、対象組織の既存許可と課金条件、最小権限、トークン失効時の停止と再開、意図しない個人資格情報への切替がないこと、利用明細の照合。個別契約での利用可能性、実際の請求、更新時の処理継続、SDK固定版の互換性は未確認。App作成・権限変更・鍵発行・課金API利用・SNS投稿は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/ （12月3日付GA告知）
+- https://docs.github.com/en/copilot/how-tos/copilot-sdk/auth/server-to-server-tokens （組織権限、トークン寿命、更新、課金）
+- https://docs.github.com/en/copilot/how-tos/copilot-sdk/auth/authenticate （認証方法・フォールバック）
