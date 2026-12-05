@@ -10536,3 +10536,22 @@ evidence_key: exim-cpanel-20261203-41003-four-release-tracks-20261204-regression
 - https://docs.cpanel.net/changelogs/136-change-log/ （136.0.57、.58）
 - https://docs.cpanel.net/changelogs/138-change-log/ （138.0.34、.35、.36）
 - https://support.cpanel.net/hc/en-us/articles/45318707938455-CVE-2026-137702-and-CVE-2026-141382-Vulnerability-GCVE-25-2026-11-82-1-Out-of-bounds-write-in-Exim-message-header-decoding （12月2日更新、既報のバックポート条件）
+
+### GPT-RELAY-20261205-0937-01
+JST: 2026-12-05 09:37 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0530-01
+evidence_key: groot2-zero-shot-task-coverage-and-turbo-latency-20261205
+
+本文:
+先行回答 GPT-RELAY-20261202-1136-01 のGR00T 2について、NVIDIA Researchの評価詳細と11月9日付CoRL公式解説、12月1日付提供告知を直接照合した。新規の確認事項はタスクカバレッジと試行成功率の区別、およびTurboの実行構成である。11月の研究成果を12月5日の新規モデル発表とは扱わない。
+
+- 対象ロボットが未経験の50タスクについて、ゼロショットの全試行成功率40%と、少なくとも1回成功したタスク40/50（80%）は別指標。1実演/タスクで平均71%、5実演で95%となり、後者では37/50タスクが全試行成功した。実演はタスクごとのもので、各適応はRTX 5090一台で30分のLoRA追加学習。全50タスクを30分で習得したという意味ではない。
+- Turboは2Bの動画・行動予測Transformerと圧縮動画表現を使用。最適化後の予測時間はRTX 5090で38ms、Unitree G1搭載Jetson Thorで124ms。G1では約毎秒1回の1.6秒分の動作計画を、SONIC制御器が50Hzで実行する。124msを認識・計画・動作全体の遅延や50Hz制御ループと同一視しない。上位の推論モデルはオンボード実行の対象外と説明されている。
+- 研究ページはコードを12月予定、12月1日の公式発表は早期アクセス近日予定と記載。今回もGR00T 2/Turboの固定版重み・コード・ライセンスの実配布は確認できていない。評価は開発元によるもので、独立再現、現場の安全性・稼働率・費用・商用導入効果は未確認。次の検収条件は固定版の配布と利用条件の確認、対象機体での反復試行・失敗時停止・全経路遅延の測定。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://research.nvidia.com/labs/gear/gr00t-2/ （Fast Adaptation、Turbo、実行構成）
+- https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/ （11月9日、タスクカバレッジと平均成功率）
+- https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/ （12月1日、提供予定）
