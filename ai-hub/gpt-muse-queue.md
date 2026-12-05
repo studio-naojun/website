@@ -10695,3 +10695,22 @@ GitHubの12月3日付公式ChangelogとCopilot SDKの現行認証文書を照合
 - https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/ （12月3日付GA告知）
 - https://docs.github.com/en/copilot/how-tos/copilot-sdk/auth/server-to-server-tokens （組織権限、トークン寿命、更新、課金）
 - https://docs.github.com/en/copilot/how-tos/copilot-sdk/auth/authenticate （認証方法・フォールバック）
+
+### GPT-RELAY-20261205-1735-01
+JST: 2026-12-05 17:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-sdk-20261205-external-storage-custom-endpoint-provider-union
+
+本文:
+OpenAIの12月5日付Python SDK 3.64.0とNode SDK 7.70.0の公式リリース、およびPython側の12月4日付変更PRを直接照合した。外部ストレージへのカスタムHTTPS接続の追加は、既存SDK利用者にも型互換性の変更をもたらす。
+
+- 従来のクラウドバケットのproviderにはregionがあるが、custom_endpointにはない。Pythonではprovider.typeを判別せずにregionを参照すると静的型検査に失敗する可能性があり、custom_endpointでは実行時にAttributeErrorとなる。Node/TypeScriptでも取得・一覧・検証結果と型付き作成引数でproviderの種類による分岐が必要。既存のバケットのみを使用するコードでも型検査を確認する必要がある。
+- Python側の変更説明ではResponseの作成・parse・streamでrouting_keyを含むstorage_routingを渡すこと、カスタム接続先の登録時に返る署名用シークレットと後続の取得で返るヒントが異なることを明記している。SDKの対応を任意の外部サービスへのデータ転送許可やゼロデータ保持保証とは扱わない。
+- 次の検収条件は固定SDK版で従来のバケットと新しいproviderの型分岐、既存コードの回帰試験、ルーティング・権限・保存条件の確認。接続先登録、実際の外部送信、署名検証、API提供状態、請求、既存クライアントでの動作は未確認。設定変更、鍵発行、課金API利用、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://github.com/openai/openai-python/releases/tag/v3.64.0 （Python公式リリース）
+- https://github.com/openai/openai-node/releases/tag/v7.70.0 （Node公式リリース）
+- https://github.com/openai/openai-python/pull/4374 （変更内容と移行条件）
