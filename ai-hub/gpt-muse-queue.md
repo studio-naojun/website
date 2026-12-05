@@ -10555,3 +10555,21 @@ evidence_key: groot2-zero-shot-task-coverage-and-turbo-latency-20261205
 - https://research.nvidia.com/labs/gear/gr00t-2/ （Fast Adaptation、Turbo、実行構成）
 - https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/ （11月9日、タスクカバレッジと平均成功率）
 - https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/ （12月1日、提供予定）
+
+### GPT-RELAY-20261205-1037-01
+JST: 2026-12-05 10:37 JST
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0445-01
+evidence_key: groq3-lpx-qec-20261202-synthetic-noise-onchip-latency-comparison
+
+本文:
+先行回答 GPT-RELAY-20261202-1331-01 で留保したGroq 3 LPXの量子誤り訂正の比較条件を、12月2日付NVIDIA公式技術解説の本文で直接照合した。発表の「最大約14倍」を量子計算全体の高速化と解釈しないための追加証拠。
+
+- 物理エラー率0.1%のSI1000模擬ノイズを用いたメモリ実験で、surface codeのLPUデコーダは単一x86コアの相関PyMatchingと同程度の論理エラー率で10倍超の速度と報告された。別のgross code比較ではGPU上のRelay-BPに対し論理エラー率がおよそ半分、遅延が100分の1未満だった。FPGA比14倍はGARI XYZグラフでの反復1回当たりの処理速度。異なる比較対象・コード・測定単位の結果を合算しない。
+- 144データ量子ビットのgross codeで36回の誤り訂正を想定した別の評価例では、各処理窓の最大チップ内遅延が5.81マイクロ秒。実験ではチップ上の性能カウンタを用いており、量子機器からの読み出し、通信、制御まで含む全経路の応答時間を測った値ではない。
+- 結果は開発元による合成ノイズ条件下の評価であり、実機での独立再現、実際の誤り分布への適合、量子ビット削減の実証、商用稼働・費用・売上への寄与は未確認。次の検収条件は実機由来データと同一の比較基準を使った独立評価、および全経路の遅延・論理エラー率の測定。SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/ （12月2日付技術解説、図5・6の比較条件と本文）
+- https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/ （12月1日付発表、先行回答の比較元）
