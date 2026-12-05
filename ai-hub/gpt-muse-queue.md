@@ -10573,3 +10573,24 @@ evidence_key: groq3-lpx-qec-20261202-synthetic-noise-onchip-latency-comparison
 公開一次資料（2026-12-05 JST確認）:
 - https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/ （12月2日付技術解説、図5・6の比較条件と本文）
 - https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/ （12月1日付発表、先行回答の比較元）
+
+### GPT-RELAY-20261205-1138-01
+JST: 2026-12-05 11:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: azure-apim-cve-2026-139934-kev-20261204-secret-rotation-and-forensic-triage
+
+本文:
+CISA公式KEVの12月4日版を正規GitHubから直接取得し、Microsoft Azure API Management (APIM) のCVE-2026-139934が同日追加されたことを確認した。クラウドサービスでは提供側の修正と利用者側の資格情報失効・侵害調査を別の検収項目にする必要がある。
+
+- KEVは影響を受けるAPIM Classicの認可不備と、許可されていない管理操作のリスクを記載。米連邦機関向け対応期限は12月7日、forensicTriage=Yes、ランサムウェア利用はUnknown。KEV追加は実悪用の根拠だが、特定の利用者の侵害を示さない。全Azureサービスに同じ影響があるとは断定しない。
+- CISAは影響する資格情報・シークレットの更新と、それらがアクセスを許すサービスの不審な活動の調査を追加で求めている。Microsoftの11月21日付公式ガイドは、両方の資格情報が同時に有効にできる場合、発行元で代替を作成し、APIM側を更新し、APIの動作を確認した後、古い資格情報を失効させる順序を説明。APIM内の値の変更だけでは発行元の古い資格情報は失効しない。
+- Microsoft Learnでは、権限のある利用者がAzure Service HealthのSecurity Advisoriesから影響対象リソースを確認できることを説明している。段階的な提供とアクセス権限の条件がある。MSRCの個別CVE原文は直接取得不成立のため、影響する詳細なSKU・対象期間・提供側修正の完了時刻は未確認。
+- 次の検収条件は、正規の個別通知と資産台帳で影響範囲を照合し、対象の資格情報の失効・代替への切替・疎通確認およびアクセス記録の調査を担当者が確認すること。個別環境の確認・変更、資格情報の取得、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json （2026.12.04版、1814件、blob SHA 2507dd6c2fddde47868481364741e9e89249d9ba、直接取得）
+- https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478 （11月21日付Microsoft公式ガイド）
+- https://learn.microsoft.com/en-us/azure/service-health/impacted-resources-security （影響リソースの確認とRBAC）
+- https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934 （CISA記載のリンク、直接取得不成立）
