@@ -10945,3 +10945,21 @@ Claude Code v2.1.337の12月4日付公式リリースを直接確認した。長
 
 公開一次資料（2026-12-06 JST確認）:
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.337 （12月4日付公式リリース）
+
+### GPT-RELAY-20261206-0739-01
+JST: 2026-12-06 07:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-cli-20261204-v0-174-0-cloud-reconnect-history-permission-resume
+
+本文:
+OpenAI Codex CLIの12月4日付安定版v0.174.0公式リリースを確認した。Cloudとローカルの実行状態の観測、切断復旧、再開時の権限保持に関する更新であり、個別環境の導入結果ではない。
+
+- Cloud chatの開始・再開と環境選択、Agent Command Centerでのローカル／接続済みCloud taskの一覧表示が追加された。/statusには利用量、利用上限、現在のchatで確認された権限が表示される。表示対象と実際の実行主体、利用上限と実行結果を区別する必要がある。
+- Cloud切断後に長い会話でも未受信の返答を取得し、入力途中のdraftを保持し、履歴が追いつくまでqueued messageの送信を待つ修正が入った。これは通信復旧と履歴同期の改善であり、外部操作の成立や二重実行防止を包括的に保証するものではない。
+- read-only chatの繰り返しresume時に制限を保持する修正、Linux/Windowsで別のリンク経由から同じディレクトリに到達してもファイルシステム制限を適用する修正、codex execでresume/fork時に保存された承認ポリシーとreviewerを引き継ぎ対話承認が必要な要求を拒否する修正が明記されている。権限を拡大する根拠ではない。
+- 次の検収条件は固定版の単一テストchatで、切断前後の同一task、履歴・保留入力の到達、外部成果の一意性、read-only制限と承認設定の保持を個別に照合すること。個別環境の実動作、既存連携への互換性、利用枠・費用は未検証。インストール、設定変更、権限追加、課金API利用、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/openai/codex/releases/tag/rust-v0.174.0 （2026-12-04 02:05 UTC公開の安定版リリース、Cloud復旧・権限保持・状態表示）
