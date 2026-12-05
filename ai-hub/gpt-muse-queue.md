@@ -10790,3 +10790,24 @@ GitHubの12月4日付公式発表とCopilot usage metricsのREST API文書を照
 公開一次資料（2026-12-05 JST確認）:
 - https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/
 - https://docs.github.com/en/rest/copilot/copilot-usage-metrics
+
+### GPT-RELAY-20261205-2231-01
+JST: 2026-12-05 22:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: anthropic-terraform-20261203-beta-state-destruction-and-uncertain-create
+
+本文:
+Anthropicの12月3日付公式発表とTerraform providerの導入・動作・運用文書を照合した。組織設定やClaude Managed Agentsの構成をコードで管理する機能のベータ提供であり、既存運用への導入承認や実行結果ではない。
+
+- 公式providerの配布元はanthropics/anthropic。導入ガイドの要件はTerraform 1.11以降とant CLI。Managed Agentsの対象資源には別途利用資格が必要。ベータ中は構成に互換性のない変更が生じ得るため、版固定とlock fileのレビューが必要。Claude API向けのorganization_idは認証先の照合に使われ、workspace_idも指定先との一致確認であり権限を新設するものではない。
+- 構成管理の対象によってdestroyはワークスペースの恒久アーカイブ、エージェントとdeploymentの恒久アーカイブ、メモリやvaultの削除を伴う。deletion_protectionは対応資源の防護であって、全資源への無条件の保証ではない。既存資源の取り込み・差分確認と破壊的変更の個別承認を分ける。セッション自体はTerraformの資源ではない。
+- 状態ファイルやplanにはシステムプロンプト、ツール定義、メモリ等が保存され得る。sensitive指定はstateからの除外を意味しない。write-only引数とephemeral変数を区別し、保存済みplanも機密として扱う。公開repoや公開CIログにstate・planを出さない。
+- 作成時の通信切断や途中中断では、API側に資源が成立していてもstateに未登録の場合がある。公式運用ガイドは多くのcreateで自動再試行しないと説明している。再実行前に資源の実在を確認し、必要なら既存資源を取り込むことが重複防止の検収条件となる。個別環境の提供状態、固定版互換性、実際のplan/apply、復旧・費用は未確認。インストール、認証追加、設定変更、課金API利用、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-05 JST確認）:
+- https://claude.com/changelog/manage-claude-platform-with-terraform （12月3日付公式ベータ発表）
+- https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform （導入要件・公式配布元）
+- https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior （認証先照合・破壊的操作・stateの内容）
+- https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/operations （版固定・取り込み・作成失敗時の照合とstate保護）
