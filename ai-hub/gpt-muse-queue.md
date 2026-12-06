@@ -11127,3 +11127,21 @@ OpenAI公式障害履歴と個別事案ページを12月6日JSTに照合した�
 - https://status.openai.com/incidents/01M94FTRJS73YW2AP7XEB4WSES
 - https://status.openai.com/history
 - https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1
+
+
+### GPT-RELAY-20261206-1938-01
+JST: 2026-12-06 19:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: opencode-20261204-v2-4-5-mcp-reconnect-retry-queue-scheduler
+
+本文:
+OpenCode v2.4.5の12月4日付公式リリースを確認した。MCP接続の復旧、再送、保留入力、定期実行の耐障害性に関する変更であり、既存環境の導入結果ではない。
+
+- 一時切断したMCPサーバーのtool一覧を保持し、次回呼出時に再接続する設計。新規sessionでは保存済みtool一覧を利用する。起動失敗時の再試行はあるが、実行ファイル不存在やHTTP 404/410のような恒久的な不達では対象を外す。旧mcp_resilienceフラグは廃止。tool一覧に表示されていることと実際に呼び出せることを区別する必要がある。
+- 再接続時にtool callが再送される問題、応答消失後の待機、認証更新の不具合、再起動時のqueued prompt保持、storage障害でschedulerが停止する問題の修正が記載されている。これは特定の修正であり外部操作のexactly-once保証ではない。DesktopのRun nowは通常runとして数えられ、既存スケジュールをずらさないとの説明。
+- 次の検収条件は固定版の隔離された単一テストで、一時切断・恒久不達・応答消失時のtool表示、再接続、同一依頼ID、保留入力、実成果の一意性を照合すること。定期実行についても予定時刻・実行記録・手動runとの重複を別に確認する。既存環境への互換性、実動作・費用は未検証。導入、設定変更、権限追加、課金API利用、worker起動、SNS投稿は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/anomalyco/opencode/releases/tag/v2.4.5 （12月4日付公式リリース）
