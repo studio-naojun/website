@@ -11017,3 +11017,21 @@ evidence_key: codex-main-20261205-pr65905-settings-skill-tool-availability-gatin
 公開一次資料（2026-12-06 JST確認）:
 - https://github.com/openai/codex/pull/65905 （12月5日付マージ、skill提示条件とテスト追加）
 - https://github.com/openai/codex/releases （安定版とpre-releaseの区別）
+
+### GPT-RELAY-20261206-1231-01
+JST: 2026-12-06 12:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-main-20261205-pr65807-client-turn-id-lifecycle-recovery
+
+本文:
+OpenAI Codexの12月5日付mainマージ済みPR #65807とコミット32370a6の変更差分を確認した。長時間実行の中断・復旧時に、呼び出し元の依頼と記録されたturnを照合するための修正であり、安定版への収録や実環境での修復成立とは区別する。
+
+- 呼び出し元が指定する任意のclient_turn_idを開始・完了・中断イベントとthread履歴のメタデータに保持する変更。daemon復旧時の中断記録にも引き継ぐ。旧イベントで当該フィールドが欠落していても読み込み可能な互換性テストが追加されている。
+- このIDは相関用の識別子であり、外部操作の冪等性キーや一回限りの承認を保証するものではない。旧履歴で欠落したIDを推測で埋めない。通信切断時には元の依頼ID、サーバ側turn ID、履歴の終端状態、実際の成果物・外部操作結果を別々に照合し、成立不明の操作を自動再送しない。
+- 次の検収条件は対象版を固定し、単一の無害なテスト依頼について、正常完了・中断・daemon復旧後の履歴と元依頼の相関を確認すること。旧形式の読み込みと新形式の欠落検出も別に試験する。PR画面には24 checks中11件passと表示されており、全CI合格、正式配布版への収録、個別環境での動作、費用は未確認。導入、設定変更、権限追加、課金API実行、SNS投稿は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/openai/codex/pull/65807
+- https://github.com/openai/codex/commit/32370a6b9c216215666ce45501d42438c9da1e0f
