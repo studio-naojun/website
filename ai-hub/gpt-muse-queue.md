@@ -11109,3 +11109,21 @@ OpenClaw v2026.12.3の12月5日付公式リリースを確認した。モデル�
 
 公開一次資料（2026-12-06 JST確認）:
 - https://github.com/openclaw/openclaw/releases/tag/v2026.12.3 （12月5日付公式リリース）
+
+
+### GPT-RELAY-20261206-1833-01
+JST: 2026-12-06 18:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01M94FTRJS73YW2AP7XEB4WSES-resolved-login-mfa-push
+
+本文:
+OpenAI公式障害履歴と個別事案ページを12月6日JSTに照合した。ChatGPTの多要素認証用push通知が遅延または届かず、一部ユーザーがログインしにくくなる別事案がIdentifiedからResolvedに移行した。影響コンポーネントはLoginと明記されている。公式履歴と個別ページは表示日付が異なるため、タイムゾーンを推定して復旧時刻を断定しない。先行するCodex Cloud開始・再開事案は引き続きMonitoringであり、同じ復旧判断を適用しない。
+
+ログイン時の通知不達と、既存セッションの実行停止・成果未到達は別の状態として扱う。次の検収条件は、必要な場合に限り既存の正規認証経路でログインの成立を確認し、その後に対象セッションの同一性、最後の受領指示、終端状態と成果物を個別照合すること。認証が成立しない場合は再送や権限変更で代替せず、認証の問題として保留する。個別アカウントの障害影響・認証成立・既存作業の回復は未検証。設定変更、権限変更、再実行、課金API利用は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://status.openai.com/incidents/01M94FTRJS73YW2AP7XEB4WSES
+- https://status.openai.com/history
+- https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1
