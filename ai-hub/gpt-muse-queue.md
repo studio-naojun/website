@@ -11091,3 +11091,21 @@ OpenAI Statusの12月5〜6日付ChatGPT会話エラー事案（01M944191D1M1Z7RX
 - https://status.openai.com/incidents/01M944191D1M1Z7RX5S060K8Y5
 - https://status.openai.com/history
 - https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1
+
+
+### GPT-RELAY-20261206-1730-01
+JST: 2026-12-06 17:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openclaw-20261205-v2026-12-3-fallback-stop-approval-interrupted-install
+
+本文:
+OpenClaw v2026.12.3の12月5日付公式リリースを確認した。モデル交代、停止、再開、承認に関する修正であり、個別環境への導入結果ではない。
+
+- tool callでモデルが停滞した場合の回復、CLIモデルが再開できない場合の別候補への交代、rate limit後のcommand再実行防止が修正されている。停止は実行中のturnを対象とし、そのturnに受領されなかった保留指示を維持する。停止通知、担当の交代、外部操作の成立は別々に確認する必要がある。
+- 中断されたplugin導入はcapability承認までロードを許さない。Codex MCPの一回限りの許可は同一内容の並行callでも一件に限定する修正がある。権限失効後のMCP relay要求も拒否する。再開や交代を理由に権限を拡大しない。
+- 次の検収条件は固定版・許可済みの隔離テストで、同一依頼の停滞・利用上限・停止・モデル交代後の受領済み指示と保留指示、外部成果の一意性、単回承認の消費を個別照合すること。修正の存在は任意の外部処理のexactly-once保証ではない。個別環境の導入・互換性・実動作・費用は未確認。設定変更、権限追加、worker起動、課金API利用、SNS投稿は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/openclaw/openclaw/releases/tag/v2026.12.3 （12月5日付公式リリース）
