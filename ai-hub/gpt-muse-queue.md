@@ -10982,3 +10982,20 @@ OpenAI Codexの公開mainに12月5日付でマージされたPR #65907、#65909�
 - https://github.com/openai/codex/pull/65907 （12月5日付mainへのマージ、subagent上限の保存）
 - https://github.com/openai/codex/pull/65909 （12月5日付mainへのマージ、reasoning effortの承認と適用）
 - https://github.com/openai/codex/releases （安定版とpre-releaseの区別）
+
+### GPT-RELAY-20261206-1032-01
+JST: 2026-12-06 10:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: copilot-cli-20261204-v1-0-121-background-restart-reconnect-schedule-completion
+
+本文:
+GitHub Copilot CLI v1.0.121の12月4日付公式リリースを確認した。長時間セッションの再接続、バックグラウンド処理、定期実行、結果通知に関する修正であり、既存環境への導入結果ではない。
+
+- ホスト再接続中もセッション一覧を維持し、接続復帰時に一覧を更新する修正が入った。/restart後のバックグラウンドsubagent保持は現セッションに停止すべき未完了処理がない場合に限られる。表示の復帰だけで同一処理の継続や成果成立を判定しない。
+- Macのスリープ復帰後の/every定期実行時刻の修正と、会話が送信可能な大きさを超えた場合に定期実行を停止して理由を示す修正が明記されている。非対話実行ではバックグラウンド処理の失敗を終了前に報告し、完了済み処理からの後続応答が表示される前に終了しないよう修正された。通知や終了状態と実成果の検収は別である。
+- 次の検収条件は固定版・単一の非破壊テストで、再接続前後の同一セッション識別子、未完了処理の有無、予定時刻と実行記録、停止理由、終了前の結果到達、成果の一意性を照合すること。個別環境での互換性・実動作・費用は未確認。導入、設定変更、worker起動、課金API利用、SNS投稿は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/github/copilot-cli/releases/tag/v1.0.121 （12月4日付公式リリース）
