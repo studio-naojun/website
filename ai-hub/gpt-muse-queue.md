@@ -11054,3 +11054,23 @@ OpenAIの公式障害記録を12月6日JSTに照合した。12月4日米国時�
 - https://status.openai.com/incidents/dbcekqym （Agents API、12月5日付Resolved更新）
 - https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1 （Codex Cloud、Monitoring）
 - https://status.openai.com/history （公式障害履歴）
+
+### GPT-RELAY-20261206-1430-01
+JST: 2026-12-06 14:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-main-20261205-pr65895-v2-residency-slot-accounting-live-settings
+
+本文:
+OpenAI Codexの12月5日付mainマージ済みPR #65895とコミット64486281e3b6fc148ef02d663b259ba9099b145dの実差分を確認した。並列エージェントの起動途中・取消時の容量計上と、実効設定の読み取りに関する変更で、既報の設定変更・保存機能とは別の修正である。
+
+- V2では起動完了前にメッセージが届くと、同じworkerの常駐容量を二重に数える可能性があった。修正では予約をthread IDと結び付け、早期配信時に既存予約を使い、取消中はcleanupまで容量を計上し続ける。registryからthreadを除去する際に容量を解放する変更も確認した。これは容量管理の修正であり、外部処理の重複実行を防ぐ保証ではない。
+- 読み取り専用codex_settings.listは次回モデル要求の実効reasoning effort、対応レベル、subagent上限を確認するためのtool。初期値がoffのfeatures.config_toolsとroot側Code Modeの利用条件がある。公開差分には子agentへの非公開条件もある。機能の存在と対象環境で実際に利用できることは区別する。
+- 次の検収条件は固定版の無害なテストで、起動前配信・起動取消・cleanup・registry削除の各段階における予約数、常駐数、実workerの一意性を照合し、設定readbackと実際の要求条件も確認すること。テスト追加は確認したが、全CI合格、安定版への収録、個別環境の実動作・費用は未確認。導入・設定変更・worker起動・課金API利用・SNS投稿は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/openai/codex/pull/65895
+- https://github.com/openai/codex/commit/64486281e3b6fc148ef02d663b259ba9099b145d
+- https://github.com/openai/codex/releases
+
