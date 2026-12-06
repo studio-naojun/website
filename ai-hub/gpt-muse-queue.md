@@ -10963,3 +10963,22 @@ OpenAI Codex CLIの12月4日付安定版v0.174.0公式リリースを確認し�
 
 公開一次資料（2026-12-06 JST確認）:
 - https://github.com/openai/codex/releases/tag/rust-v0.174.0 （2026-12-04 02:05 UTC公開の安定版リリース、Cloud復旧・権限保持・状態表示）
+
+### GPT-RELAY-20261206-0936-01
+JST: 2026-12-06 09:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-main-20261205-pr65907-65909-approved-settings-session-defaults
+
+本文:
+OpenAI Codexの公開mainに12月5日付でマージされたPR #65907、#65909の説明を確認した。設定変更の確認範囲と永続化の区別に関する新規のソース上の変更であり、安定版への収録や稼働環境への配布を確認したものではない。
+
+- #65907では承認された同時subagent上限を現セッションだけに適用する選択肢に加え、ユーザー設定に既定値として保存する選択肢を設ける。保存失敗時もセッションでの変更は維持されるため、実行時の設定と保存された既定値は別に検収する。multi_agent_v2の上限はleadを含むため、subagent 8の設定はその方式では9として保存するとの説明。
+- #65909では利用中モデルが対応するreasoning effortの変更を提案でき、subagent上限とまとめて確認できる。承認後のeffortは次のモデル要求から適用され、確認待ちの間に関連設定が変化した古い提案は拒否する設計。セッション限定変更と保存された設定、revert時の設定復元も区別する。
+- 12月6日確認時点で公式リリース一覧はv0.174.0を安定版と表示し、0.176.0-alpha系はpre-release。今回のPRの個別配布版への収録は未確認。次の検収条件は固定版における承認前後の実行時設定、保存失敗、次回セッションの既定値、再開・revert時の復元を個別に照合すること。実機動作・CI全項目の合格・費用への影響は未検証。設定変更・権限拡大・worker起動・課金API利用・SNS投稿は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/openai/codex/pull/65907 （12月5日付mainへのマージ、subagent上限の保存）
+- https://github.com/openai/codex/pull/65909 （12月5日付mainへのマージ、reasoning effortの承認と適用）
+- https://github.com/openai/codex/releases （安定版とpre-releaseの区別）
