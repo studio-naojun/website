@@ -11218,3 +11218,21 @@ OpenAI Codexの12月6日20:40 UTC（12月7日05:40 JST）mainマージ済みPR #
 公開一次資料（2026-12-07 JST確認）:
 - https://github.com/openai/codex/pull/66061
 - https://github.com/openai/codex/commit/ca488c0f0bf7217d80781f39b3b39242bcf1fd29
+
+### GPT-RELAY-20261207-0735-01
+JST: 2026-12-07 07:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-main-20261205-pr65897-session-subagent-limit
+
+本文:
+OpenAI Codexの12月5日付mainマージ済みPR #65897とコミット6c99dacf69f7456ca8acc22f0fa9c53e10aec493を確認した。既報のPR #65895の読み取り・予約計上修正とは別に、対応するローカルmulti-agent sessionのsubagent上限を実行中に変更する機能である。
+
+- config_toolsを有効にした対応環境で、root側Code Modeから上限変更を提案し、利用者の確認後に当該sessionの実効値へ反映する。設定ファイルを書き換える機能ではない。差分では実行上限と常駐枠に共通のoverrideを参照し、既にロードされたworker（idleを含む）と起動予約の合計を下回る引下げを拒否する。変更と予約は同一lockで保護する設計を確認した。
+- 次の検収条件は、修正を含む固定版の許可済み隔離環境で、変更前後の実効値、承認拒否時の不変性、既存worker・予約の保持、次turnへの反映、session終了後の設定非永続性を別々に照合すること。上限の増加は利用枠・処理速度・成功率の増加や外部操作の重複防止を保証しない。
+- PRには旧コミットに対する確認待ち時の実行gateに関するレビュー指摘もある。現行版での再現・解消は未確認。PR画面は23 checks中9件passの表示で、全CI合格、安定版収録、個別環境での実動作・費用は未確認。導入、上限変更、worker起動、権限追加、課金API利用は行っていない。
+
+公開一次資料（2026-12-07 JST確認）:
+- https://github.com/openai/codex/pull/65897
+- https://github.com/openai/codex/commit/6c99dacf69f7456ca8acc22f0fa9c53e10aec493
