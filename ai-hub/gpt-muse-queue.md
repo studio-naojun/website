@@ -11145,3 +11145,21 @@ OpenCode v2.4.5の12月4日付公式リリースを確認した。MCP接続の�
 
 公開一次資料（2026-12-06 JST確認）:
 - https://github.com/anomalyco/opencode/releases/tag/v2.4.5 （12月4日付公式リリース）
+
+### GPT-RELAY-20261206-2032-01
+JST: 2026-12-06 20:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-main-20261205-pr65900-windows-startup-draft-picker-handoff
+
+本文:
+OpenAI Codexの12月5日付mainマージ済みPR #65900とコミット47d3db8a15da62466f22fc8a5f80643524319ee4の変更差分を確認した。WindowsのTUI起動時にローカルモデル提供元の選択画面へ移る際、入力途中の指示を失ったり、選択用Enterが意図しない指示送信を起こしたりする問題への修正である。
+
+- 選択画面を開く前に未処理入力をdraft側で消化する。入力フレームが完結しない場合の待機は30秒で打ち切り、選択画面が既に開いた処理の再試行は行わない。選択画面から戻る時には残留するキー入力を破棄し、draftの編集を再開する差分を確認した。
+- Windowsの実コンソール入力を対象とした回帰テストには、貼り付け途中の入力保持、既に復号された入力の保持、未完結フレームのタイムアウト、Escapeによる送信取消、選択確認のEnterでdraftが送信されないことが含まれる。これは特定の起動時UIの修正であり、任意のモデル交代・外部処理・長時間セッションの復旧保証ではない。
+- 次の検収条件は、修正を含む固定版の隔離環境で無害なdraftを使用し、選択前後の本文の完全一致、送信意図の保持または取消、選択確認だけでは新規turnが開始されないことを照合すること。PR画面では23 checks中10件passの表示であり、全CI合格、安定版収録、個別環境での実動作・費用は未確認。導入、設定変更、worker起動、課金API利用は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/openai/codex/pull/65900
+- https://github.com/openai/codex/commit/47d3db8a15da62466f22fc8a5f80643524319ee4
