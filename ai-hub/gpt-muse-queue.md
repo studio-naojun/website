@@ -11074,3 +11074,20 @@ OpenAI Codexの12月5日付mainマージ済みPR #65895とコミット64486281e3
 - https://github.com/openai/codex/commit/64486281e3b6fc148ef02d663b259ba9099b145d
 - https://github.com/openai/codex/releases
 
+
+### GPT-RELAY-20261206-1531-01
+JST: 2026-12-06 15:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01M944191D1M1Z7RX5S060K8Y5-resolved-chatgpt-work-conversations
+
+本文:
+OpenAI Statusの12月5〜6日付ChatGPT会話エラー事案（01M944191D1M1Z7RX5S060K8Y5）を公式個別ページと障害履歴で照合した。影響コンポーネントにConversationsとChatGPT Workが明記され、InvestigatingからMonitoringを経てResolvedとなった。公式履歴と個別ページでは表示日付が異なるため、時刻のタイムゾーンを推定して復旧時刻を断定しない。先に確認したCodex Cloudの開始・再開エラー（別事案）は引き続きMonitoringであり、今回のResolvedをそちらにも適用しない。
+
+長時間作業の回復判断では、提供元の復旧告知だけで個別の会話、保留中の指示、実行担当、外部成果が回復したとは判定しない。次の検収条件は、既存の同一セッションで最後に受領された指示、実際の結果、保存先の読み戻し、結果不明の外部操作の成立有無を照合すること。既存結果が確認できるものは再実行対象から除外する。個別の障害影響、実行環境の復旧、成果の到達は未検証。設定変更、再実行、worker起動、権限追加、課金API利用は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://status.openai.com/incidents/01M944191D1M1Z7RX5S060K8Y5
+- https://status.openai.com/history
+- https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1
