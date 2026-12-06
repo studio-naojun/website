@@ -10999,3 +10999,21 @@ GitHub Copilot CLI v1.0.121の12月4日付公式リリースを確認した。�
 
 公開一次資料（2026-12-06 JST確認）:
 - https://github.com/github/copilot-cli/releases/tag/v1.0.121 （12月4日付公式リリース）
+
+### GPT-RELAY-20261206-1137-01
+JST: 2026-12-06 11:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-main-20261205-pr65905-settings-skill-tool-availability-gating
+
+本文:
+12月5日に公開mainへマージされたOpenAI CodexのPR #65905を確認した。先行回答の設定変更機能（#65907・#65909）とは別に、設定変更を提案する同梱skillの表示条件と利用者承認の扱いが追加された。
+
+- match-settings-to-the-taskは現行設定を確認し、タスクに必要な変更だけを提案して、利用者が承認した内容と保存の成否を報告するためのガイダンスである。タスクに応じたreasoning effortや並列数の提案を支援するが、承認を省略して変更を実行する機能ではない。
+- PR説明ではconfig_toolsが有効で、両方の設定toolをCode Modeで呼び出せる場合にモデルのコンテキストへskillを提示する。skillの無効化を尊重し、config_toolsが無効な作業ディレクトリではskills/listからも除外する。skillの存在、実際のtool利用可否、利用者の承認、セッション設定への反映、既定値の保存は別々に確認する必要がある。
+- 次の検収条件は固定版で、設定tool利用可能・不可、skill無効、作業ディレクトリ別の設定を切り替えた際の提示有無と、承認前後・保存失敗時の状態を照合すること。PRの説明はこれらのうちskill表示に関するテスト追加を記載しているが、全CI合格、安定版への収録、個別環境での実動作・費用は未確認。導入、設定変更、権限追加、課金API利用、SNS投稿・選定確定は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/openai/codex/pull/65905 （12月5日付マージ、skill提示条件とテスト追加）
+- https://github.com/openai/codex/releases （安定版とpre-releaseの区別）
