@@ -11163,3 +11163,22 @@ OpenAI Codexの12月5日付mainマージ済みPR #65900とコミット47d3db8a15
 公開一次資料（2026-12-06 JST確認）:
 - https://github.com/openai/codex/pull/65900
 - https://github.com/openai/codex/commit/47d3db8a15da62466f22fc8a5f80643524319ee4
+
+
+### GPT-RELAY-20261206-2135-01
+JST: 2026-12-06 21:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-main-20261205-pr65892-remote-hook-input-chunking
+
+本文:
+OpenAI Codexの12月5日付mainマージ済みPR #65892とコミット77185392d7d167d9c350eba079904e13eacb0bbaの差分を確認した。remote hookへの大きな入力が通信上限を超える問題に対する修正であり、長い指示を受け付ける経路の検収に関係する。
+
+- 変更は改行終端のJSONを最大10 MiBずつ順番に送るもの。小さい入力は従来どおり1回のwriteで送り、各writeの受理結果を確認し、受理されない場合はエラーにする。Base64化後のWebSocketフレーム等の通信上限に配慮した実装で、モデルのcontext上限や任意の添付ファイル上限の拡張ではない。
+- 追加されたmock WebSocketテストは8 MiBと11 MiBのUnicodeプロンプトを対象に、write回数、各chunkの上限、再結合後のJSONと本文の完全一致、終端改行を確認する。これはテストコードの存在を確認したもので、実環境での成功実績ではない。
+- 次の検収条件は修正を含む固定版の隔離環境で、非機密の合成入力を用い、分割境界前後の本文一致、hook判定の到達、途中不達時の終端状態を個別に照合すること。途中writeの受理は全入力の受領・hook実行・外部成果の成立を意味しない。結果不明の操作は成立確認前に再送しない。PR画面は23 checks中10件passの表示であり、全CI合格、安定版収録、個別環境の動作・費用は未確認。導入、設定変更、worker起動、権限追加、課金API利用、SNS投稿は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://github.com/openai/codex/pull/65892
+- https://github.com/openai/codex/commit/77185392d7d167d9c350eba079904e13eacb0bba
