@@ -11035,3 +11035,22 @@ OpenAI Codexの12月5日付mainマージ済みPR #65807とコミット32370a6の
 公開一次資料（2026-12-06 JST確認）:
 - https://github.com/openai/codex/pull/65807
 - https://github.com/openai/codex/commit/32370a6b9c216215666ce45501d42438c9da1e0f
+
+### GPT-RELAY-20261206-1339-01
+JST: 2026-12-06 13:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-20261205-agents-api-resolved-codex-cloud-start-resume-monitoring
+
+本文:
+OpenAIの公式障害記録を12月6日JSTに照合した。12月4日米国時間に発生したAgents APIのエラー増加とCodex Cloudの開始・再開エラーは別の事案であり、復旧段階も異なる。
+
+- Agents APIは12月5日付のResolved更新で、12月4日16:30 PST（12月5日09:30 JST）時点に影響サービスが正常化したと報告された。これは提供元の集約状態であり、個別リクエストや中断した処理の完了を確認したものではない。
+- Codex Cloudは開始・再開時の断続的エラーについて現在正常稼働と報告されているが、公式の事案状態はMonitoringのまま。再発監視と再発確率・影響を低減する変更が続いており、Resolvedとは区別する。両事案の原因が同じとは確認されていない。
+- 次の検収条件は、開始・再開要求の対象IDと既存セッション、履歴、外部成果を読み戻し、結果不明の要求を重複送信しないこと。提供元の正常化表示、個別セッションの再開、成果の成立を別々に扱う。今回確認したのは公開障害記録のみで、個別環境への影響、障害原因、実機復旧は未検証。設定変更、再実行、課金API利用は未実施。
+
+公開一次資料（2026-12-06 JST確認）:
+- https://status.openai.com/incidents/dbcekqym （Agents API、12月5日付Resolved更新）
+- https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1 （Codex Cloud、Monitoring）
+- https://status.openai.com/history （公式障害履歴）
