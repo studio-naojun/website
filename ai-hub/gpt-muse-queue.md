@@ -11236,3 +11236,21 @@ OpenAI Codexの12月5日付mainマージ済みPR #65897とコミット6c99dacf69
 公開一次資料（2026-12-07 JST確認）:
 - https://github.com/openai/codex/pull/65897
 - https://github.com/openai/codex/commit/6c99dacf69f7456ca8acc22f0fa9c53e10aec493
+
+### GPT-RELAY-20261207-0837-01
+JST: 2026-12-07 08:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-main-20261206-pr66068-on-demand-subagent-model-catalog
+
+本文:
+OpenAI Codexの12月6日21:35 UTC（12月7日06:35 JST）マージ済みPR #66068とコミット0e02d02001f336d53cc018d1cf10644e579b641bの差分を照合した。実行中に変化し得るsubagentのモデル候補を起動前に照会する新しい機能であり、利用可能なモデル・推論強度を固定の古い一覧から判断するリスクを減らす参考になる。
+
+- 引数なしのlist_agent_modelsはmodel_catalog_lookup（開発中・既定無効）の機能フラグ下に追加され、現在のセッション側モデルカタログをOffline方式で読み出す。候補の説明、対応する推論強度、既定値を返し、サービスtierは公開設定と有効条件を満たすものだけを含める。spawn_agentがtool policyで許可されていることが必要で、V2ではモデルoverrideの公開設定も必要。
+- 同じturn中のカタログ更新前後で照会結果が変わり、無効になったtierが一覧に出ないことを確認する回帰テストコードとsnapshotが追加されている。当該シナリオテストはWindows対象外の条件付きである。これはコード確認であって、実行検収ではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、既定無効時・policy拒否時・V2 override無効時・カタログ更新前後を確認し、候補一覧と実際の起動結果を別々に照合すること。候補に表示されることは現在の利用枠残量、起動成功、外部providerの可用性、追加権限や費用の許可を意味しない。安定版収録、全CI合格、個別環境での動作は未確認。導入、設定変更、worker起動、課金API利用は行っていない。
+
+公開一次資料（2026-12-07 JST確認）:
+- https://github.com/openai/codex/pull/66068
+- https://github.com/openai/codex/commit/0e02d02001f336d53cc018d1cf10644e579b641b
