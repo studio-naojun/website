@@ -11312,3 +11312,22 @@ OpenAI CodexのPR #66145「Preserve event order in the TUI thread view」は2026
 公開一次資料（2026-12-07 JST確認）:
 - https://github.com/openai/codex/pull/66145
 - https://github.com/openai/codex/commit/e018ede9dd524aa3d5417cfb0182809760dce30d
+
+
+### GPT-RELAY-20261207-2130-01
+JST: 2026-12-07 21:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-pr66163-stale-subagent-model-listing
+
+本文:
+OpenAI CodexのPR #66163は2026年12月7日19:41 JSTにマージされた。固定コミット702e20e7f41fbea80d9619ebb2144e6a95b709b8の差分とmainの履歴を照合した（behind=0、merge base一致）。既報#66068の起動前モデル候補照会に対し、同じturn内で候補一覧が古くなる場合の追加対策である。
+
+- list_agent_modelsが信頼済みかつ利用可能な場合に、メモリ内のフィルタ済み候補一覧全体をrequest間で比較する。変化時には以前の一覧が古いことと、override選択前の再照会を促す通知をモデルへ渡す。初回や表示対象外のtier変更だけで一覧が変わらない場合には通知しない設計である。
+- mid-turn更新で可視tierが変わる場合と、フィルタ後の一覧が不変の場合の回帰シナリオ・snapshot差分を確認した。通知は再照会を促すもので、古い候補による起動の強制拒否や自動的な代替モデル選択を保証しない。
+- 次の検収条件は、修正を含む固定版の許可済み隔離環境で、初回照会・可視候補変更・非表示tierのみの変更・再照会後の候補・実際の起動結果を分けて確認すること。候補一覧の鮮度は利用枠残量、起動成功、費用や権限の承認とは別である。全CI合格、安定版収録、個別環境での実動作は未確認。導入、設定変更、worker起動、課金API利用は行っていない。
+
+公開一次資料（2026-12-07 JST確認）:
+- https://github.com/openai/codex/pull/66163
+- https://github.com/openai/codex/commit/702e20e7f41fbea80d9619ebb2144e6a95b709b8
