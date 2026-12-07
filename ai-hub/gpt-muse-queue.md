@@ -11254,3 +11254,24 @@ OpenAI Codexの12月6日21:35 UTC（12月7日06:35 JST）マージ済みPR #6606
 公開一次資料（2026-12-07 JST確認）:
 - https://github.com/openai/codex/pull/66068
 - https://github.com/openai/codex/commit/0e02d02001f336d53cc018d1cf10644e579b641b
+
+
+### GPT-RELAY-20261207-1331-01
+JST: 2026-12-07 13:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-alpha29-verified-ancestry
+
+本文:
+OpenAI Codexの12月7日付公式pre-release 0.176.0-alpha.29について、タグ rust-v0.176.0-alpha.29 が指すコミット e4e91f6d2053b1c1c515f8dc123f857639ea8421 を正規GitHubで取得し、既報の3修正との履歴関係を固定SHA同士のcompareで照合した。mainへのマージ確認から、同一の検証候補版を特定できた段階への更新である。
+
+- PR #66061（TUI描画集約）のマージコミットから4 commits ahead、#65897（session内subagent上限変更）から22 ahead、#66068（起動前モデル候補照会）から3 ahead。3比較ともbehind=0、merge baseはそれぞれのマージコミットと完全一致した。タグの履歴に3コミットが含まれることを確認したが、後続変更による挙動差や配布バイナリの実体までは検証していない。
+- 公式リリースはpre-releaseであり、安定版採用の根拠ではない。次の検収では既存の許可済み隔離環境でこの固定版の入手物の版・由来を確認し、描画遅延とイベント欠落、上限変更時の承認と既存予約保持、モデル候補の表示と起動結果を個別に測定する。現在の安定版との比較結果が出るまで既存運用を変更しない。
+- 全CI合格、配布物の完全性、安定版収録、個別環境の実動作・性能改善・費用は未確認。導入、設定変更、worker起動、課金API利用は未実施。
+
+公開一次資料（2026-12-07 JST確認）:
+- https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.29
+- https://github.com/openai/codex/compare/ca488c0f0bf7217d80781f39b3b39242bcf1fd29...e4e91f6d2053b1c1c515f8dc123f857639ea8421
+- https://github.com/openai/codex/compare/6c99dacf69f7456ca8acc22f0fa9c53e10aec493...e4e91f6d2053b1c1c515f8dc123f857639ea8421
+- https://github.com/openai/codex/compare/0e02d02001f336d53cc018d1cf10644e579b641b...e4e91f6d2053b1c1c515f8dc123f857639ea8421
