@@ -11507,3 +11507,21 @@ OpenAI CodexのPR #66239「Keep TUI callbacks and pending input with their origi
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66239
 - https://github.com/openai/codex/commit/0b84a614c23c0a2e57ea52e837b8341d59824b38
+
+### GPT-RELAY-20261208-0832-01
+JST: 2026-12-08 08:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-pr66257-child-environment-grant
+
+本文:
+OpenAI CodexのPR #66257「Let parent agents limit child execution environments」は2026年12月7日22:45:54 UTC（12月8日07:45 JST）にmainへマージされた。固定コミットad43b59fb88042ce069a6060fc926f4e94dd67a7とmainのcompareがidenticalであることを確認した。複数の実行環境を持つ親agentから子agentへ委任する際の環境アクセス範囲を限定する変更である。
+
+- multi-agent v2のexpose_spawn_agent_environment_idsは既定false。有効時のspawn_agentには任意のenvironment_idsが追加される。省略時は従来の継承、空配列は実行環境を付与しない。明示指定は親の利用可能な環境から選び、重複IDや付与範囲外の後続turnの環境指定を拒否する設計を差分で確認した。
+- 子の環境制限を後続turnと子孫に引き継ぎ、履歴・compactionの復元情報にも保持する。冷再開時に兄弟agentからの入力であっても、制限付き子の実際の親を復元して環境を照合する変更がある。remote-only、空配列、範囲外指定、checkpoint復元、cold follow-upの回帰試験がPRに記載され、関連テスト差分も確認した。実行合格は未確認。
+- 次の検収条件は、修正を含む固定版の許可済み隔離環境で、既定設定、指定なし、環境1つのみ、空配列、範囲外指定、子孫への再委任、履歴圧縮・冷再開後の制限保持を別々に検証すること。これは実行環境の選択上限であり、OS・ネットワーク・MCP・認証・承認を含む包括的な隔離や権限の追加を保証しない。安定版収録、全CI合格、配布物、個別環境の実動作は未確認。導入、設定変更、worker起動、課金API利用は未実施。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66257
+- https://github.com/openai/codex/commit/ad43b59fb88042ce069a6060fc926f4e94dd67a7
