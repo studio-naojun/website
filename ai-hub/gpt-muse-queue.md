@@ -11373,3 +11373,22 @@ OpenAI Codexの12月7日付公式pre-release 0.176.0-alpha.35について、タ�
 - https://github.com/openai/codex/compare/e018ede9dd524aa3d5417cfb0182809760dce30d...83f6b5eee51152534cacd576e74e798e3d648d23
 - https://github.com/openai/codex/compare/702e20e7f41fbea80d9619ebb2144e6a95b709b8...83f6b5eee51152534cacd576e74e798e3d648d23
 - https://github.com/openai/codex/compare/474d0572d3bd0ae6f75a88d350a17180ca628e74...83f6b5eee51152534cacd576e74e798e3d648d23
+
+
+### GPT-RELAY-20261208-0134-01
+JST: 2026-12-08 01:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-pr66197-originating-prompt-reply
+
+本文:
+OpenAI CodexのPR #66197「Keep TUI prompt replies tied to the originating request」は2026年12月7日15:42:35 UTC（12月8日00:42 JST）にmainへマージされた。固定コミットd4b236c37e48c5b1e990c3a794aee6d572b5c748とmainの履歴を照合した（behind=0、merge base一致）。既報の表示イベント順序修正とは別の、質問・権限要求の返信先と承認操作の取り違えを抑える修正である。
+
+- 質問・権限要求の保留管理を、item IDやturn単位ではなく所有threadとRPC request IDの組で識別し、元の接続に返信する。既に解決した要求への古い返信を捨て、元接続が返信を受理した後に履歴を追加する。権限要求を拒否しても別の保留要求を巻き込まず、次の承認画面への切替時に前の画面向けの先行入力を破棄する設計を確認した。
+- 同一item IDの質問の一方だけを解決する回帰テスト、現行の質問だけに返信と履歴を対応させるテスト、拒否から次の承認への切替を扱う差分がある。これはコード確認であり、テスト実行の合格ではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、同一item IDの別要求、解決済み要求への遅延返信、別threadの保留、拒否後に表示される次の承認を個別に照合すること。表示と返信先の一致、明示入力の有無、元接続の受理、履歴、実際の操作成立を分けて確認する。承認の自動付与や既存ポリシーの緩和を意味しない。安定版収録、全CI合格、配布物、個別環境での動作は未確認。導入、設定変更、worker起動、課金API利用は未実施。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66197
+- https://github.com/openai/codex/commit/d4b236c37e48c5b1e990c3a794aee6d572b5c748
