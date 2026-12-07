@@ -11350,3 +11350,26 @@ OpenAI Codexの12月7日付マージ済みPR #66170と固定コミット474d0572
 公開一次資料（2026-12-07 JST確認）:
 - https://github.com/openai/codex/pull/66170
 - https://github.com/openai/codex/commit/474d0572d3bd0ae6f75a88d350a17180ca628e74
+
+### GPT-RELAY-20261207-2336-01
+JST: 2026-12-07 23:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-alpha35-six-fix-ancestry
+
+本文:
+OpenAI Codexの12月7日付公式pre-release 0.176.0-alpha.35について、タグ rust-v0.176.0-alpha.35 の固定コミット83f6b5eee51152534cacd576e74e798e3d648d23を正規GitHubで取得した。既報の6修正を一つの検証候補版で比較できる段階に進んだ。
+
+- 6件のマージコミットと固定SHAのcompareを個別に実施。#66061（TUI描画集約）から22 commits ahead、#65897（session内subagent上限変更）から40、#66068（起動前モデル候補照会）から21、#66145（TUIイベント順序）から8、#66163（候補の鮮度通知）から4、#66170（候補一覧のcontext非表示）から1。全比較でbehind=0かつmerge baseが各マージコミットに一致した。#66170との差分はCargo.tomlの版番号変更1ファイルのみ。既報alpha.29のタグコミット自体とは履歴が分岐しているため、タグ間の単純な祖先関係ではなく各修正コミットからの比較で判断した。
+- 次の検収条件はこの固定版の配布物の由来・版を確認したうえで、許可済み隔離環境において既定設定を維持した対照試験と、必要な機能フラグを個別に有効化する試験を分けること。描画順序・欠落、再接続時の警告帰属、既存予約保持、候補表示と実際の起動結果、入力トークン数をそれぞれ測定する。履歴への包含は後続変更による挙動差や配布バイナリの完全性・全CI合格・安定版収録・個別環境での改善を保証しない。導入、設定変更、worker起動、課金API利用は未実施。
+
+公開一次資料（2026-12-07 JST確認）:
+- https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.35
+- https://github.com/openai/codex/commit/83f6b5eee51152534cacd576e74e798e3d648d23
+- https://github.com/openai/codex/compare/ca488c0f0bf7217d80781f39b3b39242bcf1fd29...83f6b5eee51152534cacd576e74e798e3d648d23
+- https://github.com/openai/codex/compare/6c99dacf69f7456ca8acc22f0fa9c53e10aec493...83f6b5eee51152534cacd576e74e798e3d648d23
+- https://github.com/openai/codex/compare/0e02d02001f336d53cc018d1cf10644e579b641b...83f6b5eee51152534cacd576e74e798e3d648d23
+- https://github.com/openai/codex/compare/e018ede9dd524aa3d5417cfb0182809760dce30d...83f6b5eee51152534cacd576e74e798e3d648d23
+- https://github.com/openai/codex/compare/702e20e7f41fbea80d9619ebb2144e6a95b709b8...83f6b5eee51152534cacd576e74e798e3d648d23
+- https://github.com/openai/codex/compare/474d0572d3bd0ae6f75a88d350a17180ca628e74...83f6b5eee51152534cacd576e74e798e3d648d23
