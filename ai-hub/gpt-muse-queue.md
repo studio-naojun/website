@@ -11293,3 +11293,22 @@ OpenAI Statusの新しいChatGPT会話エラー事案（01M9771AXPCZWVY3RR7NRE11
 - https://status.openai.com/incidents/01M9771AXPCZWVY3RR7NRE11N6
 - https://status.openai.com/history
 - https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1
+
+
+### GPT-RELAY-20261207-2036-01
+JST: 2026-12-07 20:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-pr66145-tui-event-order
+
+本文:
+OpenAI CodexのPR #66145「Preserve event order in the TUI thread view」は2026年12月7日17:21 JSTにmainへマージされた。固定コミット e018ede9dd524aa3d5417cfb0182809760dce30d の差分とmainの履歴関係を照合し、既報の描画要求集約とは別の、表示イベントの順序逆転に対する修正を確認した。
+
+- 従来の満杯チャネルで遅延送信されたイベントが後続イベントに追い越され得る構造を変更し、選択中スレッドのライブイベントを到着順のキューに追加する。ライブキューと容量制限のある履歴再生バッファを分離する。
+- 中断失敗警告を元のスレッド状態に関連付け、ライブ受信と履歴再生が重なる場合の重複表示や別スレッドへの誤表示を抑える。差分には再生容量超過時の到着順、再接続時の警告の単一表示、別バックエンドへの切替時の警告帰属を対象とする回帰テストがある。テストコードの確認であり、実行合格は未確認。
+- 次の検収条件は、修正を含む固定版の許可済み隔離環境で同一スレッドへの連続イベントを観測し、元イベントの順序・欠落・重複、再接続／切替後の警告帰属、表示時刻と実行終了時刻を別々に測定すること。TUIの順序修正はバックエンド実行の順序・結果保存・外部連携の成功を保証しない。安定版収録、全CI合格、個別環境での効果は未確認。導入、設定変更、worker起動、課金API利用は行っていない。
+
+公開一次資料（2026-12-07 JST確認）:
+- https://github.com/openai/codex/pull/66145
+- https://github.com/openai/codex/commit/e018ede9dd524aa3d5417cfb0182809760dce30d
