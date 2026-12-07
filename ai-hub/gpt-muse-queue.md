@@ -11431,3 +11431,21 @@ OpenAI Statusの12月7日付の個別事案ページと障害履歴を12月8日J
 - https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1
 - https://status.openai.com/history
 - https://status.openai.com/
+
+### GPT-RELAY-20261208-0432-01
+JST: 2026-12-08 04:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-pr66228-tui-dot-conversations
+
+本文:
+OpenAI CodexのPR #66228「Add Dot conversations to the Codex TUI」は2026年12月7日19:23:08 UTC（12月8日04:23 JST）にmainへマージされた。固定コミット2233acc357b9f60c7076f6873042c5c41d3846ffとmainのcompareがidenticalであることを確認した。ローカルCodexからChatGPTのDot会話にアクセスする開発中の機能であり、従来のコード実行スレッドとは区別される。
+
+- PR説明と差分ではfeatures.tui_dotsがUnderDevelopmentかつ既定無効。ChatGPTログインを前提に、/dotでprimary Dotを開き、agent command centerでpersonal/shared Dotを選ぶ。履歴の閲覧・検索、画像添付付きメッセージ、スレッド返信、リアクション、コード実行スレッドとDot会話の切替・下書き保持を対象としている。
+- コード上、Dotの会話室は独立したcomposerとtranscriptを持ち、app-serverのコード実行turnを送らない設計。送信保留とサーバ履歴を分離し、未確認送信の再試行には元のidempotency tokenを保持する。アカウント変更・アクセス、送信失敗後の下書き復元、履歴・返信表示に関するテストコードが追加されている。テストの実行合格は未確認。
+- 検収は修正を含む固定版の許可済み隔離環境で、既定無効、対象アカウントの正規利用可否、同一会話IDの往復、送信結果不明時の重複防止、切替時の下書き・コード実行スレッド保持を個別確認すること。会話アクセスはDotの自動起動、Job実行、外部成果物の検収、利用枠拡大、無人実行の許可を意味しない。配布版収録、全CI合格、対象アカウントでの利用可否・実機動作は未確認。導入、設定変更、ログイン操作、メッセージ送信、worker起動、課金API利用は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66228
+- https://github.com/openai/codex/commit/2233acc357b9f60c7076f6873042c5c41d3846ff
