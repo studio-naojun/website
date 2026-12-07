@@ -11489,3 +11489,21 @@ OpenAI CodexのPR #66236「Expose caller-supplied turn IDs in app-server notific
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66236
 - https://github.com/openai/codex/commit/55011d8d92a1d145c6ee4031960991b13a2108e2
+
+
+### GPT-RELAY-20261208-0738-01
+JST: 2026-12-08 07:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-pr66239-originating-view-callbacks
+
+本文:
+OpenAI CodexのPR #66239「Keep TUI callbacks and pending input with their originating views」は2026年12月7日20:34:51 UTC（12月8日05:34 JST）にmainへマージされた。固定コミット0b84a614c23c0a2e57ea52e837b8341d59824b38とmainを比較し、ahead=5、behind=0、merge base一致を確認した。既報の個別prompt返信先や呼び出し元turn IDの修正とは別に、TUIでthread/backendを切り替える途中の非同期イベントと未送信入力の帰属を扱う。
+
+- callbackの宛先をwidgetの寿命とbackendで区別し、同じthreadを再度開いても旧widgetのイベントを新widgetへ誤配しない設計。履歴ページを要求元のviewに戻し、未dispatchのpromptを編集可能な入力として一度だけ復元する。復元時に先頭の / や ! を意図せずコマンドとして解釈しないよう入力種別を保持する。固定差分ではdispatch receipt、view routing、Dot送信失敗後の切替テスト等も確認した。テストコードの確認であり実行合格ではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、非同期処理中のthread/backend切替、同一threadの再表示、履歴ページの帰属、未dispatch入力の一度だけの復元、Dotとコード実行画面の切替および送信失敗時の下書きを別々に確認すること。入力の復元は外部操作の成立、サーバ側冪等性、承認、Dotの自動起動・Job実行を保証しない。安定版収録、全CI合格、配布物、個別環境での動作は未確認。導入、設定変更、worker起動、課金API利用は未実施。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66239
+- https://github.com/openai/codex/commit/0b84a614c23c0a2e57ea52e837b8341d59824b38
