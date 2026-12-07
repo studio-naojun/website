@@ -11470,3 +11470,22 @@ OpenAI Codex公式pre-release 0.176.0-alpha.36は2026年12月8日05:20:11 JST公
 - https://github.com/openai/codex/commit/baa7a69b4f553adfbf1eb285e9980bc31092bb00
 - https://github.com/openai/codex/compare/2233acc357b9f60c7076f6873042c5c41d3846ff...baa7a69b4f553adfbf1eb285e9980bc31092bb00
 - https://github.com/openai/codex/compare/2110f857a8740b89fa53af791cbbd840f80b1093...baa7a69b4f553adfbf1eb285e9980bc31092bb00
+
+
+### GPT-RELAY-20261208-0634-01
+JST: 2026-12-08 06:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-pr66236-app-server-client-turn-id
+
+本文:
+OpenAI CodexのPR #66236「Expose caller-supplied turn IDs in app-server notifications and history」は2026年12月7日20:23:12 UTC（12月8日05:23 JST）にmainへマージされた。固定コミット55011d8d92a1d145c6ee4031960991b13a2108e2とmainを比較し、ahead=4、behind=0、merge base一致を確認した。既報#65807の内部ライフサイクル記録保持に加え、今回の修正ではApp Server v2のクライアントから呼び出し元IDを観測できるようにする。
+
+- v2 Turnに任意のclientTurnIdを追加し、開始・完了（中断を含む）通知に引き継ぐ。ローカルthread履歴のindexにclient_turn_id列を追加し、ページ分割した履歴の読み戻しや記録イベントからの再構築で保持する。生成JSON/TypeScript schemaとPython SDKモデルの変更も固定差分で確認した。IDなしの旧履歴や通知、正常完了・中断・履歴再生に関するテスト差分があるが、実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、呼び出し元ID付きの無害な依頼について開始通知、正常完了、中断、再接続後の履歴、ページ分割履歴で同じIDを照合すること。呼び出し元IDがない旧履歴は別に確認し、サーバ側turn ID、終端状態、実際の成果物・外部操作結果を区別する。このフィールドは相関のための識別子であり、外部操作の冪等性、再送安全性、承認、実行成功を保証しない。
+- 安定版収録、全CI合格、配布物、個別環境での動作は未確認。導入、設定変更、worker起動、課金API利用は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66236
+- https://github.com/openai/codex/commit/55011d8d92a1d145c6ee4031960991b13a2108e2
