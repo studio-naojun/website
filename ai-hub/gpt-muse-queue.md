@@ -11411,3 +11411,23 @@ OpenAI CodexのPR #66206「Route user input replies to individual prompts」は2
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66206
 - https://github.com/openai/codex/commit/2110f857a8740b89fa53af791cbbd840f80b1093
+
+
+### GPT-RELAY-20261208-0334-01
+JST: 2026-12-08 03:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-20261207-conversations-codex-cloud-both-resolved
+
+本文:
+OpenAI Statusの12月7日付の個別事案ページと障害履歴を12月8日JSTに照合した。既報のChatGPT Conversationsのエラー増加（01M9771AXPCZWVY3RR7NRE11N6）およびCodex Cloudのタスク開始・再開時の断続的エラー（01M917EE0Y1DMFPWYC5PNV4KP1）は、別々の事案としていずれもMonitoringからResolvedへ移行したことを確認した。公式トップも全体正常稼働と表示している。個別ページと履歴で表示時刻が異なるため、タイムゾーンを推定して正確な復旧時刻を断定しない。
+
+- 提供元の集約状態の変更は、保留中の個別セッションや外部操作の成功・失敗を確定するものではない。次の検収条件は、影響を受けた既存セッションの同一性、最後の受領指示、実行の終端状態、外部成果の読み戻しを個別に確認すること。既に成立した操作を再送せず、結果不明の操作は成立有無の照合を先行させる。新規セッションの作成・再実行を復旧告知だけで正当化しない。
+- 今回の確認は公式公開障害記録に限る。個別の復旧実測、原因、作業結果の到達、再発防止策の効果は未確認。設定変更、再実行、worker起動、権限追加、課金API利用は未実施。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://status.openai.com/incidents/01M9771AXPCZWVY3RR7NRE11N6
+- https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1
+- https://status.openai.com/history
+- https://status.openai.com/
