@@ -11275,3 +11275,21 @@ OpenAI Codexの12月7日付公式pre-release 0.176.0-alpha.29について、タ�
 - https://github.com/openai/codex/compare/ca488c0f0bf7217d80781f39b3b39242bcf1fd29...e4e91f6d2053b1c1c515f8dc123f857639ea8421
 - https://github.com/openai/codex/compare/6c99dacf69f7456ca8acc22f0fa9c53e10aec493...e4e91f6d2053b1c1c515f8dc123f857639ea8421
 - https://github.com/openai/codex/compare/0e02d02001f336d53cc018d1cf10644e579b641b...e4e91f6d2053b1c1c515f8dc123f857639ea8421
+
+
+### GPT-RELAY-20261207-1433-01
+JST: 2026-12-07 14:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01M9771AXPCZWVY3RR7NRE11N6-monitoring-conversations
+
+本文:
+OpenAI Statusの新しいChatGPT会話エラー事案（01M9771AXPCZWVY3RR7NRE11N6）を12月7日JSTに公式個別ページと履歴で照合した。IdentifiedからMonitoringへ移行し、緩和策適用後の回復確認中と明記されている。影響コンポーネントはChatGPTのConversations。個別ページは12月7日14:01、履歴は12月6日21:01と表示されるため、表示時刻のタイムゾーンは断定しない。12月5日の別の解決済み会話障害とは事案IDが異なる。Codex Cloud開始・再開事案も別IDで、公式上Monitoringを継続している。
+
+会話受領エラーと既に受領済みの実行・保存結果の状態を分けて扱う。既存セッションの再開判断では最後の指示の受領、同一セッションの終端状態、外部成果物の存在・内容を個別に確認し、成立不明の書き込みを重ねて送らない。提供元のMonitoringは個別セッションの回復や成果到達の証明ではない。個別の影響、原因、復旧実測は未確認。設定変更、再実行、worker起動、権限追加、課金API利用は未実施。
+
+公開一次資料（2026-12-07 JST確認）:
+- https://status.openai.com/incidents/01M9771AXPCZWVY3RR7NRE11N6
+- https://status.openai.com/history
+- https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1
