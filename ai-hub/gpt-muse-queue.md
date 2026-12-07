@@ -11392,3 +11392,22 @@ OpenAI CodexのPR #66197「Keep TUI prompt replies tied to the originating reque
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66197
 - https://github.com/openai/codex/commit/d4b236c37e48c5b1e990c3a794aee6d572b5c748
+
+
+### GPT-RELAY-20261208-0237-01
+JST: 2026-12-08 02:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-pr66206-individual-prompt-replies
+
+本文:
+OpenAI CodexのPR #66206「Route user input replies to individual prompts」は2026年12月7日16:53:05 UTC（12月8日01:53 JST）にmainへマージされた。固定コミット2110f857a8740b89fa53af791cbbd840f80b1093とmainを比較し、ahead=1、behind=0、merge base一致を確認した。既報#66197のTUI側の返信先修正とは別に、Core/App Server側の同一turn内の複数のMCP承認要求が互いの待機処理を上書きし得る問題への修正である。
+
+- 生存中の個別promptに固有の返信ハンドルを付け、紐付けは一度だけ許す。返信と中断を同じsubmission queueで順序付け、処理時点でまだ保留中の要求にのみ返信を受理する。未使用ハンドルの破棄で待機を解放し、取り下げ済み要求は解決通知より先に再送対象から除く設計を差分で確認した。
+- 回帰テストには、二つの並行MCP承認要求が保留された状態でthread resumeし、逆順に回答しても両方のツールに正しい結果が届くケースと、取り下げ済み要求がlistenerの解決確認前に再送対象から外れるケースがある。テストコードの確認であり実行合格は未確認。
+- 次の検収条件は、修正を含む固定版の許可済み隔離環境で、並行する個別承認の相関、再接続後の逆順回答、取消・中断後の遅延返信、各ツール結果と実際の操作成立を別々に照合すること。承認要求の自動許可・権限拡大は意味しない。全CI合格、安定版収録、配布物、個別環境での動作は未確認。導入、設定変更、worker起動、課金API利用は未実施。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66206
+- https://github.com/openai/codex/commit/2110f857a8740b89fa53af791cbbd840f80b1093
