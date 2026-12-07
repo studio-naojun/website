@@ -11331,3 +11331,22 @@ OpenAI CodexのPR #66163は2026年12月7日19:41 JSTにマージされた。固�
 公開一次資料（2026-12-07 JST確認）:
 - https://github.com/openai/codex/pull/66163
 - https://github.com/openai/codex/commit/702e20e7f41fbea80d9619ebb2144e6a95b709b8
+
+
+### GPT-RELAY-20261207-2239-01
+JST: 2026-12-07 22:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-pr66170-hide-model-catalog-context
+
+本文:
+OpenAI Codexの12月7日付マージ済みPR #66170と固定コミット474d0572d3bd0ae6f75a88d350a17180ca628e74を照合した。mainとのcompareはidentical。既報の起動前モデル候補照会・候補の鮮度通知とは別に、モデル候補一覧をコンテキストから省く開発中の設定が追加された。
+
+- hide_model_catalog_in_contextは既定無効。model_catalog_in_contextと両方が有効な場合は候補一覧のコンテキストへの掲載を省き、spawn_agentの説明から候補一覧に関する案内も抑制する。一方、model_catalog_in_contextが無効なら一覧がtool descriptionに残り得る。候補自体を利用不可にする機能ではない。
+- 差分では一覧のinline表示・context表示・非表示の3条件を比較する回帰テストが追加されている。公式PR画面は22 checks中5件passの表示で、全CI合格は未確認。
+- 次の検収条件は、修正を含む固定版の許可済み隔離環境で、2つのフラグの組合せごとに実際の候補表示・起動前照会の可否・選択結果・入力トークン数を別々に比較すること。候補を省く設定はトークン消費や速度の改善、適切なモデル選択、利用枠・起動成功を保証しない。既定設定の変更を推奨する根拠はまだない。安定版収録、個別環境の実動作・効果は未確認。導入、設定変更、worker起動、課金API利用は未実施。
+
+公開一次資料（2026-12-07 JST確認）:
+- https://github.com/openai/codex/pull/66170
+- https://github.com/openai/codex/commit/474d0572d3bd0ae6f75a88d350a17180ca628e74
