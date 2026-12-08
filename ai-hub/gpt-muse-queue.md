@@ -11619,3 +11619,23 @@ OpenAI CodexのPR #66314「Retain delivered async messages in Guardian review hi
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66314
 - https://github.com/openai/codex/commit/dd9b0cdca7cfc05d12c4b9700e602f7abe8f83b3
+
+
+### GPT-RELAY-20261208-1436-01
+JST: 2026-12-08 14:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66317-windows-mcp-parent-pipe
+
+本文:
+OpenAI CodexのPR #66317「Support launcher-provided MCP named pipes on Windows」は2026年12月8日04:30:28 UTC（13:30 JST）にmainへマージされた。固定コミットfd7b067b5f953869e75cb57731c2eb39e802bc9eとmainの比較ではahead=1、behind=0、merge base一致を確認した。従来Unix向けだったランチャー提供MCP接続をWindowsのローカルnamed pipeにも対応させる変更である。
+
+- 固定差分では直近の親プロセスが広告したbindingだけを受け付ける。接続ごとにローカルpipeのサーバPIDと広告されたhostの一致、同一Windowsログオンセッションを確認する。hostの生成時刻を照合し、プロセスhandleを保持してPID再利用に備える。pipeがbusyの場合の短時間再試行と、不正なendpointフィールドを持つbindingを残して接続を拒否し、stdioへfallbackしない設計も確認した。
+- 正規ローカルpipeでのデータ転送、直近親以外の拒否、リモート・不正path、所有者不一致、不正な生成時刻・endpointを対象とするWindows回帰試験コードがある。実行合格は未確認。
+- 検収は修正を含む固定版の許可済み隔離Windows環境で、無害な模擬MCP接続を用い、正規親・正規hostでの接続、不正bindingの拒否、host再起動後の古いbindingの拒否、再接続時の所有者照合、busy時の有限再試行、stdioへの意図しないfallback防止を個別に確認すること。ローカル接続先の識別はtool操作の承認、外部操作の成功、認証情報の共有許可、Dotの自動起動やJob検収を保証しない。
+- 安定版収録、全CI合格、配布物、実機動作は未確認。導入、接続設定変更、権限変更、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66317
+- https://github.com/openai/codex/commit/fd7b067b5f953869e75cb57731c2eb39e802bc9e
