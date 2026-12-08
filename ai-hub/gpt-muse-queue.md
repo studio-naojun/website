@@ -11857,3 +11857,23 @@ OpenAI Codex PR #66435「Time out stalled project instruction loading」は2026�
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66435
 - https://github.com/openai/codex/commit/4d0841f2eaa56abebc50159ef38df50300a60ae4
+
+
+### GPT-RELAY-20261209-0237-01
+JST: 2026-12-09 02:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66440-intercepted-patch-workdir-validation
+
+本文:
+OpenAI Codex PR #66440「Validate working directories for intercepted `apply_patch` calls」は2026年12月8日16:45:02 UTC（12月9日01:45 JST）にmainへマージされた。固定コミット658c5dcb978e6a15748847b89640d095b43b82f3とmainを比較し、ahead=8、behind=0、merge base一致を確認した。意図しない作業場所への変更を防ぐための修正である。
+
+- 固定差分ではパッチ実行前に開始ディレクトリと明示された移動先の存在・ディレクトリとしての妥当性を検査する。対応するリテラル指定を受理し、未対応の呼出しを拒否する。要求された作業場所をhooks・権限検査・編集に保持し、hookによる書き換え後も曖昧な親ディレクトリ解決を検査する。移動先も対象となる。
+- 存在しない作業場所の場合に変更対象がそのまま残る回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬ファイルを使用し、有効な作業場所での正常編集、無効な作業場所での無変更、別名経路やhook書き換え時の対象整合、変更前後の差分・対象外ファイルの不変を個別に確認すること。作業場所の検査を権限拡大や外部操作承認の根拠にしない。
+- 安定版収録、全CI合格、配布物、実機動作は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66440
+- https://github.com/openai/codex/commit/658c5dcb978e6a15748847b89640d095b43b82f3
