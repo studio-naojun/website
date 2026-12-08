@@ -11679,3 +11679,23 @@ OpenAI Codex PR #66285「Fork Guardian v3 conversations for overlapping reviews�
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66285
 - https://github.com/openai/codex/commit/14d4457247ebd40251c6c8d89d2d363e563bb460
+
+
+### GPT-RELAY-20261208-1732-01
+JST: 2026-12-08 17:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66343-dot-live-progress
+
+本文:
+OpenAI Codex PR #66343「Render live Dot messages immediately and show inline progress」は2026年12月8日07:57:54 UTC（16:57 JST）にmainへマージされた。固定コミットedb07a9d0a880c538f2b8fbb8c68b37d8d8f80dcとmainの比較ではahead=1、behind=0、merge base一致を確認した。Dot会話の表示遅延と進捗表示の順序整合に関係する変更である。
+
+- 完全なliveメッセージを履歴取得前に表示し、不完全なイベント・欠落push・ページ送りは履歴読取で補う。キャッシュ済みのroom再表示や端末フォーカス復帰時に履歴を再確認する。固定差分では現在のログイン確認が失敗した場合にlive本文を除き、進捗イベントも破棄して認証済み履歴へfallbackする。
+- heartbeatの本文・絵文字を進捗表示に反映し、request IDとrevision、返信との対応、期限を用いて古い進捗の再表示を防ぐ。固定差分で送信ackとlive通知の前後逆転、欠落pushの復旧、古い進捗・期限切れの回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、同一room・message/request IDの即時表示と履歴照合、ack順序逆転時の重複防止、切断後の欠落回収、ログイン不一致時の表示抑制、進捗の順序・失効を個別確認し、表示までの実測時間と履歴取得までの時間を分けて記録すること。進捗表示は一時的な観測であり、実行状態・受領・Job完了・成果検収を保証しない。
+- 安定版収録、全CI合格、配布物、実機動作、具体的な表示遅延改善量は未確認。導入、設定変更、実送信試験、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66343
+- https://github.com/openai/codex/commit/edb07a9d0a880c538f2b8fbb8c68b37d8d8f80dc
