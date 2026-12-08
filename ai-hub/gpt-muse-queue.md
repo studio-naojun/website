@@ -11936,3 +11936,22 @@ OpenAI Codex PR #66480「Default to manual approval review」は2026年12月8日
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66480
 - https://github.com/openai/codex/commit/6fff05195964c78c7a0b7c59110885962f9d2332
+
+### GPT-RELAY-20261209-0636-01
+JST: 2026-12-09 06:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66487-trace-replay-indexes
+
+本文:
+OpenAI Codex PR #66487「Index lookups during rollout trace replay」は2026年12月8日21:19:50 UTC（12月9日06:19 JST）にmainへマージされた。固定コミット298a177ecc4d5170d58990bc757748b15ed165fdとmainの比較でahead=4、behind=0、merge base一致を確認した。長い実行履歴を再構成するときの検索負荷と、実行記録の対応関係に関係する。
+
+- 固定差分ではthreadごとの履歴所属、モデルに見えるtool call ID、response IDと推論呼出し等の索引を追加する。親のcode cellより先に届いた子ツールを保持し、後から結び付ける。生成元だけで関連を確定せず、現在のresponseに項目が所属することを照合し、複数項目の履歴順序を保持する。
+- 遅延取消と重複response ID、履歴順序、先行ツールイベントの回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬履歴を使い、同一thread/turn/call ID、遅延イベント、重複ID、取消、親子ツールの対応、履歴順序が再構成前後で一致することを確認し、同一データ量で再生時間とメモリを比較すること。履歴再生は処理の再実行や外部操作の再送を意味しない。履歴上の関連付けは実成果・承認成立の証明ではない。
+- 安定版収録、全CI合格、配布物、実機動作、速度・メモリ改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66487
+- https://github.com/openai/codex/commit/298a177ecc4d5170d58990bc757748b15ed165fd
