@@ -11757,3 +11757,23 @@ OpenAI Codex PR #66370「Preserve scheduled automation prompts in turn history�
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66370
 - https://github.com/openai/codex/commit/80151a56d8274430bae6334b5b494cb304a4be03
+
+
+### GPT-RELAY-20261208-2131-01
+JST: 2026-12-08 21:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66381-turn-environment-attach
+
+本文:
+OpenAI Codex PR #66381「Add an app-server RPC to attach environments during a turn」は2026年12月8日12:28:11 UTC（21:28 JST）にmainへマージされた。固定コミット6ee6193ecb0bd3fc4ed7175c17c8aeee36298a4cは照合時点のmainと一致した。実行中のturnと後続turnの環境選択の整合に関係する実験的な変更である。
+
+- 固定差分では信頼されたstdio hostに限定した環境追加を導入し、既存の選択を保持しながら登録済み環境を実行中turnとthread既定値の両方に追加する。対象turnの有効性、環境ID・作業場所、既存の設定・管理要件を検査してから反映し、次のmodel stepから利用できる。
+- 子threadで二つの環境を追加し、次のstepと後続turnで既存環境を含めた三環境の模擬ファイルを読み分け、親threadが元の選択を保持する統合試験コードを確認した。試験実行合格は未確認。公式READMEは、tool callの取消後もturnが有効であれば追加要求が成立し得ること、別sessionでの復元時はhostが選択を供給することを明記している。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、模擬データに限り、既存選択の保持、親子thread間の分離、後続turnでの選択、無効turn・未登録環境の拒否、取消後の成立状態を個別に照合すること。環境の追加は新しい権限・外部操作の承認・worker起動の許可ではない。結果不明の場合は実際の選択状態を確認するまで再発行しない。
+- 安定版収録、全CI合格、配布物、実機動作は未確認。導入、環境追加、設定変更、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66381
+- https://github.com/openai/codex/commit/6ee6193ecb0bd3fc4ed7175c17c8aeee36298a4c
