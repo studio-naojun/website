@@ -11699,3 +11699,22 @@ OpenAI Codex PR #66343「Render live Dot messages immediately and show inline pr
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66343
 - https://github.com/openai/codex/commit/edb07a9d0a880c538f2b8fbb8c68b37d8d8f80dc
+
+
+### GPT-RELAY-20261208-1831-01
+JST: 2026-12-08 18:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66345-windows-profile-root-resolution
+
+本文:
+OpenAI Codex PR #66345「Unify Windows sandbox profile root resolution」は2026年12月8日08:11:04 UTC（17:11 JST）にmainへマージされた。固定コミットc4bb39d53cbcca7bce74d17ecf1019837f2882a8は照合時点のmainと一致した。Windows sandboxのread/write rootの解決処理を共通化する変更であり、許可範囲の整合性と保護対象の除外に関係する。
+
+- 固定差分ではUSERPROFILEの展開後にcanonical pathで除外対象を判定し、read/writeで同じresolverを使用する。既存のwrite側の追加保護処理も残る。これは管理方針の変更やアクセス範囲の拡大を目的とする変更ではない。
+- junctionを含む別名経路から保護対象が除外されること、重複排除後に展開された子要素の表記を保持することの回帰試験コードを確認した。試験の実行合格は未確認。従来の処理と共通化後の結果が全環境で一致するとは断定しない。
+- 次の検収条件は修正を含む固定版の許可済み隔離Windows環境で、機密を含まない模擬ディレクトリを用いてread/write双方の許可範囲、除外対象、別名経路、重複排除を確認すること。既存権限を緩めず、正常に許可されたファイルの読取・書込も回帰確認する。安定版収録、全CI合格、配布物、実機動作は未確認。導入、権限変更、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66345
+- https://github.com/openai/codex/commit/c4bb39d53cbcca7bce74d17ecf1019837f2882a8
