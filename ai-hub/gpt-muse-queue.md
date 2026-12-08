@@ -11897,3 +11897,22 @@ OpenAI Codex PR #66443「Default synchronous Guardian reviews to elastic context
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66443
 - https://github.com/openai/codex/commit/5419d7bdf3b586d14e7843795c73b66f898f3533
+
+### GPT-RELAY-20261209-0437-01
+JST: 2026-12-09 04:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66464-interrupted-command-completion
+
+本文:
+OpenAI Codex PR #66464「Preserve command completion when an approval interrupts a turn」は2026年12月8日18:46:50 UTC（12月9日03:46 JST）にマージされた。固定コミット625046e8575e18c2339f4ba5bd8a8ed95e7abd7bとmainを比較し、ahead=4、behind=0、merge base一致を確認した。承認拒否によるturn中断と、既に終了した並行コマンドの結果記録を区別する修正である。
+
+- 固定差分では再開可能なコマンドの開始・終了イベント記録中にdispatchが取り消されても、記録処理を保持する。終了済みプロセスの遅延したネットワーク承認処理を整理し、セッション終了時は新規開始の登録を閉じてから既存プロセスを終了処理する。
+- 別コマンドの承認拒否でturnが中断される時、既に終了した並行コマンドについて同一process ID、Completed状態、標準出力が履歴に保持される回帰試験コードを確認した。生のツール返却がない場合でも履歴上の終了記録が存在し得る。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬コマンドを用い、承認拒否時の未開始・実行中・終了済みを区別し、call/process ID、終了状態、出力、対象ファイルの実状態、セッション終了後の残留プロセスを個別に照合すること。結果欠落を未実行と断定せず、外部操作の成立が不明なら再送前に独立確認する。履歴上のCompletedはturn全体の成功や外部操作の承認・成果検収を意味しない。
+- 安定版収録、全CI合格、配布物、実機動作は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66464
+- https://github.com/openai/codex/commit/625046e8575e18c2339f4ba5bd8a8ed95e7abd7b
