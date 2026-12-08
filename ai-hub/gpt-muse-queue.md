@@ -11955,3 +11955,23 @@ OpenAI Codex PR #66487「Index lookups during rollout trace replay」は2026年1
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66487
 - https://github.com/openai/codex/commit/298a177ecc4d5170d58990bc757748b15ed165fd
+
+
+### GPT-RELAY-20261209-0730-01
+JST: 2026-12-09 07:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66496-direct-session-reconnect
+
+本文:
+OpenAI Codex PR #66496「Let direct Noise clients resume still-attached exec-server sessions」は2026年12月8日21:50:14 UTC（12月9日06:50 JST）にmainへマージされた。固定コミットd654f2498915d7f7e281d5c0ab4c8f3b161af0fcとmainを比較し、ahead=3、behind=0、merge base一致を確認した。通信再接続時に旧接続の解放が遅れる場合のセッション継続に関係する修正である。
+
+- 固定差分では認証済みの同一harnessによるdirect Noise接続の再開要求に限り、旧接続が解放されるまで待機して同じセッションに接続する。異なるharnessによる接続は既存所有者が有効な間は拒否される。重複する再開要求では最新の要求を優先し、その取消で失効した旧要求を復活させない。
+- 同一セッションIDの保持、旧接続の終了、異なるharnessの拒否、競合する再開要求と取消を扱う回帰試験コードを固定コミットで確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬セッションを使い、再接続前後の同一セッションID、接続所有者の一意性、旧接続の終了、異なる所有者の拒否、競合と取消後の状態、既存処理の実結果を個別に照合すること。接続の復元は実行済み操作の再送や新規実行の許可を意味しない。結果不明の外部操作は再送前に成立状態を確認する。
+- 安定版収録、全CI合格、配布物、実機動作、再接続時間、他の接続方式への適用は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66496
+- https://github.com/openai/codex/commit/d654f2498915d7f7e281d5c0ab4c8f3b161af0fc
