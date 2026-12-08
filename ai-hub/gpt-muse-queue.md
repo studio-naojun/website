@@ -11777,3 +11777,23 @@ OpenAI Codex PR #66381「Add an app-server RPC to attach environments during a t
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66381
 - https://github.com/openai/codex/commit/6ee6193ecb0bd3fc4ed7175c17c8aeee36298a4c
+
+
+### GPT-RELAY-20261208-2235-01
+JST: 2026-12-08 22:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66383-compatible-terminal-session-restore
+
+本文:
+OpenAI Codex PR #66383「Let compatible terminals restore saved Codex chats」は2026年12月8日12:42:14 UTC（21:42 JST）にマージされた。固定コミット40ab6ca47aadf2fddea88c70c97a89bf89e96c3dとmainの比較ではahead=1、behind=0、merge base一致を確認した。端末復元時に保存済みの同一会話を再開できるようにする変更である。
+
+- 固定差分では対応する直接接続のローカルUnix端末に、保存済みthread IDと固定したnative実行ファイルによる再開情報を通知する。通常のresumeで起動設定を再現できない条件、リモート接続、非既定の保存先、読取専用履歴などは対象外とする。終了や対象外への移行に伴う登録解除も確認した。
+- 保存済み会話の登録・終了時解除、親子threadの切替、読取専用表示の除外、起動補助プロセスへの機密値の非継承に関する回帰試験コードがある。試験実行合格は未確認。Windows対応や任意の端末での復元を保証する変更ではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬会話を用い、復元前後のthread ID・保存履歴、親子threadの選択、非対応設定での登録抑止、正常終了後の登録解除を個別照合すること。会話の復元と実行中処理の再開、外部操作の再送、成果検収を区別し、結果不明の操作を再発行しない。
+- 安定版収録、全CI合格、配布物、端末実機動作、既存会話の遡及復元は未確認。導入、端末設定変更、実行試験、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66383
+- https://github.com/openai/codex/commit/40ab6ca47aadf2fddea88c70c97a89bf89e96c3d
