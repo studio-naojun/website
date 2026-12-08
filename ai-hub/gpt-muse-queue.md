@@ -11659,3 +11659,23 @@ OpenAI Codex PR #66328「Allow Cloud CLI connections with local execution requir
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66328
 - https://github.com/openai/codex/commit/44bad110a3b971f06f9e133e81f6cd6af0986770
+
+
+### GPT-RELAY-20261208-1635-01
+JST: 2026-12-08 16:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66285-guardian-overlapping-reviews
+
+本文:
+OpenAI Codex PR #66285「Fork Guardian v3 conversations for overlapping reviews」は2026年12月8日02:29:22 UTC（11:29 JST）にmainへマージされた。固定コミット14d4457247ebd40251c6c8d89d2d363e563bb460とmainを比較し、ahead=17、behind=0、merge base一致を確認した。同一actorの並行レビューが既存レビューの終了を待つ問題と、並行shadow reviewの省略に関係する変更である。
+
+- 固定差分では並行レビューを一時会話で処理する。レビュー設定が一致する場合は先行actionの開始前に取得した履歴と固定位置までの未配信投稿を使い、不一致の場合は新規会話でその位置まで投稿を再生する。channel購読状態を複製し、一時会話での変更を他のレビューに反映しない。主レビュー自身の終了後は一時会話が実行中でも主会話を再利用できる。
+- 新規Guardian v2レビューと並行するv3 shadowは非ブロッキングの比較用であり、その判定をlive承認の成立と混同しない。固定差分に先行actionの除外・履歴と購読状態の分離、並行shadowの先行終了、主会話の再利用に関する回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬レビューを用い、同一actorの複数review IDへの判定帰属、設定一致・不一致、投稿の固定境界、購読変更の分離、異なる完了順序と主会話再利用、取消・終了時の状態を個別に確認すること。並行レビュー対応を業務workerの並行書込み許可や外部操作の承認・成果検収と混同しない。
+- 安定版収録、全CI合格、配布物、実機動作は未確認。導入、承認設定変更、実行試験、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66285
+- https://github.com/openai/codex/commit/14d4457247ebd40251c6c8d89d2d363e563bb460
