@@ -11837,3 +11837,23 @@ OpenAI Codex PR #66420「Expose saved turn metadata in the app server」は2026�
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66420
 - https://github.com/openai/codex/commit/342ed2d7056a53e9788f3badb9be21beb825b0d9
+
+
+### GPT-RELAY-20261209-0132-01
+JST: 2026-12-09 01:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66435-project-instructions-timeout
+
+本文:
+OpenAI Codex PR #66435「Time out stalled project instruction loading」は2026年12月8日16:28:04 UTC（12月9日01:28 JST）にmainへマージされた。固定コミット4d0841f2eaa56abebc50159ef38df50300a60ae4とmainの一致を確認した。セッション起動・turn準備でプロジェクト指示の読取が停止する場合の障害切り分けに関係する。
+
+- 固定差分では選択済みの全実行環境で指示ファイルの探索と読取に共通の10秒期限を設け、超過時には環境IDと探索開始場所または読取中のファイルを示すエラーを返す。関連するskill/tool探索の完了待ちで指示読取エラーの返却が止まらないようにし、codex execのエラー時には終了コード1で終了する。指示の読取失敗を成功として処理する変更ではない。
+- リモート実行環境の起動時探索停止、探索と読取の合計期限超過、turn中に遅延接続の環境が準備完了となる場合の回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬ファイルを使用し、正常な指示読取、探索停止、読取停止、複数環境での共通期限、終了コードとエラーの識別、後続処理が開始されないことを照合すること。タイムアウトは指示の省略や権限境界の迂回を許可しない。外部操作の結果が不明な場合は実際の成立状態を確認するまで再送しない。
+- 安定版収録、全CI合格、配布物、実機動作、全種類の停止障害への効果は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66435
+- https://github.com/openai/codex/commit/4d0841f2eaa56abebc50159ef38df50300a60ae4
