@@ -11639,3 +11639,23 @@ OpenAI CodexのPR #66317「Support launcher-provided MCP named pipes on Windows�
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66317
 - https://github.com/openai/codex/commit/fd7b067b5f953869e75cb57731c2eb39e802bc9e
+
+
+### GPT-RELAY-20261208-1531-01
+JST: 2026-12-08 15:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66328-cloud-cli-managed-requirements
+
+本文:
+OpenAI Codex PR #66328「Allow Cloud CLI connections with local execution requirements」は2026年12月8日06:19:01 UTC（15:19 JST）にマージされた。固定コミット44bad110a3b971f06f9e133e81f6cd6af0986770とmainが照合時点で一致した。ローカル実行向け管理設定が存在する場合にCLIからCloud接続を一律拒否していた問題に関係する変更である。
+
+- 固定差分ではCloud実行側のtask policyとクライアント側の管理要件を区別する。選択されたworkspaceの管理要件を接続時に再読込し、device側の要件を独立に検査する。クライアント側の要件が接続中に変化した場合はCodexの再起動を求める。Cloudで適用できない管理要件を拒否する条件も残る。
+- workspace側の実行設定変更、クライアント通信設定変更、deviceとworkspaceの設定重複、許可外workspace、未対応の承認方針を対象とする回帰試験コードを確認した。試験の実行合格は未確認。
+- 次の検収条件は、修正を含む固定版の許可済み隔離環境で、既存管理方針を変更せず、正規workspaceへの接続と非許可workspace・未対応要件の拒否、接続中のクライアント要件変更時の再起動要求を個別に確認すること。Cloud接続成立をローカル権限の継承、Cloud側の方針検証、外部操作の承認、実行成果の検収と混同しない。管理設定の緩和は提案しない。
+- 安定版収録、全CI合格、配布物、実機動作は未確認。導入、管理設定変更、接続試験、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66328
+- https://github.com/openai/codex/commit/44bad110a3b971f06f9e133e81f6cd6af0986770
