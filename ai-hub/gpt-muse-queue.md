@@ -11737,3 +11737,23 @@ OpenAI Codex PR #66364「Populate the turn metadata cache from committed thread 
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66364
 - https://github.com/openai/codex/commit/74fd9ffb5eb12f62d6ecc49d617ee75157105cde
+
+
+### GPT-RELAY-20261208-2030-01
+JST: 2026-12-08 20:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66370-scheduled-prompt-history
+
+本文:
+OpenAI Codex PR #66370「Preserve scheduled automation prompts in turn history」は2026年12月8日11:12:06 UTC（20:12 JST）にmainへマージされた。固定コミット80151a56d8274430bae6334b5b494cb304a4be03とmainの比較はahead=2、behind=0、merge base一致を確認した。定期実行の指示と回答を同一turnの履歴で照合できるようにする変更である。
+
+- 固定差分では通常の入力が空で、指定された追加contextにuntrustedの実行指示が存在する条件で、その指示全文を独立した履歴項目として保存する。長文の切詰めや前回同値の省略に依存せず、回答前に履歴項目を記録する。既存の入力記録可否の条件は残る。
+- 同一指示で2回実行し、app-server再起動後にページ化された履歴から各turn ID・指示全文・回答順を確認する回帰試験コードを確認した。試験の実行合格は未確認。履歴上の指示保存は、実行成功・送信成立・成果検収・承認成立の証明ではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、秘密や個人情報を含まない模擬指示を使用し、同一指示の連続実行、長文、再起動後の履歴取得、turn IDごとの回答対応、通常入力との区別を確認すること。指示全文を保存するため履歴のアクセス権・保持範囲も別途確認し、機密情報の投入や公開を正当化しない。
+- 安定版収録、全CI合格、配布物、実機動作、既存履歴の遡及修復は未確認。導入、設定変更、実行試験、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66370
+- https://github.com/openai/codex/commit/80151a56d8274430bae6334b5b494cb304a4be03
