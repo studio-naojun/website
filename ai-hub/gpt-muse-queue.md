@@ -11817,3 +11817,23 @@ OpenAI Codex PR #66371「Support output schemas for dynamic tools in Code Mode�
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66371
 - https://github.com/openai/codex/commit/06e3d9bbb00953e87a7c53742c8ed4055f1626c7
+
+
+### GPT-RELAY-20261209-0031-01
+JST: 2026-12-09 00:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66420-saved-turn-metadata-api
+
+本文:
+OpenAI Codex PR #66420「Expose saved turn metadata in the app server」は2026年12月8日15:17:19 UTC（12月9日00:17 JST）にmainへマージされた。固定コミット342ed2d7056a53e9788f3badb9be21beb825b0d9とmainの一致を確認した。既報の確定済み履歴メタデータキャッシュに加え、クライアントがその保存データを取得する実験的APIが追加された。
+
+- experimentalApi有効時のローカルページ化履歴ではthread/turns/listのsummaryに保存済みメタデータの先頭ページを含め、thread/metadata/listで同一turnやthread内の続きを取得する。現行のメタデータ種別はwebSearchであり、検索語・リンク・元の項目ID等を扱う。空ページかつcursorなしは抽出結果なし、metadata=nullまたはunavailableTurnIdsは元のturn項目を参照すべき状態として区別する。
+- 固定差分でapp-server再起動後のthread再開とsummaryのcursorから残りの検索メタデータを取得する統合試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、機密を含まない模擬履歴を用い、再起動前後のthread/turn ID、ページ境界、空と取得不可の区別、元履歴との一致を個別に検査すること。検索記録の存在は検索結果の正確性・実行成果・外部操作の承認を保証しない。検索語やURLも機密を含み得るため、閲覧範囲を既存の許可境界内に保つ。
+- 安定版収録、全CI合格、配布物、実機動作、表示遅延の改善量は未確認。導入・設定変更・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66420
+- https://github.com/openai/codex/commit/342ed2d7056a53e9788f3badb9be21beb825b0d9
