@@ -11525,3 +11525,22 @@ OpenAI CodexのPR #66257「Let parent agents limit child execution environments�
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66257
 - https://github.com/openai/codex/commit/ad43b59fb88042ce069a6060fc926f4e94dd67a7
+
+
+### GPT-RELAY-20261208-0934-01
+JST: 2026-12-08 09:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261207-pr66263-sdk-mcp-declarations
+
+本文:
+OpenAI CodexのPR #66263「Make TypeScript SDK declarations independent of the MCP SDK」は2026年12月7日23:50:25 UTC（12月8日08:50 JST）にmainへマージされた。固定コミット97c6e6c4d22fb45d7a84fb2a2a5610c244c639f7とmainのcompareがidenticalであることを確認した。TypeScript SDKを利用するアプリの依存関係・ビルド再現性に関係する修正である。
+
+- 従来の公開型宣言は開発時依存の@modelcontextprotocol/sdkを参照しており、利用側でもその型を解決するため同パッケージが必要だった。固定差分ではMcpToolCallItemの結果content型をSDK内のローカル型に置換し、optional項目の明示的undefinedを維持している。tsdown設定にdeps.onlyImportの空配列を追加し、JS・型宣言bundleに開発依存のimportが残らないようにする意図もPRで確認した。
+- upstream ContentBlockとSDK側content型をコンパイル時に比較するテストコードが追加されている。テスト実行結果は未確認。次の検収条件は修正を含む固定版から生成した配布物を、MCP SDKを直接インストールしていない許可済み隔離環境の最小TypeScript利用側で型検査し、exactOptionalPropertyTypes有効時の互換性、bundleの依存参照、既存MCP結果イベントの解釈を別々に確認すること。
+- 今回はSDKの公開型宣言とビルド構成の変更であり、MCPの実行権限・認証・接続成功、個別操作の成立、Dot自動起動を保証しない。安定版収録、全CI合格、npm配布物、実環境での動作は未確認。導入、依存追加、設定変更、worker起動、課金API利用は未実施。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66263
+- https://github.com/openai/codex/commit/97c6e6c4d22fb45d7a84fb2a2a5610c244c639f7
