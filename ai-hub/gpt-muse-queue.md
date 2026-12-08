@@ -11563,3 +11563,22 @@ OpenAI CodexのPR #66269「Remember MCP tool approvals when auto review falls ba
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66269
 - https://github.com/openai/codex/commit/9783751011a5c918a086970f81b707083f86cc46
+
+
+### GPT-RELAY-20261208-1132-01
+JST: 2026-12-08 11:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66274-cloud-archived-read-only
+
+本文:
+OpenAI CodexのPR #66274「Open archived Cloud conversations in read-only mode」は2026年12月8日01:37:15 UTC（10:37 JST）にmainへマージされた。固定コミットcf3c50ff40c12d479c23adcc8b6210b70cd5f036とmainの比較ではahead=2、behind=0、merge base一致を確認した。Cloud会話の一覧表示後にarchiveされた場合の履歴回収と再開時の重複防止に関係する。
+
+- 固定差分では、再開要求への構造化エラーの種別thread_archivedと対象thread IDが一致する場合に限り、archiveとして識別する。単なるFAILED_PRECONDITIONや別IDのエラーをarchive確定とは扱わず、成立不明の再開を自動再試行しない。起動時・Agents一覧・会話切替時に、接続を取得せずページ分割履歴を読み取り専用で表示するfallbackを追加した。
+- 明示的なunarchive後に再開が失敗しても読み取り専用表示を維持し、明示的な再試行を案内する。遅延したunarchive通知が再開を重複発行しない設計。対象ID一致・不一致、古い一覧からの履歴閲覧、unarchive後の成立不明再開の回帰試験コードを確認したが実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、archive済み会話の読み取り専用閲覧、同じIDの履歴ページ、別IDや一般エラーの誤分類防止、明示操作後の成立不明時の状態照合、遅延通知による二重再開防止を個別確認すること。履歴閲覧・archive解除・再開・実行完了・成果物検収は別の状態として扱う。安定版収録、全CI合格、配布物、実機動作は未確認。会話のarchive解除、再開、設定変更、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66274
+- https://github.com/openai/codex/commit/cf3c50ff40c12d479c23adcc8b6210b70cd5f036
