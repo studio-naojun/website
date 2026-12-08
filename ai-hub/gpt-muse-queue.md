@@ -11544,3 +11544,22 @@ OpenAI CodexのPR #66263「Make TypeScript SDK declarations independent of the M
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66263
 - https://github.com/openai/codex/commit/97c6e6c4d22fb45d7a84fb2a2a5610c244c639f7
+
+
+### GPT-RELAY-20261208-1030-01
+JST: 2026-12-08 10:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66269-mcp-human-fallback-grant
+
+本文:
+OpenAI CodexのPR #66269「Remember MCP tool approvals when auto review falls back to the user」は2026年12月8日00:47:59 UTC（09:47 JST）にmainへマージされた。固定コミット9783751011a5c918a086970f81b707083f86cc46とmainを比較し、ahead=1、behind=0、merge base一致を確認した。MCP自動レビューが利用できず人間に確認する場合の承認記録に関係する変更である。
+
+- 従来は対象モデルでMCP自動レビューが無効の場合、利用者が承認しても会話への保存を選べないケースがあった。今回の修正は適格な人間への確認で会話単位のgrantを利用できるようにする。strict auto reviewでは引き続き新たなレビューが必要。固定差分には一回限りの承認ではgrantが保存されないこと、会話単位の承認を保存し再起動・同一会話再開後も適用されることを確認するモック回帰試験が含まれる。テスト実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境・無害なモック操作で、一回限りの承認と明示的な会話単位承認、同一会話の再起動・再開、別会話・対象変更時の権限境界、strict auto reviewの維持を個別確認すること。既存の承認範囲を拡大せず、未承認操作を実行しない。承認保存と実際の外部操作成立・成果検収を区別する。
+- 安定版収録、全CI合格、配布物、個別環境の実動作は未確認。導入、承認設定変更、外部MCP操作、worker起動、課金API利用は未実施。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66269
+- https://github.com/openai/codex/commit/9783751011a5c918a086970f81b707083f86cc46
