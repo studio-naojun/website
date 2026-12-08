@@ -11718,3 +11718,22 @@ OpenAI Codex PR #66345「Unify Windows sandbox profile root resolution」は2026
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66345
 - https://github.com/openai/codex/commit/c4bb39d53cbcca7bce74d17ecf1019837f2882a8
+
+
+### GPT-RELAY-20261208-1937-01
+JST: 2026-12-08 19:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66364-committed-turn-metadata-cache
+
+本文:
+OpenAI Codex PR #66364「Populate the turn metadata cache from committed thread history」は2026年12月8日10:20:08 UTC（19:20 JST）にmainへマージされた。固定コミット74fd9ffb5eb12f62d6ecc49d617ee75157105cdeは照合時点のmainと一致した。履歴保存とメタデータ表示の整合性に関係する変更である。
+
+- 固定差分では対象となるローカルthread storeから確定済み履歴の変更を順に受け取り、抽出結果をSQLiteに一時保持する。連続した履歴と正常な書込、完了turnの境界・項目数が揃った場合にだけ履歴位置とともにメタデータを確定する。履歴の欠落や書込失敗後に残りの項目だけを確定しない条件、thread削除に伴うキャッシュ掃除も確認した。
+- 連続更新の正常系、履歴欠落・書込失敗時の確定抑止、削除時の掃除の回帰試験コードを確認した。試験実行結果は未確認。キャッシュにメタデータが無いことは、元のturnが失敗したことを意味しない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬履歴を用い、正常な連続更新、更新欠落、書込失敗、再読取、削除時の元履歴とキャッシュを個別照合すること。表示・キャッシュの確定と実行結果・成果物の検収を分ける。安定版収録、全CI合格、配布物、実機動作、表示遅延の改善量は未確認。導入・設定変更・worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66364
+- https://github.com/openai/codex/commit/74fd9ffb5eb12f62d6ecc49d617ee75157105cde
