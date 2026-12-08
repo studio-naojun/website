@@ -5,7 +5,16 @@
   <link rel="self" href="https://naojun.jp/feed.xml"/>
   <link rel="alternate" href="https://naojun.jp/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
-  <updated>2026-11-23T09:04:23+09:00</updated>
+  <updated>2026-12-08T18:00:00+09:00</updated>
+  <entry>
+    <title>帰国生入試、応募40人・受験39人・合格27人――試験後の数字と再出願を読む</title>
+    <id>https://naojun.jp/admissions/weekly/2026-11-30/</id>
+    <link href="https://naojun.jp/admissions/weekly/2026-11-30/"/>
+    <updated>2026-12-08T00:00:00+09:00</updated>
+    <published>2026-12-08T00:00:00+09:00</published>
+    <category term="admissions"/>
+    <summary>帰国生入試は、出願の段階から実際の試験結果が見える段階に移った。</summary>
+  </entry>
   <entry>
     <title>千葉県立中の志願者、2校で38人増――受検者数とは分けて読む</title>
     <id>https://naojun.jp/admissions/weekly/2026-11-23/</id>
@@ -446,14 +455,5 @@
     <published>2026-09-06T00:00:00+09:00</published>
     <category term="investment"/>
     <summary>景気後退を回避する一方、インフレ・高い実質金利・国債供給が評価倍率を制約する局面を整理。S&amp;P 500、米10年金利、USD/JPYなどの2026年末予想と反証条件を更新する。</summary>
-  </entry>
-  <entry>
-    <title>強い雇用と原油急騰でインフレ警戒再燃、円はBOJ利上げ観測で上昇</title>
-    <id>https://naojun.jp/investment/weekly/2026-09-05/</id>
-    <link href="https://naojun.jp/investment/weekly/2026-09-05/"/>
-    <updated>2026-09-05T00:00:00+09:00</updated>
-    <published>2026-09-05T00:00:00+09:00</published>
-    <category term="investment"/>
-    <summary>強い米雇用とISMの価格圧力、WTIの急騰でインフレ再加速リスクが再浮上。一方、信用市場は安定し、円はBOJ追加利上げ観測で上昇した。9月PPI・CPI・FOMC前の市場構造を整理する。</summary>
   </entry>
 </feed>

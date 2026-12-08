@@ -19,6 +19,22 @@ class PublicationTests(unittest.TestCase):
         self.now=datetime(2026,10,30,9,tzinfo=timezone.utc)
         self.item={'id':'test-ametsuta-v1','url':'https://naojun.jp/works/ametsuta/', 'text':'A small free browser game.', 'title':'Ametsuta','topic':'game'}
 
+
+    def test_web_only_item_is_excluded_from_feed_and_explicit_queue(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/'content').mkdir()
+            (root/'admissions').mkdir()
+            (root/'content/social.json').write_text(json.dumps({'items': [
+                {**self.item,'id':'explicit-copy','url':'https://naojun.jp/admissions/weekly/blocked/?utm_source=bluesky'},
+                self.item]}),encoding='utf-8')
+            (root/'admissions/feed.json').write_text(json.dumps({'entries':[
+                {'id':'blocked','path':'weekly/blocked/','title':'Private syndication','published_at':'2026-10-30','web_only':True},
+                {'id':'allowed','path':'weekly/allowed/','title':'Allowed','published_at':'2026-10-30'}]}),encoding='utf-8')
+            ids={x['id'] for x in p.load_candidates(root,self.now)}
+            self.assertEqual(ids,{'test-ametsuta-v1','admissions-allowed'})
+
     def test_deterministic_key_and_canonical_identity(self):
         self.assertEqual(p.record_key(self.item),p.record_key(dict(self.item)))
         self.assertEqual(p.canonical('https://naojun.jp/works/ametsuta/?utm_source=bluesky#x'),'https://naojun.jp/works/ametsuta/')

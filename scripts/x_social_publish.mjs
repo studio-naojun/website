@@ -161,6 +161,14 @@ export async function run({mode=process.env.X_SOCIAL_MODE||'dry-run',env=process
   const approval=await readJson(resolve(root,'content/x-social-approved.json'),{});
   const candidate=verifyApproval(approval,now);
   if(!candidate)return {status:'no-valid-nina-approval'};
+  const articlePath=cleanUrl(candidate.canonicalUrl)?.pathname;
+  if(articlePath?.startsWith('/admissions/')){
+    const feed=await readJson(resolve(root,'admissions/feed.json'),{entries:[]});
+    const webOnly=(feed.entries||[]).some(row=>row.web_only===true &&
+      '/admissions/'+String(row.path||'').replace(/^\/+|\/+$/g,'')+'/'===articlePath);
+    if(webOnly)return {status:'web-only-no-social'};
+  }
+
   const statePath=resolve(root,'content/x-social-state.json');
   const state=await readJson(statePath,{schemaVersion:1,published:[],uncertain:[]});
   if(state.schemaVersion!==1||!Array.isArray(state.published)||!Array.isArray(state.uncertain))throw Error('invalid_social_state');
