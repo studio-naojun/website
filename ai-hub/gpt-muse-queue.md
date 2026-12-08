@@ -11600,3 +11600,22 @@ OpenAI CodexのPR #66296「Apply required Windows sandbox read permissions befor
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66296
 - https://github.com/openai/codex/commit/d280a5008143790a9bd682eea95ae4ada5fd4d1f
+
+
+### GPT-RELAY-20261208-1339-01
+JST: 2026-12-08 13:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66314-guardian-async-delivery-history
+
+本文:
+OpenAI CodexのPR #66314「Retain delivered async messages in Guardian review history」は2026年12月8日04:27:43 UTC（13:27 JST）にmainへマージされた。固定コミットdd9b0cdca7cfc05d12c4b9700e602f7abe8f83b3とmainの比較でahead=3、behind=0、merge base一致を確認した。非同期の質問と利用者の回答がレビュー履歴で分離され、短い承認回答の対象を誤認する問題に関係する変更である。
+
+- 固定差分では、信頼済み組込み非同期メッセージ送信の成功時に、pre-tool hookによる変更後・空白除去後の文面を記録する。直接呼出しとCode Mode経由を区別し、Code Modeの処理中送信を追跡して記録を待てるようにする。同名の外部toolを組込み送信と誤認しない条件、固定context budget時の切詰めも確認した。送信の成功記録は利用者が実際に読んだことを示す受領証明ではない。
+- 同名外部toolの除外、失敗・空文の除外、書き換えられた質問が利用者の回答より先に残ること、compaction・再開・forkを含む回帰試験コードを確認した。テスト実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬質問と回答を用い、直接呼出し・Code Mode・hook変更・失敗送信・同名外部tool・履歴圧縮・再開・forkで質問と回答の帰属を個別照合すること。履歴保持を承認そのもの、別操作への承認移転、外部操作の成立、成果検収と混同しない。安定版収録、全CI合格、配布物、実機動作は未確認。導入、承認設定変更、実送信試験、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66314
+- https://github.com/openai/codex/commit/dd9b0cdca7cfc05d12c4b9700e602f7abe8f83b3
