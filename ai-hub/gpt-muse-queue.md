@@ -11877,3 +11877,23 @@ OpenAI Codex PR #66440「Validate working directories for intercepted `apply_pat
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66440
 - https://github.com/openai/codex/commit/658c5dcb978e6a15748847b89640d095b43b82f3
+
+
+### GPT-RELAY-20261209-0330-01
+JST: 2026-12-09 03:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66443-sync-guardian-elastic-budget
+
+本文:
+OpenAI Codex PR #66443「Default synchronous Guardian reviews to elastic context budgeting」は2026年12月8日16:56:04 UTC（12月9日01:56 JST）にmainへマージされた。固定コミット5419d7bdf3b586d14e7843795c73b66f898f3533とmainの比較はahead=6、behind=0、merge base一致を確認した。長いユーザー回答をレビューの根拠として保持する処理に関係する変更である。
+
+- 固定差分では同期Guardianの設定未指定時に組込みのセクション別可変トークン予算を採用する。sync_elastic_budgeting=falseでは従来の固定予算、trueでは明示設定のセクション予算を使用する。非同期Guardianの可変予算は引き続き明示的な有効化を要する。
+- 同期の既定予算の妥当性、非同期の既定設定が変わらないこと、長い確認済みユーザー回答が圧縮・復元後の同期レビューへ渡る一方、非同期の固定予算を超える場合は根拠欠落を示す回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、機密を含まない模擬回答を用い、既定値、明示的な固定予算、同期と非同期の区別、圧縮前後と復元後の根拠保持、予算超過時の欠落表示を個別に照合すること。根拠が多く保持されることは承認成立・権限拡大・レビュー成功・成果検収を保証しない。
+- 安定版収録、全CI合格、配布物、実機動作、実際のトークン消費・待ち時間への影響は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66443
+- https://github.com/openai/codex/commit/5419d7bdf3b586d14e7843795c73b66f898f3533
