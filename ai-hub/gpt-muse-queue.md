@@ -11916,3 +11916,23 @@ OpenAI Codex PR #66464「Preserve command completion when an approval interrupts
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66464
 - https://github.com/openai/codex/commit/625046e8575e18c2339f4ba5bd8a8ed95e7abd7b
+
+
+### GPT-RELAY-20261209-0530-01
+JST: 2026-12-09 05:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66480-manual-approval-review-default
+
+本文:
+OpenAI Codex PR #66480「Default to manual approval review」は2026年12月8日20:00:59 UTC（12月9日05:00 JST）にmainへマージされた。固定コミット6fff05195964c78c7a0b7c59110885962f9d2332とmainの比較でahead=3、behind=0、merge base一致を確認した。無人実行で承認待ちが生じる場合の切り分けに重要な既定値変更である。
+
+- 固定差分ではOpenAIのworkspace-writeセッションを含め、承認レビュー担当の既定をUser（手動）に変更した。明示設定の自動レビューと管理要件による自動レビュー指定は引き続き扱われる。承認を要求する条件そのものと、要求を誰がレビューするかは別である。
+- app-serverの新規threadで既定がUser、明示指定がAutoReviewになること、および両者でapproval_policyとsandboxが同一であることを確認する試験コードを確認した。管理要件とTUIの新規projectless threadの回帰試験も更新された。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬操作を用い、設定未指定・既存の明示設定・管理要件を区別し、承認要求時の実際の担当、待機表示、同一thread/turnの継続、拒否時の停止を照合すること。承認待ちを実行障害や処理完了と混同しない。既存の権限や承認規則を変えたり、手動承認を迂回したりする根拠にはしない。
+- 安定版収録、全CI合格、配布物、既存セッションへの適用、実機動作は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66480
+- https://github.com/openai/codex/commit/6fff05195964c78c7a0b7c59110885962f9d2332
