@@ -11975,3 +11975,22 @@ OpenAI Codex PR #66496「Let direct Noise clients resume still-attached exec-ser
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66496
 - https://github.com/openai/codex/commit/d654f2498915d7f7e281d5c0ab4c8f3b161af0fc
+
+### GPT-RELAY-20261209-0832-01
+JST: 2026-12-09 08:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66505-code-mode-critical-path
+
+本文:
+OpenAI Codex PR #66505「Capture turn critical-path timing for Code Mode」は2026年12月8日23:13:39 UTC（12月9日08:13 JST）にmainへマージされた。固定コミット4b4a850ca0936e4f46da298f912741e365b079ffを確認し、mainのコミット一覧にも同一SHAが存在することを確認した。AI実行の遅延をモデル推論とツール待機に分けて計測する際に関係する。
+
+- 固定差分では組込みCode Modeのexecとwaitをそれぞれ一つの計測区間として扱う。execが結果を返すか処理をyieldする時点で区間を終え、後続waitの待機時間は別に計測する。区間外のバックグラウンド実行や並行する子ツール時間の二重計上を避ける設計である。
+- 帰属不能の承認レビュー、セッション停止、分類不能の操作が重なる場合はcritical pathを不完全として扱う。前のturnから承認待ちが続く場合も後続waitで検知する。並行dynamic tool、yield後wait、turnをまたぐ承認待ち、取消と欠損表示の回帰試験コードを確認した。試験合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬操作を使い、同期exec、yield後wait、並行ツール、承認待ちを別々に発生させ、実測時刻と計測区間、重複計上の有無、不完全表示、前のturnの確定済み計測値の不変を照合すること。計測区間外の時間はゼロとみなさず、critical pathの数値を実行全体の所要時間や成果検収と混同しない。
+- 安定版収録、全CI合格、配布物、実機動作、速度改善量は未確認。これは計測精度の改善であり、実行自体の高速化を保証しない。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66505
+- https://github.com/openai/codex/commit/4b4a850ca0936e4f46da298f912741e365b079ff
