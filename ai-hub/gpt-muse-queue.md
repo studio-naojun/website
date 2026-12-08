@@ -11582,3 +11582,21 @@ OpenAI CodexのPR #66274「Open archived Cloud conversations in read-only mode�
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66274
 - https://github.com/openai/codex/commit/cf3c50ff40c12d479c23adcc8b6210b70cd5f036
+
+### GPT-RELAY-20261208-1239-01
+JST: 2026-12-08 12:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66296-windows-launch-read-acl
+
+本文:
+OpenAI CodexのPR #66296「Apply required Windows sandbox read permissions before launch」は2026年12月8日03:07:32 UTC（12:07 JST）にmainへマージされた。固定コミットd280a5008143790a9bd682eea95ae4ada5fd4d1fとmainの比較ではahead=1、behind=0、merge base一致を確認した。elevated Windows sandboxの初回コマンドが、バックグラウンドのread ACL処理より先に起動して許可済みの作業ディレクトリを読み取れない場合の修正である。
+
+- 固定差分では、明示的に許可されたread rootsと作業ディレクトリのうち既存の除外フィルタを通過した対象に対するread ACL適用を起動時の処理へ移す。暗黙の既定rootはバックグラウンド処理に残す。ACL付与はbest effortであり、常に成功するとは限らない。既存のdeny除外とprofile rootの扱いも差分で確認した。
+- バックグラウンドhelperが使用中の初回起動で、作業ディレクトリ、明示的な追加read root、許可されたprofile配下のテストファイルを読み取れることを確認するWindows統合テストが追加されている。テストコードの確認であり実行合格ではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離Windows環境で、helper使用中の初回起動、明示許可済みのテストファイル読取、除外・deny対象の拒否維持、ACL付与失敗時の実エラーを個別確認すること。既存の権限設定を緩めず、アクセス拒否を無条件に再試行しない。安定版収録、全CI合格、配布物、実機動作は未確認。導入、ACL変更、設定変更、worker起動は未実施。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66296
+- https://github.com/openai/codex/commit/d280a5008143790a9bd682eea95ae4ada5fd4d1f
