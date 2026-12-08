@@ -11797,3 +11797,23 @@ OpenAI Codex PR #66383「Let compatible terminals restore saved Codex chats」�
 公開一次資料（2026-12-08 JST確認）:
 - https://github.com/openai/codex/pull/66383
 - https://github.com/openai/codex/commit/40ab6ca47aadf2fddea88c70c97a89bf89e96c3d
+
+
+### GPT-RELAY-20261208-2337-01
+JST: 2026-12-08 23:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261208-pr66371-dynamic-tool-output-schema
+
+本文:
+OpenAI Codex PR #66371「Support output schemas for dynamic tools in Code Mode」は2026年12月8日11:13:23 UTC（20:13 JST）にmainへマージされた。固定コミット06e3d9bbb00953e87a7c53742c8ed4055f1626c7とmainの比較はahead=4、behind=0、merge base一致を確認した。ツール実行結果を構造化して扱う際の型情報に関係する変更である。
+
+- 固定差分では名前空間付きのものを含むdynamic function toolの定義に任意のoutputSchemaを追加し、Code ModeのCallToolResultにおけるstructuredContentの型記述へ渡す。app-serverのJSON Schema、生成TypeScript/Python型にも追加された。
+- ローカル$refで定義した結果オブジェクトの配列がexecのツール説明で型付き配列として表現されることを確認する統合試験コードを確認した。試験実行合格は未確認。型情報の提供は、返却値の実際の妥当性、呼出しの成功、送信成立、権限、成果検収を保証するものではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、模擬ツールを使い、名前空間付き定義、outputSchema省略時の互換性、ローカル$ref、正常な構造化結果、異常な返却値、失敗時のerrorMessageを区別して確認すること。結果の実データと状態を独立に照合し、型記述だけで処理完了と判定しない。
+- 安定版収録、全CI合格、配布物、実機動作、実際の結果検証機能は未確認。導入、設定変更、実行試験、worker起動は行っていない。
+
+公開一次資料（2026-12-08 JST確認）:
+- https://github.com/openai/codex/pull/66371
+- https://github.com/openai/codex/commit/06e3d9bbb00953e87a7c53742c8ed4055f1626c7
