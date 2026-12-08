@@ -246,3 +246,20 @@ test('definitive X 4xx never marks a post uncertain',async()=>{
  const state=JSON.parse(await readFile(join(root,'content/x-social-state.json'),'utf8'));
  assert.deepEqual(state.uncertain,[]);
 });
+
+test('approved Web-only admissions item makes zero X requests',async t=>{
+ const root=await fixture('juken'); t.after(()=>rm(root,{recursive:true,force:true}));
+ const c=candidate('juken');
+ c.canonicalUrl='https://naojun.jp/admissions/weekly/2026-11-30/';
+ c.text='Web-only article\n'+c.canonicalUrl+'?utm_source=x&utm_medium=organic_social&utm_campaign='+c.campaignId;
+ c.textSha256=createHash('sha256').update(c.text).digest('hex');
+ const approval={schemaVersion:1,status:'approved',candidate:c};
+ assert.ok(verifyApproval(approval,now));
+ await writeFile(join(root,'content/x-social-approved.json'),JSON.stringify(approval));
+ await mkdir(join(root,'admissions'));
+ await writeFile(join(root,'admissions/feed.json'),JSON.stringify({entries:[{path:'weekly/2026-11-30/',web_only:true}]}));
+ let requests=0;
+ const result=await run({root,mode:'publish-one',now,env,fetchImpl:()=>{requests++;throw Error('unexpected network')}});
+ assert.equal(result.status,'web-only-no-social');
+ assert.equal(requests,0);
+});

@@ -1,7 +1,17 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-23T09:04:23+09:00",
+  "updated_at": "2026-12-08T18:00:00+09:00",
   "entries": [
+    {
+      "id": "weekly-2026-11-30",
+      "type": "weekly",
+      "published_at": "2026-12-08",
+      "title": "帰国生入試、応募40人・受験39人・合格27人――試験後の数字と再出願を読む",
+      "summary": "帰国生入試は、出願の段階から実際の試験結果が見える段階に移った。",
+      "path": "weekly/2026-11-30/",
+      "source_cycle": "admissions-weekly-2026-11-30",
+      "web_only": true
+    },
     {
       "id": "weekly-2026-11-23",
       "type": "weekly",

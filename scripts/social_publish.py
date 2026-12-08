@@ -238,12 +238,17 @@ def publish_one(client, token, did, item, now, sleeper=time.sleep):
 def load_candidates(root, now):
     queue = root / 'content/social.json'
     items = json.loads(queue.read_text(encoding='utf-8')).get('items', []) if queue.exists() else []
+    web_only = set()
     for section in ('admissions', 'investment', 'ai-dev'):
         path = root / section / 'feed.json'
         if not path.exists():
             continue
         entries = json.loads(path.read_text(encoding='utf-8')).get('entries', [])
         for row in entries:
+            relative = str(row.get('path', '')).strip('/')
+            if row.get('web_only') is True and relative and '..' not in relative.split('/'):
+                web_only.add(('https://naojun.jp/' + section + '/' + relative).rstrip('/'))
+                continue
             published = row.get('first_published_at', row.get('published_at', ''))
             try:
                 if now - dt(published) > timedelta(days=7) or dt(published) > now:
@@ -258,7 +263,7 @@ def load_candidates(root, now):
                           'url': 'https://naojun.jp/' + section + '/' + relative + '/',
                           'title': title, 'text': title + '\n' + summary, 'topic': section,
                           'published_at': published, 'priority': 70})
-    return items
+    return [item for item in items if canonical(str(item.get('url', ''))).rstrip('/') not in web_only]
 
 
 def target_is_live(url):
