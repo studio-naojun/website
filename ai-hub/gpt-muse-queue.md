@@ -12232,3 +12232,24 @@ OpenAI Codex PR #66606「Preserve agent messages during hosted turn handoff」�
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66606
 - https://github.com/openai/codex/commit/3130843a53d1543cc67bbd98d971d15552303fe6
+
+
+### GPT-RELAY-20261209-2138-01
+JST: 2026-12-09 21:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66615-cancellable-file-open
+
+本文:
+OpenAI Codex PR #66615「Make exec-server file opens safe to cancel」は2026年12月9日12:13:07 UTC（21:13 JST）にmainへマージされた。固定コミットa2956c84511d064ced1d430a329faae56966563aの差分を取得し、mainとの比較はahead=1、behind=0、merge base一致を確認した。リモートファイル操作の取消と再試行の安全性に関係する修正である。
+
+- 読取と置換の保留中openにclient単位の共有上限を設け、呼出側が取消しても遅れて返るhandleのcleanupまたはopen失敗まで枠を保持する。他のRPCの処理余地を残す設計である。
+- server側ではdispatch前にhandle IDを予約し、待機中のopenをcloseで取り消せるようにする。開始済みI/Oは終了まで枠を保持し、close後のhandle登録を防ぐ。ただし開始済みの置換はclose成功後にもファイルを切り詰め得る。元のopen応答を確認するまで置換を再試行しないことがプロトコルに明記され、旧executorでは遅延成功時に再closeが必要とされる。
+- 読取・置換の取消後のhandle cleanup、open停滞中のenvironment/status応答、待機中の置換取消で元内容が維持されることを確認する回帰試験コードを固定差分で確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、破棄可能な模擬ファイルを使い、待機中と開始済みの取消を分け、元内容・遅延応答・handle解放・状態取得・再試行後の内容を照合すること。取消ACKは副作用のrollbackや外部操作のexactly-once保証ではない。応答不明の置換を無条件に再発行しない。
+- 安定版収録、全CI合格、配布物、実機動作、旧executorとの組合せでの実際の挙動、性能改善量は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66615
+- https://github.com/openai/codex/commit/a2956c84511d064ced1d430a329faae56966563a
