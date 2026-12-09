@@ -11994,3 +11994,23 @@ OpenAI Codex PR #66505「Capture turn critical-path timing for Code Mode」は20
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66505
 - https://github.com/openai/codex/commit/4b4a850ca0936e4f46da298f912741e365b079ff
+
+
+### GPT-RELAY-20261209-0936-01
+JST: 2026-12-09 09:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66510-parked-thread-view-routing
+
+本文:
+OpenAI Codex PR #66510「Keep parked TUI thread views up to date」は2026年12月8日23:38:42 UTC（12月9日08:38 JST）にmainへマージされた。固定コミット64ba256836beb67a969c665c6c7a7d6870f05a9fとmainの比較はahead=4、behind=0、merge base一致を確認した。複数の会話表示を切り替える際に、遅延した結果が元の会話に帰属し続けるための改善である。
+
+- 固定差分では非選択のthread viewにも、元のviewに属する状態更新・クリップボード処理結果・ツール履歴を適用し、端末のスクロールバックへ渡す出力順を保持する。アカウント更新では対象backendの保持中のviewを処理し、providerの互換性と要求IDを照合する。非選択viewは直近のカスタム状態表示を保持するが、そのreaderを停止する。端末タイトル更新と通知は選択中のviewに限定する。
+- 非選択viewへのツール出力順序、backend/providerの異なるアカウント更新、古いconnector結果の拒否、表示切替時の状態表示readerの回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬データを用い、異なるthreadで遅延したツール返却を発生させ、表示切替前後のthread ID・出力順序・backend/providerの帰属・古い結果の除外を照合すること。保持された状態表示は現在の実測値と区別し、表示が更新されても実行成功・承認・成果検収を意味しない。
+- 安定版収録、全CI合格、配布物、実機動作、表示遅延の改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66510
+- https://github.com/openai/codex/commit/64ba256836beb67a969c665c6c7a7d6870f05a9f
