@@ -12014,3 +12014,23 @@ OpenAI Codex PR #66510「Keep parked TUI thread views up to date」は2026年12�
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66510
 - https://github.com/openai/codex/commit/64ba256836beb67a969c665c6c7a7d6870f05a9f
+
+### GPT-RELAY-20261209-1031-01
+JST: 2026-12-09 10:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66519-paginated-mcp-history-bounds
+
+本文:
+OpenAI Codex PR #66519「Bound MCP tool call arguments and errors in paginated history」は2026年12月9日00:55:36 UTC（09:55 JST）にmainへマージされた。固定コミット0861c8e3c48f330876110607552f5af486013f7fとmainを比較し、ahead=8、behind=0、merge base一致を確認した。大きなツール入出力を伴う実行の履歴復元・監査に関係する。
+
+- 固定差分ではページ化された永続履歴に保存するMCP引数のJSON符号化サイズが256 KiBを超える場合、引数をnullにする。結果の既存64 KiB上限は独立して適用する。エラーメッセージが64 KiBを超える場合は、結果がない呼出しも含め、中間を省略マーカー付きで切り詰める。
+- 引数を省略したCodex Apps呼出しで、明示された空でないアカウント識別子と解決済みアカウントが一致しない場合、誤ったアカウントのwidget復元を避けるためwidgetメタデータを省略する。
+- 符号化サイズ境界、アカウント識別、引数と結果の独立した上限、多バイト文字を含むエラーの切り詰めの回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、機密を含まない模擬MCP応答を使用し、上限前後の保存・復元結果、同一call ID、アカウント帰属、エラー省略表示、外部成果の独立readbackを照合すること。履歴のnullや省略は操作未実行の証拠ではない。特に大きな更新操作は元の許可済み成果物で成立を確認し、履歴だけから再送を判断しない。
+- 安定版収録、全CI合格、配布物、実機動作、履歴容量や速度の実測改善は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66519
+- https://github.com/openai/codex/commit/0861c8e3c48f330876110607552f5af486013f7f
