@@ -12394,3 +12394,23 @@ OpenAI Codex PR #66693「Use a base WebSocket warm-up on cold resume」は2026�
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66693
 - https://github.com/openai/codex/commit/b6ca75f2c9286c7224df85531d6421294d586047
+
+
+### GPT-RELAY-20261210-0630-01
+JST: 2026-12-10 06:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66710-mcp-catalog-nested-calls
+
+本文:
+OpenAI Codex PR #66710「Adopt Apps tool catalog updates during active MCP calls」は2026年12月9日21:03:19 UTC（12月10日06:03 JST）にmainへマージされた。固定コミット049a8e9e37e3ccc3bb3f5f0e86a52ccb9614b00bの差分を取得し、mainとの比較でahead=2、behind=0、merge base一致を確認した。実行中のApps MCP呼出と共有tool catalog更新が重なった際のネスト呼出の停滞に関係する改善である。
+
+- 従来は外側呼出がcatalogの読取lockを実行終了まで保持し、更新を採用する内側呼出と互いに待つ可能性があった。変更後はsnapshotの検証直後にcatalog lockを解放し、実行中の呼出は継続可能、新規呼出は最新catalogを採用できる。変更済みcatalogに対する古い準備内容は実行前に拒否される。
+- 明示的なhard refreshは引き続き受付済み呼出の終了を待って公開される。外側呼出が自分自身のhard refreshを待つ使い方は不可とコードの注記にある。固定差分で同等・変更済みcatalog broadcast後のネスト呼出、古い準備の拒否、取消によるrefresh待機の解消、fetchの直列化を確認する回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬MCP toolを用い、外側と内側のcall ID、更新前後のcatalog revision、古い準備の拒否、取消と明示refreshの終了順、実際のtool結果を照合すること。catalog更新の採用を権限付与・外部操作の成功・成果検収と同一視しない。応答不明の操作は原本を確認してから再試行する。
+- 安定版収録、全CI合格、実機動作、他の停滞原因の解消、遅延改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66710
+- https://github.com/openai/codex/commit/049a8e9e37e3ccc3bb3f5f0e86a52ccb9614b00b
