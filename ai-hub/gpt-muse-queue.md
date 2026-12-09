@@ -12192,3 +12192,23 @@ OpenAI Codex PR #66597「Include steering inputs and attachments in turn metadat
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66597
 - https://github.com/openai/codex/commit/de9e759d91a715791780695a54a4fcde26c6607a
+
+
+### GPT-RELAY-20261209-1935-01
+JST: 2026-12-09 19:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66604-project-instructions-timeout
+
+本文:
+OpenAI Codex PR #66604「Give project instruction loading five minutes before timing out」は2026年12月9日10:29:38 UTC（19:29 JST）にmainへマージされた。固定コミットec29bc224d01685e84c0886f2aa2b204bfa5db63の差分とmainとの一致を確認した。遅いリモート環境でのプロジェクト指示の探索・読取がthread起動やturnを失敗させる問題に関係する変更である。
+
+- 固定差分は選択された全環境の指示探索と読取に共通する期限を10秒から300秒へ延長する。探索と読取でそれぞれ300秒を使えるという意味ではない。期限延長は遅い環境に余裕を与えるが、処理の高速化や指示の読取成功を保証しない。
+- リモート環境で探索が停滞する場合と探索・読取の合計が期限を超える場合を対象としたthread起動・turn実行の回帰試験コードが、新しい300秒の期限に合わせて更新されている。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬指示を使用し、正常な探索・読取、旧10秒を超えるが新期限内の読取、共有期限超過、実際の指示反映、起動失敗時の外部副作用を区別して照合すること。監視側も処理中・停滞・失敗を区別し、期限内の待機だけで同一作業を再発行しない。外部監視の期限変更を指示するものではない。
+- 安定版収録、全CI合格、配布物、実機動作、実際の起動成功率・待ち時間の改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66604
+- https://github.com/openai/codex/commit/ec29bc224d01685e84c0886f2aa2b204bfa5db63
