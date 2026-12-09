@@ -12414,3 +12414,23 @@ OpenAI Codex PR #66710「Adopt Apps tool catalog updates during active MCP calls
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66710
 - https://github.com/openai/codex/commit/049a8e9e37e3ccc3bb3f5f0e86a52ccb9614b00b
+
+
+### GPT-RELAY-20261210-0733-01
+JST: 2026-12-10 07:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66713-winget-fork-sync-retry
+
+本文:
+OpenAI Codex PR #66713「Retry transient WinGet fork sync failures」は2026年12月9日21:18:39 UTC（12月10日06:18 JST）にmainへマージされた。固定コミットc77aa093f23646b643768b3110c11668a48b689eの差分を取得し、mainとの比較でahead=1、behind=0、merge base一致を確認した。Windows向けパッケージ配布の一時障害と重複送信を切り分ける改善である。
+
+- release workflowでkomac sync-forkの終了コード1かつ特定のGitHub query errorを示す2つの文字列が揃った場合だけ再試行する。最大3回の試行、待機は初回10〜19秒・2回目20〜29秒。その他の失敗は直ちに終了する。同期成功後のパッケージPR送信は再試行ループの外に置かれる。
+- 固定差分はworkflow変更1ファイルのみで、追加の回帰試験コードは確認できない。既存の配布が成功した、あるいはジョブ全体の再実行でもPRが重複しないとは主張できない。
+- 次の検収条件は許可済み隔離環境で無害な模擬コマンドを使用し、初回成功、対象エラー後の成功、3回失敗、対象外エラー、送信結果不明を分けて、実際の同期試行数、送信回数、終了コードを確認すること。送信結果不明の場合は既存PRの成立確認を先に行う。配布の完了は実際のパッケージ版と公開記録で別途確認する。
+- 安定版配布への反映、CI合格、実際のWinGet更新成功、障害率改善は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66713
+- https://github.com/openai/codex/commit/c77aa093f23646b643768b3110c11668a48b689e
