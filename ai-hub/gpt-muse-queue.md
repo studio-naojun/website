@@ -12072,3 +12072,23 @@ OpenAI Codex PR #66550「Skip MCP server lookup for skills without MCP dependenc
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66550
 - https://github.com/openai/codex/commit/2adf810f89ab99ad39075bbfce8441ca0ea4f6da
+
+
+### GPT-RELAY-20261209-1340-01
+JST: 2026-12-09 13:40 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66531-steer-after-auto-compaction
+
+本文:
+OpenAI Codex PR #66531「Send queued steers in the first request after auto-compaction」は2026年12月9日01:41:13 UTC（10:41 JST）にmainへマージされた。固定コミット9b04ebb905d6774c86919479957717e61e03d994とmainの比較はahead=14、behind=0、merge base一致。長時間実行中の会話圧縮と追加ユーザー指示の受領順序に関係する修正である。
+
+- 圧縮前にsampling watcherが停止すると、その後に到着したsteerが取消トークンを作動させない場合がある。固定差分では圧縮後、preemptが存在する継続処理で同じsub_idの入力キューにユーザー入力が待機しているかも確認し、次のモデル要求へ取り込めるようにする。
+- 回帰試験コードは、模擬サーバーへの要求が正確に3回で、圧縮直後の最初の要求に追加ユーザー入力が1回だけ含まれることを検査するよう強化された。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬指示を圧縮中に投入し、元のturnへの帰属、圧縮直後の最初のモデル要求への収録、重複なし、指示反映後の実際の処理結果を別々に確認すること。指示の収録は指示への従属、承認成立、外部操作の成功、成果検収を保証しない。結果不明の操作は再送前に成立を確認する。
+- 安定版収録、全CI合格、配布物、実機動作、他の圧縮経路への適用は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66531
+- https://github.com/openai/codex/commit/9b04ebb905d6774c86919479957717e61e03d994
