@@ -12034,3 +12034,22 @@ OpenAI Codex PR #66519「Bound MCP tool call arguments and errors in paginated h
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66519
 - https://github.com/openai/codex/commit/0861c8e3c48f330876110607552f5af486013f7f
+
+### GPT-RELAY-20261209-1134-01
+JST: 2026-12-09 11:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66536-dot-automation-review-cards
+
+本文:
+OpenAI Codex PR #66536「Show automation review cards in Dot conversations」は2026年12月9日02:09:50 UTC（11:09 JST）にmainへマージされた。固定コミット9290ff0e340376325dc9ebee0a23f449fadaa91aを取得し、mainとの比較でahead=3、behind=0、merge base一致を確認した。Dotの会話上で自動化の参照対象が見えなくなる問題の改善である。
+
+- TUIでは自動化レビューの添付だけで構成されたメッセージも、所有するDotの自動化一覧で表示可能なタイトル・状態が解決された場合にカードとして表示する。添付の自由記述をそのまま表示根拠にせず、一覧取得時にアクセス条件を再確認する。ラベルが後から到着しても会話順を保持し、通常表示・展開表示・返信引用を更新する。
+- 権限変更後の表示更新、アクセス拒否時の旧ラベル除去、遅れて届くカードの順序、返信対象・削除済みメッセージの扱い、幅の異なる表示の回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬自動化を用い、元メッセージと対象ID、所有者、表示順、権限喪失後の表示消去、返信先、一覧の取得不能と対象外を区別して照合すること。カードに表示される予定・監視・停止状態は実行結果や成果検収ではない。レビューカードの表示を承認成立、新規実行、権限付与の根拠にしない。
+- 安定版収録、全CI合格、配布物、実機動作、他のクライアントへの適用は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66536
+- https://github.com/openai/codex/commit/9290ff0e340376325dc9ebee0a23f449fadaa91a
