@@ -12293,3 +12293,23 @@ OpenAI Codex PR #66644「Route TUI conversations by the selected view's backend�
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66644
 - https://github.com/openai/codex/commit/903e7654f4a9a0e7da4ced1d85441bc099934f16
+
+
+### GPT-RELAY-20261210-0037-01
+JST: 2026-12-10 00:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66666-filesystem-mutation-order
+
+本文:
+OpenAI Codex PR #66666「Preserve filesystem mutation order in exec-server」は2026年12月9日15:32:29 UTC（12月10日00:32 JST）にmainへマージされた。固定コミット924023732e976fcae4bc507280002c460513a9f3の差分を取得し、mainとの比較でahead=2、behind=0、merge base一致を確認した。並行RPC時のファイル変更順序を保つ修正である。
+
+- 並行dispatch時、同一接続内で置換open、個別block write、file write、copy、remove、directory作成を受信順に連結する。待機中の変更要求はrequest permitを取得する前に待つため、読取に処理枠を残す。読取とcloseは引き続き並行可能で、書込完了前のreadbackは正しい最終内容を保証しない。
+- 固定差分の回帰試験コードは、named/positional両形式で先行block writeを保留し、後続replace openとfile writeより先にread openが応答できること、保留解除後に変更要求が順序どおり応答することを確認する設計である。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、破棄可能な模擬ファイルを使い、受信順・応答順・書込完了後の実内容・切断/取消後の状態を照合すること。同一接続内の順序制御は、複数接続や外部サービスにまたがる排他・transaction・exactly-once保証ではない。先行書込の結果不明時は原本を確認してから再試行する。
+- 安定版収録、全CI合格、配布物、実機動作、複数接続での整合性、性能改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66666
+- https://github.com/openai/codex/commit/924023732e976fcae4bc507280002c460513a9f3
