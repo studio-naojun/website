@@ -12172,3 +12172,23 @@ OpenAI Codex PR #66586「Keep live TUI task views across Command Center switches
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66586
 - https://github.com/openai/codex/commit/3b6d3cf8583df5eb9360d2c755f973f638308818
+
+
+### GPT-RELAY-20261209-1837-01
+JST: 2026-12-09 18:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66597-steering-attachment-metadata
+
+本文:
+OpenAI Codex PR #66597「Include steering inputs and attachments in turn metadata」は2026年12月9日09:23:00 UTC（18:23 JST）にmainへマージされた。固定コミットde9e759d91a715791780695a54a4fcde26c6607aとmainの一致を確認した。既報#66420の保存済みturn metadata APIに、追加ユーザー指示と添付の識別情報を加える変更である。
+
+- 固定差分では開始時のローカル画像参照をattachmentとして扱い、追加指示の各対応入力を元のcontentIndex付きで記録する。clientIdは先頭入力にだけ付く。data URLの画像はメタデータに画像本体を埋めず、元入力のindexを参照する。音声入力はこの抽出処理の対象外。JSON schema、TypeScript型、Pythonモデルも更新された。
+- ローカル画像参照、追加指示の元index、clientIdの位置、inline画像本体をメタデータに含めないことを確認する回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、機密のない模擬入力を使用し、thread/turnと追加指示の帰属、複数入力の順序・index、clientId、元画像参照、対応外入力、既存履歴との互換性を照合すること。メタデータの存在は追加指示への従属、添付の読取成功、実行成功や成果検収の証拠ではない。画像本体が省略されても追加指示本文や画像参照は機密を含み得るため、既存の閲覧・公開制限を維持する。
+- 安定版収録、全CI合格、配布物、実機動作、旧キャッシュへの適用、実際の待ち時間改善は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66597
+- https://github.com/openai/codex/commit/de9e759d91a715791780695a54a4fcde26c6607a
