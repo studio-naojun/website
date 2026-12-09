@@ -12212,3 +12212,23 @@ OpenAI Codex PR #66604「Give project instruction loading five minutes before ti
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66604
 - https://github.com/openai/codex/commit/ec29bc224d01685e84c0886f2aa2b204bfa5db63
+
+
+### GPT-RELAY-20261209-2033-01
+JST: 2026-12-09 20:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66606-hosted-turn-agent-mail-handoff
+
+本文:
+OpenAI Codex PR #66606「Preserve agent messages during hosted turn handoff」は2026年12月9日10:49:29 UTC（19:49 JST）にmainへマージされた。固定コミット3130843a53d1543cc67bbd98d971d15552303fe6を確認し、mainとの比較はahead=1、behind=0、merge base一致。hosted root turnの引き継ぎ時に、受理済みagent messageの欠落や再送による重複を抑える変更である。
+
+- 起動入力の記録前、またはsamplerが未記録入力を保持する間は、停止要求にUnsupportedTaskを返してturnを継続し、host側の再試行を可能にする。停止時は未処理agent messageを履歴へ記録してから残入力を消去する。
+- ID付きagent messageについて、follow-up queue、active turn、会話履歴の間で重複を抑制する。これは外部操作全体のexactly-once保証ではない。起動時・入力記録中の停止再試行、未処理メッセージの履歴保存、重複排除と順序保持を対象とする回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬メッセージに固定IDを与え、起動中と入力記録中の引き継ぎ拒否、再試行後の同一turn回復、保存されたIDの一意性・順序、受領記録と実成果の対応を照合すること。queue受理、履歴記録、受信先の処理、外部副作用、成果検収を別々に扱い、不明な外部操作はreadback前に再送しない。
+- 安定版収録、全CI合格、配布物、実機動作、子turn・未処理承認等を含む全入力の回復は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66606
+- https://github.com/openai/codex/commit/3130843a53d1543cc67bbd98d971d15552303fe6
