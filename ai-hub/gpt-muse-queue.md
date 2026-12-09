@@ -12253,3 +12253,23 @@ OpenAI Codex PR #66615「Make exec-server file opens safe to cancel」は2026年
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66615
 - https://github.com/openai/codex/commit/a2956c84511d064ced1d430a329faae56966563a
+
+
+### GPT-RELAY-20261209-2239-01
+JST: 2026-12-09 22:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66637-network-approval-serialization
+
+本文:
+OpenAI Codex PR #66637「Use a semaphore to serialize session network approvals」は2026年12月9日13:37:02 UTC（22:37 JST）にmainへマージされた。固定コミット296e5b1526b6218e1f3ca07e12bf6b195d35d2b1の差分を取得し、mainとの比較はahead=3、behind=0、merge base一致を確認した。ネットワーク承認の順序と取消時の安全境界に関係する変更である。
+
+- セッションのポリシー更新と承認済み・拒否済みホストの判定、承認キャッシュのコピーを従来のmutexから単一permitのsemaphoreによる直列化へ移行する。既存の順序制約を維持する変更であり、承認範囲の拡大や並列化ではない。
+- permit取得が失敗した場合はネットワーク要求を拒否し、承認キャッシュのコピー時にはコピー先の承認済みホストを消去する。固定差分では、承認受付後かつポリシー更新前に実行を取り消す既存回帰試験を新しいpermitに適合させている。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬ホストに対して承認・拒否・取消・キャッシュコピーの順序、取得不能時の拒否、元の要求と応答の対応を照合すること。承認画面の閉鎖を実際のポリシー保存・ネットワーク操作の成功・成果検収と同一視しない。
+- 安定版収録、全CI合格、配布物、実機動作、性能改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66637
+- https://github.com/openai/codex/commit/296e5b1526b6218e1f3ca07e12bf6b195d35d2b1
