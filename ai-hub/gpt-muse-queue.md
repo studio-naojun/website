@@ -12434,3 +12434,23 @@ OpenAI Codex PR #66713「Retry transient WinGet fork sync failures」は2026年1
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66713
 - https://github.com/openai/codex/commit/c77aa093f23646b643768b3110c11668a48b689e
+
+
+### GPT-RELAY-20261210-0838-01
+JST: 2026-12-10 08:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66701-effective-thread-search-selection
+
+本文:
+OpenAI Codex PR #66701「Fall back to native web search when a thread cannot use Search MCP」は2026年12月9日20:01:42 UTC（12月10日05:01 JST）にmainへマージされた。固定コミット61a862e6b87b200f7719750c487f7739bcbc8768の差分を取得し、mainとの比較でahead=6、behind=0、merge base一致を確認した。検索経路の選択と実効設定の整合性に関係する変更である。
+
+- threadの開始・cold resume・fork時に実効設定からSearch MCPの適合性を判定する。非OpenAI provider、非既定ChatGPT base URL、検索無効、MCPで表現できない位置・context size設定、対象Apps toolの無効化の場合はMCP選択を解除する。ドメインフィルタはMCPで扱える。検索無効時に検索を強制する変更ではない。各turnのApps可用性と検索ポリシー判定は引き続き別に存在する。
+- 固定差分で設定override、custom providerでのhosted search選択、開始・cold resume・warm resume・forkを確認する回帰試験コードを確認した。warm resumeで既に稼働中のthreadの選択が切り替わらないことも試験されている。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬検索設定を用いて、実際の検索経路、ドメイン制約、検索無効時の非実行、thread再開・分岐時の実効設定を照合すること。native経路への選択変更を権限追加・拒否の迂回・検索結果の正確性と混同しない。既存の許可経路と費用制約を変更しない。
+- 安定版収録、全CI合格、実機動作、検索成功率・遅延の改善実測は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66701
+- https://github.com/openai/codex/commit/61a862e6b87b200f7719750c487f7739bcbc8768
