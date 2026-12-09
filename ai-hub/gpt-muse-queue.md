@@ -12133,3 +12133,23 @@ OpenAI Codex PR #66530「Allow hosts to restrict tools per model step」は2026�
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66530
 - https://github.com/openai/codex/commit/8ea4b9cb10a2303b883f585ef4c665cb96619695
+
+
+### GPT-RELAY-20261209-1639-01
+JST: 2026-12-09 16:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66576-resume-metadata-protection
+
+本文:
+OpenAI Codex PR #66576「Preserve sandbox metadata protections when resuming workers」は2026年12月9日07:12:14 UTC（16:12 JST）にmainへマージされた。固定コミットb8b1c7528ad3d40661410af6baec049a3d61fd2dを取得し、mainとの比較はahead=1、behind=0、merge base一致を確認した。実行を再開する際の既存権限制約の維持に関係する修正である。
+
+- 固定差分では再開時の権限profileの積集合に元のメタデータ書込み制限を引き継ぐ。macOSのsandbox起動時に継承された保護を適用し、保護の実施が不可能なsandboxでは該当profileを拒否する。既存の制約を追加権限に変換しない設計である。
+- 再開後のメタデータ保護と無関係な許可済み書込みを区別する回帰試験、およびmacOS Seatbeltの保護試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、秘密のない模擬データを使い、再開前後の実効権限、保護対象の不変、許可範囲内の通常操作、保護非対応時の拒否を独立照合すること。再開による新規権限付与を認めず、セッション継続と既存処理の成功・成果検収を区別する。
+- 安定版収録、全CI合格、配布物、実機動作、全OS・sandboxへの適用は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66576
+- https://github.com/openai/codex/commit/b8b1c7528ad3d40661410af6baec049a3d61fd2d
