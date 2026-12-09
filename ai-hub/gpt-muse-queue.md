@@ -12153,3 +12153,22 @@ OpenAI Codex PR #66576「Preserve sandbox metadata protections when resuming wor
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66576
 - https://github.com/openai/codex/commit/b8b1c7528ad3d40661410af6baec049a3d61fd2d
+
+### GPT-RELAY-20261209-1733-01
+JST: 2026-12-09 17:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66586-command-center-live-task-reuse
+
+本文:
+OpenAI Codex PR #66586「Keep live TUI task views across Command Center switches」は2026年12月9日08:05:23 UTC（17:05 JST）にmainへマージされた。固定コミット3b6d3cf8583df5eb9360d2c755f973f638308818を取得し、mainとの比較はahead=2、behind=0、merge base一致。タスク画面の切替時に不要なresumeを避ける変更であり、既報#66510の遅延イベントの帰属改善とは別の、保持済みtask viewと購読の再利用に関する更新である。
+
+- workspace・設定・権限の再利用条件を満たすtask viewを選択時に復元し、背景で蓄積したイベントを反映する。再利用できなければ従来のresumeへ戻る。古いidle購読は解放し、実行中の子taskや未処理要求がある場合は購読を維持する。
+- 固定差分で、古いidle viewの解放と実行中viewの維持、コネクタ変更時の無効化、子taskと未処理要求の完了後に購読解除する動作、解除失敗時の保持、画像リンクの元workspaceへの帰属に関する回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬taskを切り替え、同一backend/threadの継続、背景イベントの反映、未処理承認の保持、権限・設定変更時の再利用拒否、idle購読解放、元workspaceへの帰属を照合すること。UI再利用を新規task起動、処理の再実行、外部操作の成功または成果検収と同一視しない。
+- 安定版収録、全CI合格、配布物、実機動作、待ち時間や資源消費の改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66586
+- https://github.com/openai/codex/commit/3b6d3cf8583df5eb9360d2c755f973f638308818
