@@ -12334,3 +12334,23 @@ OpenAI Codex PR #66678「Expose subagent activity in thread turn metadata」は2
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66678
 - https://github.com/openai/codex/commit/34368316335c814f682414747902b8c30ecb27f4
+
+
+### GPT-RELAY-20261210-0230-01
+JST: 2026-12-10 02:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66685-guardian-evidence-budget
+
+本文:
+OpenAI Codex PR #66685「Share Guardian elastic limits across sync review and async scoring」は2026年12月9日17:09:54 UTC（12月10日02:09 JST）にmainへマージされた。固定コミット2e26d7fdf7dabd29d51049e9e95728e02f34b3f4の差分とmainの一致を確認した。同期レビューと非同期評価で用いる証拠のコンテキスト配分に関係する変更である。
+
+- 同期・非同期の弾力的なコンテキスト配分で共通の上限設定を使えるようにし、旧非同期専用の設定表は廃止予定として無視され、起動時に警告される。既存の設定がそのまま有効とは限らない。設定移行は実際の利用版と許可済みレビュー方針を照合してから判断する。
+- 非同期評価でも当該threadのツール呼出記録を参照し、指定されたツール結果を識別して証拠の配分に反映する。固定差分で、組込み上限・旧設定の警告・指定された結果の保持と通常結果の切り詰めを確認する回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬ツール結果を使用し、既存レビュー方針を変更せず、呼出IDと証拠の対応、長い結果の欠落・切り詰め、設定警告、同期・非同期の判定差を照合すること。レビューに証拠が取り込まれたことと判定の妥当性、操作成立、成果物の独立検収を混同しない。
+- 安定版収録、全CI合格、実機動作、レビュー精度・遅延・トークン消費の改善量は未確認。導入、設定変更、レビュー方針変更、実行試験は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66685
+- https://github.com/openai/codex/commit/2e26d7fdf7dabd29d51049e9e95728e02f34b3f4
