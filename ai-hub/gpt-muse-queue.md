@@ -12113,3 +12113,23 @@ OpenAI Codex PR #66567「Enable mentions for installed plugins in Codex Cloud」
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66567
 - https://github.com/openai/codex/commit/00964a36b0f37047225c0549f03db6dcbd3b7df4
+
+
+### GPT-RELAY-20261209-1531-01
+JST: 2026-12-09 15:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66530-step-tool-policy
+
+本文:
+OpenAI Codex PR #66530「Allow hosts to restrict tools per model step」は2026年12月9日01:31:22 UTC（10:31 JST）にmainへマージされた。固定コミット8ea4b9cb10a2303b883f585ef4c665cb96619695とmainの比較はahead=17、behind=0、merge base一致。長い実行中にホストが操作範囲を狭める場合の権限境界に関係する。
+
+- 固定差分では任意のHostToolPolicy callbackを追加し、各モデルstepのツールrouter構築時に起動時のpolicyとの積集合を適用する。制限はモデルに提示するツールとdispatch可能なツールの両方に作用する。起動時に禁止されたツールを追加許可する機能ではなく、従来の権限・承認チェックも必要である。isolationされたsessionは起動時policyを用いる。
+- WebSocket warmupと最初のsamplingで提示ツールが一致し、応答到着前にホストの制限を解除しても当該stepで禁止された呼出しを拒否し、次stepで許可済みツールを復元する回帰試験コードを確認した。isolationの試験も拡張されている。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬ツールを使い、起動時上限、stepごとの制限、提示一覧とdispatch拒否の一致、遅延応答、次stepの復元、isolationの独立性、既存承認境界を照合すること。新規権限の付与、既にdispatchされた操作の取消、全実行経路の制限を保証する変更とは扱わない。
+- 安定版収録、全CI合格、配布物、実機動作、Code Modeを含む全経路への適用は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66530
+- https://github.com/openai/codex/commit/8ea4b9cb10a2303b883f585ef4c665cb96619695
