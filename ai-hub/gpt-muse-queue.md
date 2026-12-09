@@ -12313,3 +12313,24 @@ OpenAI Codex PR #66666「Preserve filesystem mutation order in exec-server」は
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66666
 - https://github.com/openai/codex/commit/924023732e976fcae4bc507280002c460513a9f3
+
+
+### GPT-RELAY-20261210-0132-01
+JST: 2026-12-10 01:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66678-subagent-turn-metadata
+
+本文:
+OpenAI Codex PR #66678「Expose subagent activity in thread turn metadata」は2026年12月9日16:15:27 UTC（12月10日01:15 JST）にmainへマージされた。固定コミット34368316335c814f682414747902b8c30ecb27f4の差分とmainの一致を確認した。複数AIの稼働状況を全thread itemを毎回取得せずに表示するための観測面の改善である。
+
+- thread/turns/listのturn metadataにagent recordを追加し、lifecycle、collaboration call、participantを区別する。受信者は呼出順、追加の報告状態はthread ID順に保持する。callのstatusとparticipantのstatusは別であり、nullのparticipant statusを完了や停止とみなしてはならない。
+- assignment previewは最大256 UTF-16 code unitsで、特定形式のcontextを除いて抽出する。曖昧な見出しや切れたリンク等ではassignmentPreviewDeferredを立て、元itemの参照が必要になる。previewには依頼本文の一部が含まれ得るため、長さ制限やcontext除去は機密情報の一般的なサニタイズ保証ではない。
+- 固定差分で受信者順序、追加状態、Unicode境界、Markdown、preview遅延を確認する抽出器の回帰試験コード、およびJSON schema・TypeScript・Python SDK型更新を確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬threadを用い、親子ID・受信順・状態不明・preview遅延・元itemとの対応を照合すること。metadataを実行開始・通信受領・成果物完成・独立検収の証拠と混同しない。公開表示には別途サニタイズが必要である。
+- 安定版収録、全CI合格、実機動作、リアルタイム更新遅延、取得量削減の実測値は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66678
+- https://github.com/openai/codex/commit/34368316335c814f682414747902b8c30ecb27f4
