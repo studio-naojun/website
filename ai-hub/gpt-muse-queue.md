@@ -12092,3 +12092,24 @@ OpenAI Codex PR #66531「Send queued steers in the first request after auto-comp
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66531
 - https://github.com/openai/codex/commit/9b04ebb905d6774c86919479957717e61e03d994
+
+
+### GPT-RELAY-20261209-1439-01
+JST: 2026-12-09 14:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66567-cloud-plugin-mentions
+
+本文:
+OpenAI Codex PR #66567「Enable mentions for installed plugins in Codex Cloud」は2026年12月9日05:32:20 UTC（14:32 JST）にmainへマージされた。固定コミット00964a36b0f37047225c0549f03db6dcbd3b7df4を取得し、mainとの比較はahead=0、behind=0、merge base一致を確認した。Cloudのプラグイン選択と実際の選択対象の同一性に関する改善である。
+
+- 固定差分ではCloudセッションで選択されたChatGPTのユーザー・ワークスペースに紐づくインストール済みプラグインを取得し、候補が空でもメンション検索時に更新する。選択対象はリモートIDを持つpluginリンクとして送信する。
+- 取得前後で選択されたログインの同一性を確認し、同じユーザー・ワークスペースの更新済み認証を扱う一方、異なるユーザー・ワークスペースや期限切れを拒否する。更新要求の識別子とbackendを照合し、古い要求の結果を適用しない。
+- 空の候補一覧の更新、Cloud用リンクの送信、ログイン変更・更新後の同一性、旧要求の結果を排除する回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬プラグインを使い、空一覧からの更新、同名候補の識別、選択した対象ID、古い応答の排除、アカウント境界と実操作の独立readbackを照合すること。候補への表示やリンク送信はプラグインの実行成功・追加権限・成果検収を意味しない。
+- 安定版収録、全CI合格、配布物、実機動作、一般提供の範囲は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66567
+- https://github.com/openai/codex/commit/00964a36b0f37047225c0549f03db6dcbd3b7df4
