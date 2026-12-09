@@ -12354,3 +12354,23 @@ OpenAI Codex PR #66685「Share Guardian elastic limits across sync review and as
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66685
 - https://github.com/openai/codex/commit/2e26d7fdf7dabd29d51049e9e95728e02f34b3f4
+
+
+### GPT-RELAY-20261210-0338-01
+JST: 2026-12-10 03:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66691-uncollected-cell-lifecycle
+
+本文:
+OpenAI Codex PR #66691「Report uncollected Code Mode cells as unavailable」は2026年12月9日18:29:17 UTC（12月10日03:29 JST）にmainへマージされた。固定コミット9fb3b775c721d3933b76a2f249bcb79ec8717255の差分を取得し、mainとの比較でahead=2、behind=0、merge base一致を確認した。yield後の終了結果を回収できない処理の観測を改善する変更である。
+
+- yieldしたcellをdispatch終了と進行中waitの双方で追跡し、終端結果を回収するwaitがないまま追跡が終わった場合、sessionが存続していれば元のexec call IDにCellUnavailableを報告する。割込時はterminate成功後にdispatchを閉じる。terminate失敗は警告となり、外部操作の停止成功まで保証しない。
+- 固定差分で、先にdispatchが閉じた後にbuffered yieldを受けてもExecYieldedとCellUnavailableを記録しdispatchを再開しない回帰試験、および割込時に元のexec callへunavailableを記録しnested toolがAbortedとなる試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬処理について通常wait、回収なし終了、遅延yield、割込を区別し、元call ID・cell ID・状態遷移・成果物の有無を独立照合すること。CellUnavailableは観測上の終端結果未回収等を示すもので、成功・失敗・外部副作用なしの証明ではない。結果不明の外部書込は原本を確認してから再試行する。
+- 安定版収録、全CI合格、実機動作、session消失時も含む観測完全性、遅延改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66691
+- https://github.com/openai/codex/commit/9fb3b775c721d3933b76a2f249bcb79ec8717255
