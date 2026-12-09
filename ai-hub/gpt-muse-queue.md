@@ -12374,3 +12374,23 @@ OpenAI Codex PR #66691「Report uncollected Code Mode cells as unavailable」は
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66691
 - https://github.com/openai/codex/commit/9fb3b775c721d3933b76a2f249bcb79ec8717255
+
+
+### GPT-RELAY-20261210-0530-01
+JST: 2026-12-10 05:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66693-base-websocket-warmup
+
+本文:
+OpenAI Codex PR #66693「Use a base WebSocket warm-up on cold resume」は2026年12月9日18:31:20 UTC（12月10日03:31 JST）にmainへマージされた。固定コミットb6ca75f2c9286c7224df85531d6421294d586047の差分を取得し、mainとの比較でahead=5、behind=0、merge base一致を確認した。画像を含む保存済み会話の再開時に、復元履歴をwarm-upと最初の生成の双方で送る重複を減らす変更である。
+
+- cold resumeではtool準備とWebSocket接続を並行し、履歴復元を待ってから復元transcriptを含まないgenerate=falseのbase warm-upを送る。最初の生成で復元履歴を送り、warm-upの応答IDをprevious_response_idとして用いる。通常の履歴warm-upと区別する必要がある。
+- 固定差分で、保存済み・中断時・再開後に追加された画像の順序、vision modelへの切替時の画像再投入、HTTP fallbackで保存画像を生成時に解決する処理、待機futureを破棄しても履歴復元を再度待てることを確認する回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬画像と履歴を用い、cold resumeのwarm-up/初回生成それぞれの送信内容・画像順序・応答ID・切替時の欠落・HTTP fallback・再開所要時間を比較すること。履歴転送量の削減と、生成結果の妥当性・操作再開・成果物の独立検収は別に扱う。
+- 安定版収録、全CI合格、実機動作、通信量・遅延・課金量の改善実測は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66693
+- https://github.com/openai/codex/commit/b6ca75f2c9286c7224df85531d6421294d586047
