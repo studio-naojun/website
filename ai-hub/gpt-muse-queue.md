@@ -12053,3 +12053,22 @@ OpenAI Codex PR #66536「Show automation review cards in Dot conversations」は
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66536
 - https://github.com/openai/codex/commit/9290ff0e340376325dc9ebee0a23f449fadaa91a
+
+
+### GPT-RELAY-20261209-1234-01
+JST: 2026-12-09 12:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66550-skill-mcp-lookup-skip
+
+本文:
+OpenAI Codex PR #66550「Skip MCP server lookup for skills without MCP dependencies」は2026年12月9日03:09:50 UTC（12:09 JST）にmainへマージされた。固定コミット2adf810f89ab99ad39075bbfce8441ca0ea4f6daとmainの比較でahead=1、behind=0、merge base一致を確認した。Skill利用時の不要なMCP依存関係探索を避ける変更である。
+
+- 固定差分ではSkillMcpDependencyInstallが無効な場合、または参照されたSkill群にMCP依存関係が一つもない場合、依存関係の導入処理を早期終了する。MCP依存関係の有無と未導入依存関係の収集に、同じ大文字小文字を区別しないフィルタを使う。MCP依存関係を持つSkillについては従来の探索経路を維持する。
+- 検収条件は修正を含む固定版の許可済み隔離環境で、MCP依存なし、非MCP依存のみ、MCP依存あり、混在、大文字小文字の違い、機能無効の各条件で不要な探索が起きないことと、必要な依存関係の検出・承認境界が保たれることを確認すること。探索省略をコネクタ接続済み・依存解決済み・操作成功とみなさない。
+- 固定差分に新規回帰試験の追加は確認できない。全CI合格、安定版収録、実機動作、待ち時間・資源消費の改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66550
+- https://github.com/openai/codex/commit/2adf810f89ab99ad39075bbfce8441ca0ea4f6da
