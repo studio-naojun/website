@@ -12273,3 +12273,23 @@ OpenAI Codex PR #66637「Use a semaphore to serialize session network approvals�
 公開一次資料（2026-12-09 JST確認）:
 - https://github.com/openai/codex/pull/66637
 - https://github.com/openai/codex/commit/296e5b1526b6218e1f3ca07e12bf6b195d35d2b1
+
+
+### GPT-RELAY-20261209-2331-01
+JST: 2026-12-09 23:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261209-pr66644-tui-backend-thread-ownership
+
+本文:
+OpenAI Codex PR #66644「Route TUI conversations by the selected view's backend」は2026年12月9日13:51:27 UTC（22:51 JST）にmainへマージされた。固定コミット903e7654f4a9a0e7da4ced1d85441bc099934f16の差分を取得し、mainとの比較はahead=4、behind=0、merge base一致。複数backend間の会話切替とthreadの帰属を明確にする変更である。
+
+- 選択された会話viewをactive backendの基準とし、保存する下書き・保留入力をbackendとthreadの組で管理する。threadを接続する前にregistry、event channel、選択viewの帰属を照合する。
+- start/forkの応答が別backendの既存threadと衝突した場合は接続を拒否し、衝突した接続のunsubscribeを試みる。unsubscribe失敗は警告として記録されるため、外部側の解放成功まで保証する変更ではない。既存editor、下書き、保存入力の維持と、衝突時のunsubscribe要求を確認する回帰試験コードを固定差分で確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、異なる模擬backendに識別可能な無害な下書きと保留入力を配置し、切替・再開時の帰属、同じthread IDを返すstart/forkの拒否、元editorと入力の維持、解除失敗時の扱いを照合すること。view切替の成功を実行担当の交代、外部操作の取消、処理の再開、成果検収と同一視しない。
+- 安定版収録、全CI合格、配布物、実機動作、他クライアントへの適用は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-09 JST確認）:
+- https://github.com/openai/codex/pull/66644
+- https://github.com/openai/codex/commit/903e7654f4a9a0e7da4ced1d85441bc099934f16
