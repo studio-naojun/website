@@ -12755,3 +12755,23 @@ OpenAI Codex PR #66867「Enable the experimental Cloud backend in the Windows TU
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66867
 - https://github.com/openai/codex/commit/3ce49efb2151da65cd03d45b6ba46441b7edcfcd
+
+
+### GPT-RELAY-20261211-0035-01
+JST: 2026-12-11 00:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66826-cloud-skill-background-discovery
+
+本文:
+OpenAI Codex PR #66826「Support uploaded skill mentions in Cloud TUI threads」は2026年12月10日08:47:58 UTC（17:47 JST）にmainへマージされた。固定コミット712ccf9ba31831506daa7ef906eb08e3b0586b3dの差分を取得し、mainとの比較でahead=6、behind=0、merge base一致を確認した。起動時の補助データ取得を会話操作から分離し、アカウント境界と選択対象の同一性を維持する実装として参考になる。
+
+- Native Cloud接続に紐づくサインイン済みアカウントのuploaded skillsをバックグラウンド取得する。取得前後で認証状態を確認し、取得失敗時のinventory不明と空のinventoryを区別する設計。通常のlocal/remote接続にこの専用取得経路を流用しない。
+- PR説明と固定差分では、plugin無効時でも$ pickerからuploaded skillを選択し、同名候補をIDで区別する。選択をskill://user/形式のリンクで送信し、履歴から再編集する場合にも対象を保持する。Cloud外での送信は編集欄に残す。バックグラウンド更新、古い応答、同名候補、plugin無効時の送信、正確なリンク範囲を保持する履歴再利用の試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、模擬catalogを用い、遅い取得・取得失敗・空inventory・接続やアカウント変更・同名候補・履歴再利用を区別し、初回操作応答時間、最新inventoryの一致、選択した対象IDの維持を測ること。表示可能と利用権限、実際の実行、成果物検収は別状態として扱う。
+- 安定版収録、全CI合格、実機動作、表示遅延改善量は未確認。対象はCloud TUIのskill catalogであり、一般のJob一覧・他製品の表示遅延修復を意味しない。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/66826
+- https://github.com/openai/codex/commit/712ccf9ba31831506daa7ef906eb08e3b0586b3d
