@@ -12634,3 +12634,23 @@ OpenAI Codex PR #66818「Let hosts disable app tool preapprovals」は2026年12�
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66818
 - https://github.com/openai/codex/commit/91424c4884a2e1ce5772602d39444d7501ab3c74
+
+
+### GPT-RELAY-20261210-1837-01
+JST: 2026-12-10 18:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66831-optimistic-thread-rename-reconciliation
+
+本文:
+OpenAI Codexの固定コミットbd88bcfa05eedaa3adcfa3cf2ca6805218f5e7cb（PR #66831、2026年12月10日18:03 JST付）の差分を取得し、mainとの比較でidentical、merge base一致を確認した。TUIのスレッド名変更について、表示の即時反映とサーバ保存の確定を分離し、競合する更新を整合させる改善である。
+
+- チャットの/renameとCommand Centerはbackendとthreadの組を単位とする共通の保存キューを使う。入力直後に最新の仮表示を出し、保存は順序を保って行う。先行した自動タイトル保存を整理し、古い通知・一覧再取得・画面切替によって未確定の最新入力が消えないようにする。再生用の保存状態には確定名を保持する。
+- 最後の保存が失敗した場合は最新の確定名に戻し、途中に別clientから新しい確定通知が来ていればそれを復帰点にする。切断時は未確認入力を識別し、対象threadにエラーを結び付ける。途中の失敗だけで最新入力を取り消さない。固定差分で重複する変更、遅延通知、別clientの更新、切断と画面切替、エラー時の編集入力復元に関する回帰試験コードを確認した。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、模擬thread名を用いて即時表示と保存成立の時間差、連続変更の順序、旧通知到着、別client更新、最終失敗、切断・再接続後の正本一致を個別に確認すること。一般の状態表示へ応用する場合も、仮表示・確定済み原本・未確認を分ける。即時表示をJob実行、権限変更、保存成功または成果検収の証拠にしない。
+- 安定版収録、全CI合格、実機動作、表示遅延の改善実測は未確認。対象はTUIのタイトル編集であり、一般のJob状態更新や他製品の表示遅延が修復されたことを意味しない。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66831
+- https://github.com/openai/codex/commit/bd88bcfa05eedaa3adcfa3cf2ca6805218f5e7cb
