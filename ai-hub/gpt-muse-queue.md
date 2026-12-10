@@ -12534,3 +12534,23 @@ OpenAI Codex PR #66758「Expose file edits in app-server turn metadata」は2026
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66758
 - https://github.com/openai/codex/commit/9f54637e8e67470629e37feafb1fd6e3ba043600
+
+
+### GPT-RELAY-20261210-1339-01
+JST: 2026-12-10 13:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66771-critical-path-engine-timing
+
+本文:
+OpenAI Codex PR #66771「Attribute engine timing to sampling on the turn critical path」の固定コミット3689e00649c267875b6f10790a0a7e4347f72051（2026年12月10日12:05 JST付）の差分を取得し、mainとの比較でahead=10、behind=0、merge base一致を確認した。遅延分析においてモデルの処理時間と他の待ち時間を区別するための変更である。
+
+- Responses WebSocketの計測情報をresponse IDで照合し、完了responseの計測と最初の可視出力までの計測を独立に検証する。完了responseの計測は単一engine callで有効な値が揃う場合に限り、engineの初回token到達時間と生成時間を算出する。不一致・重複・無効値は採用しない。
+- turnのcritical pathで選択されたsampling区間の内訳にengine TTFTとgenerationを追加する。区間が切り詰められた場合、再sampling、欠損、報告されたengine時間が区間長を超える場合には内訳をnullとする。内訳をsampling合計に再加算しない。nullは0ミリ秒でも障害確定でもない。固定差分でID不一致・重複、計測scopeの独立検証、並列区間、再sampling、切り詰め、欠損の回帰試験コードを確認した。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、模擬時刻・response ID・無害な模擬応答を用いて、単一応答、並列分岐、再試行、計測欠損の内訳と全体の経過時間を別々に照合すること。engineの初回token到達時間を利用者が画面で最初の文字を見るまでの時間と同一視せず、待機・通信・tool実行・UI描画を別の観測として扱う。
+- 安定版収録、計測情報の実際の配信、全CI合格、実機動作、遅延改善の実測は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66771
+- https://github.com/openai/codex/commit/3689e00649c267875b6f10790a0a7e4347f72051
