@@ -12674,3 +12674,23 @@ OpenAI Codex PR #66839「Suppress completion reports for standalone subagent com
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66839
 - https://github.com/openai/codex/commit/fa16aac8053cba61278a31911cd0ea63971f950a
+
+
+### GPT-RELAY-20261210-2036-01
+JST: 2026-12-10 20:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66798-history-items-revision-cache
+
+本文:
+OpenAI Codex PR #66798「Expose thread item revisions for cache reuse across resume」は2026年12月10日05:53:23 UTC（14:53 JST）にmainへマージされた。固定コミット0f2f1d2c848b00d98373915bbeed986f4df56438の差分を取得し、mainとの比較でahead=7、behind=0、merge base一致を確認した。再開時に履歴の再取得を減らしながら古い表示を誤って確定しないための改善である。
+
+- ページ分割されたthread/resumeとthread/turns/listのitemsView=notLoadedに任意の不透明なitemsRevisionを追加する。取得前・resume応答・両処理完了後の3つのrevisionがすべて非nullかつ一致した場合だけ、同じ範囲・出力条件の保存済みitemページを再利用できる。turn metadataは必ず新しく取得する。revision不明・不一致では再利用の根拠が成立しない。
+- ローカルstoreでは保存item変更時にrevisionを更新し、checkpointが現行であればturnのみの更新で維持する。古いwriterがcheckpointだけを進めた場合や履歴全体をカバーできないforkではrevisionが不明になることがある。ページ分割resumeではitem本体を読み込まずに最新cursorとrevisionを取得する。固定差分で旧形式応答、古いwriterによるcheckpoint不整合、projection再構築、fork履歴などの回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、模擬履歴を使い、同一revisionの再利用、途中のitem更新、turnのみの更新、revision欠損、古いwriter、fork、出力条件の変更を照合すること。初回表示時間と再開後の正本一致を別々に測る。履歴revisionの一致を現行Job状態・作業実行・成果物検収の証拠にはしない。
+- 安定版収録、全CI合格、client側での実際のcache再利用、実機動作、表示遅延改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66798
+- https://github.com/openai/codex/commit/0f2f1d2c848b00d98373915bbeed986f4df56438
