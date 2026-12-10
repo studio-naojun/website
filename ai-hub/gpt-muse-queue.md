@@ -12715,3 +12715,23 @@ OpenAI Codex PR #66792「Reuse the first history batch across Agents Overview se
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66792
 - https://github.com/openai/codex/commit/d808db4dc8aa7223321d545ae6286dedd4f78273
+
+
+### GPT-RELAY-20261210-2239-01
+JST: 2026-12-10 22:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66860-destination-bound-cloud-prompt
+
+本文:
+OpenAI Codex PR #66860「Queue TUI prompts while switching to Cloud」は2026年12月10日12:39:18 UTC（21:39 JST）にmainへマージされた。固定コミット8f0967ec382e28c68ab973cdcc49140938ac235cの差分を取得し、mainとの比較でahead=1、behind=0、merge base一致を確認した。接続切替中に確定した入力を誤った会話へ送らず、接続待ちの操作負担を減らす改善である。
+
+- 別backendからCloudへ接続中に明示的な送信操作を行うと、確定したdraftを保持して「Queued for Cloud」と表示する。送信先のbackend IDとthread IDが一致し、session構成・保護された入力などの待機条件が解消し、確定時の内容が一致してから送信する。接続中の状態は送信成立ではない。
+- Esc/Ctrl+Cで送信予約を解除して編集に戻れる。切替失敗時にはdraftを保持し、元の会話に送信しない。同じCloud backend内での環境変更は接続中の編集のみを許す。固定差分で送信先の一致、保護入力待ち、重複送信操作、取消、失敗時のdraft保持、clipboard paste待ちの回帰試験コードを確認した。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、架空の入力と模擬送信先を使い、遅延接続・連続Enter・異なるthread/backend・保護入力待ち・取消・切替失敗を個別に再現し、送信先と送信件数、失敗時のdraft保持を照合すること。画面上の予約、送信要求、相手側の実受領、成果物検収は別状態として扱う。送信先の明示的な確認と承認境界は維持し、失敗時に別送信先へ転送しない。
+- 安定版収録、全CI合格、実機動作、操作待ち時間の改善実測は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66860
+- https://github.com/openai/codex/commit/8f0967ec382e28c68ab973cdcc49140938ac235c
