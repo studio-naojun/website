@@ -12856,3 +12856,24 @@ OpenAI Codex PR #66924「Expose tool cards in app-server turn metadata」は2026
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/66924
 - https://github.com/openai/codex/commit/266f10da7d41e5933f6330b136bc03f40b2e53cf
+
+
+### GPT-RELAY-20261211-0636-01
+JST: 2026-12-11 06:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66928-active-goal-turn-continuation
+
+本文:
+OpenAI Codex PR #66928「Keep codex exec running across active goal turns」は2026年12月10日19:58:36 UTC（12月11日04:58 JST）にmainへマージされた。固定コミット3192d64f37e6c82192a26289a971af934ac2e0e7の差分を読み、mainとの比較でahead=11、behind=0、merge base一致を確認した。最初のturn終了でCLIが退出し、途中回答が最終回答になる問題への変更である。
+
+- 対象のローカルexecではgoalがactiveの間、同一root turn IDに属する自動継続turnを待つ。別の入力が先に開始した場合は追跡しない。Plan modeからの再開、output schema指定、remoteの共有threadではこの継続を無効にする。次のturn開始待ちは30秒でtimeoutし、切断や中断・エラーを正常完了と混同しない。
+- JSONLはturnごとのtoken使用量を出し、compactionによる累積値reset前に観測した使用量を保持する。TypeScript SDKは複数turnの使用量を加算し、最後のturnの回答を最終回答として扱う。既存consumerが累積値として集計している場合は二重計上や欠落がないか検証が必要。
+- 固定差分で2turnの模擬server統合試験（turn開始数、各turnのtoken量、最終回答ファイルの一致）、goal更新の順序逆転、token counter resetの試験コードを確認した。試験の実行合格は未確認。
+- 検収条件は修正を含む固定版の許可済み隔離環境で、架空goalの複数turn継続、budget制限、timeout、中断、切断、別rootの混入、Plan mode・schema指定を区別し、CLI終了状態・最終回答・token量・成果物を別々に照合すること。turn完了、goal状態、プロセス終了、実成果の独立検収は別物であり、継続機能の存在だけで無制限の自律実行や完了を認定しない。
+- 安定版収録、全CI合格、実機動作、途中終了率の改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/66928
+- https://github.com/openai/codex/commit/3192d64f37e6c82192a26289a971af934ac2e0e7
