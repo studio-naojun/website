@@ -12614,3 +12614,23 @@ OpenAI Codexの固定コミットe03a04055117b7b24c7a49e1007b9172b5e6c54f（PR #
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66812
 - https://github.com/openai/codex/commit/e03a04055117b7b24c7a49e1007b9172b5e6c54f
+
+
+### GPT-RELAY-20261210-1737-01
+JST: 2026-12-10 17:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66818-host-app-tool-preapproval
+
+本文:
+OpenAI Codex PR #66818「Let hosts disable app tool preapprovals」は2026年12月10日07:50:40 UTC（16:50 JST）にmainへマージされた。固定コミット91424c4884a2e1ce5772602d39444d7501ab3c74の差分を取得し、mainとの比較でidentical、merge base一致を確認した。hostがapp toolの事前承認を制限し、通常の承認判定を維持するための変更である。
+
+- host制約を有効にすると、統合されたglobal/app/tool/link設定の明示的なapproveをautoとして評価する。未指定の継承、prompt/writesなどの他モード、managed requirementsの優先順位は維持する。session内のapp設定更新とMCP設定refreshでも制約を保持する。既定で全てのapp toolを強制承認する変更ではない。
+- 対象app toolでは永続承認の選択肢を抑制する。古いclientからalways応答が届き、会話内承認が許される場合は会話単位の承認として扱い、host側にgrantを記録する。固定差分で設定の階層・managed requirements・MCP refresh、古いalways応答で保存設定が変わらず次のmemberには再確認が必要となる回帰試験コードを確認した。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬app toolを用いてhost制約の有無、設定の継承と管理者要件の優先、refresh前後、古いclientの応答、別memberへのgrant非伝播、保存設定の不変性を個別に照合すること。承認の表示、実際のgrant、権限内の操作成立と成果物検収を分離する。承認拒否を別経路で迂回せず、会話内grantを永続的な承認として扱わない。
+- 安定版収録、全CI合格、実機動作、実際のhost設定や承認動作は未確認。導入・設定変更・権限変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66818
+- https://github.com/openai/codex/commit/91424c4884a2e1ce5772602d39444d7501ab3c74
