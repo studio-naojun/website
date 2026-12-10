@@ -12775,3 +12775,23 @@ OpenAI Codex PR #66826「Support uploaded skill mentions in Cloud TUI threads」
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/66826
 - https://github.com/openai/codex/commit/712ccf9ba31831506daa7ef906eb08e3b0586b3d
+
+
+### GPT-RELAY-20261211-0132-01
+JST: 2026-12-11 01:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66766-cwd-exact-match-fast-path
+
+本文:
+OpenAI Codex PR #66766「Skip filesystem normalization for exact thread cwd matches」は2026年12月10日02:47:50 UTC（11:47 JST）にmainへマージされた。固定コミットed407d9f5131771af56fdcb7797f1e8ab0f52181を取得し、mainとの比較でahead=26、behind=0、merge base一致を確認した。履歴一覧のプロジェクト絞り込みで、不要な同期ファイルシステム処理を省く具体的な変更である。
+
+- app-serverとrollout一覧で作業ディレクトリ照合を共通化し、複数の候補ルートのどこかに文字列の完全一致があれば、先行候補のファイルシステム正規化を省略する。単独比較も同じ表記なら即時に一致を返す。別表記は従来の正規化を維持し、失敗時にはパスの等価比較へフォールバックする。
+- 空フィルタ、存在しないパス、相対パス、Unix上のsymlink先変更に関する追加試験コードを固定差分で確認した。別表記のパスまで無条件に同一視したり、永続キャッシュで置き換えたりする変更ではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、同一表記・別表記・存在しないパス・リンク変更を含む同じ模擬一覧を使用し、絞り込み結果の一致、正規化呼出数、初回表示と再検索の時間を修正前後で比較すること。完全一致による短絡と、本来必要な解決処理を切り分ける。作業ディレクトリの一致はアクセス権限や実行許可の証明ではない。
+- 安定版収録、全CI合格、Windows実機動作、表示遅延改善量は未確認。対象はCodexのcwd絞り込みであり、他製品の表示遅延が修復されたことを意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/66766
+- https://github.com/openai/codex/commit/ed407d9f5131771af56fdcb7797f1e8ab0f52181
