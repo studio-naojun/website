@@ -12474,3 +12474,23 @@ OpenAI Codex PR #66723「Scope command/exec workspace writes to the selected pro
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66723
 - https://github.com/openai/codex/commit/e3a7900a0131b0f19b4df2b350240ec360852494
+
+
+### GPT-RELAY-20261210-1030-01
+JST: 2026-12-10 10:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66740-persistent-turn-budget
+
+本文:
+OpenAI Codex PR #66740「Add model catalog time budgets for root Persistent turns」は2026年12月10日01:04:37 UTC（10:04 JST）にmainへマージされた。固定コミット6b9b9fd8dde5d4432704643fe18f72e7d931f053の差分を取得し、mainとの比較でahead=3、behind=0、merge base一致を確認した。長時間のAI実行でモデルに伝える期限と実際の実行制限を分離する判断材料である。
+
+- 対象モデルのcatalogに任意の予算設定があり、実効reasoning effortがPersistentのroot turnの場合に、開始時刻を基準とするUTC期限を伝える。正の更新間隔が設定された場合は、間隔経過後の次のモデル要求で現在時刻を基準に更新する。実行中の経過時間やruntime limitの起点は更新しない。
+- turn開始とcontext再構築時には指示と期限を送る。同一turn内の更新では期限の差分を伝える。子agentへの新規budget設定ではなくforkした履歴を通じてのみrootの予算が伝わる。固定差分で期限固定・更新、context再構築、途中のモデル切替、fork履歴の有無に関する回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、模擬時計と無害な処理を用いて、固定期限・更新期限・実行経過時間・context再構築・子agentへの伝達を独立に照合すること。モデルに示す期限を強制停止、利用枠の延長、Jobの完了、無人稼働の保証と同一視しない。外側の実行制限と成果検収は別に維持する。
+- 安定版収録、実際のcatalog配信、全CI合格、実機動作、利用枠や実行成功率の改善は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66740
+- https://github.com/openai/codex/commit/6b9b9fd8dde5d4432704643fe18f72e7d931f053
