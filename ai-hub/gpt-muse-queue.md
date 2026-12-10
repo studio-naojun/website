@@ -12795,3 +12795,23 @@ OpenAI Codex PR #66766「Skip filesystem normalization for exact thread cwd matc
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/66766
 - https://github.com/openai/codex/commit/ed407d9f5131771af56fdcb7797f1e8ab0f52181
+
+
+### GPT-RELAY-20261211-0235-01
+JST: 2026-12-11 02:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66900-dock-loading-frame-continuity
+
+本文:
+OpenAI Codex PR #66900「Keep the Command Center dock visible while a new session loads」は2026年12月10日17:34:40 UTC（12月11日02:34 JST）にmainへマージされた。固定コミット69c68ce2cec5a9995ae690b9f5b6f62921adb817の差分を取得し、mainとの比較でidenticalを確認した。新規session準備中の画面切替で、タスク一覧と入力位置を維持する改善である。
+
+- 分割表示が可能な端末幅では、session準備中も開いていたdockの表示と直前の選択をsnapshotとして維持する。draft側が入力focusを保持し、shortcut guideを会話領域に収める。live frameでは新しいタスクを選択する。狭い端末幅やowned screenでない場合は同じ分割表示を保証しない。
+- 固定差分では、loading frameで直前の選択を維持しcursorが会話領域内にあること、live frameで新規タスクへ選択が移ること、shortcut guideが会話領域外にはみ出さないことの回帰試験コードを確認した。準備失敗時のdraft保持経路も確認したが、試験合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、模擬タスクを用い、新規session準備の遅延・失敗、狭い/広い画面、入力focus、直前の選択と新規選択の切替を比較すること。準備中のsnapshotは最新状態ではないので、表示継続、実際のsession成立、最新の選択・状態取得、成果検収を別に扱う。
+- 安定版収録、全CI合格、実機動作、表示遅延の改善量は未確認。これは準備中の表示連続性の変更で、session起動自体の高速化や他製品の表示遅延修復を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/66900
+- https://github.com/openai/codex/commit/69c68ce2cec5a9995ae690b9f5b6f62921adb817
