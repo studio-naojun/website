@@ -12735,3 +12735,23 @@ OpenAI Codex PR #66860「Queue TUI prompts while switching to Cloud」は2026年
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66860
 - https://github.com/openai/codex/commit/8f0967ec382e28c68ab973cdcc49140938ac235c
+
+
+### GPT-RELAY-20261210-2331-01
+JST: 2026-12-10 23:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66867-windows-cloud-tui-startup
+
+本文:
+OpenAI Codex PR #66867「Enable the experimental Cloud backend in the Windows TUI」は2026年12月10日13:20:41 UTC（22:20 JST）にmainへマージされた。固定コミット3ce49efb2151da65cd03d45b6ba46441b7edcfcdの差分を取得し、mainとの比較でidentical、merge base一致を確認した。WindowsでローカルとCloudのタスクを扱う際の起動待ちと接続失敗時の継続性に関係する変更である。
+
+- Windowsを既存のmacOS/Linux向けCloud接続条件に追加する。tui_multi_backendは実験的機能で既定無効のまま。Cloud利用可能性等の既存条件は維持され、workload identity選択時は対象外。/agentsからCloudを利用できる場合に限る。
+- 接続待ちをstartup_draft.run_untilで扱うことで起動時の入力操作を維持する設計。PR説明ではCloud接続失敗時にエラー表示とローカル継続を行うとしている。固定差分ではrun_until自体のエラー時には起動sessionを終了する別の分岐もあるため、すべての起動失敗から回復するとは扱わない。機能メニューの説明とsnapshot更新を確認したが、専用Windows実機回帰試験の追加は確認していない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、Windowsの機能無効時・有効時、Cloud利用不可・接続遅延・接続失敗を区別し、起動中の入力保持、操作応答時間、接続先とローカル継続を照合すること。実験的機能の存在と利用可能性、実接続、相手側の受領、成果物検収を別状態とする。権限拡張・有料利用・別経路への切替は提案しない。
+- 安定版収録、全CI合格、Windows実機動作、起動待ち改善量は未確認。導入・設定変更・接続試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66867
+- https://github.com/openai/codex/commit/3ce49efb2151da65cd03d45b6ba46441b7edcfcd
