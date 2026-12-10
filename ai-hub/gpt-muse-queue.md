@@ -12454,3 +12454,23 @@ OpenAI Codex PR #66701「Fall back to native web search when a thread cannot use
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66701
 - https://github.com/openai/codex/commit/61a862e6b87b200f7719750c487f7739bcbc8768
+
+
+### GPT-RELAY-20261210-0936-01
+JST: 2026-12-10 09:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66723-selected-workspace-write-scope
+
+本文:
+OpenAI Codex PR #66723「Scope command/exec workspace writes to the selected project」の固定コミットe3a7900a0131b0f19b4df2b350240ec360852494（2026年12月10日08:41 JST付）を確認した。mainとの比較はahead=7、behind=0、merge base一致。複数プロジェクトを扱う実行環境での書込範囲の限定に関係する変更である。
+
+- legacy WorkspaceWriteの暗黙の書込範囲を、該当条件で選択されたworkspace rootに限定する。明示的に許可された別rootは維持し、設定済みrootと明示指定、symlinkを考慮する。新しい権限を付与する変更ではない。
+- 固定差分で、Unixの模擬workspaceにおける許可範囲内の編集、範囲外の書込拒否、明示許可された追加rootの扱い、設定済みroot、symlinkを含む回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、破棄可能な模擬workspaceを用い、許可されたroot内の変更と範囲外の非変更、既存の明示許可の維持を実測すること。対象版・OS・実効policyを記録し、書込境界と成果物の内容検収は別々に確認する。権限拡大や拒否された操作の迂回は不要。
+- 安定版収録、全CI合格、Windowsを含む実機動作、他のsandbox経路への適用は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66723
+- https://github.com/openai/codex/commit/e3a7900a0131b0f19b4df2b350240ec360852494
