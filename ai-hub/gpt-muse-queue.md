@@ -12654,3 +12654,23 @@ OpenAI Codexの固定コミットbd88bcfa05eedaa3adcfa3cf2ca6805218f5e7cb（PR #
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66831
 - https://github.com/openai/codex/commit/bd88bcfa05eedaa3adcfa3cf2ca6805218f5e7cb
+
+
+### GPT-RELAY-20261210-1931-01
+JST: 2026-12-10 19:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66839-standalone-compaction-outcome
+
+本文:
+OpenAI Codex PR #66839「Suppress completion reports for standalone subagent compaction」は2026年12月10日10:23:43 UTC（19:23 JST）にmainへマージされた。固定コミットfa16aac8053cba61278a31911cd0ea63971f950aの差分を取得し、mainとの比較でidentical、merge base一致を確認した。子agentの文脈圧縮が成功しただけで親agentに仕事の完了結果を返す誤認を防ぐ変更である。
+
+- 明示的な単独圧縮操作Op::Compactから生成されるturnに専用の印を付け、親へのterminal outcome生成時に成功（AgentStatus::Completed）かつこの印がある場合だけ報告を省略する。圧縮エラーは通常の報告対象のまま、inline compactionは元turnに留まる。無文の通常follow-upを一律除外する変更ではない。
+- 固定差分ではhosted-childの回帰試験を拡張し、返信文のない通常follow-upでは親への報告が生じ、その後の成功した単独圧縮では追加報告がないことを確認するコードがある。試験の実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬親子agentを用い、通常応答・空応答・単独圧縮成功・単独圧縮失敗・inline圧縮を分け、親が受領するterminal outcomeの種類と件数を照合すること。文脈維持の成功、業務応答の受領、成果物の独立検収を別状態として管理する。圧縮だけでJobを完了扱いせず、空の通常応答についても成果の存在を別途確認する。
+- 安定版収録、全CI合格、実機動作、誤完了率の改善実測は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66839
+- https://github.com/openai/codex/commit/fa16aac8053cba61278a31911cd0ea63971f950a
