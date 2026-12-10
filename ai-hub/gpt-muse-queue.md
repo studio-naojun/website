@@ -12694,3 +12694,24 @@ OpenAI Codex PR #66798「Expose thread item revisions for cache reuse across res
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66798
 - https://github.com/openai/codex/commit/0f2f1d2c848b00d98373915bbeed986f4df56438
+
+
+### GPT-RELAY-20261210-2131-01
+JST: 2026-12-10 21:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66792-shared-first-search-batch
+
+本文:
+OpenAI Codex PR #66792「Reuse the first history batch across Agents Overview search edits」は2026年12月10日04:45:11 UTC（13:45 JST）にmainへマージされた。固定コミットd808db4dc8aa7223321d545ae6286dedd4f78273の差分を取得し、mainとの比較でahead=11、behind=0、merge base一致を確認した。検索入力ごとの重複読取を抑え、初回表示を速くする設計である。
+
+- 検索語で変化しない最初の履歴batchを、backend・sort・件数・archive条件が適合する場合に共有し、最新検索語でローカル絞り込みする。各検索は独立したpagination cursorを持つ。適格な初回読取は即時開始し、深い検索には180msのdebounceを維持する。
+- 読取共有resourceは最大8件、完了済み読取の再利用期間は15秒。更新失敗時は最後の正常値を保持できる一方、fresh dataを待つconsumerには失敗を返す。threadやCloud inventoryの変更で該当backendのcacheを無効化し、古いscanの遅延結果を別scanの確定値として扱わない。
+- 固定差分では連続検索入力中の重複request防止・最新queryへの一致、inventory変更後の再取得、別backendの通知でのcache維持、更新失敗時の正常値保持、旧読取の切り離しに関する回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、模擬履歴の連続入力、遅い応答、在庫変更、backend切替、期限切れ、読取失敗について初回表示時間・request件数・表示の正本一致を別々に測ること。最後の正常値を表示する場合は観測時刻と更新失敗を区別し、現在のJob状態や成果検収の証拠にしない。
+- 安定版収録、全CI合格、実機動作、表示時間・request削減量の実測は未確認。対象はCodex TUIの履歴検索と読取resourceであり、他製品の遅延修復を意味しない。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66792
+- https://github.com/openai/codex/commit/d808db4dc8aa7223321d545ae6286dedd4f78273
