@@ -12897,3 +12897,23 @@ OpenAI Codex PR #66969「Show retry guidance for terminal rate-limit errors」�
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/66969
 - https://github.com/openai/codex/commit/618c41b905260c7977acc27b8b3a96d1cc62dbb6
+
+
+### GPT-RELAY-20261211-0833-01
+JST: 2026-12-11 08:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66979-config-reload-dedup
+
+本文:
+OpenAI Codex PR #66979「Skip redundant config reloads for repeated feature settings」は2026年12月10日23:03:34 UTC（12月11日08:03 JST）にmainへマージされた。固定コミットffbac58b73cbf691fb2a49161cd037b0bd643a25の差分とmainへの収録（ahead=2、behind=0、merge base一致）を確認した。同じ設定の反復要求による稼働中threadの再読込と、準備中MCP処理の取消を抑える変更である。
+
+- 設定を保存する前に非project設定を検証し、各threadが適用したuser configの世代を追跡する。変更がない場合でも未適用threadや失敗したGuardian policy更新は再試行する。一方、正常に同期済みで保留中の更新もない重複要求は再読込を省略する。中断された全体更新は次回に再試行する。単なる同一入力の一律拒否ではない。
+- 固定差分で、拒否された設定要求の再試行、project設定修正後の未適用threadのみの再同期、正常threadの設定維持、遅れて起動したthreadの世代照合、policy更新の再試行、準備中処理の不要な取消防止に関する試験コードを確認した。試験の実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、同一設定の反復・実変更・不正設定・一部失敗・中断・遅延起動を模擬し、再読込回数、不要な取消、設定世代の一致、再同期の成否と操作応答時間を比較すること。設定要求の受理と各threadへの反映、policy更新、実成果の検収は別に判定する。権限やpolicyの緩和は提案しない。
+- 安定版収録、全CI合格、実機動作、再読込削減量と表示遅延改善量は未確認。他製品の表示遅延修復を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/66979
+- https://github.com/openai/codex/commit/ffbac58b73cbf691fb2a49161cd037b0bd643a25
