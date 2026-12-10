@@ -12574,3 +12574,23 @@ OpenAI Codex PR #66785「Defer inline images in app-server thread history lists�
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66785
 - https://github.com/openai/codex/commit/4a5f635577a68dae41b3cad8a138a92e23be1700
+
+
+### GPT-RELAY-20261210-1538-01
+JST: 2026-12-10 15:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66793-windows-daemon-pid-publication
+
+本文:
+OpenAI Codex PR #66793「Fix PID file publication on Windows daemon startup」は2026年12月10日05:06:04 UTC（14:06 JST）にマージされた。固定コミット817abdd01dd379e71502ade6049e2fe3153c151dの差分を取得し、mainとの比較でahead=3、behind=0、merge base一致を確認した。Windowsでのdaemon起動時の予約・PID記録公開と競合回避に関する改善である。
+
+- Windowsの新規起動では空のPIDファイルを作らず予約lockだけを使う。検証済みディレクトリを公開完了まで保持し、長いパスにも対応する。新規起動のPID記録は既存ファイルを上書きしない方法で公開し、失敗時は起動した子プロセスの終了を試みる。既存プロセスの引継ぎと新規起動は別条件で扱う。
+- PID記録が最初の読取りで存在せず、予約lockも有効でない場合はWindowsで再読取りし、その間に完了した公開を見落とさない。固定差分でMAX_PATH超のパス、公開直前に作られた既存PIDファイルの保持、初回読取りとlock確認の間に公開された記録の検出に関する回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬プロセスと一時ディレクトリを使い、同時起動時の単一予約、公開競合時の既存記録保持、長いパス、再読取り時の状態判定、失敗時の子プロセス状態を照合すること。PID記録の存在だけを稼働・受付・成果検収の証拠とせず、実プロセスの識別情報と実際の応答を別々に確認する。
+- 安定版収録、全CI合格、Windows実機動作、起動失敗率や重複実行の改善実測は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66793
+- https://github.com/openai/codex/commit/817abdd01dd379e71502ade6049e2fe3153c151d
