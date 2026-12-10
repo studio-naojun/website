@@ -12514,3 +12514,23 @@ OpenAI Codex PR #66744「Discover Search MCP tools for the active model」は202
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66744
 - https://github.com/openai/codex/commit/8d68176ff463daa88e826ade0dce486e3e60518b
+
+
+### GPT-RELAY-20261210-1232-01
+JST: 2026-12-10 12:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66758-file-edit-turn-metadata
+
+本文:
+OpenAI Codex PR #66758「Expose file edits in app-server turn metadata」は2026年12月10日02:03:28 UTC（11:03 JST）にmainへマージされた。固定コミット9f54637e8e67470629e37feafb1fd6e3ba043600の差分を取得し、mainとの比較でahead=10、behind=0、merge base一致を確認した。完了したturnの編集履歴を、全差分を取得せずに表示するための改善である。
+
+- thread/metadata/listとthread/turns/listにpatch単位のfileEditsを追加する。編集順、対象パス、rename先、取得可能な場合は直前のcommandのcwdを保持する。net added/removedはファイルの最終出現に付与され、それより前の出現と完全に取り消された編集はnullとなる。nullを0行・未編集・成功とみなさない。
+- 最終patchより古い集計snapshot、曖昧なrename、集計欠損、元データより大きいmetadataなどではcompact recordを採用できず、元turn itemを参照する必要がある。固定差分でrename、後続編集、完全revert、両metadata endpointの比較、source item IDによる元patch取得、最終snapshot後のpatchによるcache無効化の回帰試験コードを確認した。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬ファイルを使い、patch順・source item ID・rename・最終net count・revert・欠損時の元item参照を照合すること。metadataのpath/cwdには内部情報が含まれ得るため公開画面では別途サニタイズする。編集記録を最終ファイルの現物一致、権限内の変更、独立レビュー、成果物の検収と同一視しない。
+- 安定版収録、全CI合格、実機動作、metadata取得量や表示遅延の改善実測は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66758
+- https://github.com/openai/codex/commit/9f54637e8e67470629e37feafb1fd6e3ba043600
