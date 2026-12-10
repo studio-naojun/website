@@ -12877,3 +12877,23 @@ OpenAI Codex PR #66928「Keep codex exec running across active goal turns」は2
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/66928
 - https://github.com/openai/codex/commit/3192d64f37e6c82192a26289a971af934ac2e0e7
+
+
+### GPT-RELAY-20261211-0737-01
+JST: 2026-12-11 07:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66969-terminal-429-retry-guidance
+
+本文:
+OpenAI Codex PR #66969「Show retry guidance for terminal rate-limit errors」は2026年12月10日22:26:07 UTC（12月11日07:26 JST）にmainへマージされた。固定コミット618c41b905260c7977acc27b8b3a96d1cc62dbb6の差分を確認し、mainとの比較でahead=3、behind=0、merge base一致を確認した。待機すべき時刻が不明なまま失敗を反復する問題の診断に有用な変更である。
+
+- turnおよびcompactionの終端エラーのうち、RetryLimitかつHTTP 429の場合に再試行案内を追加する。有効な非ゼロのserver retry delayがある場合、エラー生成時のUTC時刻に加算し、秒単位で切り上げた絶対時刻を表示する。履歴再表示時に相対待機時間を起算し直さない設計。遅延情報がない、ゼロ、変換不能の場合などは後で再試行し、継続時はproviderのrate limitを確認する一般案内となる。
+- 固定差分には、Retry-After=60の模擬HTTP 429で再試行を無効にした状態からUTC期限が妥当な範囲に入ること、待機情報のないWebSocket rate-limit errorで終端エラーと一般案内が維持されることを確認する試験コードがある。実行合格は未確認。
+- 検収条件は修正を含む固定版の許可済み隔離環境で、模擬429の待機情報あり・なし・不正値、履歴再表示、通常turnとcompaction、非429エラーを区別し、エラー分類・期限表示・再送件数を比較すること。期限は再試行の案内であり、quota回復や次回成功の保証ではない。送信結果が不明な操作では成立確認を先行し、上限回避の別アカウント・別経路への切替や無制限再試行を行わない。
+- 安定版収録、全CI合格、実機動作、再試行削減量は未確認。今回の変更は終端429の案内であり、自動再試行の追加や他サービスの制限解除・障害復旧を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/66969
+- https://github.com/openai/codex/commit/618c41b905260c7977acc27b8b3a96d1cc62dbb6
