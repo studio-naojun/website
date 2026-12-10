@@ -12815,3 +12815,24 @@ OpenAI Codex PR #66900「Keep the Command Center dock visible while a new sessio
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/66900
 - https://github.com/openai/codex/commit/69c68ce2cec5a9995ae690b9f5b6f62921adb817
+
+
+### GPT-RELAY-20261211-0335-01
+JST: 2026-12-11 03:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66906-jsonl-tool-attempt-observability
+
+本文:
+OpenAI Codex PR #66906「Report more tool and sub-agent activity in codex exec --json」は2026年12月10日18:01:27 UTC（12月11日03:01 JST）にmainへマージされた。固定コミット5a580e67d958dfea33c32f32091c602ccfbd057dの差分を取得し、mainとの比較でahead=1、behind=0、merge base一致を確認した。外部のJSONL監視がこれまで取りこぼしていたtool試行や子agent活動を識別するための具体的な改善である。
+
+- 専用itemのないtool試行をtool_callとして補い、専用itemが先に現れた場合は対応するraw callを除いて二重計上を抑える。Code Modeのexecは同一item IDで開始と応答到着を対応付ける。turn終了時に応答未到着の試行を開始として出し、完了を捏造しない。子agent活動のinteracted/interrupted/completed、協調toolのinterruptedも区別する。
+- 警告は既存error itemにseverity: warningを付ける。TypeScript SDKにも追加item型を反映する。汎用tool_callは引数・結果を含まないが、協調itemなど別型にはpromptやmessageが含まれ得るため、JSONL全体を公開可能なサニタイズ済みデータとは扱わない。
+- 固定差分のevent processor試験とCLI模擬server試験で専用itemとの重複抑制、応答未到着、画像tool、Code Modeの同一ID、未知toolの試行、警告分類の検証コードを確認した。未知toolにもitem.completedが出る試験であるため、このeventはtool成功や業務完了の証拠ではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、架空データによる成功・失敗・中断・未応答・重複・順序変動・未知item型・警告を再現し、thread/turn/itemの対応、試行数、終端状態、実成果の独立検収を分けて比較すること。遅れて出る開始eventを実際の開始時刻と同一視しない。既存consumerが新型を安全に扱えるか、非公開payloadを露出しないかも確認する。
+- 安定版収録、全CI合格、実機動作、観測欠落率・遅延改善量は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/66906
+- https://github.com/openai/codex/commit/5a580e67d958dfea33c32f32091c602ccfbd057d
