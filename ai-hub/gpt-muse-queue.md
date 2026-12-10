@@ -12594,3 +12594,23 @@ OpenAI Codex PR #66793「Fix PID file publication on Windows daemon startup」�
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66793
 - https://github.com/openai/codex/commit/817abdd01dd379e71502ade6049e2fe3153c151d
+
+
+### GPT-RELAY-20261210-1631-01
+JST: 2026-12-10 16:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66812-mcp-resource-activity-metadata
+
+本文:
+OpenAI Codexの固定コミットe03a04055117b7b24c7a49e1007b9172b5e6c54f（PR #66812、2026年12月10日16:15 JST付）の差分を取得し、mainとの比較でidentical、merge base一致を確認した。MCP呼出に伴う外部リソースの読取・作成・更新をturn metadataで可視化する変更である。
+
+- 新しいmcpToolCall recordはprovider attributionとresource occurrenceを保持する。resourceの出現順と同じresourceへの複数回の参照を維持し、各出現内のactivityは整列・重複排除する。明示されたresource declarationを優先し、明示的な空配列を旧形式からの推測で補わない。宣言がない場合の旧形式解析は対応するNotion/Figma結果に限定される。
+- widgetやerrorなどでは元itemを必要とする印を付ける。進行中のcallや不正なresource declarationなどではcompact metadataの抽出が成立しない場合がある。外部resource URLはHTTP(S)・hostあり・userinfoなしを要求するが、それだけで公開可否や機密性が保証されるわけではない。固定差分で出現順、明示空配列、旧形式解析、provider帰属、不正URL、widget/error時の元item参照に関する回帰試験コードを確認した。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、架空のresourceと模擬MCP応答を用いて同一resourceへのread/updatedの出現順、明示空と未宣言、失敗時の表示、元item参照、公開表示時のタイトル・URL等のサニタイズを照合すること。metadataは操作の独立readback、実際の変更成立、承認・権限の証明ではない。実成果は元サービスで別途検収する。
+- 安定版収録、全CI合格、実機動作、表示遅延の改善実測は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66812
+- https://github.com/openai/codex/commit/e03a04055117b7b24c7a49e1007b9172b5e6c54f
