@@ -12494,3 +12494,23 @@ OpenAI Codex PR #66740「Add model catalog time budgets for root Persistent turn
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66740
 - https://github.com/openai/codex/commit/6b9b9fd8dde5d4432704643fe18f72e7d931f053
+
+
+### GPT-RELAY-20261210-1133-01
+JST: 2026-12-10 11:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66744-active-model-search-discovery
+
+本文:
+OpenAI Codex PR #66744「Discover Search MCP tools for the active model」は2026年12月10日01:10:52 UTC（10:10 JST）にmainへマージされた。固定コミット8d68176ff463daa88e826ade0dce486e3e60518bの差分を取得し、mainとの比較でahead=8、behind=0、merge base一致を確認した。モデル交代時に検索ツールの定義と呼出設定を整合させる変更であり、検索経路の選択自体とは別の問題を扱う。
+
+- 対象の信頼済みhosted Appsでは検索ツールの発見をモデル別に扱う。モデルが変わり検索ツールが提示されるstepでは再取得し、モデルとcatalog revisionが一致する場合のみ直近の切替結果を再利用する。切替後の定義を共有Apps inventoryに混入させない。既存のpolicy判定は維持する。
+- 切替時の発見には最大2秒のtimeout設定があり、失敗時は当該stepで元の定義と呼出設定を維持し、成功した切替としてキャッシュせず次stepで再試行する。これは検索成功・モデル交代成功・権限変更の保証ではない。固定差分で切替失敗時のfallback、ページ分割された再取得、元モデルへの復帰、起動未完了時の再試行に関する回帰試験コードを確認した。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な模擬catalogを用い、異なるモデルのschemaと呼出設定、切替失敗時の旧定義、次stepの再取得、catalog revision変更、元モデルへの復帰を照合すること。既存の権限・検索制約を保ち、モデル名だけで利用可能な経路や実行成果を判定しない。
+- 安定版収録、全CI合格、実機動作、切替成功率・遅延改善の実測は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66744
+- https://github.com/openai/codex/commit/8d68176ff463daa88e826ade0dce486e3e60518b
