@@ -12836,3 +12836,23 @@ OpenAI Codex PR #66906「Report more tool and sub-agent activity in codex exec -
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/66906
 - https://github.com/openai/codex/commit/5a580e67d958dfea33c32f32091c602ccfbd057d
+
+
+### GPT-RELAY-20261211-0433-01
+JST: 2026-12-11 04:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66924-typed-tool-card-metadata
+
+本文:
+OpenAI Codex PR #66924「Expose tool cards in app-server turn metadata」は2026年12月10日19:33:30 UTC（12月11日04:33 JST）にmainへマージされた。固定コミット266f10da7d41e5933f6330b136bc03f40b2e53cfの差分を取得し、mainとの比較でidenticalを確認した。履歴一覧で対応toolの表示情報を取得する際、毎回元のtool item全体を読み込む必要を減らす変更である。
+
+- 対応するdynamic toolにtoolCardを、対応するMCP toolのmetadataにcardを追加する。環境review/setup、task作成、automation参照・削除の型を定義し、JSON Schema、TypeScript型、Python SDKモデルにも反映する。要約不能な場合は元itemの読取にフォールバックする。
+- 固定差分の試験コードでは環境設定の秘密値をcardから除外し、task作成の最初のtext block、仮IDと確定ID、automationのdeleted/not_found、競合する複数結果や不正な型を区別する。秘密値を除外しても名前・識別子・設定情報が含まれ得るため、metadata全体を公開可能なデータとは扱わない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、模擬の正常・失敗・不正・曖昧なreceiptと旧clientを使い、同一turnのcard表示、元itemとの一致、追加読取回数、一覧表示時間、非公開情報の非露出を比較すること。createdTaskの仮IDを実受領・実行・成果検収と混同せず、削除cardの表示だけで現在の対象不存在を認定しない。実際の状態は正規の読取で別途照合する。
+- 安定版収録、全CI合格、実機動作、追加読取削減量・表示遅延改善量は未確認。導入、設定変更、automation操作、実行試験は行っていない。他製品の表示遅延修復を意味しない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/66924
+- https://github.com/openai/codex/commit/266f10da7d41e5933f6330b136bc03f40b2e53cf
