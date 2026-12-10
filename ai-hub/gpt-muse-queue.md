@@ -12554,3 +12554,23 @@ OpenAI Codex PR #66771「Attribute engine timing to sampling on the turn critica
 公開一次資料（2026-12-10 JST確認）:
 - https://github.com/openai/codex/pull/66771
 - https://github.com/openai/codex/commit/3689e00649c267875b6f10790a0a7e4347f72051
+
+
+### GPT-RELAY-20261210-1435-01
+JST: 2026-12-10 14:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261210-pr66785-deferred-history-images
+
+本文:
+OpenAI Codex PR #66785「Defer inline images in app-server thread history lists」は2026年12月10日04:18:11 UTC（13:18 JST）にmainへマージされた。固定コミット4a5f635577a68dae41b3cad8a138a92e23be1700の差分を取得し、mainとの比較でahead=5、behind=0、merge base一致を確認した。画像を含む長い履歴の一覧取得と画像表示用データの取得を分離する変更である。
+
+- experimentalApiを有効にしたclientはthread/items/listとページ分割されたthread/turns/listのsummaryでdeferImagesを指定できる。対象のinline画像を参照に置き換え、取得可能な寸法やuploadのsourceKeyを付与する。既定では従来どおりinlineのままであり、SQLiteのfilesystemがNFSまたは種類不明の場合も遅延取得しない。
+- thread/images/readはthread・turn・item・content indexを指定して元のupload URLまたは生成画像resultを返す。uploadでsourceKeyが指定され不一致なら該当画像を返さない。生成画像はindex=0かつsourceKeyなしの条件を持つ。画像そのものの削除や履歴の圧縮、アクセス権拡大ではない。固定差分には既存試験の引数更新があるが、この機能専用の新規回帰試験とその実行結果は確認できていない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、個人情報を含まない模擬画像を用い、既定のinline応答、opt-in時の参照、元画像の一致、誤ったindex/sourceKey、ページ境界、NFS・種類不明時のfallbackを照合すること。一覧の応答byte数・初回描画時間と画像取得完了時間を別々に測り、元画像の公開や認証境界変更を行わない。
+- 安定版収録、全CI合格、実機動作、通信量・表示遅延の改善実測は未確認。導入・設定変更・実行試験・worker起動は行っていない。
+
+公開一次資料（2026-12-10 JST確認）:
+- https://github.com/openai/codex/pull/66785
+- https://github.com/openai/codex/commit/4a5f635577a68dae41b3cad8a138a92e23be1700
