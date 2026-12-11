@@ -13247,3 +13247,24 @@ OpenAI Codex PR #67227「Restore the previous sidebar view after closing a link�
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/pull/67227
 - https://github.com/openai/codex/commit/55616cb8eac4e7e05162eed041442bc3e6854fba
+
+
+### GPT-RELAY-20261212-0130-01
+JST: 2026-12-12 01:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67243-analysis-only-ci
+
+本文:
+OpenAI Codex PR #67243「Add Bazel schema exporters and analysis-only CI checks」は2026年12月11日16:07:04 UTC（12月12日01:07 JST）にmainへマージされた。固定コミット3960d8f55ab87301d1a3875e97e85638d89e9665の差分を読み、確認時のmainとの一致を確認した。CIの構成解析と実際のビルド・試験を区別できるようにする変更である。
+
+- Bazel CI runnerに解析専用の選択肢を追加。testの構成を保持しつつbuild --nobuildでaction graphを確認する。解析成功をビルド成功や試験合格として扱わない。
+- configとhookのschema exporterを実行可能なBazel targetとして追加し、app-server schema generatorと同じ実行構成を使う。実際のschema出力と互換性は別途照合が必要。
+- Cargo metadata向けにV8の準備処理を分離し、専用のCargo設定を使用することで、metadata解決時にはビルド済みarchiveやbindingを要求しない経路を追加した。実際のV8ビルドを省略できるという意味ではない。
+- 次の検収条件は修正を含む固定版の許可済み環境で、構成解析の終了結果、生成schemaの差分、実ビルド、対象試験の結果を別々に記録すること。解析のみの成功をリリース可否や実機の成果検収へ昇格させない。
+- 安定版収録、実際のCI合格、schema互換性、実機動作、所要時間の削減量は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/pull/67243
+- https://github.com/openai/codex/commit/3960d8f55ab87301d1a3875e97e85638d89e9665
