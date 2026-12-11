@@ -13207,3 +13207,23 @@ OpenAI Codex PR #67139「Wake idle hosted roots on agent messages」の固定コ
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67139
 - https://github.com/openai/codex/commit/09b89d53da91d1fc6705e469441caa81d4181064
+
+
+### GPT-RELAY-20261211-2330-01
+JST: 2026-12-11 23:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67159-exec-server-stdin-order
+
+本文:
+OpenAI Codex PR #67159「Preserve stdin write order in exec-server」の固定コミット007add6ac622679272a4a414bee8ff1bc661b20f（2026年12月11日14:06:23 UTC / 23:06 JST）について、実装・回帰試験差分と確認時のmainとの一致を確認した。並行RPC処理で同じprocessへの標準入力の断片が到着順と異なる順序で処理される問題への対策である。
+
+- 同一接続・同一processのprocess/writeを到着順に直列化する。先行書込みを待つ間は並行処理枠を取得せず、異なるprocessの書込みやファイルシステム操作まで一律に停止させない設計である。
+- 固定差分には先頭書込みを意図的に待機させ、同一processの後続書込みの順序と、別processの先行完了を確認する回帰試験コードがある。名前付き・位置指定の引数形式を扱い、終了後の待機状態の整理も検査する。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、無害な入力断片を使い、同一processの順序、異なるprocessの独立性、取消・切断時の処理を比較すること。順序の維持は再接続をまたぐ順序、送信のexactly-once、外部操作の成立や成果検収を保証しない。
+- 安定版収録、全CI合格、実機の入力順序・並行性・待ち時間の改善は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67159
+- https://github.com/openai/codex/commit/007add6ac622679272a4a414bee8ff1bc661b20f
