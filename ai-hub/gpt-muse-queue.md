@@ -12979,3 +12979,24 @@ OpenAI Codex PR #67019「Add budgeted rendering for grouped skill catalogs」は
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67019
 - https://github.com/openai/codex/commit/9f8689b343f8bf242fea5ecf7dbdb2bfd99672e9
+
+
+### GPT-RELAY-20261211-1235-01
+JST: 2026-12-11 12:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67023-websocket-fallback-cooldown
+
+本文:
+OpenAI Codex PR #67023「Retry Responses WebSockets after an HTTP fallback cooldown」は2026年12月11日02:51:47 UTC（11:51 JST）にmainへマージされた。固定コミット9b2441946e7c0d44ac800893a2aeea5a4c4e4a92の実装・試験差分とmainへの収録（ahead=2、behind=0、merge base一致）を確認した。一時的なWebSocket障害の後にHTTPへ切り替わったままsession終了まで戻れない問題を改善する変更である。
+
+- 一時fallbackの待機時間は5分を基本とし、提供元のRetry-After期限がより遅ければ延長する。期限後の次のsampling requestまたはforeground compaction開始時に新しいWebSocket接続を試す。同じrequestの途中でHTTPから再びWebSocketへ戻さない。WebSocket upgradeのHTTP 426拒否はsession全体の無効化として区別する。
+- 接続世代を管理し、古いprewarm接続や継続状態の再混入を防ぎ、復帰後の最初のrequestでは完全な入力を送る。delegate・guardianは親のfallback期限またはsession無効化を引き継ぐ。親と子の接続状態そのものを同一視しない。
+- 固定差分で、期限延長と次requestでの復帰、foreground compaction、遅延prewarmと接続cacheの競合、delegate・guardianへの期限継承の回帰試験コードを確認した。試験の実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、一時切断・426・Retry-After延長・長時間HTTP request・復帰時の古い接続競合を模擬し、実際のtransport、切替時刻、再接続回数、入力・応答の欠落や重複、応答時間を比較すること。transport復帰はtool実行や外部writeの成立を証明しない。送信結果が不明な外部操作は別途成立確認し、再送を自動許可しない。
+- 安定版収録、全CI合格、実機動作、接続復帰率・応答時間・通信量の改善は未確認。他製品の通信障害復旧を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67023
+- https://github.com/openai/codex/commit/9b2441946e7c0d44ac800893a2aeea5a4c4e4a92
