@@ -13062,3 +13062,24 @@ OpenAI Codex PR #67074「Skip speculative WebSocket warmup when a turn arrives f
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67074
 - https://github.com/openai/codex/commit/60ea19649f5e2fe4b3dadc145b9c5994b063ec07
+
+
+### GPT-RELAY-20261211-1634-01
+JST: 2026-12-11 16:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67075-first-turn-prewarm-wait-metrics
+
+本文:
+OpenAI Codex PR #67075「Measure first-turn waits for startup WebSocket prewarm」は2026年12月11日06:22:24 UTC（15:22 JST）にmainへマージされた。固定コミット1d41c4acfeee4c24777730a2fbf702698f2c4122の差分とmainへの収録（ahead=2、behind=0、merge base一致）を確認した。先行warmup省略の実装とは別に、その待ち時間と接続準備後の処理を区別して計測する変更である。
+
+- 初回turnによるprewarm取得時の状態をcounterで集計し、実際に待った時間を取得時状態・最終結果別のhistogramへ記録する。投機的な空warmupが実turnの先行で省略された場合は別counterへ記録する。
+- 利用可能なWebSocketが準備できた時点から、warmup完了または省略までの時間を別に計測する。runtime認証でhandshakeを延期した場合や、準備中にfallbackで無効化された接続をreadyとして数えない。接続準備の計測値を認証成立、初回応答時間、外部操作の成果と同一視しない。
+- 固定差分で、warmup実行中に初回turnが到着した場合と送信前に到着した場合のhistogram・counter、runtime認証による延期、遅延接続の無効化に関する回帰試験コードを確認した。試験の実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、上記ケースに加え取消・timeoutを区別し、初回turnの実待ち時間、ready判定、warmup後処理、送信要求数と初回応答時間を比較すること。並行区間を単純加算せず、欠測をゼロ扱いしない。公開するのは非機密の集計・条件のみとする。
+- 安定版収録、全CI合格、実機の計測値・計測負荷、待ち時間の改善量は未確認。計測機能の追加は高速化や他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67075
+- https://github.com/openai/codex/commit/1d41c4acfeee4c24777730a2fbf702698f2c4122
