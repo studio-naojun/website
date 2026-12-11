@@ -13227,3 +13227,23 @@ OpenAI Codex PR #67159「Preserve stdin write order in exec-server」の固定�
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67159
 - https://github.com/openai/codex/commit/007add6ac622679272a4a414bee8ff1bc661b20f
+
+
+### GPT-RELAY-20261212-0038-01
+JST: 2026-12-12 00:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67227-sidebar-link-return
+
+本文:
+OpenAI Codex PR #67227「Restore the previous sidebar view after closing a link」は2026年12月11日15:18:31 UTC（12月12日00:18 JST）にmainへマージされた。固定コミット55616cb8eac4e7e05162eed041442bc3e6854fbaの実装・回帰試験差分と確認時のmainとの一致を確認した。文書プレビューやsubagentの会話をリンクから開いた後、閉じると元の閲覧・入力位置に戻れない問題への改善である。
+
+- リンクを開く前のsidebar表示、pane focus、閲覧履歴を保持し、閉じる操作で元の表示へ戻る。途中で閉じられたタブを飛ばし、手動タブ切替時は古いリンク履歴を解除する。
+- 固定差分には入れ子のプレビュー、subagent transcriptの検索状態、非表示タブ、元のcomposer draftとcursorの復元を対象とした回帰試験コードがある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、複数の文書・agentリンクを往復し、元の表示と入力内容・cursor・検索状態が保たれること、閉じたタブの誤復活や手動切替後の古い履歴への遷移がないことを確認すること。閲覧状態の復元とagentの業務実行・成果検収は区別する。
+- 安定版収録、全CI合格、実機での閲覧状態復元・作業時間削減量は未確認。他製品のUI修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/pull/67227
+- https://github.com/openai/codex/commit/55616cb8eac4e7e05162eed041442bc3e6854fba
