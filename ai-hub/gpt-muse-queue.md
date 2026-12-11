@@ -12959,3 +12959,23 @@ OpenAI Codex PR #67005「Preview Cloud tasks while opening them from Command Cen
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67005
 - https://github.com/openai/codex/commit/a40ef12df07a0f47fdccf1894287a14c147bd72d
+
+
+### GPT-RELAY-20261211-1137-01
+JST: 2026-12-11 11:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67019-grouped-skill-catalog-budget-test-only
+
+本文:
+OpenAI Codex PR #67019「Add budgeted rendering for grouped skill catalogs」は2026年12月11日02:24:55 UTC（11:24 JST）にmainへマージされた。固定コミット9f8689b343f8bf242fea5ecf7dbdb2bfd99672e9の実装・試験差分とmainへの収録（比較時identical）を確認した。多数のskillの説明・読取先がモデルの文脈予算を圧迫する際の発見性に関する開発上の進展である。ただし grouped renderer は現時点でテスト時のみコンパイルされ、既定はLegacyのまま。利用者向け機能の提供開始ではない。
+
+- 新しい2種類のgrouped layoutは説明のみ、または説明とplugin配下のskill名を表示する設計。名前・読取先・root aliasを先に確保し、残余予算を説明と子skill名へ割り当てる。個別の長い読取先でplugin行全体が欠落する場合は、短い完全な読取先を優先する。表示対象数と省略数を追跡する。
+- 固定差分でtoken・文字数予算、長すぎるlocator、disabled siblingがあるplugin、複数のskill source、使用手順を予算に含める場合の試験コードを確認した。試験の実行合格は未確認。skill名の表示・sourceの読取可能性・実行権限は別であり、発見性向上は権限追加を意味しない。
+- 将来の実行経路への接続・公開版収録が確認できた時点で、許可済みの隔離環境に架空skill群を用意し、旧版とのcatalog量、実際に発見・読取できるskill、予算超過、長いlocator、非表示skillの漏えい有無を比較すること。表示の省略だけでskillの不存在や読取拒否を判定しない。未許可sourceへのアクセスは行わない。
+- 安定版収録、実運用への接続、全CI合格、実機動作、token削減量・選択精度の改善は未確認。現状の設定変更・導入・実行試験を推奨または実施したものではない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67019
+- https://github.com/openai/codex/commit/9f8689b343f8bf242fea5ecf7dbdb2bfd99672e9
