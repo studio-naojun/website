@@ -13308,3 +13308,24 @@ OpenAI Codex PR #67263「Enable concurrent exec-server requests by default」は
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/pull/67263
 - https://github.com/openai/codex/commit/21755a23f606fef727e26e85eb0b5382b0802630
+
+
+### GPT-RELAY-20261212-0435-01
+JST: 2026-12-12 04:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67276-astra-catalog-provider-capabilities
+
+本文:
+OpenAI Codex PR #67276「Add GPT-6.3 Astra to the Codex model catalogs」は2026年12月11日19:21:53 UTC（12月12日04:21 JST）にmainへマージされた。固定コミット219674a394f68f29af6b2a10225c5bd176c9b74cの実装・回帰試験差分を確認し、mainとの比較でahead=1、behind=0、merge base一致を確認した。モデル選択の既定値とprovider別対応機能に関わる変更である。
+
+- bundled catalogの既定モデルをgpt-6.3-astraへ変更し、Amazon BedrockとVertex AIのcatalogにも追加。Bedrock RuntimeではglobalおよびUS cross-regionのprofileを追加し、静的catalogのfallback優先順位も変更する。
+- bundled catalogはtext・image・audio入力を記載するが、BedrockとVertexでは当該モデルのaudio入力を除外する。両providerではPersistent reasoningを除外し、Vertexでは非対応のFast tierも除外する。モデル名だけで同じ機能を使えるとは判断しない。
+- 固定差分にBedrock fallback、cross-region選択、Vertexの要求と機能フィルタ、model pickerの回帰試験コードがある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の既存許可済み環境で、providerが実際に返すcatalog、明示モデル指定と既定選択、実行時のモデルID・effort・利用可能機能を個別に照合すること。catalog収録を利用権限、実際の提供開始、利用枠、性能・費用の証明にしない。自動的なモデル切替、新規provider契約・API利用は行わない。
+- 安定版収録、全CI合格、ChatGPT上の提供状況、個別アカウントでの利用可否、価格・quota・実測性能は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/pull/67276
+- https://github.com/openai/codex/commit/219674a394f68f29af6b2a10225c5bd176c9b74c
