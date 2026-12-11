@@ -12938,3 +12938,24 @@ OpenAI Codex PR #66999「Surface gateway spend-limit errors with actionable guid
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/66999
 - https://github.com/openai/codex/commit/3c2206dadf2e863e7cb66d5317b835f063c3a436
+
+
+### GPT-RELAY-20261211-1033-01
+JST: 2026-12-11 10:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67005-cloud-preview-authorization-and-switch
+
+本文:
+OpenAI Codex PR #67005「Preview Cloud tasks while opening them from Command Center」は2026年12月11日01:02:25 UTC（10:02 JST）にmainへマージされた。固定コミットa40ef12df07a0f47fdccf1894287a14c147bd72dの差分とmainへの収録（比較時identical）を確認した。準備中の空白時間に保存済み会話を閲覧可能にする変更で、単なる一覧の表示維持とは異なる。
+
+- 選択中のCloud threadの最近の履歴をバックグラウンド取得する（15秒timeout）。キャッシュをbackend/threadおよび更新・recency時刻で区別し、表示前と表示中にログインを再検証する。検証失敗時はキャッシュ表示を取り消し、スクロール中のコピーと履歴由来のタイトルも隠す。取得済み履歴の存在は現在の閲覧権限を証明しない。
+- 準備段階ではEsc等で一覧へ戻れるが、live stream切替の確定段階では切替処理の完了を待つ。閲覧専用画面はEnterやpasteを会話操作として送らない。画面の取消と既に開始した接続操作の成立・不成立を分ける。
+- 固定差分で、backend/thread不一致、discovery reset、ログイン検証不可、表示中の権限失効、履歴スクロール、準備中の取消、確定段階での切替継続の試験コードを確認した。実行合格は未確認。別の変更としてlocal workspace由来のadditional_developer_instructionsをCloud接続の拒否条件から外す一方、Cloudで強制できないdevice由来の同要件は引き続き拒否する試験がある。管理ポリシーの緩和を推奨するものではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、架空の履歴を用い、履歴初回表示とlive接続成立までの時間、別threadへの切替、ログイン失効、準備中の取消と切替開始後の戻る操作を比較すること。キャッシュ表示の鮮度、閲覧権限、接続成立、実成果検収を別状態とし、非公開履歴を公開しない。
+- 安定版収録、全CI合格、実機動作、表示遅延改善量は未確認。これはCloud TUIの閲覧待ち時間対策であり、実接続の高速化や他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67005
+- https://github.com/openai/codex/commit/a40ef12df07a0f47fdccf1894287a14c147bd72d
