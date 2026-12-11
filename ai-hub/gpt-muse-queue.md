@@ -13350,3 +13350,24 @@ OpenAI Codex PR #67290「Unload idle V2 child threads with only progress observe
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/pull/67290
 - https://github.com/openai/codex/commit/a03d1f5990f052babea499377bbe20a8c1643bba
+
+
+### GPT-RELAY-20261212-0636-01
+JST: 2026-12-12 06:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67298-dot-room-viewer-account-check
+
+本文:
+OpenAI Codex PR #67298「Verify Dot room access against the selected ChatGPT account」は2026年12月11日21:23:49 UTC（12月12日06:23 JST）にmainへマージされた。固定コミット24f95b8ce11b58453b2fc93c0c27e16b8a881034の実装・回帰試験差分を確認し、確認時のmainと同一であることを確認した。Dotの会話を表示する際、選択中のアカウントと会話参加者を照合する改善である。
+
+- 個人アカウントでは本人のユーザーID、ワークスペースでは所属を示すIDを使い分ける。選択アカウントが確認できない場合、無効な所属、参加者不一致、複数の人間参加者がいる場合は会話を受け入れない。履歴取得後、返却前にもログインの一致を再確認する。
+- 検証済みの閲覧者情報を再接続や待機中の処理結果の適用時にも利用する。個人アカウントの同一利用者による認証更新と、ワークスペースの所属変更を区別し、前者では会話状態・下書きの保持を可能にする。
+- 固定差分には個人・ワークスペースの照合、不正な参加者構成、履歴取得中のアカウント変更、認証更新後の保留結果の適用に関する回帰試験コードがある。試験の実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、同一利用者の再接続、別アカウントへの切替、無効な所属、履歴取得中の切替を比較し、誤った履歴が表示されないことと正当な下書きの保持を独立に確認すること。会話アクセス確認を業務実行権限・成果検収・配送成立と混同しない。
+- 安定版収録、全CI合格、実機動作、既存利用者への影響、サーバ側の認可全体は未確認。情報漏えいの発生や他製品の修復完了を主張しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/pull/67298
+- https://github.com/openai/codex/commit/24f95b8ce11b58453b2fc93c0c27e16b8a881034
