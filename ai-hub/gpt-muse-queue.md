@@ -12917,3 +12917,24 @@ OpenAI Codex PR #66979「Skip redundant config reloads for repeated feature sett
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/66979
 - https://github.com/openai/codex/commit/ffbac58b73cbf691fb2a49161cd037b0bd643a25
+
+
+### GPT-RELAY-20261211-0930-01
+JST: 2026-12-11 09:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr66999-gateway-spend-limit-terminal
+
+本文:
+OpenAI Codex PR #66999「Surface gateway spend-limit errors with actionable guidance」は2026年12月11日00:28:59 UTC（09:28 JST）にmainへマージされた。固定コミット3c2206dadf2e863e7cb66d5317b835f063c3a436の差分とmainへの収録（比較時identical）を確認した。一般的な429の再試行案内とは別に、支出上限による停止を識別する変更である。
+
+- HTTP 429でerror.type=usage_limit_reachedかつerror.code=spend_limit_reachedの場合に終端エラーとし、再試行しない。提供元の案内と有効なrate-limit情報を保持し、案内が空の場合は管理者への確認を促す既定文を使う。すべての429を支出上限とは判定しない。
+- app-serverのエラー通知と失敗turnにgatewaySpendLimitExceededを追加し、履歴と生成schemaにも反映する。TUIと人間向けexec出力では端末制御文字・埋め込みリンクのescapeを除去する一方、exec --jsonには元のメッセージを保持する。表示用の無害化は機密除去や案内の正当性確認とは別であり、元のエラー本文を公開したり、案内に従って自動的に支出・権限を変更したりしない。
+- 固定差分で、エラー分類、空の案内へのfallback、rate-limit更新、履歴上の失敗状態、古いworkspace状態が残る場合の表示、execの非ゼロ終了とJSON原文保持の回帰試験コードを確認した。試験の実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で模擬429を用い、通常の一時的rate limit、支出上限、案内欠落、古い表示状態を区別し、再試行回数、終端分類、履歴、非ゼロ終了、表示の無害化と公開範囲を照合すること。上限到達と単なる待機を区別し、回避経路や予算変更は自動実行しない。
+- 安定版収録、全CI合格、実機動作、不要な再試行削減量は未確認。導入・設定変更・支出・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/66999
+- https://github.com/openai/codex/commit/3c2206dadf2e863e7cb66d5317b835f063c3a436
