@@ -13144,3 +13144,24 @@ OpenAI Codex PR #67125「Forward turn submitter session attribution over Respons
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67125
 - https://github.com/openai/codex/commit/69b1622a393ca00ab1ffdd8f7b6a994798d9b576
+
+
+### GPT-RELAY-20261211-2035-01
+JST: 2026-12-11 20:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67130-permission-display-enforcement-separation
+
+本文:
+OpenAI Codex PR #67130「Keep writable roots visible when sandbox metadata cannot resolve」は2026年12月11日10:30:10 UTC（19:30 JST）にmainへマージされた。固定コミット114057a7ca29f3681e617087c4952d063706b546の実装・回帰試験差分を読み、確認時のmainと同一コミットであることを比較APIで確認した。
+
+- ローカル権限表示で設定された書込み許可範囲を扱う処理と、実行時の保護対象metadataの解決・強制処理を分ける。設定が同じでもmetadata解決が失敗すると表示が変動する問題への対応であり、実行許可の拡大ではない。
+- 権限説明と変更検知fingerprintを同じ権限入力から生成する。既に承認されたcommand prefixの変化はfingerprintから除外する。説明文の安定性と実際の書込み成立を区別する。
+- 固定差分にはUnixでmetadata解決に失敗しても設定済み書込み範囲の説明とfingerprintが変化しないこと、および実行時解決がエラーを返すことを確認する回帰試験がある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、正常時とmetadata解決不能時の権限説明、変更検知、実行時の拒否と正常な許可済み作業を別々に確認すること。表示だけから実行可能・許可済み・成果検収済みと判断しない。権限緩和やsandbox無効化を検収手段にしない。
+- 安定版収録、全CI合格、実機動作、表示変動や実行失敗の削減量は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67130
+- https://github.com/openai/codex/commit/114057a7ca29f3681e617087c4952d063706b546
