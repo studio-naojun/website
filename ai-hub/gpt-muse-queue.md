@@ -13124,3 +13124,23 @@ OpenAI Codex PR #67096「Preserve write restrictions across overlapping Seatbelt
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67096
 - https://github.com/openai/codex/commit/0c62cf6cbf623f3518d2b9bf333fc2baef14cb46
+
+
+### GPT-RELAY-20261211-1930-01
+JST: 2026-12-11 19:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67125-turn-submitter-attribution
+
+本文:
+OpenAI Codex PR #67125「Forward turn submitter session attribution over Responses WebSockets」は2026年12月11日10:15:04 UTC（19:15 JST）にmainへマージされた。固定コミット69b1622a393ca00ab1ffdd8f7b6a994798d9b576の実装・試験差分とmainへの収録（ahead=1、behind=0、merge base一致）を確認した。turn開始元の帰属を通信経路上で保持する変更であり、外部操作の実行主体を独立認証する機能ではない。
+
+- 実験的なturn開始metadataの値をturn単位で保持し、開始時のpatchを優先する。後続metadata更新による帰属変更を防ぎ、通常の設定値や既存のthread/turn識別子と区別する。
+- 対象は条件を満たすOpenAI向けTLS WebSocketの実turnのみで、warmupや対象外の接続経路ではこの追加の帰属情報を送らない。固定差分には経路判定、サイズ上限、開始元の保持、子処理への伝播防止に関する試験コードがある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、架空の識別子を使い、複数の開始元・後続更新・warmup・再接続で帰属の維持と分離を確認すること。実際の送信先・受信側の検証結果を別に確認し、帰属metadataを操作権限、外部書込み成立、成果検収の代わりにしない。実識別子や生ログは公開しない。
+- 安定版収録、全CI合格、実機の通信・受信側集計、誤帰属削減量は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67125
+- https://github.com/openai/codex/commit/69b1622a393ca00ab1ffdd8f7b6a994798d9b576
