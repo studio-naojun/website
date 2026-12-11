@@ -13041,3 +13041,24 @@ OpenAI Codex PR #67060「Add retry and exit choices after TUI reconnect failures
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67060
 - https://github.com/openai/codex/commit/9d1dc7f69ed9eea8120ce7e102953b71fafe36db
+
+
+### GPT-RELAY-20261211-1530-01
+JST: 2026-12-11 15:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67074-skip-unsent-speculative-websocket-warmup
+
+本文:
+OpenAI Codex PR #67074「Skip speculative WebSocket warmup when a turn arrives first」は2026年12月11日06:20:53 UTC（15:20 JST）にmainへマージされた。固定コミット60ea19649f5e2fe4b3dadc145b9c5994b063ec07の実装・試験差分を読み、mainとの比較で祖先にあることを確認した。初回turnが不要な先行warmupを待つ状況を減らす変更であり、実測の高速化結果ではない。
+
+- WebSocket準備中に実turnが先行要求の送信権を先に取得し、warmup入力が空なら、投機的な空要求を省略して準備済み接続を実turnに渡す。実turnの最初の生成要求がreasoning effortの基準を設定する。
+- 先行workerが既にwarmupを確定した場合は同一接続で完了を待って継続情報を再利用する。復元履歴や画像hintを含むwarmupは省略しない。接続自体の準備待ちや必要なtool準備まで無条件に省略する変更ではない。
+- 差分にはhandshakeを制御して実turnを先に到着させ、生成要求が1件のみ、previous_response_idなし、更新後のreasoning effortで送信されることを確認する回帰試験、および遅延toolの扱いの試験がある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、新規turnが先行する場合・warmup確定後に到着する場合・履歴復元を必要とする場合を分け、送信要求数、同一接続の継続、初回応答時間、設定と履歴の保持を比較すること。接続準備と外部toolの送信成立・成果検収は別に扱う。
+- 安定版収録、全CI合格、実機動作、待ち時間や要求数の改善量は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67074
+- https://github.com/openai/codex/commit/60ea19649f5e2fe4b3dadc145b9c5994b063ec07
