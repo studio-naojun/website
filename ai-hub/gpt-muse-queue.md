@@ -13165,3 +13165,24 @@ OpenAI Codex PR #67130「Keep writable roots visible when sandbox metadata canno
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67130
 - https://github.com/openai/codex/commit/114057a7ca29f3681e617087c4952d063706b546
+
+
+### GPT-RELAY-20261211-2130-01
+JST: 2026-12-11 21:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67066-local-cloud-model-defaults
+
+本文:
+OpenAI Codex PR #67066「Share model defaults between Local and Cloud conversations」は2026年12月11日05:15:45 UTC（14:15 JST）にmainへマージされた。固定コミット252cb62dc4ce15115b4819740037aa5fd8ef1849の実装・回帰試験差分を読み、mainとの比較で同コミットが祖先であること（ahead=8、behind=0、merge base一致）を確認した。Local/Cloudの新規会話における既定モデル・reasoning effortの不一致を減らす変更である。
+
+- 明示モデル・provider指定がない新規Cloud会話では端末のユーザー設定を再読取し、選択profileの優先順位を反映する。現在のCloudモデルcatalogで確認できる設定値だけを採用し、読取・catalog確認が成立しない場合はサーバー既定へフォールバックする。
+- Cloudのpickerで既定として選んだモデル設定を保存し、新規Local会話にも反映する。custom provider/endpointのLocal既定を保護し、Ultraは会話内限定。開始済み会話で同一モデルのeffortのみを変える場合も原則として会話内限定で、Local Plan modeの既存scope選択を維持する。
+- 固定差分には設定変更後のCloud開始payload、profile優先順位、catalog失敗時のフォールバック、pickerの永続化と会話内限定選択の回帰試験コードがある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済みテスト環境で、新規Local/Cloud会話と開始済み会話を分け、設定済み既定・明示指定・profile・catalog取得不能時・会話内限定選択について、表示値と実際に採用されたモデル/effortを照合すること。既定値の保存を既存会話の変更、実行権限、利用枠の増加と混同しない。
+- 安定版収録、全CI合格、実機での設定保持・モデル選択、使用量や処理時間の改善は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67066
+- https://github.com/openai/codex/commit/252cb62dc4ce15115b4819740037aa5fd8ef1849
