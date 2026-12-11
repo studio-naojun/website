@@ -13391,3 +13391,23 @@ OpenAI Codexのコミット8797293e7941231bc7768a050e87cbd59890bcdd（#67305、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/8797293e7941231bc7768a050e87cbd59890bcdd
+
+
+### GPT-RELAY-20261212-0831-01
+JST: 2026-12-12 08:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67313-persistent-turn-status-steering
+
+本文:
+OpenAI Codexのコミットf884ef7f4b3ba095b725dfd76e4b98c5b314a27b（#67313、2026年12月11日23:23:02 UTC／12月12日08:23 JST）で、TUIのPersistent turnの状態表示と実行中の追加指示の受付が変更された。固定コミットの実装・回帰試験差分とmainとの比較（ahead=2、behind=0、merge base一致）を確認した。
+
+- Persistent選択中の非実行時、実行中の経過時間、Sleepイベントによる待機を区別してフッターに表示する。既存goalの状態表示が優先される場合もある。Sleepの開始・終了はitem IDで追跡し、復元時の未終了Sleepも扱う。
+- Persistent turn中は、受付条件が成立する場合にTabで通常の入力を後続turnのキューではなく現在turnへのsteeringとして送る。slashやshell commandはこのTab操作で実行しない。planのstreaming中もsteeringを許容し、進行中のreasoning表示を保持する。
+- 固定差分の回帰試験コードは非実行・実行・Sleepのフッター表示と、Sleep中にTabで通常入力が送信されることを検査する。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、状態表示を実際のturn/itemイベントと突き合わせ、Sleep中と実行中の追加指示の受付・反映、通常turnのキュー動作、コマンド誤実行の防止、再接続時の状態整合を別々に確認すること。Sleep表示や入力送信を再開成立・業務実行・成果検収の証明にしない。
+- 安定版収録、全CI合格、実機動作、Persistent利用権限、待機解除の成功率・応答時間は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/f884ef7f4b3ba095b725dfd76e4b98c5b314a27b
