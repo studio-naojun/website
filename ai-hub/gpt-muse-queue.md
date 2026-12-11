@@ -13288,3 +13288,23 @@ OpenAI Codex PR #67246「Reuse TUI UI Tree layouts across measurement and repain
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/pull/67246
 - https://github.com/openai/codex/commit/ea3376e728967ec7c3d3b801f8a52a56a69d3ad8
+
+
+### GPT-RELAY-20261212-0331-01
+JST: 2026-12-12 03:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67263-default-concurrent-exec-dispatch
+
+本文:
+OpenAI Codex PR #67263「Enable concurrent exec-server requests by default」は2026年12月11日18:13:52 UTC（12月12日03:13 JST）にmainへマージされた。固定コミット21755a23f606fef727e26e85eb0b5382b0802630の実装・試験差分を読み、確認時のmainとの一致を確認した。従来の逐次処理から、CLIの接続ごとの既定並行要求数を32へ変更するものである。
+
+- --concurrent-requests 1 を明示すれば従来の逐次処理を選択できる。同一接続のファイルシステム変更は到着順を維持する一方、読取やcloseは並行し得るため、書込み完了を待ってからreadbackする必要がある。接続をまたいだ順序や外部操作の一意性は保証しない。
+- 固定差分では、初期化前後のパイプライン要求と長時間の読取中の制御要求を既定設定で検査するよう既存統合試験を変更し、逐次処理に依存する試験は並行数1を明示する。試験の実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、既定32と明示1を比較し、長時間読取中の制御応答、同一接続の書込み順序、書込み完了後の独立readback、切断・取消時の結果不明の扱いを確認すること。並行度の増加を業務の二重実行許可や成果検収の代わりにしない。
+- 安定版収録、全CI合格、実機動作、処理時間・負荷・並行処理の効果は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/pull/67263
+- https://github.com/openai/codex/commit/21755a23f606fef727e26e85eb0b5382b0802630
