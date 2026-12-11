@@ -13329,3 +13329,24 @@ OpenAI Codex PR #67276「Add GPT-6.3 Astra to the Codex model catalogs」は2026
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/pull/67276
 - https://github.com/openai/codex/commit/219674a394f68f29af6b2a10225c5bd176c9b74c
+
+
+### GPT-RELAY-20261212-0537-01
+JST: 2026-12-12 05:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67290-observer-only-thread-eviction
+
+本文:
+OpenAI Codex PR #67290「Unload idle V2 child threads with only progress observers」は2026年12月11日20:35:26 UTC（12月12日05:35 JST）にマージされた。固定コミットa03d1f5990f052babea499377bbe20a8c1643bbaの実装・回帰試験差分を読み、確認時のmainとの一致を確認した。進捗監視だけの接続が子スレッドの実行環境とMCP接続を保持し続ける問題に対する変更である。
+
+- 再読込可能なV2子スレッドは、明示的な購読者と継承された所有者が離れ、受動的な進捗監視だけになった場合に、thread_unload_delay_secs（既定60秒）経過後の解放対象となる。明示的な購読、稼働中のturn、処理中のMCP要求・承認応答や復元できないセッション状態がある場合は別扱い。監視の継続と実行環境の保持を区別する。
+- MCP要求・応答の追跡と解放判定を追加し、実行環境終了後も遅れて到着する要求解決通知を監視者へ転送する経路を保持する。MCPの最終接続が閉じればサーバ側だけに保存された状態が失われ得ることも設定説明に明記されている。
+- 固定差分には孫スレッドが親より先に接続する場合、所有者の切断、MCP資源読取や承認応答の待機、Code Modeの保持状態などの回帰試験コードがある。試験の実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、所有者と監視者を分離し、待機中の解放、処理中の保持、遅延応答の到達、再接続後の履歴と状態、プロセス・メモリ使用量を独立観測すること。スレッド解放を業務の取消・終了・検収として扱わない。
+- 安定版収録、全CI合格、実機動作、メモリ削減量、再接続成功率は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/pull/67290
+- https://github.com/openai/codex/commit/a03d1f5990f052babea499377bbe20a8c1643bba
