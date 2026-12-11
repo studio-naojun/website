@@ -13083,3 +13083,24 @@ OpenAI Codex PR #67075「Measure first-turn waits for startup WebSocket prewarm�
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67075
 - https://github.com/openai/codex/commit/1d41c4acfeee4c24777730a2fbf702698f2c4122
+
+
+### GPT-RELAY-20261211-1734-01
+JST: 2026-12-11 17:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67076-model-skill-catalog-layout
+
+本文:
+OpenAI Codex PR #67076「Make the skill catalog layout configurable per model」は2026年12月11日06:22:56 UTC（15:22 JST）にmainへマージされた。固定コミット29c39311fd01688aa134b928dc183691b9124cf9の実装・試験差分とmainへの収録（ahead=2、behind=0、merge base一致）を確認した。先行の#67019で試験限定だったskill catalogの表示方式について、今回の差分では設定とモデルmetadataによる選択を実際の生成経路へ接続している。
+
+- 表示方式は明示的なskills.catalog_layout設定、モデルのskill_catalog_layout metadata、legacyの順に決定される。descriptionsはplugin単位の説明を、descriptions_and_namesは子skill名も表示する。明示的なlegacyは下位設定のgrouped方式を上書きできる。特定モデルへの既定配信や全環境での有効化は確認していない。
+- grouped catalogをworld stateの生成・更新とcompactionで扱う。バックグラウンドcompactionは保持された会話が参照する短縮locatorの対応が変わる場合、再構築されたprefixを採用しない。表示方式の変更はskillの実行権限やファイルアクセス権限の拡大を意味しない。
+- 固定差分で設定値の検証、モデルmetadataの往復変換、resumeとlocal/remote compaction、legacy/grouped双方での凍結済みcloud skillのnative list/readに関する試験コードを確認した。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、明示設定とモデル既定の優先順位、複数pluginの表示token量、必要skillの選択・読取成功、resumeとcompaction後の参照整合を同一条件で比較すること。表示量が減ったことだけで選択精度や処理速度の改善、外部操作の成立を判定しない。
+- 安定版収録、全CI合格、実機動作、モデル別の配信状態、token削減量、選択精度・応答時間の改善は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67076
+- https://github.com/openai/codex/commit/29c39311fd01688aa134b928dc183691b9124cf9
