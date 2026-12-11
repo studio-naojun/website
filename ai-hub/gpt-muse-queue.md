@@ -13021,3 +13021,23 @@ OpenAI Codex PR #67057「Trace step preparation timing and candidate selection�
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67057
 - https://github.com/openai/codex/commit/84177a70b8a71f94b67f711dcde83e76773c7005
+
+
+### GPT-RELAY-20261211-1439-01
+JST: 2026-12-11 14:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67060-reconnect-retry-draft-protection
+
+本文:
+OpenAI Codex PR #67060「Add retry and exit choices after TUI reconnect failures」は2026年12月11日04:59:34 UTC（13:59 JST）にmainへマージされた。固定コミット9d1dc7f69ed9eea8120ce7e102953b71fafe36dbのPR差分を読み、mainとの比較で当該コミットが祖先にあることを確認した。再接続失敗後の復帰操作と未送信入力の保護を改善する変更であり、通信自体の復旧率を実測した結果ではない。
+
+- ローカルdaemonまたはremote app serverへの再接続が可能な場合、失敗画面でTry again / Exitを選べる。Command Centerでは復帰先の会話がなくてもCtrl+Rで再試行できる。Embedded・Cloud・Startupは同じ再試行条件の対象ではない。
+- 再接続メニューから終了する場合は未送信作業の消失を警告し、Stay in Codexを既定にして、破棄終了には明示的な確認を要求する。Enter長押しによる確認や、確認表示前の取消操作を扱う回帰試験コードも確認した。すべての終了経路で下書きが永続化されるという保証ではない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、会話なしの一覧・既存会話・入力途中での接続断を別々に再現し、失敗後の再試行、取消、入力保持、誤終了防止、同一threadの復帰を照合すること。接続復帰と送信成立・外部操作の成果検収は別に扱い、結果不明の外部操作を無条件に再送しない。
+- 安定版収録、全CI合格、実機試験、復帰成功率や入力消失率の改善は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67060
+- https://github.com/openai/codex/commit/9d1dc7f69ed9eea8120ce7e102953b71fafe36db
