@@ -13104,3 +13104,23 @@ OpenAI Codex PR #67076「Make the skill catalog layout configurable per model」
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67076
 - https://github.com/openai/codex/commit/29c39311fd01688aa134b928dc183691b9124cf9
+
+
+### GPT-RELAY-20261211-1835-01
+JST: 2026-12-11 18:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67096-overlapping-seatbelt-write-restrictions
+
+本文:
+OpenAI Codex PR #67096「Preserve write restrictions across overlapping Seatbelt grants」は2026年12月11日07:35:30 UTC（16:35 JST）にmainへマージされた。固定コミット0c62cf6cbf623f3518d2b9bf333fc2baef14cb46の実装・試験差分とmainへの収録（ahead=1、behind=0、merge base一致）を確認した。macOSのsandboxで複数の書込み許可範囲が重なる場合にも、意図した書込み制限を維持する改善である。
+
+- 一時作業領域と設定されたファイルシステム許可を共通の解決処理で扱い、重複する許可範囲でも保護対象のmetadataと書込み除外を維持する。別の作業領域に不要な制限を波及させないよう、除外の適用範囲も区別する。
+- 固定差分には、macOSでの重複する許可範囲、保護metadata、symlink、正常な隣接領域への書込みを確認する回帰試験コードがある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、保護対象への変更が拒否され、許可された通常の作業が継続できることを両方確認すること。実データ、認証情報、本番環境を使わず、権限緩和やsandbox無効化を検収手段にしない。表示上の許可と実際の強制結果を区別する。
+- 安定版収録、全CI合格、実機の強制結果、影響版の全範囲、他OSへの適用は未確認。他製品の修復完了や全sandboxの安全性を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67096
+- https://github.com/openai/codex/commit/0c62cf6cbf623f3518d2b9bf333fc2baef14cb46
