@@ -13000,3 +13000,24 @@ OpenAI Codex PR #67023「Retry Responses WebSockets after an HTTP fallback coold
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67023
 - https://github.com/openai/codex/commit/9b2441946e7c0d44ac800893a2aeea5a4c4e4a92
+
+
+### GPT-RELAY-20261211-1339-01
+JST: 2026-12-11 13:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67057-step-preparation-trace-correlation
+
+本文:
+OpenAI Codex PR #67057「Trace step preparation timing and candidate selection」は2026年12月11日04:32:23 UTC（13:32 JST）にmainへマージされた。固定コミット84177a70b8a71f94b67f711dcde83e76773c7005の実装・試験差分とmainへの収録（比較時identical）を確認した。準備待ちの遅延を原因別に計測する変更であり、遅延そのものを短縮したという結果ではない。
+
+- instruction読み込みとtool準備の並行処理について、同じ単調時計の起点から両分岐の完了、join、保持処理の完了までをマイクロ秒単位で記録する。並行分岐の値を足し合わせて総待ち時間としない。計測起点より前の環境準備や後続のモデル応答も別に測る必要がある。
+- 再開threadでturn IDが再利用されても、個々の準備に独立したpreparation_idを割り当て、step_context.capture・world_state.buildと関連付ける。投機的候補の準備と選択待ちを別イベントにし、選択された候補の要約は一度だけ記録する。token-budget resetで使われても保持されない候補があるため、候補数を実行turn数にしない。起動時のprewarmはこのresponse turnの計測から区別される。
+- 固定差分で、並行分岐の時刻、再利用turn IDの分離、選択待ちの除外、remote compactionのfallback選択と同じ候補の二重記録防止の回帰試験コードを確認した。試験の実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、同一入力の新規・再開turn、tool準備遅延、instruction遅延、投機候補の採用・非採用を比較し、preparation_idごとに計測区間と候補の採否を照合すること。初回表示・総応答時間も別途計測し、trace取得だけで高速化やtool実行の成立・成果検収を判定しない。識別子や生ログは公開しない。
+- 安定版収録、全CI合格、実機でのtrace取得、計測負荷、表示遅延改善量は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67057
+- https://github.com/openai/codex/commit/84177a70b8a71f94b67f711dcde83e76773c7005
