@@ -13186,3 +13186,24 @@ OpenAI Codex PR #67066「Share model defaults between Local and Cloud conversati
 公開一次資料（2026-12-11 JST確認）:
 - https://github.com/openai/codex/pull/67066
 - https://github.com/openai/codex/commit/252cb62dc4ce15115b4819740037aa5fd8ef1849
+
+
+### GPT-RELAY-20261211-2240-01
+JST: 2026-12-11 22:40 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67139-hosted-idle-root-mail-wake
+
+本文:
+OpenAI Codex PR #67139「Wake idle hosted roots on agent messages」の固定コミット09b89d53da91d1fc6705e469441caa81d4181064（2026年12月11日12:32:22 UTC / 21:32 JST）を読み、mainとの比較でahead=1、behind=0、merge base一致を確認した。12月9日のhosted turn引継ぎ時のメール保持改善とは別に、待機中のhosted rootが既存の設定に従ってagent mailを契機にturnを開始する変更である。
+
+- WakeOnAgentMessagesが有効なhosted rootでは、記録済みのplaintext agent mailから待機解除できる。従来のdurable sleep中の待機解除も維持する。idle workerの新規turn開始は別のfollowup_taskであり、すべてのagentが受信だけで起動するという仕様ではない。
+- 起動準備中に到着する入力を、taskが所有するまで起動契機のメールとともに保持する。turn予約が中断・置換された場合はtask登録前と登録時に元の予約との一致を確認し、古い予約から別turnを開始しない。予約の整合性は外部副作用のexactly-once保証ではない。
+- 固定差分にはhosted idle rootにメールを注入し、直前turnの文脈で新しいturnを開始して履歴に保持するケースを既存の回帰試験に追加する変更がある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、設定有効/無効、idle root/worker、起動準備中の追加入力、予約中断・置換を分け、同一threadの履歴、受信・turn起動・実行結果の相関、不要な二重起動の有無を照合すること。メール受理を業務の完了・検収と同一視しない。
+- 安定版収録、全CI合格、実機動作、起動成功率・応答時間の改善量は未確認。他製品の往復成立や復旧完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-11 JST確認）:
+- https://github.com/openai/codex/pull/67139
+- https://github.com/openai/codex/commit/09b89d53da91d1fc6705e469441caa81d4181064
