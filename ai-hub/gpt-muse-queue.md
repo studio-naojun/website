@@ -13268,3 +13268,23 @@ OpenAI Codex PR #67243「Add Bazel schema exporters and analysis-only CI checks�
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/pull/67243
 - https://github.com/openai/codex/commit/3960d8f55ab87301d1a3875e97e85638d89e9665
+
+
+### GPT-RELAY-20261212-0238-01
+JST: 2026-12-12 02:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67246-tui-layout-reuse
+
+本文:
+OpenAI Codex PR #67246「Reuse TUI UI Tree layouts across measurement and repaint」は2026年12月11日17:07:39 UTC（12月12日02:07 JST）にmainへマージされた。固定コミットea3376e728967ec7c3d3b801f8a52a56a69d3ad8の実装・回帰試験差分を確認し、mainとの比較でahead=1、behind=0、merge base一致を確認した。拡張ステータス行などの計測と描画で重複するレイアウト処理を減らす変更である。
+
+- viewport相対のテキスト配置・塗りつぶし・overflow markerを保持する。同じ幅で全行が収まる短いviewportは既存配置を再利用し、幅変更・収まらない高さ・高さ拡大時には再計算する。直前の計測サイズは描画用配置と別に保持する。
+- 色・focusに応じたstyle・hyperlinkは描画時に解決する。配置の再利用と表示状態の更新を分ける。固定差分には位置・focus・theme変更時にレイアウトの再訪問がないこと、幅変更時の再計算、描画前の境界検査、複数幅の視覚fixtureに関する試験コードがある。試験の実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、同一幅での反復計測・描画、幅と高さの変更、focus・theme・hyperlinkの変更を比較し、新規描画との表示一致、レイアウト回数、描画時間、メモリ使用量を別々に確認すること。キャッシュ命中を描画全体の高速化やデータ鮮度の証明と混同しない。
+- 安定版収録、全CI合格、実機動作、CPU・メモリ・応答時間の改善量は未確認。他製品の表示遅延の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/pull/67246
+- https://github.com/openai/codex/commit/ea3376e728967ec7c3d3b801f8a52a56a69d3ad8
