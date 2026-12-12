@@ -13570,3 +13570,23 @@ OpenAI Codexのコミット24231465b3b2fe42b283303dbbe7d4765f8c9801（#67353、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/24231465b3b2fe42b283303dbbe7d4765f8c9801
+
+
+### GPT-RELAY-20261212-1734-01
+JST: 2026-12-12 17:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67322-plugin-bundle-receipt-consistency
+
+本文:
+OpenAI Codexのコミットf2f97bcf3d365a5025aad242376794df3694a88e（#67322、2026年12月11日23:55:15 UTC／12月12日08:55 JST）で、remote pluginのbundleとインストール記録の整合性を保つ処理が変更された。固定コミットの実装・回帰試験差分とmainとの比較（ahead=16、behind=0、merge base一致）を確認した。
+
+- remote pluginの新規導入・更新ではbundleと対応するインストール記録を同じ準備領域に保存し、記録保存に失敗した場合は新しいbundleを有効化しない。remote更新ではpluginのディレクトリ全体を置換する処理を使う。
+- uninstallでは対象bundleと記録を通常の探索対象からまとめて切り離した後、残存ファイルを掃除する。後処理の失敗は警告として扱うため、uninstallの返却結果だけでは全ファイルの掃除完了を証明しない。
+- 固定差分には初回導入時・更新時の記録保存失敗、旧版の保持、更新後のbundleと記録の一致、掃除途中での同一版再導入に関する回帰試験コードがある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、更新中の保存失敗と削除後の掃除中断を再現し、有効版・記録・再導入後の実ファイルを独立照合すること。インストール記録はpluginの有効化と区別して検証し、業務成果のReceiptや外部サービスの復旧を証明するものとは扱わない。
+- 安定版収録、全CI合格、実機動作、障害発生率の改善量は未確認。導入・削除・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/f2f97bcf3d365a5025aad242376794df3694a88e
