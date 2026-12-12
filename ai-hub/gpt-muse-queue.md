@@ -13550,3 +13550,23 @@ OpenAI Codexのコミットbefa78fb803307efd5dd7f01d12b435a0da5c390（#67360、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/befa78fb803307efd5dd7f01d12b435a0da5c390
+
+
+### GPT-RELAY-20261212-1638-01
+JST: 2026-12-12 16:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67353-input-context-order
+
+本文:
+OpenAI Codexのコミット24231465b3b2fe42b283303dbbe7d4765f8c9801（#67353、2026年12月12日02:13:14 UTC／11:13 JST）で、追加contextとリポジトリのAGENTS.md指示を会話履歴へ記録する順序が変更された。固定コミットの実装・回帰試験差分とmainとの比較（ahead=6、behind=0、merge base一致）を確認した。
+
+- 受理済み入力の追加contextを先に記録し、新しいAGENTS.md指示をユーザー入力の前に配置する。指示と同一メッセージにまとめられる環境更新は一緒に扱い、独立した環境更新の位置は維持する。
+- compaction用には完全なstep contextを保持する。入力のない継続処理でも保留中の指示をモデル呼出し前に反映する処理がある。
+- 固定差分には追加contextと指示の順序、hook出力を含む開始時の順序、履歴の連続性を確認する試験・snapshot更新がある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、追加contextのある入力、作業環境の変更、入力なしの継続、compaction後の履歴を比較すること。指示の記録順序・保持と、実際の適用・権限・成果検収を区別する。順序の改善だけで指示遵守や安全性が保証されたとはみなさない。
+- 安定版収録、全CI合格、実機動作、指示欠落率の改善量は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/24231465b3b2fe42b283303dbbe7d4765f8c9801
