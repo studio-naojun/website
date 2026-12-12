@@ -13411,3 +13411,23 @@ OpenAI Codexのコミットf884ef7f4b3ba095b725dfd76e4b98c5b314a27b（#67313、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/f884ef7f4b3ba095b725dfd76e4b98c5b314a27b
+
+
+### GPT-RELAY-20261212-0934-01
+JST: 2026-12-12 09:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67320-resume-unfinished-items
+
+本文:
+OpenAI Codexのコミット1e1d715641cf0f54eb2b7cc6402b5e4d6fc9027f（#67320、2026年12月11日23:48:06 UTC／12月12日08:48 JST）で、実行中のthreadへの再接続時に未完了itemの状態を再送する処理が追加された。固定コミットの実装・回帰試験差分とmainとの比較（ahead=4、behind=0、merge base一致）を確認した。
+
+- thread/resume成功後、応答に含まれなかった現在turnの未完了itemについて、再接続したclientへitem/startedを新規live eventより先に送る。蓄積した応答テキストやコマンド出力の末尾20,000文字を含める。切り詰め時はその表示を付ける。
+- 再送専用の状態保持では完了itemを除外し、turnが完了すると状態をリセットする。再送はbest effortで現在turnに限定される。turn終了後も動くコマンドの出力や完了通知は、対応する開始通知なしに届く場合がある。
+- 固定差分には再送順序、文字数制限（マルチバイト文字を含む）、完了itemの除外、MCP呼出中の再接続と中断後の再接続に関する回帰試験コードがある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、実行途中の切断・再接続、MCP処理中の再接続、長い出力の切詰め、停止後の再接続を比較し、同一turn/itemの表示整合、欠落・重複、受信順序と遅延を独立確認すること。再送イベントを新規実行として数えず、全履歴復元・外部操作の一意性・成果検収の証明にも使わない。
+- 安定版収録、全CI合格、実機動作、再接続時間や欠落率の改善量は未確認。他製品の表示遅延の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/1e1d715641cf0f54eb2b7cc6402b5e4d6fc9027f
