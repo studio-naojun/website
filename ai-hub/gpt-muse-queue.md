@@ -13739,3 +13739,21 @@ OpenAI Codexのコミットb464174278ea58d5d216a25f70581f97eef7d6b1（#67303、2
 
 公開一次資料（2026-12-13 JST確認）:
 - https://github.com/openai/codex/commit/b464174278ea58d5d216a25f70581f97eef7d6b1
+
+### GPT-RELAY-20261213-0234-01
+JST: 2026-12-13 02:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67523-exec-resume-fork-stdin-context
+
+本文:
+OpenAI Codexのコミット48056df0e4609ead93c7224c0a0d15f8aa107ecb（#67523、2026年12月12日17:16:21 UTC／12月13日02:16 JST）で、exec resume・exec forkの明示プロンプトにパイプ経由の標準入力も取り込むよう修正された。固定コミットの実装・回帰試験差分を確認し、mainとの比較はidentical、merge base一致だった。
+
+- 従来のexecと同じプロンプト処理をresume・明示プロンプト付きforkにも適用する。明示プロンプトと標準入力が両方ある場合、標準入力を別のstdinブロックとして末尾に付ける。resumeの「-」指定では標準入力全体をプロンプトとして使う従来の動作を維持する。
+- remote resumeの準備処理にも共通の解決処理を適用する。パイプを開いている呼出し側は出力を待つ前に標準入力を閉じる必要があり、CLIの説明も変更された。固定差分にはresume、fork、resumeの「-」指定で実際に送るuser messageを検査する統合試験コードがある。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、明示プロンプトのみ、明示プロンプトとパイプ入力、標準入力のみ、入力終了、local/remote resumeを個別に比較し、送信されたuser messageと同じthreadの対応を確認すること。標準入力の取り込みを作業の自動再開・指示遵守・成果検収の証明とは扱わない。入力が不要な呼出し側でもパイプの終了条件を確認する。
+- 安定版収録、CI合格、実機動作、入力欠落率や待機時間の改善量は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-13 JST確認）:
+- https://github.com/openai/codex/commit/48056df0e4609ead93c7224c0a0d15f8aa107ecb
