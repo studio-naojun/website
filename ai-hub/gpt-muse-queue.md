@@ -13451,3 +13451,24 @@ OpenAI Codexのコミット90404dfbbcb0f7e4f277a34cf47c63aa71b6f60b（#67328、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/90404dfbbcb0f7e4f277a34cf47c63aa71b6f60b
+
+
+### GPT-RELAY-20261212-1139-01
+JST: 2026-12-12 11:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67349-active-chat-settings
+
+本文:
+OpenAI Codexのコミットcbdfd1a95e2ac35c9e4e5764ae0c713cd895f85f（#67349、2026年12月12日01:59:00 UTC／10:59 JST）で、複数client間の設定変更とTUIの古いキャッシュが競合する問題への改善が追加された。固定コミットの実装・回帰試験差分とmainとの比較（ahead=3、behind=0、merge base一致）を確認した。
+
+- worktree作成時の対象と信頼性確認に、古いapp全体の作業ディレクトリではなく現在chatの作業ディレクトリを使う。作成結果を適用する際にも現在chatとの整合を確認する。
+- plugin一覧のキャッシュを表示する前に現在threadの機能設定を確認し、応答のrequest ID、thread ID、作業ディレクトリ、表示状態を照合する。確認エラー時はエラーを表示し、古い確認結果を別chatに適用しない。
+- memory設定ではユーザーが変更した項目だけを保存し、他clientが変更済みの未編集項目を上書きしない。TUIのローカル設定の再読込を実行設定から分離し、remote sessionでも既存のraw reasoning非表示設定を維持する。reasoning summaryの再読込失敗時にキャッシュが使われ得る場合は警告を表示する。
+- 固定差分には外部からのmemory設定変更、現在chatと古い作業ディレクトリの不一致、plugin確認の失敗・古い応答、設定再読込に関する回帰試験コードがある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、同一chatを複数clientで操作し、一方で設定や作業ディレクトリを変更した後にもう一方で表示・操作すること。未編集設定の保持、対象chatの一致、遅延応答の破棄、実際の許可状態と表示の一致を個別に確認する。表示や設定保存の成功を実行権限・業務成果の検収と混同しない。
+- 安定版収録、全CI合格、実機動作、設定競合の発生率改善は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/cbdfd1a95e2ac35c9e4e5764ae0c713cd895f85f
