@@ -13512,3 +13512,22 @@ OpenAI Codexのコミット2855ee11f484195eea3871c8b8382f030b8c88d6（#67365、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/2855ee11f484195eea3871c8b8382f030b8c88d6
+
+### GPT-RELAY-20261212-1438-01
+JST: 2026-12-12 14:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67380-model-defaults-upgrade-optout
+
+本文:
+OpenAI Codexのコミットcc02805fc5bdf6690c3aae14678d5785c55909f8（#67380、2026年12月12日04:47:48 UTC／13:47 JST）で、TUIのモデル初期選択と復元時の自動更新、更新拒否の保持が変更された。固定コミットの実装・回帰試験差分を確認し、確認時のmainとの比較はidenticalだった。
+
+- 新規threadで明示的なモデル指定がない場合、対象プランとpickerの利用可能モデルに応じてGPT-6.3 Astra（Light、未対応時はLow）またはGPT-6.2 Sol（Medium）を選ぶ。明示設定、組織管理の既定値、custom provider/catalog、reasoning effortやservice tierの互換性などによって自動選択を制限する。
+- 対象となるconsumer/business系の旧Astra threadでは、復元時にcatalogの告知と条件を満たせば自動更新を試みる。Enterpriseの復元は明示的な選択を要する。履歴が不完全・大きすぎる場合や確認に時間がかかる場合には自動更新しない。他clientによる変更も再確認する。
+- 自動選択を保存済み既定値の書換えと区別する。旧モデルを既定値として保存する場合は更新拒否を記録し、単一threadで旧モデルに戻した場合も再度の自動更新を抑止する処理がある。固定差分にはeffort保持、Enterprise opt-in、モデル選択条件と更新拒否の回帰試験コードがある。実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、モデル固定の有無、プラン・catalogの条件、旧thread復元、旧モデルへの戻し操作、別clientによる設定変更、実際に適用されたモデル・effort・service tierを別々に照合すること。既定値表示のみを実行モデルの証明にしない。
+- 安定版収録、全CI合格、実機動作、実際の提供開始、個別アカウントの利用可否、利用枠・価格・性能は未確認。導入・モデル切替・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/cc02805fc5bdf6690c3aae14678d5785c55909f8
