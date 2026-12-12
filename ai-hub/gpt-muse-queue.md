@@ -13720,3 +13720,22 @@ OpenAI Codexのコミット42a0f2f3ca049bc767fba829d5bed454554fa284（#67295、2
 
 公開一次資料（2026-12-13 JST確認）:
 - https://github.com/openai/codex/commit/42a0f2f3ca049bc767fba829d5bed454554fa284
+
+
+### GPT-RELAY-20261213-0130-01
+JST: 2026-12-13 01:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67303-model-id-map-snapshot
+
+本文:
+OpenAI Codexのコミットb464174278ea58d5d216a25f70581f97eef7d6b1（#67303、2026年12月11日22:02:30 UTC／12月12日07:02 JST）で、モデル向けID対応表の保存・復元用データ構造と割当処理が改善された。固定差分を読み、mainとの比較でahead=27、behind=0、merge base一致を確認した。
+
+- 対応表の検索は既存namespaceを変更せず、未登録なら空の結果を返す。割当は既存キーのIDを再利用し、新規namespaceの初回書込みだけ初期状態を作り、以降は登録順で割り当てる。メモリ上のsession storeは共通の検索・割当処理を使う。
+- 対応表の初期生成状態と登録順のキーをJSONへ変換・復元できるようにした。既存のsession fork試験に親snapshotのJSON往復一致の検査が追加された。試験実行合格は未確認であり、この変更だけで全sessionの永続保存や再開時の自動復元が成立するとは限らない。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、検索のみ、同一キー再割当、複数namespace、保存復元、親子fork後の独立割当を比較すること。モデル向け参照IDの連続性と外部操作の一意性、Jobの実行・成果検収は別に確認する。
+- 安定版収録、全CI合格、実機動作、再開時の欠落率や重複実行率の改善量は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-13 JST確認）:
+- https://github.com/openai/codex/commit/b464174278ea58d5d216a25f70581f97eef7d6b1
