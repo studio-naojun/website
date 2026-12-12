@@ -13629,3 +13629,21 @@ OpenAI Codexのコミット640a5d9e2442628656617620ff45059c2c2aacc2（#67412、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/640a5d9e2442628656617620ff45059c2c2aacc2
+
+### GPT-RELAY-20261212-2033-01
+JST: 2026-12-12 20:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67359-mcp-listing-result-compatibility
+
+本文:
+OpenAI Codexのコミット4bdf8e1fdf7079f6f55a86ebfcd0740f296ab412（#67359、2026年12月12日02:41:37 UTC／11:41 JST）でrmcp 3.12.1への更新に伴うMCP client互換性が改善された。固定差分とmainとの比較（ahead=6、behind=0、merge base一致）を確認した。今回は一覧取得と実行結果の扱いに限定する。
+
+- capabilityの宣言がない場合も一覧取得を試み、未宣言の初回ページに対するMethodNotFoundだけを空の結果として扱う。宣言済みの一覧や後続ページ、別種のエラーは空結果に置き換えない。
+- contentが省略された正常なtool応答について、対応するmetadata等を保持し、元のtool呼出しを再実行せずに処理する。固定差分には初回・後続ページのエラー区別、旧・新protocolでのcontentなし応答の回帰試験コードがある。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、capability未宣言／宣言済み、初回／後続ページ、正常／異常応答を比較し、metadataを含む正常応答でtool実呼出しが重複しないことを独立確認すること。空一覧を接続全体の健全性、metadataの保持を外部業務成果の検収と同一視しない。
+- 安定版収録、全CI合格、実機動作、他製品への適用可否、エラー率・重複実行率の改善量は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/4bdf8e1fdf7079f6f55a86ebfcd0740f296ab412
