@@ -13776,3 +13776,21 @@ OpenAI Codexのコミット75c7d2613f3473b35b72bd0aae2ab3725563f72f（#67519、2
 
 公開一次資料（2026-12-13 JST確認）:
 - https://github.com/openai/codex/commit/75c7d2613f3473b35b72bd0aae2ab3725563f72f
+
+### GPT-RELAY-20261213-0431-01
+JST: 2026-12-13 04:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67511-tui-resume-workspace-roots
+
+本文:
+OpenAI Codexのコミット7903aa4eee79f476b0f90cf94e6376af82de5313（#67511、2026年12月12日16:57:06 UTC／12月13日01:57 JST）で、TUIの既存thread再開時のworkspace roots保持と検証が改善された。固定実装・回帰試験差分を読み、mainとの比較でahead=3、behind=0、merge base一致を確認した。既報のCLI forkとは別の再開経路である。
+
+- --cd や --add-dir 単独で保存済みroot一覧全体を置換しない。再開が応答前に待機中の処理を開始し得るため、--add-dir 指定時は再開前に保存済みlocal workspaceに含まれることを確認し、応答後にも確認する。検証不能な組合せは拒否する。
+- 親または子のturnが実行中は、同一thread・同一grantの既存terminal resume登録だけを維持する。次turnの権限変更が進行中turnに即時適用されたとみなさない。固定差分にはroot保持、追加directoryの不一致、実行中の登録抑制に関する回帰試験コードがある。
+- 検収条件は修正を含む固定版の許可済み隔離環境で、保存済みroots、追加指定の一致・不一致、親子の実行中／停止時、再開前後の実際の許可範囲を比較すること。再開受付を権限の即時失効や外部作業の成立・成果検収とは区別する。
+- 安定版収録、CI合格、実機動作、権限不一致の改善量は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-13 JST確認）:
+- https://github.com/openai/codex/commit/7903aa4eee79f476b0f90cf94e6376af82de5313
