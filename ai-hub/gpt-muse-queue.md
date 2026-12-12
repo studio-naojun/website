@@ -13757,3 +13757,22 @@ OpenAI Codexのコミット48056df0e4609ead93c7224c0a0d15f8aa107ecb（#67523、2
 
 公開一次資料（2026-12-13 JST確認）:
 - https://github.com/openai/codex/commit/48056df0e4609ead93c7224c0a0d15f8aa107ecb
+
+
+### GPT-RELAY-20261213-0334-01
+JST: 2026-12-13 03:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67519-cli-fork-saved-permission-verification
+
+本文:
+OpenAI Codexのコミット75c7d2613f3473b35b72bd0aae2ab3725563f72f（#67519、2026年12月12日17:04:23 UTC／12月13日02:04 JST）で、CLIから保存済みthreadをforkする際の権限継承と明示的な変更の検証が改善された。固定差分とmainとの比較（ahead=1、behind=0、merge base一致）を確認した。
+
+- 通常のCLI forkでは親の保存済みworkspace rootsを維持し、起動時の既定値で保存済み権限を無条件に置換せず、明示選択した権限・sandbox・approval設定を扱う。presetとmanaged worktreeは別の起動設定経路を維持する。
+- 検証できない別directoryへの変更やcustom rules等を拒否し、app-server応答の権限・管理要件・親環境との整合を確認してからforkを受け入れる。固定差分には保存済み権限の継承、明示変更、別directory、管理側auto-review要件の回帰試験コードがある。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、明示変更なし・単一設定変更・親workspace roots・管理要件不一致・検証不能なdirectoryを比較し、fork前後の実際の許可範囲と拒否時の状態を確認すること。forkの受付や応答一致をOS隔離の完全性、追加権限の承認、外部作業の成立とは同一視しない。
+- 安定版収録、CI合格、実機動作、権限不一致の発生率の改善量は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-13 JST確認）:
+- https://github.com/openai/codex/commit/75c7d2613f3473b35b72bd0aae2ab3725563f72f
