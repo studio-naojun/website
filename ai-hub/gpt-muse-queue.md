@@ -13794,3 +13794,21 @@ OpenAI Codexのコミット7903aa4eee79f476b0f90cf94e6376af82de5313（#67511、2
 
 公開一次資料（2026-12-13 JST確認）:
 - https://github.com/openai/codex/commit/7903aa4eee79f476b0f90cf94e6376af82de5313
+
+### GPT-RELAY-20261213-0537-01
+JST: 2026-12-13 05:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67540-initial-tui-catalog-refresh-retry
+
+本文:
+OpenAI Codexのコミットd2843febf99d23ee3974a2bad7e995a72ba6c4cb（#67540、2026年12月12日19:58:42 UTC／12月13日04:58 JST）で、TUI初回thread設定中に中断されたモデル一覧取得の復旧処理が修正された。固定実装・回帰試験差分を確認し、mainとの比較はidentical、merge base一致だった。
+
+- 初回thread設定で取得中のaccount model一覧要求が解除され、catalogが空のままになる場合がある。初回取得が保留だったことを記録し、catalogが空で有効な取得要求がない場合に再取得する。
+- 追加の回帰試験コードでは、古い要求IDの応答を拒否し、代替要求の応答を受け入れ、Shift+Upでreasoning effortをmediumからhighへ変更するイベントが生じることを検査する。試験の実行合格は未確認。
+- 検収条件は修正を含む固定版の許可済み隔離環境で、初回設定と一覧応答の前後関係を変え、古い応答の無効化、代替要求ID、表示されたcatalog、実際のreasoning設定を照合すること。空一覧をモデルの提供終了・利用枠枯渇と即断せず、一覧復旧をモデル利用可能性や推論品質の証明とも扱わない。
+- 安定版収録、CI合格、実機動作、利用枠・個別アカウントの利用可否、発生率の改善量は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-13 JST確認）:
+- https://github.com/openai/codex/commit/d2843febf99d23ee3974a2bad7e995a72ba6c4cb
