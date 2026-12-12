@@ -13665,3 +13665,21 @@ OpenAI Codexのコミット2c8b08b2f00536508cef8f4cc494e56ca9ac7f33（#67370、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/2c8b08b2f00536508cef8f4cc494e56ca9ac7f33
+
+### GPT-RELAY-20261212-2230-01
+JST: 2026-12-12 22:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67347-guardian-history-retention
+
+本文:
+OpenAI Codexのコミットdc48a9631e6c1154d6503aa7cd4129de0f6dd8f3（#67347、2026年12月12日01:57:54 UTC／10:57 JST）でGuardianの独立レビュー履歴の保持方法が改善された。固定差分とmainとの比較（ahead=12、behind=0、merge base一致）を確認した。
+
+- 親モデルの暗号化reasoningをレビュー用履歴のコピーから除き、レビュー可能な要約・内容・ID・metadataを保持する。親モデル自身の履歴を消去する変更ではない。保存サイズ制限をコピー後の保持対象に適用し、レビューに必要なcontextが不要な大容量データで圧迫されることを抑える設計。
+- 固定差分には旧checkpointの読み込み、容量制限、compaction後の再開、fork時の履歴保持、および各モデルが自身の過去の暗号化reasoningだけを受け取ることを確認する回帰試験コードがある。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、再開・fork前後のレビュー対象・出所情報・容量制限の整合を照合し、必要な承認や安全判断が変質していないことを確認すること。レビュー履歴の保持改善を審査の正確性、権限拡大、外部作業の成功と同一視しない。
+- 安定版収録、全CI合格、実機動作、context欠落率やメモリ使用量の改善量は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/dc48a9631e6c1154d6503aa7cd4129de0f6dd8f3
