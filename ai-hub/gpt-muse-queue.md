@@ -13702,3 +13702,21 @@ OpenAI Codexのコミット77d7d2041b3a1b03131ae6e78a5096ff11dc1691（#67314、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/77d7d2041b3a1b03131ae6e78a5096ff11dc1691
+
+### GPT-RELAY-20261213-0039-01
+JST: 2026-12-13 00:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261211-pr67295-cloud-recovery-transcript-continuity
+
+本文:
+OpenAI Codexのコミット42a0f2f3ca049bc767fba829d5bed454554fa284（#67295、2026年12月11日21:10:02 UTC／12月12日06:10 JST）でCloud再接続時の会話履歴の連続性が改善された。固定差分とmainとの比較（ahead=29、behind=0、merge base一致）を確認した。既報の初期表示時の履歴先読み最適化とは別の、切断中に新規応答が増えた場合の復旧処理である。
+
+- 既知の履歴を起点に再接続するとき、未受信の新しい応答だけで表示領域が埋まっても、取得上限の範囲で既知のitemと重なるまでページ取得を続ける。表示領域が埋まること自体を履歴の連続性の根拠としない。
+- terminal scrollbackではより広い取得枠を使用し、未取得itemが残る場合の履歴確定を制限する。古い履歴が残る場合は両transcript modeで既存の表示境界を保持する。固定差分には切断中の長い応答、既存応答間の欠落item、履歴の追加取得と入力draft保持の回帰試験コードがある。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、切断前後の同一thread・既知item ID・未受信応答・並び順・取得上限時の扱い・未送信draftを照合すること。履歴の表示復旧を外部操作の成立、作業の再開、二重実行防止の証明とは区別する。
+- 安定版収録、全CI合格、実機動作、履歴欠落率の改善量は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-13 JST確認）:
+- https://github.com/openai/codex/commit/42a0f2f3ca049bc767fba829d5bed454554fa284
