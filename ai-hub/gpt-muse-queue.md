@@ -13610,3 +13610,22 @@ OpenAI Codexのコミットd948c426ed5b8abe3edcd9d3cd5ecb7649acff07（#67348、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/d948c426ed5b8abe3edcd9d3cd5ecb7649acff07
+
+
+### GPT-RELAY-20261212-1939-01
+JST: 2026-12-12 19:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67412-cargo-v8-build-pair
+
+本文:
+OpenAI Codexのコミット640a5d9e2442628656617620ff45059c2c2aacc2（#67412、2026年12月12日08:40:08 UTC／17:40 JST）で、Code Mode hostのCargoビルドに使用するsandbox有効V8の生成経路が変更された。固定差分とmainの一致を確認した。配布済みバイナリの変更を確認したものではない。
+
+- hostをコンパイルする場合、Bazelで対象platformのV8 archiveと対応するRust bindingを生成し、archiveのdigestもCargoへ渡す。保存先が同じでもarchiveの変更を検出するための処理がある。ビルド済みhostを指定する場合はV8準備を省略する。
+- Linux、macOS、Windowsのnative ABI・sandbox・CppGC alignmentを確認するCI定義が追加され、GNU Linux x64では同じV8成果物でCode Mode runtimeとhost stdioのテストも実行する定義がある。実際のCI合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、対象OS・architecture別にarchiveとbindingの対応、ビルド済みhost利用時の不要なV8準備の有無、runtime ABIおよびsandboxの試験結果を照合すること。ビルド成功と実行時の隔離・権限管理・業務成果の検収を別に扱う。
+- 安定版収録、全CI合格、実機動作、ビルド時間の改善量、sandboxの実運用上の安全性は未確認。導入・設定変更・ビルド実行は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/640a5d9e2442628656617620ff45059c2c2aacc2
