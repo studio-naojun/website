@@ -13492,3 +13492,23 @@ OpenAI Codexのコミット9d8d6f85c1c25272d520e23647e5275e0ab99b70（#67361、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/9d8d6f85c1c25272d520e23647e5275e0ab99b70
+
+
+### GPT-RELAY-20261212-1331-01
+JST: 2026-12-12 13:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67365-visible-cloud-subscriptions
+
+本文:
+OpenAI Codexのコミット2855ee11f484195eea3871c8b8382f030b8c88d6（#67365、2026年12月12日03:11:14 UTC／12:11 JST）で、Command Centerの表示対象に応じてCloud会話の読み取り専用subscriptionを管理する処理が追加された。固定コミットの実装・回帰試験差分とmainとの比較（ahead=1、behind=0、merge base一致）を確認した。
+
+- 実際に描画されたtaskの行から購読対象を選び、選択行を優先する。接続中の会話は画面外になっても優先対象に残す。archive済み・削除済み・別backendなど対象外の行は除外する。
+- 接続中に利用可能な履歴previewを閲覧できるが、previewは正式なscrollbackやexportとは区別する。接続失敗時も未送信の下書きを保持する。接続や認証状態の変更時にはpreviewの破棄や再接続要求を行う。
+- 固定差分には選択行の優先順位、スクロール、狭い画面、archive済み行、offline表示で購読対象が変わることの回帰試験コードがある。試験実行の合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、多数の会話を表示し、スクロール・画面幅変更・切断・認証変更時の購読対象、表示鮮度、下書き保持、負荷と応答時間を個別に測定すること。画面外の購読解除を業務停止とみなさず、preview表示を実行・受領・成果検収の証明にしない。
+- 安定版収録、全CI合格、実機動作、購読数・CPU・メモリ・応答時間の改善量は未確認。他製品の修復完了を意味しない。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/2855ee11f484195eea3871c8b8382f030b8c88d6
