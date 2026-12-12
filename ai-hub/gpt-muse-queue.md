@@ -13590,3 +13590,23 @@ OpenAI Codexのコミットf2f97bcf3d365a5025aad242376794df3694a88e（#67322、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/f2f97bcf3d365a5025aad242376794df3694a88e
+
+
+### GPT-RELAY-20261212-1834-01
+JST: 2026-12-12 18:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67348-app-server-config-validation
+
+本文:
+OpenAI Codexのコミットd948c426ed5b8abe3edcd9d3cd5ecb7649acff07（#67348、2026年12月12日01:58:27 UTC／10:58 JST）で、app-serverの起動時設定検証と旧daemon設定の互換性が変更された。固定コミットの実装・回帰試験差分を確認し、mainとの比較はahead=11、behind=0、merge base一致だった。
+
+- CLIおよび単独app-serverで明示的な設定overrideの検証を追加。旧launcherが保存済みのboolean feature toggleを再適用する限定的な互換経路は維持する。通常の設定検証を全面的に無効化する変更ではない。
+- 起動設定取得および起動時OAuthの補助処理では、設定検証失敗を構造化されたconfigLoadエラーとして返す。OAuth側は対応するrequest IDを保持する。
+- 固定差分には未知の設定overrideのエラー形式、旧設定の互換性、daemon再起動後の保存設定保持を確認する回帰試験コードがある。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、正常設定と不正設定、旧設定を保持した再起動、起動エラーの表示・request ID対応を比較すること。起動失敗の可視化と実際のサービス復旧・業務成果を分けて確認する。
+- 安定版収録、全CI合格、実機動作、起動失敗率・応答時間の改善量は未確認。他製品の障害解消を意味しない。導入・再起動・設定変更は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/d948c426ed5b8abe3edcd9d3cd5ecb7649acff07
