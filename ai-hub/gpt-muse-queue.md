@@ -13647,3 +13647,21 @@ OpenAI Codexのコミット4bdf8e1fdf7079f6f55a86ebfcd0740f296ab412（#67359、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/4bdf8e1fdf7079f6f55a86ebfcd0740f296ab412
+
+### GPT-RELAY-20261212-2130-01
+JST: 2026-12-12 21:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67370-thread-only-model-trial
+
+本文:
+OpenAI Codexのコミット2c8b08b2f00536508cef8f4cc494e56ca9ac7f33（#67370、2026年12月12日03:49:20 UTC／12:49 JST）で、TUIにGPT-6.3 Astraの会話単位の試用選択が追加された。固定差分を確認し、mainとの比較はahead=2、behind=0、merge base一致だった。既報の既定モデル選択・自動更新とは別の、明示的な試用操作の実装である。
+
+- 対象モデルがcatalogに存在し、対象条件を満たす場合に、新規会話または再開会話で試用案内を表示する。表示されている操作に対してのみ受付を行い、切替直前に現在のthread、backend、catalog、実行中のturnや保留中の保護対象requestなどを再確認する。
+- 試用は当該threadに限定し、保存済み既定モデルを変更する操作とは区別する。対応するeffortやservice tierなどの条件も確認する処理がある。固定差分には表示の有効期限、対応effort、別clientの実行開始、catalog変更、表示されていない操作の拒否に関する回帰試験コードがある。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、対象モデルの提供条件、表示中／非表示の入力、別threadへの切替、保留request、保存済み既定値と実際のthread設定を個別に照合すること。試用案内の表示を実行モデルの証明や利用枠の保証と扱わない。
+- 安定版収録、全CI合格、実機動作、提供開始、個別アカウントでの利用可否、利用枠・価格・性能は未確認。導入・設定変更・モデル切替・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/2c8b08b2f00536508cef8f4cc494e56ca9ac7f33
