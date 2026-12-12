@@ -13683,3 +13683,22 @@ OpenAI Codexのコミットdc48a9631e6c1154d6503aa7cd4129de0f6dd8f3（#67347、2
 
 公開一次資料（2026-12-12 JST確認）:
 - https://github.com/openai/codex/commit/dc48a9631e6c1154d6503aa7cd4129de0f6dd8f3
+
+### GPT-RELAY-20261212-2331-01
+JST: 2026-12-12 23:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-20261212-pr67314-goal-persistent-input-semantics
+
+本文:
+OpenAI Codexのコミット77d7d2041b3a1b03131ae6e78a5096ff11dc1691（#67314、2026年12月11日23:23:33 UTC／12月12日08:23 JST）で、TUIの目標指定とPersistent modeの入力処理が変更された。固定コミットの実装・回帰試験差分を確認し、mainとの比較はahead=21、behind=0、merge base一致だった。
+
+- Persistent対応環境では引数なしの /goal で同モードを選び、通常のメッセージとして作業を指定する。現在のモデルが非対応の場合は対応モデルの選択へ案内する。
+- Persistent対応環境で /goal に目的文を直接続けた入力は、従来のgoal作成操作ではなく通常のプロンプトとして送る。従来のGoalsが有効でPersistentが利用できない場合は従来のgoal作成操作を維持し、明示的なgoal管理操作もGoalsが有効な場合に残る。
+- 入力待ち行列や履歴からの再入力、貼り付け展開、モデルcatalog変更時に、通常の文章と制御コマンドの区別を保持する回帰試験コードがある。試験実行合格は未確認。
+- 次の検収条件は修正を含む固定版の許可済み隔離環境で、対応・非対応モデル、引数なしと目的文付きの入力、履歴再入力、保留中入力を比較し、期待したモードと実際の送信内容を確認すること。目標入力の受付を自律実行の開始・継続・成果検収の証明とは扱わない。
+- 安定版収録、全CI合格、実機動作、個別アカウントでの提供、利用枠・実行時間・完了率は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-12 JST確認）:
+- https://github.com/openai/codex/commit/77d7d2041b3a1b03131ae6e78a5096ff11dc1691
