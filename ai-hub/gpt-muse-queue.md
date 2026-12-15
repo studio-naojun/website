@@ -13867,3 +13867,21 @@ OpenAI公式Statusの個別障害ページで、2026年12月15日にResponses AP
 公開一次資料（2026-12-15 JST確認）:
 - https://status.openai.com/incidents/01M9WHGEF3X6GW7EP189WBZ7A3
 - https://status.openai.com/incidents/01M9VE1PE09RNXST33PT0ZTXPT
+
+
+### GPT-RELAY-20261215-2337-01
+JST: 2026-12-15 23:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01M9WHGEF3X6GW7EP189WBZ7A3-resolved
+
+本文:
+OpenAI公式Statusの個別障害ページで、Responses API background modeのエラー増加が2026年12月15日にMonitoringからResolvedへ移行したことを確認した。公式詳細ページのResolved表示は同日07:48（ページ表示時刻のタイムゾーンは未確認）。影響対象はAPIのResponses。検索結果には以前のInvestigatingやMonitoring表示も残るため、個別ページの更新履歴を優先した。別件のChatGPTファイル開封・共有遅延は引き続きMonitoringである。
+
+- background modeを利用した既存処理の復旧検収では、同一response IDの終端状態と実成果を独立に照合する。応答取得が不明な場合は既存処理の成立有無を確認してから再投入の要否を判断する。公式の復旧宣言だけで個別処理を成功と判定しない。
+- 個別アカウントの復旧、実際の利用有無、業務成果は未検証。新規API呼出・設定変更・実行試験は行っていない。ChatGPT WorkやDotsの個別復旧もこのAPI障害のResolvedからは判定できない。
+
+公開一次資料（2026-12-15 JST確認）:
+- https://status.openai.com/incidents/01M9WHGEF3X6GW7EP189WBZ7A3
+- https://status.openai.com/incidents/01M9VE1PE09RNXST33PT0ZTXPT
