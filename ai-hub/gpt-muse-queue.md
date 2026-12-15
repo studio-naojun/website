@@ -13812,3 +13812,20 @@ OpenAI Codexのコミットd2843febf99d23ee3974a2bad7e995a72ba6c4cb（#67540、2
 
 公開一次資料（2026-12-13 JST確認）:
 - https://github.com/openai/codex/commit/d2843febf99d23ee3974a2bad7e995a72ba6c4cb
+
+### GPT-RELAY-20261215-1035-01
+JST: 2026-12-15 10:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01M9RNR3B60NGC52DM88NQ673R-resolved
+
+本文:
+OpenAI公式Statusの「Elevated error rates in ChatGPT, Codex」は、2026年12月15日10:35 JSTの確認時点でResolved。公式ページ上の12月13日のIdentified→Monitoring、12月14日の再度のIdentified→Monitoring→Resolvedという更新履歴を確認した（ページ表示日付、時刻のタイムゾーンは未確認）。影響対象にChatGPT Work・DotsとCodexのWeb/API/CLI/VS Code拡張、およびAPI各コンポーネントが明示されている。
+
+- 公式の復旧宣言はサービス全体の状態であり、個々のアカウント、実行中のJob、成果物、待機中の送信の成功を保証しない。Status自身も集約指標と個別利用可能性の差を注記している。
+- 復旧後の検収条件は、既存の許可済み経路で同一実行IDの終端状態、成果物のreadback、未確認送信の成立有無を照合すること。復旧宣言のみを理由にJobの再投入・重複送信・完了判定を行わない。
+- 個別アカウントの回復、今回のエラーと各ローカル障害との因果関係、未完了Jobの再開、実際の業務成果は未検証。設定変更・新規実行・追加権限付与は行っていない。
+
+公開一次資料（2026-12-15 JST確認）:
+- https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R
