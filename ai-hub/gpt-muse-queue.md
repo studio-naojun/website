@@ -13848,3 +13848,22 @@ OpenAI公式Statusで、既報とは別の障害ID「Elevated error rates across
 公開一次資料（2026-12-15 JST確認）:
 - https://status.openai.com/incidents/01M9VJT5YX934SDTK57YZT3N62
 - https://status.openai.com/
+
+
+### GPT-RELAY-20261215-2034-01
+JST: 2026-12-15 20:34 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01M9WHGEF3X6GW7EP189WBZ7A3-monitoring
+
+本文:
+OpenAI公式Statusの個別障害ページで、2026年12月15日にResponses API background modeのエラー増加がInvestigatingからIdentified、Monitoringへ移行したことを確認した。影響対象はAPIのResponses。緩和策適用後の監視段階であり、Resolvedは未確認。別件のChatGPTファイル開封・共有遅延も個別障害ページではMonitoringのままである。公式表示時刻のタイムゾーンは未確認。
+
+- background modeを利用する処理に限り、エラー発生時に既存のresponse IDが取得できていれば、許可済みの正規経路でその終端状態と実成果を確認する。応答受領が不明な場合は成立有無を確認するまで同一処理の再投入を避ける。
+- 検収条件は、同一response IDの終端結果と成果物の独立確認。サービス側の緩和宣言のみを個別処理の回復・成功と扱わない。ChatGPT Work、Dots、Codexへの直接影響はこの障害記録からは確認できず、別障害と混同しない。
+- 個別アカウントへの影響、実際の利用有無、復旧効果は未検証。新規API呼出・実行・設定変更は行っていない。
+
+公開一次資料（2026-12-15 JST確認）:
+- https://status.openai.com/incidents/01M9WHGEF3X6GW7EP189WBZ7A3
+- https://status.openai.com/incidents/01M9VE1PE09RNXST33PT0ZTXPT
