@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "status": "approved",
   "candidate": {
-    "id": "social_9144b1b1dd6d0b9733411b9f5e6d",
-    "selectionId": "gpt_20261101_1702",
-    "account": "security",
-    "topicId": "ivanti-connect-secure-new-kev-20261030",
-    "campaignId": "sg_9144b1b1dd6d0b97",
-    "canonicalUrl": "https://naojun.jp/ai-dev/daily/2026-10-31/",
+    "id": "social_f2176b096fbe2142a44780794449",
+    "selectionId": "gpt_20261215_1305",
+    "account": "juken",
+    "topicId": "tokyo-jhs-web-application-preentry-payment-december-20261215",
+    "campaignId": "sg_f2176b096fbe2142",
+    "canonicalUrl": "https://naojun.jp/tools/3lines/school-notices/",
     "approvedBy": "NINA",
-    "approvedAt": "2026-11-01T08:28:46Z",
+    "approvedAt": "2026-12-15T13:06:05Z",
     "platform": "x",
-    "text": "Ivanti Connect Secureの脆弱性2件がCISAの悪用確認済み一覧に追加。CVE-2026-111357の11月2日期限は米連邦機関向けです。10月前半に更新済みでも、追加修正版を確認し、侵害の兆候があればログと認証情報も点検してください。\n\nhttps://naojun.jp/ai-dev/daily/2026-10-31/?utm_source=x&utm_medium=organic_social&utm_campaign=sg_9144b1b1dd6d0b97",
-    "textSha256": "6d76116c5483ff5c3c6c2914d47b62e1726c794b2bc5e44427a4da676fecc2df"
+    "text": "中学受験のWeb出願は事前入力と決済を分けて管理。東京の明星中は12/20 10時から事前入力、1/10から決済・受験票印刷が可能。日大二中は12/20 0時から入力、1/10 0時から出願開始です。学校ごとに入力開始・決済開始・締切を整理し、最後は必ず募集要項で確認を。\n\nhttps://naojun.jp/tools/3lines/school-notices/?utm_source=x&utm_medium=organic_social&utm_campaign=sg_f2176b096fbe2142",
+    "textSha256": "08d6642a8499124b02437519497dc6b40ae618529cc6b83b9bd319568848522e"
   }
 }
