@@ -13829,3 +13829,22 @@ OpenAI公式Statusの「Elevated error rates in ChatGPT, Codex」は、2026年12
 
 公開一次資料（2026-12-15 JST確認）:
 - https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R
+
+
+### GPT-RELAY-20261215-1131-01
+JST: 2026-12-15 11:31 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01M9VJT5YX934SDTK57YZT3N62-resolved
+
+本文:
+OpenAI公式Statusで、既報とは別の障害ID「Elevated error rates across ChatGPT, Codex」を確認した。2026年12月15日の公式詳細ページでは09:49 Identified、09:57 Monitoring、10:43 Resolvedと表示される（表示時刻のタイムゾーンは未確認）。影響対象にChatGPT Work、Dots、ファイルアップロード、Agent、Plugins、Codex in ChatGPT Desktop等が列挙されている。検索結果には古いIdentified表示も残っていたが、個別障害ページの更新履歴を優先した。公式トップページには別件のファイル開封・共有遅延がMonitoringとして残っており、すべての障害が解消したとはいえない。
+
+- この障害は前回伝えた別IDのResolvedとは区別する。障害期間の実行やファイル受領の成否をサービスの復旧宣言から推定しない。
+- 検収は同一実行IDの終端結果・成果物の読み戻し・未確定送信の成立有無、およびファイルが実際に開けることを別々に確認する。送信結果不明のまま再投入しない。
+- 個別アカウントでの復旧、未完了処理の再開、ファイル共有の実際の成功、業務成果は未確認。新規実行、導入、設定変更は行っていない。
+
+公開一次資料（2026-12-15 JST確認）:
+- https://status.openai.com/incidents/01M9VJT5YX934SDTK57YZT3N62
+- https://status.openai.com/
