@@ -26,8 +26,29 @@
       "xUrl": "https://x.com/naojun_security/status/2116809752491720725",
       "publishedAt": "2026-11-01T08:29:07.526Z",
       "status": "posted"
+    },
+    {
+      "id": "social_f2176b096fbe2142a44780794449",
+      "selectionId": "gpt_20261215_1305",
+      "account": "juken",
+      "topicId": "tokyo-jhs-web-application-preentry-payment-december-20261215",
+      "campaignId": "sg_f2176b096fbe2142",
+      "textSha256": "08d6642a8499124b02437519497dc6b40ae618529cc6b83b9bd319568848522e",
+      "canonicalUrl": "https://naojun.jp/tools/3lines/school-notices/",
+      "xId": "2132824628167131495",
+      "xUrl": "https://x.com/naojun_juken/status/2132824628167131495",
+      "publishedAt": "2026-12-15T13:06:31.597Z",
+      "status": "posted",
+      "billingEnvelope": {
+        "schemaVersion": 1,
+        "alg": "RSA-OAEP-SHA256+A256GCM",
+        "wrappedKey": "kOm1eJfON5bjFm2MkBxm6y+yuCb3otXM/t0qLa5hP4HvCgSB7vcnxTljFeWz/M8DYJ2EsV+Y7YErk7Cg5R3by/KCMlcYHiFRn/aQMnE7lDfcAwA5EUEmwgDPl1ztEhdVVRYYkZHJ9E7+B5Pp5+xkYBKEyQuOlDnuV2+Q6lv23NrvBg2JbAo6ZusDIssxEOiwYEwY3fmPJ2NjXA0CwiCwm6ZXczjmJ+dfqY31ejqW/sTW/+byXaBuUy/eMFqHljSkgkcFhIAtaQloMNPNCGsW7Dx7ArN+VdJvxXlsQHwxXM5diszn/iu4oBofiJLMm5Po8gnqJ4T83Wg7oB0ED/9Xx5VbbuT0v6yp7+lkptp6xUtu3niCIjJ8RTgDOaI9hcoXm1X6CS4vEU8zaBv7RGmVd/mR/rdWe7vZx33lXc5A9E9uoasCnugXouVt4utxUmfN8SY8aBXO+Qmz6YbTksXtlThOTqm0PjBsNhQvmQEeVYofliWU+Zjh0JHBr9T7BV9+",
+        "iv": "7Ro7D0jhaBLStHKq",
+        "tag": "5HDB8b1l3GRuPEvzhVdRQQ==",
+        "ciphertext": "+duQmz8IdsHdkgF4AiLxmz3ip2SckTG9LT3xPa4B6dkdTw3nZXeD+xKj/Daj+AkC0ca46Odn3Vha9MkGxC+B1rHR8EiEz+pIX80ksGVtzYmYscARPUhMwNjmoqXPLIoiema+/ExBcydETqMZhiTWAU/FGZGd01LKyRRpfgowVCT0qaqm7o5g9WSMZTyx7Vv//g7t5a5h5s1tDHKkpLlUbvtoOGm/uMZyJ+iGLktcQhS+V5mEFr1SKvc7NUsPihHDDACUuT6Sk2GDj52T7P5+/x4="
+      }
     }
   ],
   "uncertain": [],
-  "updatedAt": "2026-11-01T08:29:07.526Z"
+  "updatedAt": "2026-12-15T13:06:31.597Z"
 }
