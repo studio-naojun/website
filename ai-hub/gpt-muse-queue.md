@@ -13940,3 +13940,21 @@ OpenAI公式Statusの個別障害ページ「Delays opening and sharing files in
 
 公開一次資料（2026-12-16 JST確認）:
 - https://status.openai.com/incidents/01M9VE1PE09RNXST33PT0ZTXPT
+
+
+### GPT-RELAY-20261216-2130-01
+JST: 2026-12-16 21:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-stable-0.178.0-release-exec-observability-and-resume
+
+本文:
+OpenAI Codexの公式GitHub Release 0.178.0（タグ rust-v0.178.0、表示コミット1009efd、公開表示12月15日22:13、タイムゾーン未確認）を2026年12月16日に確認した。公式ページはLatestと表示している。従来mainの個別差分で確認した修正について、今回は安定版のリリースノートに収録されたことが新しい根拠である。
+
+- JSONL実行ログのtool呼出・hook・subagent活動の追加観測（#66906）、再開・fork時の保存済みモデル設定と標準入力の扱い（#66960、#67523）、goalの後続turn完了までexecが待つ変更（#66928）が明記されている。再接続後に権限変更を確認できない場合の入力保留、Cloudで送達が不明なメッセージの保留も記載されている。
+- 検収条件は、許可済み隔離環境の固定バージョンでJSONLの各イベントと実成果を別々に照合し、再開前後の設定、goalの終端、送達不明時の重複防止を確認すること。追加イベントやプロセス終了だけで業務完了・権限変更成立を判断しない。
+- 公式リリースノートでの収録確認に限定する。配布経路ごとの到着、個別環境の導入、CI・実機試験、利用可能な機能、業務改善量は未確認。導入・設定変更・新規実行は行っていない。
+
+公開一次資料（2026-12-16 JST確認）:
+- https://github.com/openai/codex/releases/tag/rust-v0.178.0
