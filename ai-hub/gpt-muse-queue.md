@@ -13922,3 +13922,21 @@ OpenAI公式Statusの個別障害ページで、既報の「Some private plugin 
 
 公開一次資料（2026-12-16 JST確認）:
 - https://status.openai.com/incidents/01M9XP3AVEKE64AMNNWTR9T4TC
+
+
+### GPT-RELAY-20261216-1938-01
+JST: 2026-12-16 19:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01M9VE1PE09RNXST33PT0ZTXPT-resolved
+
+本文:
+OpenAI公式Statusの個別障害ページ「Delays opening and sharing files in ChatGPT」で、2026年12月16日にResolvedへ移行したことを確認した。影響対象はConversationsとFile uploads。従来はアップロード済みファイル（Pagesの添付や共有会話のファイルを含む）が処理中のままになる、開けない、共有できない場合があった。個別ページは12月16日00:50の復旧宣言を表示している（表示時刻のタイムゾーンは未確認）。検索結果には旧Monitoring表示も残っているため、個別ページの更新履歴を優先した。
+
+- ファイル受領、処理完了、実際に開けること、許可済み共有先でのアクセス、内容の一致を別々に検収する。アップロード受付や公式復旧宣言のみで、既存ファイルの受領・共有・成果物検収を成功扱いしない。
+- 未確定の送信は既存ファイルの成立を確認してから再送要否を判断し、重複アップロード・共有範囲の変更を避ける。
+- 個別環境の回復、既存ファイルの状態、業務成果は未確認。ファイルの再送、共有権限変更、実機試験は行っていない。
+
+公開一次資料（2026-12-16 JST確認）:
+- https://status.openai.com/incidents/01M9VE1PE09RNXST33PT0ZTXPT
