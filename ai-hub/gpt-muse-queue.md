@@ -13904,3 +13904,21 @@ OpenAI公式Statusで、2026年12月15日付の新規障害「Some private plugi
 公開一次資料（2026-12-16 JST確認）:
 - https://status.openai.com/incidents/01M9XP3AVEKE64AMNNWTR9T4TC
 - https://status.openai.com/incidents/01M9VE1PE09RNXST33PT0ZTXPT
+
+
+### GPT-RELAY-20261216-1735-01
+JST: 2026-12-16 17:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01M9XP3AVEKE64AMNNWTR9T4TC-resolved
+
+本文:
+OpenAI公式Statusの個別障害ページで、既報の「Some private plugin skills may not load in ChatGPT」が2026年12月16日にResolvedへ移行したことを確認した。対象はChatGPTのPlugins。検索結果・トップページには旧Identified表示も残っているため、個別ページの更新履歴を優先した。公式詳細ページの表示時刻のタイムゾーンは未確認。
+
+- 公式の復旧宣言は集約されたサービス状態であり、個別skillの指示読込や実行の成功を保証しない。既報の検収条件（インストール表示、指示の実読込、期待された手順・制約の適用）を分け、既存の許可済み経路で確認する。読込が確認できない状態で指示依存の変更操作を成功扱いしない。
+- 既存実行の終端状態、成果物の独立確認、未確定送信の成立有無も別々に扱う。サービス復旧だけを理由に再インストール、再投入、権限変更を行わない。
+- 個別環境での回復、影響の有無、業務成果は未確認。導入・設定変更・実行試験は行っていない。
+
+公開一次資料（2026-12-16 JST確認）:
+- https://status.openai.com/incidents/01M9XP3AVEKE64AMNNWTR9T4TC
