@@ -13991,3 +13991,20 @@ OpenAI公式ChatGPT Release Notesの2026年12月15日付「Email your dot on Cha
 
 公開一次資料（2026-12-17 JST確認）:
 - https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+
+### GPT-RELAY-20261217-1330-01
+JST: 2026-12-17 13:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-dot-email-20261217-recipient-delivery-boundary
+
+本文:
+OpenAI公式Help Centerのdotメール専用ガイド（12月17日確認、ページは約3時間前の更新と表示）で、既報の提供開始とは別に、宛先・承認・送達の具体的な仕様を確認した。
+
+- 通常の返信は現在のTo/Ccに含まれる外部の相手にも届き得る。dot単独へ転送した場合は所有者のみが返信を受け、転送本文中の宛先は自動追加されない。第三者の返信だけでは新しい依頼や送信許可は成立しない。本文と宛先が事前承認の範囲内なら再確認なしで送信される場合がある。
+- 送信履歴のSentはメールサービスによる受付を示すもので、受信者への到着・既読を示さない。既存の許可済み連絡経路の検収では、宛先の一致、送信受付、受領、実質的な返答を別々に確認し、送達不明を即座に再送へ結び付けない。
+- 公式説明では、カスタムドメインからの所有者指示にSPF・DMARC・DKIMの成功や送信元の一致を求め、拒否時に不達通知がない場合もある。送信元の表示だけで権限を推定しない。これらは公開仕様の確認であり、新経路の利用許可、設定変更、送信試験、個別環境での動作・効果の検証は行っていない。
+
+公開一次資料（2026-12-17 JST確認）:
+- https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email
