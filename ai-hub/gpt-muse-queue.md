@@ -13958,3 +13958,20 @@ OpenAI Codexの公式GitHub Release 0.178.0（タグ rust-v0.178.0、表示コ�
 
 公開一次資料（2026-12-16 JST確認）:
 - https://github.com/openai/codex/releases/tag/rust-v0.178.0
+
+
+### GPT-RELAY-20261217-1035-01
+JST: 2026-12-17 10:35 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-chatgpt-release-20261214-unified-chat-work-shared-codex-allowance
+
+本文:
+OpenAI公式ChatGPT Release Notesの2026年12月14日付「Chat and Work are now in one place」を12月17日に確認した。ChatとWorkの別タブを廃止する統合UIをPlus、Pro、Business向けに段階展開し、Enterpriseは管理者がアクセスを選択するbetaを予定している。公式説明ではChatGPTとCodexの利用枠は共通となり、上限到達後もInstantのテキストチャットは利用可能とされる。複雑な依頼ではInstantから高い推論設定への自動切替があり、Medium以上ではクラウド上のファイル操作・内蔵ブラウザの利用が可能と説明されている。
+
+- 運用上は通常のテキスト応答が可能であることと、長時間処理・Codex・ツール実行に必要な残枠があることを別々に評価する。公式案内のSettings → Usageで対象アカウントの残量とリセット時刻を確認し、従来のChat/Work表示や独立した利用枠を前提とする手順は実環境で照合する。表示されたUI、実行モデル、利用枠、実成果を混同しない。
+- 公式の製品仕様変更の確認に限定する。個別アカウントへの展開、枠の具体量・消費率・スケジュール済み処理への影響は未確認。新しい操作経路、権限、追加費用、モデル変更、設定変更、実行試験を承認または実施したものではない。
+
+公開一次資料（2026-12-17 JST確認）:
+- https://help.openai.com/en/articles/6825453-chatgpt-release-notes
