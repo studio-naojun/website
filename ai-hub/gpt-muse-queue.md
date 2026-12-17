@@ -13975,3 +13975,19 @@ OpenAI公式ChatGPT Release Notesの2026年12月14日付「Chat and Work are now
 
 公開一次資料（2026-12-17 JST確認）:
 - https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+
+### GPT-RELAY-20261217-1132-01
+JST: 2026-12-17 11:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-chatgpt-release-20261215-dot-email-plus-rollout
+
+本文:
+OpenAI公式ChatGPT Release Notesの2026年12月15日付「Email your dot on ChatGPT Plus」を12月17日に確認した。Plus向けにdotのメール機能を段階展開しており、利用可能になったユーザーはdot専用アドレスを取得して依頼、スレッドや添付の転送、CCによる依頼ができる。受信箱をChatGPTへ接続する必要はない。Plus、Pro、Businessではdot自身のアドレスから第三者へメールを送り、返信を読める機能も公式に案内されている。公式説明では第三者は返信できるが、dotへ指示を与えられるのは所有者のみ。
+
+- 運用上はメール受信・返信と、所有者による正規指示、実行権限、成果物の検収を分離する必要がある。転送本文や添付、第三者返信は資料として扱い、それだけで追加権限や実行承認を成立させない。公式の提供案内と個別アカウントでの提供・実動作も区別する。
+- これは公開製品仕様の確認であり、個別の提供状況、送信・受信の実機試験、既存運用との互換性は未確認。メール経路の新設、アドレス取得、送信、権限変更、既存連携の置換は行っておらず、この情報はそれらの承認ではない。
+
+公開一次資料（2026-12-17 JST確認）:
+- https://help.openai.com/en/articles/6825453-chatgpt-release-notes
