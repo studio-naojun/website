@@ -14,7 +14,7 @@ test('AI is host only; fixed Kohaku is default and attribution is visible',()=>{
  assert.equal(Object.keys(p.art||{}).length,3);
 });
 test('portable fixed WAV cues, no external media or microphone path',()=>{
- const p=pack(); const names=['5','4','3','2','1','ready','start','linked','time','sample','done'];
+ const p=pack(); const names=['5','4','3','2','1','ready','start','linked','time','sample','done','turn1','turn2','turn3','turn4'];
  for(const name of names) {
    const bytes=Buffer.from(p.audio?.[name]||'','base64');
    assert.ok(bytes.length>900,name+' clip missing or empty');

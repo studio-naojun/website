@@ -204,6 +204,30 @@
           "wav_seconds": 1.169,
           "mp3_bytes": 6428,
           "sha256": "774302e4ca42e7242e53041b09247c280d268f2d1e32ae20429e241f9b9b55b7"
+        },
+        "turn1": {
+          "text": "いちばんの人、どうぞ！",
+          "wav_seconds": 2.09,
+          "mp3_bytes": 11756,
+          "sha256": "0d032e2f20f3065428399b55bfa2fd1fe1c3b27ad3b8af56835171917c2308a7"
+        },
+        "turn2": {
+          "text": "にばんの人、どうぞ！",
+          "wav_seconds": 1.958,
+          "mp3_bytes": 11324,
+          "sha256": "857537be78b6fd5c88505836fc1cf27ef091a6103cbd24da89d4610236463445"
+        },
+        "turn3": {
+          "text": "さんばんの人、どうぞ！",
+          "wav_seconds": 1.92,
+          "mp3_bytes": 11180,
+          "sha256": "06936fe371940dcd6eed9c5dfe398a10ce306ba9176b91e7255e049def43edaf"
+        },
+        "turn4": {
+          "text": "よんばんの人、どうぞ！",
+          "wav_seconds": 1.912,
+          "mp3_bytes": 10748,
+          "sha256": "715a43de40928938eb050f2375964834ef249425a090555d3a035681ad9778c4"
         }
       }
     },
@@ -273,6 +297,30 @@
         "bytes": 43260,
         "seconds": 0.9792,
         "sha256": "91c57f6d5c9e2d3e1965fd23ef3674577f94f0d60daa7af114cc5578c528d71e"
+      },
+      "turn1": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 82242,
+        "seconds": 1.8631,
+        "sha256": "062851d07572d1d4ba3b0128bcf67333ec9b3cabcc49354c1aebe4d3d9e49adc"
+      },
+      "turn2": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 78412,
+        "seconds": 1.7763,
+        "sha256": "473854ecb0f1f4f237aa8c5f26721eb8a9a4d382c66e1b2395dd8e12ff73653a"
+      },
+      "turn3": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 77688,
+        "seconds": 1.7599,
+        "sha256": "0dae608d27ffee71cbb6a62a4810033101f5c306f48ad0a70a6860f173d95fe3"
+      },
+      "turn4": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 74264,
+        "seconds": 1.6822,
+        "sha256": "8d42409b0e5e9d6d676773bc21975d80a59245eee361e60b33da4dbb2db0f83c"
       }
     }
   }
