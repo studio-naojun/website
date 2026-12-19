@@ -36,7 +36,6 @@ const event=async snippet=>evalJS("(() => {"+snippet+"})()");
 const click=id=>event("document.getElementById("+JSON.stringify(id)+").click()");
 const select=(id,value)=>event("const e=document.getElementById("+JSON.stringify(id)+"); e.value="+JSON.stringify(String(value))+"; e.dispatchEvent(new Event('change',{bubbles:true}));");
 const level=x=>event("document.querySelector('input[value="+x+"]').click()");
-const writeAnswer=word=>event("document.getElementById('answer').value="+JSON.stringify(word)+";document.getElementById('answerPane').requestSubmit()");
 await cmd('Page.enable');await cmd('Runtime.enable');await cmd('Network.enable');
 await cmd('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
 async function load(width,mobile=width<=430){
@@ -56,78 +55,108 @@ async function layout(width){
  assert.equal(x.shapes,0,'controls cut off at '+width);
 }
 function log(s){console.log('PASS '+s)}
-for(const width of [320,390,430,768,1024,1440]){
- await load(width);await layout(width);await screenshot('setup-'+width);
- await click('sound');await select('people',4);await click('startGame');await layout(width);await screenshot('game-'+width);
- assert.equal((await evalJS("document.querySelectorAll('#playerList li').length")),4);
+
+async function until(isCurrent,reason,limit=3200){
+  const start=Date.now();
+  for(;;){if(await isCurrent())return;if(Date.now()-start>limit)throw Error(reason);await wait(35);}
 }
-log("setup and active four-person layout 320/390/430/768/1024/1440");
+const active=()=>until(()=>evalJS("!document.querySelector('#saidBox').hidden"),'spoken-answer button did not activate automatically');
+const doubleTap=()=>event("const b=document.querySelector('#said');b.click();b.click();");
+const gameHasNoEditor=()=>evalJS("document.querySelectorAll('#game input,#game textarea,#game [contenteditable]').length===0");
+for(const width of [320,390,430,768,1024,1440]){
+  await load(width);await layout(width);await screenshot('setup-'+width);
+  await click('sound');await select('people',4);await click('startGame');await active();await layout(width);await screenshot('game-'+width);
+  assert.equal(await evalJS("document.querySelectorAll('#playerList li').length"),4);
+}
+log('setup and active four-person play at 320/390/430/768/1024/1440');
 await load(390);await click('sound');await select('people',2);
-await event("document.querySelector('#name1').value='アオ'; document.querySelector('#name2').value='リク';");
-await click('startGame');assert.equal(await read('turnTitle'),'アオの番');
-await click('ready');await click('said');
-assert.equal(await read('clockLabel'),'記録タイム');await writeAnswer('しりとり');
-assert.equal(await read('turnTitle'),'リクの番');
-await click('ready');await click('said');await writeAnswer('リスザル');
-assert.equal(await read('turnTitle'),'アオの番');
-await click('ready');await click('said');await writeAnswer('ルーレット');
-assert.match(await read('feedback'),/5文字だった/);
-await writeAnswer('るりいろ');assert.match(await read('challengeText'),/「ろ」.*4文字/);
-await click('ready');await click('pass');assert.match(await read('resultDesc'),/ギブアップ/);
+await event("document.querySelector('#name1').value='アオ';document.querySelector('#name2').value='リク';");
+await click('startGame');await active();assert.equal(await read('turnTitle'),'アオの番');
+await doubleTap();
+assert.equal(await read('turnTitle'),'リクの番','one tap immediately advances to the next person even before countdown');
+assert.equal(await gameHasNoEditor(),true,'spoken-only game has no word editing controls');
+assert.equal(await evalJS("document.querySelectorAll('#history li').length"),1,'double tap must count once');
+await active();await click('said');assert.equal(await read('turnTitle'),'アオの番');
+await active();await click('pass');assert.match(await read('resultDesc'),/ギブアップ/);
 await click('nextRound');assert.equal(await read('turnTitle'),'リクの番');
-log('spoken manual flow: alternate sample players, count capture, 5-kana rejection, next prompt, give up and replay');
-await load(390);await click('sound');await select('inputType','type');await click('startGame');await click('ready');
-let ime=await event("const a=document.querySelector('#answer');a.value='しりとり';a.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));const allowed=a.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',isComposing:true,cancelable:true,bubbles:true}));document.querySelector('#answerPane').requestSubmit();return [allowed,document.querySelectorAll('#history li').length];");
-assert.deepEqual(ime,[false,0]);
-await event("document.querySelector('#answer').dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));");await writeAnswer('しりとり');
-await wait(100);const hist=await read('history');assert.match(hist,/しりとり/);assert.doesNotMatch(hist,/ポポ|AI/);assert.equal(await read('turnTitle'),'プレイヤー 1の番');
-await click('ready');await click('pause');assert.equal(await read('clockLabel'),'一時停止');await click('pause');assert.equal(await read('clockLabel'),'残り秒');
-await wait(5300);assert.match(await read('resultDesc'),/時間切れ/);
-await screenshot('round-end-390');
-log('IME guard, offline solo-MC play, pause/resume and real timeout');
-await load(390);await click('sound');await level('high');await select('operation','mix');await select('inputType','type');await click('startGame');
-assert.equal(await read('clockNum'),'10');
-await click('ready');await writeAnswer('しりとり');await click('ready');await writeAnswer('りすざる');
-assert.match(await read('challengeText'),/「る」.*8文字/);assert.match(await read('calcText'),/4 \+ 4 ＝ 8/);
-log("high mode computation visible");
-await load(390);await click('sound');await level('super');await select('inputType','type');await click('startGame');
-assert.equal(await read('clockNum'),'10');
-await click('ready');await writeAnswer('しりとり');await click('ready');await writeAnswer('りすざる');
-assert.match(await read('challengeText'),/「り」.*8文字/);assert.match(await read('calcText'),/差は 0.*1 文字目/);
-await click('ready');await writeAnswer('りゅうぐうじょう');assert.match(await read('calcText'),/2〜8文字の外/);
+log('two-player immediate one-tap handoff, automatic next count, double tap, no word input, replay');
+await load(390);await click('sound');await select('people',4);await click('startGame');await layout(390);
+for(let i=0;i<4;i++){
+ await active();await click('said');
+ assert.equal(await read('turnTitle'),'プレイヤー '+((i+1)%4+1)+'の番');
+}
+assert.equal(await evalJS("document.querySelectorAll('#history li').length"),4);
+log('four-person turns wrap correctly');
+await load(390);await click('sound');await click('startGame');await active();
+await click('pause');assert.equal(await read('clockLabel'),'一時停止');await click('pause');
+assert.equal(await read('clockLabel'),'残り秒');
+await wait(5350);assert.match(await read('resultDesc'),/時間切れ/);
+log('pause/resume and genuine timeout, no new history on a failed turn');
+await load(390);await click('sound');await level('high');
+assert.match(await read('modeHelp'),/4文字.*4文字.*8文字/);
+await click('startGame');await active();await click('said');await active();await click('said');
+assert.match(await read('challengeText'),/8文字/);assert.match(await read('calcText'),/4 \+ 4 ＝ 8/);
+log('high uses both completed turn lengths; example + calculation visible');
+await load(390);await click('sound');await level('super');
+assert.match(await read('modeHelp'),/りすざる.*「り」/);
+await click('startGame');assert.equal(await read('clockNum'),'10');
+await active();await click('said');await active();await click('said');
+assert.match(await read('challengeText'),/8文字/);
+assert.match(await read('startRule'),/左から1文字目/);
+assert.match(await read('calcText'),/差.*0.*1文字目/);
+await active();await click('said');assert.match(await read('calcText'),/2〜8文字の外/);
 await screenshot('super-390');
-log("super mode ten seconds, sum, difference, valid 8-kana answer, overflow fallback");
-await load(390);
-await cmd('Page.addScriptToEvaluateOnNewDocument',{source:"window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{name:'remote',localService:false,lang:'ja-JP'},{name:'localJP',localService:true,lang:'ja-JP'},{name:'localEN',localService:true,lang:'en-US'}],speak(x){(window.spoken??=[]).push([x.text,x.voice?.name])},cancel(){},addEventListener(){}}});"});
-await cmd('Page.reload',{ignoreCache:true});await wait(350);
-assert.deepEqual(await evalJS("[...document.querySelector('#voice').options].filter(x=>x.value.startsWith('voice:')).map(x=>x.text)"),['端末：localJP']);
+log('super uses exact example (first kana of previous word), ten seconds, position & out-of-range fallback');
+const mock="window.spoken=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{name:'remote',localService:false,lang:'ja-JP'},{name:'localJP',localService:true,lang:'ja-JP'},{name:'localEN',localService:true,lang:'en-US'}],speak(x){window.spoken.push([x.text,x.voice?.name]);setTimeout(()=>x.onend?.(),100);},cancel(){},addEventListener(){}}});";
+let voiceSpy=await cmd('Page.addScriptToEvaluateOnNewDocument',{source:mock});await load(390);
+await select('people',2);
+await event("document.querySelector('#name1').value='アオ';document.querySelector('#name2').value='リク';");
 assert.equal(await evalJS("document.querySelector('#voice').value"),'kohaku');
-await select('voice','system');await click('sampleVoice');await click('startGame');await click('ready');await wait(1150);
-const speech=await evalJS("window.spoken");
-assert.ok(speech.some(x=>x[0]==='ご'));assert.ok(speech.some(x=>x[0]==='よん'));assert.ok(speech.every(x=>x[1]==='localJP'));
+await click('startGame');await active();await click('said');
+assert.equal(await read('turnTitle'),'リクの番');
+await active();
+const spoken=await evalJS('window.spoken');
+assert.ok(spoken.some(x=>x[0].includes('アオ')) && spoken.some(x=>x[0].includes('リク')),JSON.stringify(spoken));
+assert.ok(spoken.every(x=>x[1]==='localJP'));
 assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
-log("system voice mode filters to local Japanese voices");
-await cmd('Page.addScriptToEvaluateOnNewDocument',{source:"window.decoded=[];window.played=[];const labels=new WeakMap();const d=BaseAudioContext.prototype.decodeAudioData;BaseAudioContext.prototype.decodeAudioData=function(bytes,...args){const b64=btoa(String.fromCharCode(...new Uint8Array(bytes)));const key=Object.entries(JSON.parse(document.getElementById('mediaPack').textContent).audio).find(x=>x[1]===b64)?.[0];window.decoded.push(key);return d.call(this,bytes,...args).then(buffer=>{labels.set(buffer,key);return buffer})};const f=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){window.played.push({key:labels.get(this.buffer),seconds:this.buffer?.duration});return f.apply(this,args)};"});
-await cmd('Page.reload',{ignoreCache:true});await wait(350);
+log('reads named players through securely local Japanese voices with Kohaku still the default countdown');
+
 async function gesture(id){
  const xy=await evalJS("(() => {const el=document.getElementById("+JSON.stringify(id)+");el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect();return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)};})()");
  await cmd('Input.dispatchMouseEvent',{type:'mousePressed',...xy,button:'left',clickCount:1});
  await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',...xy,button:'left',clickCount:1});
 }
-await gesture('sampleVoice');await wait(750);
-assert.equal(await evalJS('window.decoded.length'),11);
-assert.ok((await evalJS('window.played')).some(s=>s.key==='sample'&&s.seconds>2&&s.seconds<3));
-const faceBefore=await evalJS('document.querySelector("#face").src');
-await select('character','sumi');
-assert.ok(await evalJS("document.querySelector('#face').naturalWidth>0"));
-assert.notEqual(await evalJS('document.querySelector("#face").src'),faceBefore);
-await screenshot('new-setup-390');
-await gesture('startGame');await wait(250);await gesture('ready');await wait(1280);
-const replay=await evalJS('window.played');
-assert.ok(replay.some(x=>x.key==='5'&&x.seconds>0.25&&x.seconds<1),'5 second prerecorded buffer playback '+JSON.stringify(replay));
-assert.ok(replay.some(x=>x.key==='4'&&x.seconds>0.25&&x.seconds<1),'4 second prerecorded buffer playback '+JSON.stringify(replay));
-assert.equal(await evalJS('window.spoken?.length||0'),0);
-await screenshot('new-game-390');
+const audioSpy="window.played=[];const labels=new WeakMap();const d=BaseAudioContext.prototype.decodeAudioData;BaseAudioContext.prototype.decodeAudioData=function(bytes,...args){const raw=new Uint8Array(bytes);let str='';for(let i=0;i<raw.length;i+=8192)str+=String.fromCharCode(...raw.subarray(i,i+8192));const b=btoa(str);const key=Object.entries(JSON.parse(document.getElementById('mediaPack').textContent).audio).find(x=>x[1]===b)?.[0];return d.call(this,bytes,...args).then(buffer=>{labels.set(buffer,key);return buffer})};const f=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){window.played.push(labels.get(this.buffer));return f.apply(this,args)};";
+await cmd('Page.addScriptToEvaluateOnNewDocument',{source:audioSpy});
+async function voiceMode(code){
+ await cmd('Page.removeScriptToEvaluateOnNewDocument',voiceSpy);
+ voiceSpy=await cmd('Page.addScriptToEvaluateOnNewDocument',{source:code});
+ await load(390);
+}
+const remoteOnly=mock.replace("localService:true,lang:'ja-JP'","localService:false,lang:'ja-JP'");
+await voiceMode(remoteOnly);await select('people',2);await gesture('startGame');await active();
+assert.ok(await evalJS("window.played.includes('turn1')"),'bundled ordinal 1 was played');
+assert.ok(await evalJS("window.played.includes('5')"),'bundled count 5 was played');
+await gesture('said');await active();
+assert.ok(await evalJS("window.played.includes('turn2')"),'bundled ordinal 2 was played');
+assert.equal(await evalJS('window.spoken.length'),0,'no remote/local-non-Japanese voice chosen');
+log('missing local Japanese voice uses actual bundled numbered audio and still counts with Kohaku');
+await voiceMode(mock.replace("setTimeout(()=>x.onend?.(),100)","setTimeout(()=>x.onerror?.({error:'audio-hardware'}),50)"));
+await gesture('startGame');await active();
+assert.ok(await evalJS("window.played.includes('turn1')"),'device audio error uses bundled ordinal');
+log('device voice error does not block game');
+const never=mock.replace("setTimeout(()=>x.onend?.(),100)","window.lastUtterance=x");
+await voiceMode(never);await gesture('startGame');await click('back');await wait(2450);
+assert.equal(await evalJS("document.querySelector('#game').hidden"),true);
+assert.equal(await evalJS("window.played.length"),0);
+await event("window.lastUtterance.onend?.()");
+assert.equal(await evalJS("document.querySelector('#game').hidden"),true);
+await gesture('startGame');await active();
+await click('pause');await event("window.lastUtterance.onend?.()");
+assert.equal(await read('clockLabel'),'一時停止');
+await click('back');await gesture('startGame');
+await click('toggleGameSound');await active();
+assert.match(await read('voiceState'),/音はオフ/);
 assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
-log("bundled Kohaku WAVs really decoded and their buffers played in offline Chromium; avatar switch and zero HTTP");
+log('never-ending speech has capped handoff; late callbacks after back or pause are ignored; mute advances safely');
 }finally{sock?.close();browser.kill();}
