@@ -41,7 +41,10 @@ permissions:
 
 jobs:
   pulse:
-    if: github.event_name != 'schedule' || github.event.schedule == '15 0 * * *'
+    # Skip discovery side effects only for the exact AI Shiritori release title.
+    if: >-
+      (github.event_name != 'push' || (github.event.head_commit.message != 'Publish AI Shiritori [site-only]' && !startsWith(github.event.head_commit.message, fromJSON('"Publish AI Shiritori [site-only]\n"')))) &&
+      (github.event_name != 'schedule' || github.event.schedule == '15 0 * * *')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -78,7 +81,9 @@ jobs:
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
         run: python scripts/bluesky_profile.py --refresh-handle
   social:
-    if: github.event_name != 'workflow_dispatch' || inputs.publish_latest_bluesky
+    if: >-
+      (github.event_name != 'push' || (github.event.head_commit.message != 'Publish AI Shiritori [site-only]' && !startsWith(github.event.head_commit.message, fromJSON('"Publish AI Shiritori [site-only]\n"')))) &&
+      (github.event_name != 'workflow_dispatch' || inputs.publish_latest_bluesky)
     runs-on: ubuntu-latest
     timeout-minutes: 6
     concurrency:

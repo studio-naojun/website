@@ -1,0 +1,279 @@
+{
+  "art": {
+    "artwork": "Adventurer by Lisa Wischofsky, DiceBear remix",
+    "artworkLicense": "CC BY 4.0",
+    "credit": "Adventurer / Lisa Wischofsky (DiceBear remix), CC BY 4.0. Hairstyles, expressions and colors selected and adapted for AI Shiritori.",
+    "source": "https://www.dicebear.com/styles/adventurer",
+    "original": "https://www.figma.com/community/file/1184595184137881796",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "generator": "@dicebear/core@9.4.2 + @dicebear/adventurer@9.4.2, local render. Attribution preserved in manifest/UI. Render dependencies not included in game.",
+    "variants": [
+      {
+        "file": "adventurer-popo.svg",
+        "bytes": 8294,
+        "sha256": "e2085c96056c3832c97c7925215a89aa94e5d58b4d500af8657af0c7185c5585",
+        "options": {
+          "seed": "Studio-NaoJun-065-popo",
+          "glassesProbability": 0,
+          "earringsProbability": 0,
+          "features": [
+            "blush"
+          ],
+          "featuresProbability": 100,
+          "hair": [
+            "long15"
+          ],
+          "eyes": [
+            "variant24"
+          ],
+          "mouth": [
+            "variant30"
+          ],
+          "eyebrows": [
+            "variant05"
+          ],
+          "hairColor": [
+            "654135"
+          ],
+          "skinColor": [
+            "f2d3b1"
+          ]
+        },
+        "tags": [
+          "svg",
+          "mask",
+          "rect",
+          "g",
+          "path"
+        ]
+      },
+      {
+        "file": "adventurer-sumi.svg",
+        "bytes": 6877,
+        "sha256": "699dbfea0be3b8eba94f6536a3b316e7a3ba43c18bd17dbeffa2ee663bd08d95",
+        "options": {
+          "seed": "Studio-NaoJun-065-sumi",
+          "glassesProbability": 0,
+          "earringsProbability": 0,
+          "features": [
+            "blush"
+          ],
+          "featuresProbability": 100,
+          "hair": [
+            "long05"
+          ],
+          "eyes": [
+            "variant19"
+          ],
+          "mouth": [
+            "variant19"
+          ],
+          "eyebrows": [
+            "variant05"
+          ],
+          "hairColor": [
+            "423452"
+          ],
+          "skinColor": [
+            "f2d3b1"
+          ]
+        },
+        "tags": [
+          "svg",
+          "mask",
+          "rect",
+          "g",
+          "path"
+        ]
+      },
+      {
+        "file": "adventurer-ten.svg",
+        "bytes": 16821,
+        "sha256": "05fce516ad6dd19f1929724ce2f0bfdea1a27561afd287693a2c962ccdaf0d9b",
+        "options": {
+          "seed": "Studio-NaoJun-065-ten",
+          "glassesProbability": 0,
+          "earringsProbability": 0,
+          "features": [
+            "blush"
+          ],
+          "featuresProbability": 100,
+          "hair": [
+            "long03"
+          ],
+          "eyes": [
+            "variant09"
+          ],
+          "mouth": [
+            "variant01"
+          ],
+          "eyebrows": [
+            "variant05"
+          ],
+          "hairColor": [
+            "8f492f"
+          ],
+          "skinColor": [
+            "ecad80"
+          ]
+        },
+        "tags": [
+          "svg",
+          "mask",
+          "rect",
+          "g",
+          "path"
+        ]
+      }
+    ]
+  },
+  "voice": {
+    "credit": "AivisSpeech: コハク",
+    "source": "https://hub.aivis-project.com/aivm-models/22e8ed77-94fe-4ef2-871f-a86f94e9a579",
+    "license": "https://github.com/Aivis-Project/ACML",
+    "distribution": "fixed generated clips only; engine and model not bundled",
+    "render": {
+      "engine": "1.1.0-dev",
+      "model": "Kohaku 1.1.0",
+      "hash": "3f5c08b52bb8a64efd361268580c81510f96c927cd6905aa7dbae6851333270a",
+      "speaker": 1878365376,
+      "license": "ACML 1.0",
+      "clips": {
+        "5": {
+          "text": "ご！",
+          "wav_seconds": 0.555,
+          "mp3_bytes": 2972,
+          "sha256": "fc05e4c59e623286f89f7b3663393dd7fec093c96fcf55a953b77b4fe29427fc"
+        },
+        "4": {
+          "text": "よん！",
+          "wav_seconds": 0.696,
+          "mp3_bytes": 3548,
+          "sha256": "809fa8641137b00b544d4126c4e180bf2c2709573a3accdd9841873b24c19890"
+        },
+        "3": {
+          "text": "さん！",
+          "wav_seconds": 0.659,
+          "mp3_bytes": 3692,
+          "sha256": "28942c1d03c63d7b7ca24120e98ad9e6d3dab9509d1e70ed938ae800d55bc2e8"
+        },
+        "2": {
+          "text": "に！",
+          "wav_seconds": 0.591,
+          "mp3_bytes": 2972,
+          "sha256": "c27a87c7ce613ff86975fab51a260e0ebf941b3e25254a31589fd10ae9c19db8"
+        },
+        "1": {
+          "text": "いち！",
+          "wav_seconds": 0.846,
+          "mp3_bytes": 4556,
+          "sha256": "4b05baf3652c03c0209a77bd886509a6b398345444d7d678992c9f9d63723282"
+        },
+        "ready": {
+          "text": "次の人、どうぞ！",
+          "wav_seconds": 1.817,
+          "mp3_bytes": 10460,
+          "sha256": "707c463e8d9ebe34945e1f98b6b29cfafd49ba00a90cdf6762e83cec8103d7d8"
+        },
+        "start": {
+          "text": "じゃあ、いくよ！",
+          "wav_seconds": 1.308,
+          "mp3_bytes": 7148,
+          "sha256": "24b0d97e19899eb4ad624c5a85ac2aef4c3e9f0fd964f9821a71794f68a40b44"
+        },
+        "linked": {
+          "text": "つながったね！",
+          "wav_seconds": 1.202,
+          "mp3_bytes": 6716,
+          "sha256": "7fbd1ca43cf32efe5ea3f632cc96e55b49e60901b383d961f41c6420dddfd514"
+        },
+        "time": {
+          "text": "そこまで！",
+          "wav_seconds": 1.045,
+          "mp3_bytes": 5708,
+          "sha256": "646e7377eab8f21def4c03ac9cfd6e5913e4904d6079d0b4936348bd0b1c9c4f"
+        },
+        "sample": {
+          "text": "ご、よん、さん、に、いち！",
+          "wav_seconds": 2.346,
+          "mp3_bytes": 13628,
+          "sha256": "e527c4d869318c9e2da1fe7d70f21a6b4689b47c63a9845c4035286c8d01d83b"
+        },
+        "done": {
+          "text": "おつかれさま！",
+          "wav_seconds": 1.169,
+          "mp3_bytes": 6428,
+          "sha256": "774302e4ca42e7242e53041b09247c280d268f2d1e32ae20429e241f9b9b55b7"
+        }
+      }
+    },
+    "portable_clips": {
+      "5": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 17538,
+        "seconds": 0.3959,
+        "sha256": "3ead24dd5df23828fefdf487629d09d413df91cf2b08b4c12ef7014349b9d693"
+      },
+      "4": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 22266,
+        "seconds": 0.5031,
+        "sha256": "2e3282dd70fb282d2fe54ff4b5b34ffa8d0903535c0e072677d82bbc804acf96"
+      },
+      "3": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 22842,
+        "seconds": 0.5162,
+        "sha256": "42fd0f6b137bfb7f7ff7eadc51e03f11a67edd6cd9a88c8f43dafdf92c3448c8"
+      },
+      "2": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 17688,
+        "seconds": 0.3993,
+        "sha256": "146980184cd46071d1f6266048d907caca6974407eb4a463e9ef602c44a371d0"
+      },
+      "1": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 28956,
+        "seconds": 0.6548,
+        "sha256": "8c8b699597efec7f3ba578bccabfa20ca907ff219c1bc90fe8aeda965e680650"
+      },
+      "ready": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 72306,
+        "seconds": 1.6378,
+        "sha256": "2e8c92efcd9af7c607f2a9d4569611f01ca6a829744190b1f997f22fc29e2aee"
+      },
+      "start": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 48152,
+        "seconds": 1.0901,
+        "sha256": "1df01d9febd082b00afa3e95101253e81feff683ad838c6ea0bf9c0ee1b51b2a"
+      },
+      "linked": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 45436,
+        "seconds": 1.0285,
+        "sha256": "65e72b53fa2eee40e5fc79c5368508ebf1e016ea6179e621227556e24cd51a56"
+      },
+      "time": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 37528,
+        "seconds": 0.8492,
+        "sha256": "3e1a9ac8787a4d993de28f3977c63d6b1ac57612b03fd61934a1f3f8b85b2aac"
+      },
+      "sample": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 96086,
+        "seconds": 2.1771,
+        "sha256": "fbf461b5a9c97a74394a5a4b447f0a1df8519a3feaaf90948aab1f1b2a8ba730"
+      },
+      "done": {
+        "format": "PCM WAV mono 22050Hz s16",
+        "bytes": 43260,
+        "seconds": 0.9792,
+        "sha256": "91c57f6d5c9e2d3e1965fd23ef3674577f94f0d60daa7af114cc5578c528d71e"
+      }
+    }
+  }
+}

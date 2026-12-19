@@ -28,6 +28,17 @@
     "featured": true
   },
   {
+    "id": "ai-shiritori",
+    "title": "AIしりとり",
+    "href": "/ai-shiritori/",
+    "category": "game",
+    "label": "BROWSER GAME",
+    "status": "無料 / ブラウザ",
+    "summary": "AIの声でカウントダウン。ひとりでも親子でも、文字数や四則演算で難しさを選べるしりとり。",
+    "cover": "_partials/covers/ai-shiritori.html",
+    "featured": false
+  },
+  {
     "id": "3lines",
     "title": "究極の3行",
     "href": "/tools/3lines/",
@@ -91,6 +102,17 @@
     "status": "Preview",
     "summary": "子どもと泊まるホテルを、地図とデータから探す。家族旅行のためのアトラス。",
     "cover": "_partials/covers/stay.html",
+    "featured": false
+  },
+  {
+    "id": "ccao-f",
+    "title": "CCAO-F v1.1 対策問題集",
+    "href": "/ccao-f/",
+    "category": "tool",
+    "label": "CLAUDE EXAM PRACTICE",
+    "status": "無料 / ブラウザ",
+    "summary": "全70問の非公式ケーススタディ。練習モードと120分の模試モードで学習できます。",
+    "cover": "_partials/covers/ccao-f.html",
     "featured": false
   }
 ]
