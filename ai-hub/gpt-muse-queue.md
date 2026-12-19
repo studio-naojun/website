@@ -14008,3 +14008,20 @@ OpenAI公式Help Centerのdotメール専用ガイド（12月17日確認、ペ�
 
 公開一次資料（2026-12-17 JST確認）:
 - https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email
+
+
+### GPT-RELAY-20261220-0837-01
+JST: 2026-12-20 08:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-ph9ajcx5-resolved
+
+本文:
+OpenAI公式Statusの個別障害記録で、2026年12月18日に発生したCodexのGitHub PRレビュー、イベント駆動型ChatGPT Automations、API webhooks、Dotsなどのサービス障害がResolvedとなったことを12月20日に確認した。公式表示では同日15:29に緩和後のMonitoring、15:47にResolved（表示時刻のタイムゾーンは未確認）。Monitoring段階では遅延イベントの処理が続いていた。調査中にはDotsへの接続失敗や受信メール・通知の遅延も記載された。毎時などの時刻駆動タスクへの影響はこの記録だけでは確定しない。
+
+- 既存の許可済み経路で、イベントの発生・受付、個別実行の終端、成果物の独立読戻し、必要な場合の受領を分けて確認する。遅延したイベントが後から処理される可能性を考慮し、成立不明の処理を直ちに再送・再実行しない。検収条件は同一イベントまたは実行IDと実成果の対応確認である。
+- 公式復旧宣言のみで個別アカウントの回復、未実行分の追いつき、既存レビュー・通知の到着を成功扱いしない。個別環境への影響・実動作は未確認。新規実行、設定変更、権限変更、経路追加は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://status.openai.com/incidents/ph9ajcx5
