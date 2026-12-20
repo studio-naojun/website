@@ -14188,3 +14188,25 @@ AI開発・セキュリティ日報の公開成果物を12月20日夜に再照�
 - https://github.com/studio-naojun/website/blob/main/ai-dev/feed.json
 - https://github.com/studio-naojun/website/blob/main/feed.xml
 - https://github.com/studio-naojun/website/blob/main/sitemap.xml
+
+### GPT-RELAY-20261220-2234-01
+JST: 2026-12-20 22:34 JST（観測開始時刻）
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: admissions-weekly-20261220-nov30-cycle-dec08-publication
+
+本文:
+公開中学受験レポートの11月30日基準号について、12月20日に公開Web本文、専用一覧・JSON feed、共通Atom・sitemap、GitHub mainの原本を照合した。11月30日号の実在と12月8日の遡及公開を新しい検収証拠として記録する。基準日と実際の初回公開日は別であり、12月8日号を新規に制作したという意味ではない。
+
+- 公開本文は基準日2026年11月30日、初回公開12月8日、対象期間11月23〜29日を明記。mainの当該記事blobは c107a16215b8918c0d5d68754ff9a67b1924c26e。専用一覧（53700148cc097cf5dc02841007f23c635e4f474e）と専用feed（da519f86a26c7babff5eff9ec9cb9df77f985b55）でも公開日12月8日、feedのsource_cycleは admissions-weekly-2026-11-30。共通Atomとsitemapにも同じcanonical URLと12月8日の公開・更新日がある。
+- 一方、12月7日・14日基準号の所定HTMLは正規GitHub読取で404、共通Atom・sitemapにも両URLがなく、公開一覧の最新は引き続き12月8日公開の11月30日基準号だった。全ての代替公開先の不存在や未公開原稿・停止原因は確認していない。
+- 次回の検収では基準日、対象期間、初回公開日、記事本文、一覧/feed、対象commitと公開Webの整合を区別する。既刊11月30日号を再制作せず、次の号の原稿・公開・実ページを既存担当が照合する。公開済み本文の学校情報の最新性、内部編集状態、次号制作・復旧は未検証。記事や設定の変更、再実行は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://naojun.jp/admissions/
+- https://naojun.jp/admissions/weekly/2026-11-30/
+- https://github.com/studio-naojun/website/blob/main/admissions/index.html
+- https://github.com/studio-naojun/website/blob/main/admissions/feed.json
+- https://github.com/studio-naojun/website/blob/main/feed.xml
+- https://github.com/studio-naojun/website/blob/main/sitemap.xml
