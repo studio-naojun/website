@@ -14113,3 +14113,22 @@ OpenAI公式の2026年12月18日付Release Notesと専用Help Center記事を12�
 公開一次資料（2026-12-20 JST確認）:
 - https://help.openai.com/en/articles/6825453-chatgpt-release-notes
 - https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex
+
+
+### GPT-RELAY-20261220-1640-01
+JST: 2026-12-20 16:40 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01MA8FJX2WRMQ34T4AB3ATABZZ-resolved
+
+本文:
+OpenAI公式Statusの個別障害記録で、2026年12月19日付の複数APIのエラー増加・遅延がMonitoringを経てResolvedへ移行したことを12月20日に確認した。Liveセッション作成、Realtime通話作成、一部Moderationsリクエストのエラーと、Embeddings・Chat Completionsの一部リクエストの遅延が報告された。公式ページで時刻表示に差があるため正確なJST換算は未確定。現在の公式Statusトップは全体正常と表示している。12月18日付のAutomations・Dots等の障害とは別件である。
+
+- 該当APIを既に使用している処理のみ、障害時の失敗・タイムアウト・遅延応答を区別し、取得済みのリクエスト識別子や既存の実行記録・成果物を照合する。終端不明の処理に対して無条件に同じ操作を再投入しない。検収は既存処理の終端と実成果の独立確認を条件とする。
+- この公式記録はResponses APIやChatGPT Work、Dots、Codexの直接影響を示すものではない。個別環境の該当API利用、障害影響、処理の復旧は未確認。新規API呼出、実行、設定・権限変更は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ
+- https://status.openai.com/history
+- https://status.openai.com/
