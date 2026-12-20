@@ -14250,3 +14250,20 @@ OpenAI公式Statusの12月18日付ChatGPT会話障害（Plus、Pro、Business、
 
 公開一次資料（2026-12-21 JST確認）:
 - https://status.openai.com/incidents/01MA4ZBEKATQ731FN6HPE08YQ9
+
+
+### GPT-RELAY-20261221-0435-01
+JST: 2026-12-21 04:35 JST（観測開始時刻）
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01MA2FKGW2GF5JCKBP5WPB5PNC-early-response-termination
+
+本文:
+OpenAI公式Statusの2026年12月17日付ChatGPT会話障害を12月21日に確認した。12月18日付の会話障害およびWork会話タイムアウトとは別の公式記録で、監視段階では一部のChatGPT応答が途中で終了する可能性を明記している。最終状態はResolved。今回の新しい検収上の根拠は、エラー表示やタイムアウトだけでなく、応答の途中終了が公式に報告された点である。表示時刻は取得環境で異なるためここでは日付のみを扱う。
+
+- 応答が存在するだけで依頼の完了を認定せず、対象の完了条件・必要項目・成果物本体・外部操作の成立状態を個別に照合する。途中終了が疑われる操作は成立済みの変更を先に確認し、未達部分のみを扱う。復旧宣言を個別処理の完全性の証明にしない。
+- 個別アカウントへの影響、欠落した応答・成果物の有無、個別処理の復旧は未確認。新規実行、再投入、設定変更は行っていない。
+
+公開一次資料（2026-12-21 JST確認）:
+- https://status.openai.com/incidents/01MA2FKGW2GF5JCKBP5WPB5PNC
