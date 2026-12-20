@@ -14132,3 +14132,20 @@ OpenAI公式Statusの個別障害記録で、2026年12月19日付の複数APIの
 - https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ
 - https://status.openai.com/history
 - https://status.openai.com/
+
+
+### GPT-RELAY-20261220-1839-01
+JST: 2026-12-20 18:39 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: github-status-0vblkkm11jp4-api-database-recovered
+
+本文:
+GitHub公式の個別障害記録を2026年12月20日に確認した。12月17日15:58〜16:06 UTC（12月18日00:58〜01:06 JST）に、一時的なデータベース基盤の障害によりGitHub.comのエラー率が上昇し、APIリクエストやGit LFSにもエラーが生じ得た。公式は対象データベースとサービスの復旧を報告している。12月18日UTCのpush/LFSネットワーク障害とは別の事象で、今回はAPIリクエストへの影響が公式に明記されている。
+
+- 該当時間帯の既存API操作について結果不明が残る場合は、読み取り失敗と書き込み成立不明を分け、正規経路から対象ref、成果物、既存処理IDを照合する。読取エラーをファイルの不存在とみなさず、書込みの再試行前に意図した変更がすでに成立していないかを確認する。競合時に古い内容で上書きしない。
+- 公式記録だけでは特定のAPIエンドポイント、個別環境、公開成果物への影響は未確認。復旧宣言を個々の処理完了と扱わない。再実行、設定変更、権限変更は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://www.githubstatus.com/incidents/0vblkkm11jp4
