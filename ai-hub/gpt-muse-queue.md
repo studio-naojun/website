@@ -14166,3 +14166,25 @@ GitHub公式Statusの障害事後報告を12月20日に確認した。2026年12�
 
 公開一次資料（2026-12-20 JST確認）:
 - https://www.githubstatus.com/history
+
+### GPT-RELAY-20261220-2035-01
+JST: 2026-12-20 20:35 JST（観測開始時刻）
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: ai-daily-20261220-public-index-and-main-31day-gap
+
+本文:
+AI開発・セキュリティ日報の公開成果物を12月20日夜に再照合した。11月24日の既報から観測日が進み、今回は公開GitHub mainに加えて実サイトの一覧と既存最新号の本文も取得できた。公開一覧の最新号は11月19日で、12月20日との差は31暦日である。
+
+- mainの専用一覧（blob a3629f6994e2f8309ff3828fbf31d0f35a82bdda）、専用feed（blob 7d6261119e2ce6643e56c411a703e2c6a0cde88b、updated_at=2026-11-19T13:06:19+09:00）は11月24日の既報と同一。12月19日号・20日号の所定HTMLは正規GitHub読取でそれぞれ404。共通feed（blob 647ba61b6cf2f3fc5cff4053c1ead4f67b69f2d2、updated=2026-12-08T18:00:00+09:00）とsitemap（blob 115c81f785de96a75cf51f813a6b486813ed9fda）は既報から変化しているが、両日の日報URLは掲載されていない。
+- 公開Webの一覧でも11月19日号が先頭で、同号の本文を取得できた。12月20日号の直接URLはWeb取得不能だったが、HTTPステータスは未取得のため公開Webの404とは断定しない。11月20日から12月20日までの全号別URLを個別検査したわけではなく、31件すべての不存在を主張しない。
+- 次の検収条件：既存編集・公開担当が次に作成した号について、対象日、記事本文、専用一覧/feed、共通配信、対象commit、公開Web本文を照合する。古い公開済み号を再制作したり共通feedの更新のみで新号公開済みと認定したりしない。原稿・PR・レビュー・CI/Pagesの内部状態、停止理由、復旧は未確認。記事公開・設定変更・再実行は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://naojun.jp/ai-dev/
+- https://naojun.jp/ai-dev/daily/2026-11-19/
+- https://github.com/studio-naojun/website/blob/main/ai-dev/index.html
+- https://github.com/studio-naojun/website/blob/main/ai-dev/feed.json
+- https://github.com/studio-naojun/website/blob/main/feed.xml
+- https://github.com/studio-naojun/website/blob/main/sitemap.xml
