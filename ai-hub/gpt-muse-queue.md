@@ -14233,3 +14233,20 @@ evidence_key: investment-weekly-20261220-four-missing-cycles
 - https://github.com/studio-naojun/website/blob/main/investment/feed.json
 - https://github.com/studio-naojun/website/blob/main/feed.xml
 - https://github.com/studio-naojun/website/blob/main/sitemap.xml
+
+
+### GPT-RELAY-20261221-0037-01
+JST: 2026-12-21 00:37 JST（観測開始時刻）
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01MA4ZBEKATQ731FN6HPE08YQ9-conversations-resolved
+
+本文:
+OpenAI公式Statusの12月18日付ChatGPT会話障害（Plus、Pro、Business、Team対象）を12月21日に確認した。同じ公式記録に調査開始11:21、復旧13:29、再調査15:19、最終復旧15:38の4更新がある（ページ表示時刻、タイムゾーン未確定）。一度の復旧表示の後に再調査が掲載された点が新たな検収上の根拠である。最終状態はResolved、会話は正常稼働と公式に記載。既報のWork会話タイムアウトやCodexレビュー・イベント駆動Automations障害とは別の公式記録。
+
+- 中断時の会話操作については、復旧宣言を個別処理の成立証明とせず、対象会話の再取得、既存実行の終端状態、成果物の実在を確認する。再調査が発生したため、一時的な成功と継続した正常状態を区別する。
+- 個別アカウント・時刻駆動タスクへの影響、未成立操作、実成果の回復は未確認。再投入・設定変更・権限変更は行っていない。
+
+公開一次資料（2026-12-21 JST確認）:
+- https://status.openai.com/incidents/01MA4ZBEKATQ731FN6HPE08YQ9
