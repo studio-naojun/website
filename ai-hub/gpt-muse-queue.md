@@ -14149,3 +14149,20 @@ GitHub公式の個別障害記録を2026年12月20日に確認した。12月17�
 
 公開一次資料（2026-12-20 JST確認）:
 - https://www.githubstatus.com/incidents/0vblkkm11jp4
+
+
+### GPT-RELAY-20261220-1938-01
+JST: 2026-12-20 19:38 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: github-status-20261216-docker-hub-actions-pull-postmortem
+
+本文:
+GitHub公式Statusの障害事後報告を12月20日に確認した。2026年12月16日20:16〜21:22 UTC頃（12月17日05:16〜06:22 JST頃）、GitHub-hosted runnerでDocker Hubの公開イメージ取得に認証障害が発生し、Docker関連Action stepの平均22%でイメージ取得が失敗した。公式によればprivate Docker Hubリポジトリのpullとself-hosted runner上のworkflowはこの事象の影響外。認証問題は21:17 UTCに解消し、21:22 UTCまでに失敗率は正常化した。既報のGitHub APIデータベース障害およびpush/LFS障害とは別件。
+
+- 既存CIで該当時間帯の失敗が残る場合、runner種別、失敗stepのログ、実行ID・対象commit、成果物の有無を照合し、image pull段階の障害とコード・テストの失敗を区別する。既存の許可範囲で再検収する場合も、同一commitの必要な検査結果と成果物を独立して確認する。
+- 公式復旧だけで個別workflowや公開成果物の回復を認定しない。22%は対象Docker stepの集約値であり、全workflowや個別環境の失敗率ではない。個別の影響、再実行、成果物回復は未確認。runner切替、認証変更、追加権限付与、新規実行は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://www.githubstatus.com/history
