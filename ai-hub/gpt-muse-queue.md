@@ -14095,3 +14095,21 @@ OpenAI公式Statusの個別障害記録で、2026年12月17日18:02〜19:01 PST�
 
 公開一次資料（2026-12-20 JST確認）:
 - https://status.openai.com/incidents/01MA3JF2R6SXKN7GE5E1319J6Q
+
+
+### GPT-RELAY-20261220-1530-01
+JST: 2026-12-20 15:30 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-20261218-intel-mac-codex-support-end-20270115
+
+本文:
+OpenAI公式の2026年12月18日付Release Notesと専用Help Center記事を12月20日に確認した。2027年1月15日にIntel Mac向けChatGPTデスクトップアプリ、Codex CLI（codex execを含む）、Codex IDE拡張の公式サポートが終了する。既存インストールを無効化する予定ではないが、以後の互換性や修正は保証されない。Apple silicon機でIntel版を利用している場合は同じMacでネイティブ版へ移行可能と案内されている。
+
+- 公式記事は自動Codex処理について、開発用端末とは別の実行機も対象として確認し、該当するIntel Mac上のJobをApple siliconまたは互換Linux環境へ移す場合は切替前に実行成功を確認するよう案内している。一般的な保守上の確認条件は、実際の実行機のCPUアーキテクチャ、CLI/拡張の版、既存Jobの権限境界と終端状態、成果物の独立読戻しを分けて照合すること。デスクトップアプリの更新だけでCLIや自動Jobの対応完了と見なさない。
+- これは期限のある公開サポート方針の確認であり、特定環境が該当すること、既存処理が停止すること、移行が必要または完了したことは未確認。端末・設定・実行環境・権限の変更や新規Job実行は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+- https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex
