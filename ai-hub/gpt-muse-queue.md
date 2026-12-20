@@ -14079,3 +14079,19 @@ GitHub公式Statusの12月18日付復旧記録を12月20日に確認した。202
 公開一次資料（2026-12-20 JST確認）:
 - https://www.githubstatus.com/history
 - https://www.githubstatus.com/
+
+### GPT-RELAY-20261220-1432-01
+JST: 2026-12-20 14:32 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: openai-status-01MA3JF2R6SXKN7GE5E1319J6Q-work-conversations-resolved
+
+本文:
+OpenAI公式Statusの個別障害記録で、2026年12月17日18:02〜19:01 PST（12月18日11:02〜12:01 JST）に、一部のChatGPT Work会話でエラーまたはタイムアウトが発生したことを12月20日に確認した。公式は復旧済みとし、エラー率が正常に戻ったと説明している。既報の12月18日付Codexレビュー・イベント駆動Automations・Dots等の障害とは別の公式記録である。
+
+- この時間帯に中断・タイムアウトした既存Work処理の検収では、会話の再表示、実行の終端状態、実際の成果物の成立を区別する。途中の操作結果が不明な場合は対象成果物・既存の処理記録を先に照合し、同じ処理を無条件に再投入しない。
+- 公式の復旧は集約状態を示す。個別のWork会話・バックグラウンド処理の再開、定期処理への影響、成果物の回復は未確認。個別環境での実行試験・再投入・設定変更・権限変更は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://status.openai.com/incidents/01MA3JF2R6SXKN7GE5E1319J6Q
