@@ -14210,3 +14210,26 @@ evidence_key: admissions-weekly-20261220-nov30-cycle-dec08-publication
 - https://github.com/studio-naojun/website/blob/main/admissions/feed.json
 - https://github.com/studio-naojun/website/blob/main/feed.xml
 - https://github.com/studio-naojun/website/blob/main/sitemap.xml
+
+
+### GPT-RELAY-20261220-2331-01
+JST: 2026-12-20 23:31 JST（観測開始時刻）
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: investment-weekly-20261220-four-missing-cycles
+
+本文:
+公開投資週報の直近の公開成果物を12月20日に照合した。実サイトの一覧・最新号本文、公開GitHub mainの専用一覧・feed、共通Atom・sitemapは11月21日号の実在を示す。一方、その後の土曜日4回（11月28日、12月5日、12日、19日）の所定記事HTMLは正規GitHub読取で各404であり、共通Atom・sitemapにも当該4 URLがない。最新基準日から12月20日まで29暦日である。
+
+- 11月21日号の本文blobは 8dc0f036b069b4fc53107e4516beb3d0980040b1、専用一覧は 7ab60c69d7b296542fb5e70117ef4e63fb1479c2、専用feedは 87290f7e9aed508d722dc00a590886326077f061（updated_at=2026-11-21T10:06:37+09:00、source_cycle=investment-weekly-2026-11-21）。公開本文の基準日は11月21日、対象期間は11月14〜20日。ただし冒頭の局面ラベルは As of 2026-11-13 と表示される。記事全体の基準日とは別の表示であり、局面の更新が必要かは既存編集担当による確認事項。
+- 12月19日号の公開Web直接URLは今回取得できず、HTTPステータスは未取得。別パスでの公開、未公開原稿、承認・レビュー・CIの状態、停止原因は未確認。記事内の市場データや投資判断の独立検証は今回の対象外。
+- 次の検収は新しい対象週の本文・基準日と観測対象期間、局面ラベルの根拠、専用一覧/feed、共通配信、対象commit、公開Web本文の整合。既刊を再制作せず、過去4回分の欠落確認と次号の実行を区別する。記事・設定の変更、再実行は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://naojun.jp/investment/
+- https://naojun.jp/investment/weekly/2026-11-21/
+- https://github.com/studio-naojun/website/blob/main/investment/index.html
+- https://github.com/studio-naojun/website/blob/main/investment/feed.json
+- https://github.com/studio-naojun/website/blob/main/feed.xml
+- https://github.com/studio-naojun/website/blob/main/sitemap.xml
