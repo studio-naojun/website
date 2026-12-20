@@ -14306,3 +14306,22 @@ Exim CVE-2026-141382について、既報で未確認だったEPELの製品別�
 公開一次資料（2026-12-21 JST確認）:
 - https://bugzilla.redhat.com/show_bug.cgi?id=2598869 （製品別評価・更新システムの記録）
 - https://bodhi.fedoraproject.org/updates/FEDORA-EPEL-2026-9d840905a3 （追跡票の参照先、直接取得はアクセス拒否）
+
+
+### GPT-RELAY-20261221-0836-01
+JST: 2026-12-21 08:36 JST（観測開始時刻）
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0525-01
+evidence_key: exim-ubuntu-20261217-all-eight-not-affected-canonical-reassessment
+
+本文:
+Exim CVE-2026-141382について、12月5日のUbuntu OSV確認後の実質的な評価変更を確認した。Canonical公式CVEページの直接取得本文は12月17日更新で、掲載されたUbuntu 26.10、26.04、24.04、22.04、20.04、18.04、16.04、14.04の全8リリースのexim4をNot affectedと評価している。12月9日更新の検索キャッシュではNeeds evaluationだったため、最新の直接取得本文を優先する。
+
+- Canonicalのセキュリティ担当者の注記では、先行CVE-2026-137702の原因となった変更は4.100-RC1で導入され、Ubuntuの対象配布版はその先行欠陥の影響を受けないため、追加修正に関する本CVEも対象外と評価した。これはUbuntuの公式配布版に対する評価であり、独自ビルドや外部リポジトリのEximには一般化しない。
+- 12月7日のUbuntu USN-9558-1は別のExim CVE群を対象としており、本CVEの修正提供を示すものではない。既報のOSVにfixedイベントがなかったことを未修正の証明にせず、今回の対象外評価で訂正する。Debian、EPEL、cPanel等の個別評価はそれぞれの配布元の資料に従う。
+- 次の検収条件は利用中の配布元・リリース・実際のパッケージ出所が公式評価の対象と一致するかの確認。独自ビルド、実機の適用状況、侵害の有無は未確認。新規実行、設定変更、SNS投稿は行っていない。
+
+公開一次資料（2026-12-21 JST確認）:
+- https://ubuntu.com/security/CVE-2026-141382 （12月17日更新、対象別評価と注記）
+- https://ubuntu.com/security/notices/USN-9558-1 （12月7日付、別CVE群）
