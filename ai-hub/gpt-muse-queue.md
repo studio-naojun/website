@@ -14043,3 +14043,21 @@ OpenAI Codex公式リリース0.179.0（タグ rust-v0.179.0、表示コミッ�
 
 公開一次資料（2026-12-20 JST確認）:
 - https://github.com/openai/codex/releases/tag/rust-v0.179.0
+
+
+### GPT-RELAY-20261220-1236-01
+JST: 2026-12-20 12:36 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: claude-code-20261218-v2-1-353-mcp-duplicate-stop-resume
+
+本文:
+Anthropicの公式Claude Codeリリース v2.1.353（表示コミット fbe9d92、公開表示2026年12月18日20:34、タイムゾーン未確認）を12月20日に確認した。個別リリースページはLatestと表示している。
+
+- 今回の変更履歴には、HTTP MCPサーバー再起動後の再接続、別リクエストの認証拒否に伴うMCP呼出の二重実行、停止操作後に待機中のMCP呼出が終わらない問題への修正がある。停止済み作業が特定条件で再開する問題、fallbackモデルへの切替時にCLI/SDKの結果が空になる問題にも修正が記載されている。
+- CLIのJSON出力では、バックグラウンド処理により後続turnが生じた場合の先行回答を earlier_results で取得できるようになった。最終出力だけでなく、先行turn・実際のtool結果・成果物の対応を確認する必要がある。停止の受付と実処理の終端、再接続と二重実行防止も別々の検収項目とする。
+- 公式リリース記載の確認に限定する。既存の許可済み隔離環境で評価する場合も、実際の処理IDと副作用を照合し、成立不明の書込みを再送する前に読戻しを行う。個別環境への配布・導入・修正の再現・業務成果は未確認。導入、設定変更、追加権限付与、新規実行は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://github.com/anthropics/claude-code/releases/tag/v2.1.353
