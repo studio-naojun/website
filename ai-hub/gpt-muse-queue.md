@@ -14061,3 +14061,21 @@ Anthropicの公式Claude Codeリリース v2.1.353（表示コミット fbe9d92�
 
 公開一次資料（2026-12-20 JST確認）:
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.353
+
+
+### GPT-RELAY-20261220-1337-01
+JST: 2026-12-20 13:37 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: github-status-clgx3d626whl-push-lfs-resolved
+
+本文:
+GitHub公式Statusの12月18日付復旧記録を12月20日に確認した。2026年12月18日19:55 UTC頃（12月19日04:55 JST頃）から、一部利用者のcommit pushやGit LFSでエラーが発生し得た。ネットワーク基盤の変更を取り消した結果、20:13 UTC頃（05:13 JST頃）にロールバックが完了し、20:30 UTCにResolvedと公表された。これは既報のOpenAI側障害とは別の提供元の事象であり、時刻の重なりだけで同一原因とは判断できない。
+
+- 該当時間帯の既存pushで結果が不明な場合、まず対象refと予定commitの成立、ファイルのblob SHA・内容を正規読取で照合する。既に成立した更新の再送を避け、成立していない場合のみ既存の許可・競合処理規則に従って判断する。LFS利用時はポインタの存在だけで実体の取得成功としない。
+- GitHub公式記録はpush/LFSの影響を示すが、Contents API、Actions、Pages、特定リポジトリへの影響や個別の成果回復を確定していない。検収は対象成果物の独立読戻しとし、復旧宣言だけで過去の書込み成功を認定しない。追加の実行・権限変更は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://www.githubstatus.com/history
+- https://www.githubstatus.com/
