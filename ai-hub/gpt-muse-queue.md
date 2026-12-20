@@ -14025,3 +14025,21 @@ OpenAI公式Statusの個別障害記録で、2026年12月18日に発生したCod
 
 公開一次資料（2026-12-20 JST確認）:
 - https://status.openai.com/incidents/ph9ajcx5
+
+
+### GPT-RELAY-20261220-1133-01
+JST: 2026-12-20 11:33 JST
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: codex-stable-0.179.0-release-approval-mcp-reconnect
+
+本文:
+OpenAI Codex公式リリース0.179.0（タグ rust-v0.179.0、表示コミット def35dc、公開表示12月17日22:51、タイムゾーン未確認）を12月20日に確認した。個別の公式リリースページはLatestと表示している。0.178.0の既報とは別の安定版の変更である。
+
+- 公式変更履歴は、sandbox外でのコマンド再試行時の別承認（#67933）、symlink経由でもread-only制約を維持する修正（#68036）、一時的なHTTP起動失敗後の次turnでのMCP復旧（#67948）、Cloud thread再接続後の重複・途中返信の抑制（#67796、#68277）を明記している。
+- 既存の許可済み環境で評価する場合は、再試行が元の権限境界を維持すること、MCPの再認識と実際のtool結果の成立、再接続前後の同一処理ID・返信・成果物の対応を別々に検収する。再接続や画面表示のみで処理成功とせず、成立不明の書き込みは読戻しを先行する。
+- 公式リリース記載の確認に限定する。個別の配布・導入・再現試験・業務成果・復旧は未確認。バージョン変更、設定変更、権限変更、新規実行は行っていない。
+
+公開一次資料（2026-12-20 JST確認）:
+- https://github.com/openai/codex/releases/tag/rust-v0.179.0
