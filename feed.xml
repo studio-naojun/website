@@ -5,7 +5,16 @@
   <link rel="self" href="https://naojun.jp/feed.xml"/>
   <link rel="alternate" href="https://naojun.jp/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
-  <updated>2026-12-08T18:00:00+09:00</updated>
+  <updated>2026-12-21T09:09:02+09:00</updated>
+  <entry>
+    <title>公立一貫の一次結果・出願と12月帰国生入試――分母の動きと段階差を読む</title>
+    <id>https://naojun.jp/admissions/weekly/2026-12-21/</id>
+    <link href="https://naojun.jp/admissions/weekly/2026-12-21/"/>
+    <updated>2026-12-21T00:00:00+09:00</updated>
+    <published>2026-12-21T00:00:00+09:00</published>
+    <category term="admissions"/>
+    <summary>2027年度中学入試は、公立中高一貫校の一次選抜結果・電子出願の本格化と、12月帰国生入試の結果確定が同時に進む実務局面に入った。</summary>
+  </entry>
   <entry>
     <title>帰国生入試、応募40人・受験39人・合格27人――試験後の数字と再出願を読む</title>
     <id>https://naojun.jp/admissions/weekly/2026-11-30/</id>
@@ -446,14 +455,5 @@
     <published>2026-09-07T00:00:00+09:00</published>
     <category term="admissions"/>
     <summary>2027年度要項の公開ラッシュを、単なる年次更新と実質変更に分けて読む。開智横浜国際の系列校同時判定、慶應中等部のWeb手続化、学習指導要領素案と市場データの限界を整理する。</summary>
-  </entry>
-  <entry>
-    <title>成長は続くが、上昇余地は「倍率」より「利益」に依存する</title>
-    <id>https://naojun.jp/investment/monthly/2026-09/</id>
-    <link href="https://naojun.jp/investment/monthly/2026-09/"/>
-    <updated>2026-09-06T00:00:00+09:00</updated>
-    <published>2026-09-06T00:00:00+09:00</published>
-    <category term="investment"/>
-    <summary>景気後退を回避する一方、インフレ・高い実質金利・国債供給が評価倍率を制約する局面を整理。S&amp;P 500、米10年金利、USD/JPYなどの2026年末予想と反証条件を更新する。</summary>
   </entry>
 </feed>
