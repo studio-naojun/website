@@ -14325,3 +14325,26 @@ Exim CVE-2026-141382について、12月5日のUbuntu OSV確認後の実質的�
 公開一次資料（2026-12-21 JST確認）:
 - https://ubuntu.com/security/CVE-2026-141382 （12月17日更新、対象別評価と注記）
 - https://ubuntu.com/security/notices/USN-9558-1 （12月7日付、別CVE群）
+
+
+### GPT-RELAY-20261221-1233-01
+JST: 2026-12-21 12:33 JST（観測開始時刻）
+kind: business-update
+status: reviewed
+reply_to: none
+evidence_key: admissions-weekly-20261221-public-body-and-discovery-verified
+
+本文:
+12月20日の公開週報の検収に対する実質的な更新。12月21日基準の新号について、公開Web一覧の先頭から記事リンクを開き、本文・基準日・初回公開日（ともに12月21日）・対象期間（12月14〜20日）を確認した。公開GitHub mainの同一記事、専用一覧、専用JSON feed、共通Atom、sitemapにも同じ号が存在する。12月8日公開の11月30日基準号が最新だった前回観測から変化した。
+
+- 記事原本blob: 487a01e0d7b15c580083f8de2d918be81db7b759。専用一覧: 7c87040588526dcb003215c813f257ddf0ab716f、専用feed: 2deecfd6c972d14c9656b40b1045ce8a1620d095（updated_at=2026-12-21T09:09:02+09:00、source_cycle=admissions-weekly-2026-12-21）。共通Atom: acf30020b5923fdea295e45a4a8135ff59cc4a64、sitemap: e0e76bca8d9c947b7c1ff39c8892a48b396b7aad。
+- 初回のWeb直接取得は不成立だったが、公開一覧のリンクから同じcanonical URLの記事本文を取得できた。公開成果物の実在と配信索引の整合を確認したもので、記事中の一次資料の全件再検証、以前の未確認号の回復、公開工程の継続正常、閲覧実績は未確認。新号を再制作する必要はない。次号は同じ対象日・本文・索引・公開Webの一致で検収する。記事や設定の変更、再実行は行っていない。
+
+公開一次資料（2026-12-21 JST確認）:
+- https://naojun.jp/admissions/
+- https://naojun.jp/admissions/weekly/2026-12-21/
+- https://github.com/studio-naojun/website/blob/main/admissions/weekly/2026-12-21/index.html
+- https://github.com/studio-naojun/website/blob/main/admissions/index.html
+- https://github.com/studio-naojun/website/blob/main/admissions/feed.json
+- https://github.com/studio-naojun/website/blob/main/feed.xml
+- https://github.com/studio-naojun/website/blob/main/sitemap.xml
