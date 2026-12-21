@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+from datetime import date
+import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -26,9 +29,106 @@ class ReleaseGuardTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "missing daily cycle"):
             smoke.validate_daily_sequence([item("2026-11-04"), item("2026-11-02")])
 
+    def test_duplicate_day_is_rejected(self) -> None:
+        with self.assertRaisesRegex(AssertionError, "duplicate daily cycle"):
+            smoke.validate_daily_sequence([item("2026-11-04"), item("2026-11-04")])
+
     def test_backdated_first_publication_is_rejected(self) -> None:
         with self.assertRaisesRegex(AssertionError, "predates issue date"):
             smoke.validate_daily_sequence([item("2026-11-04", "2026-11-03")])
+
+    def test_repository_hiatus_file_covers_approved_periods(self) -> None:
+        hiatus = smoke.load_hiatus_dates(smoke.HIATUS_FILE)
+        self.assertNotIn(date(2026, 11, 19), hiatus)
+        self.assertIn(date(2026, 11, 20), hiatus)
+        self.assertIn(date(2026, 12, 16), hiatus)
+        self.assertIn(date(2026, 12, 17), hiatus)
+        self.assertIn(date(2026, 12, 27), hiatus)
+        self.assertNotIn(date(2026, 12, 28), hiatus)
+
+    def test_approved_hiatus_gap_is_allowed(self) -> None:
+        hiatus = smoke.load_hiatus_dates(smoke.HIATUS_FILE)
+        smoke.validate_daily_sequence(
+            [item("2026-12-28"), item("2026-11-19"), item("2026-11-18")],
+            hiatus_dates=hiatus,
+        )
+
+    def test_early_resumption_during_hiatus_is_allowed(self) -> None:
+        hiatus = smoke.load_hiatus_dates(smoke.HIATUS_FILE)
+        smoke.validate_daily_sequence(
+            [item("2026-12-24"), item("2026-12-23"), item("2026-11-19")],
+            hiatus_dates=hiatus,
+        )
+
+    def test_unexcused_day_after_hiatus_is_rejected(self) -> None:
+        hiatus = smoke.load_hiatus_dates(smoke.HIATUS_FILE)
+        with self.assertRaisesRegex(AssertionError, "2026-12-28"):
+            smoke.validate_daily_sequence(
+                [item("2026-12-29"), item("2026-11-19")],
+                hiatus_dates=hiatus,
+            )
+
+    def test_partial_hiatus_still_rejects_unexcused_gap(self) -> None:
+        excused = {date(2026, 11, 20)}
+        with self.assertRaisesRegex(AssertionError, "2026-11-21"):
+            smoke.validate_daily_sequence(
+                [item("2026-11-22"), item("2026-11-19")],
+                hiatus_dates=excused,
+            )
+
+    def test_malformed_or_unbounded_hiatus_fails_loudly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "hiatus.json"
+            # Missing decided_by / reason
+            path.write_text(
+                json.dumps({"schema_version": 1, "hiatus": [{"dates": ["2026-12-01"]}]}),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                smoke.load_hiatus_dates(path)
+
+            # Unbounded range (> 62 days)
+            path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "hiatus": [
+                            {
+                                "from": "2026-01-01",
+                                "to": "2026-12-31",
+                                "decided_by": "Jun",
+                                "reason": "too long",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                smoke.load_hiatus_dates(path)
+
+            # Reversed range
+            path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "hiatus": [
+                            {
+                                "from": "2026-12-10",
+                                "to": "2026-12-01",
+                                "decided_by": "Jun",
+                                "reason": "reversed",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                smoke.load_hiatus_dates(path)
+
+            # Missing file returns empty set
+            self.assertEqual(smoke.load_hiatus_dates(Path(tmp) / "missing.json"), set())
 
 
 if __name__ == "__main__":

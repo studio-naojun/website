@@ -67,8 +67,9 @@ Differentiate first disclosure, latest update, and as-of JST. Correct published 
   article as a release incident and preserve the highest verified stage for the next run.
 - Resume from the highest independently verified stage (source / PR+CI / merged / Pages / LIVE); never
   recreate an already completed external effect merely because an earlier response was lost.
-- `ai-dev/smoke.py` rejects out-of-order/gapped daily feed sequences and any `first_published_at` earlier
-  than the issue date, so a newer release cannot silently skip an older missing daily cycle.
+- `ai-dev/smoke.py` rejects out-of-order/gapped daily feed sequences (allowing gaps only when every
+  intervening date is recorded as an approved hiatus in `ai-dev/hiatus.json`) and any `first_published_at`
+  earlier than the issue date, so a newer release cannot silently skip an older missing daily cycle.
 
 The 13:00 and 19:00 slots must also check newly disclosed emergency P0/P1 events;
 update an already published same-day article by a distinct correction PR, not by duplicating posts.

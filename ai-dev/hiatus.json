@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "note": "Approved AI Developer Watch hiatus dates (休刊). Gaps between consecutive daily issues are allowed only when every intervening date is explicitly recorded here.",
+  "hiatus": [
+    {
+      "series": "ai_dev",
+      "from": "2026-11-20",
+      "to": "2026-12-16",
+      "decided_by": "Jun",
+      "decided_at": "2026-12-16T12:12:04+09:00",
+      "reason": "Scheduled publication hiatus; back-issues will not be retroactively created."
+    },
+    {
+      "series": "ai_dev",
+      "from": "2026-12-17",
+      "to": "2026-12-27",
+      "decided_by": "Jun",
+      "decided_at": "2026-12-21T13:34:46+09:00",
+      "reason": "Scheduled publication hiatus during publication runner migration."
+    }
+  ]
+}
