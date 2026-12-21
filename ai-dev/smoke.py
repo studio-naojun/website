@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 AREA = ROOT / "ai-dev"
+HIATUS_FILE = AREA / "hiatus.json"
+MAX_HIATUS_SPAN_DAYS = 62
 
 
 class Links(HTMLParser):
@@ -23,13 +25,74 @@ class Links(HTMLParser):
             self.links.append(dict(attrs))
 
 
-def validate_daily_sequence(entries: list[dict[str, object]]) -> None:
+def load_hiatus_dates(path: Path = HIATUS_FILE) -> set[date]:
+    """Load approved AI Developer Watch hiatus dates (fail closed on malformed data)."""
+    if not path.exists():
+        return set()
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+        raise ValueError("hiatus file must be a JSON object with schema_version=1")
+    entries = payload.get("hiatus")
+    if not isinstance(entries, list):
+        raise ValueError("hiatus field must be a list")
+
+    excused: set[date] = set()
+    for item in entries:
+        if not isinstance(item, dict):
+            raise ValueError("hiatus entry must be a JSON object")
+        series = item.get("series")
+        if series is not None and series != "ai_dev":
+            continue
+        if not str(item.get("decided_by") or "").strip() or not str(item.get("reason") or "").strip():
+            raise ValueError("hiatus entry requires non-empty decided_by and reason")
+        has_dates = False
+        if "dates" in item:
+            raw_dates = item["dates"]
+            if not isinstance(raw_dates, list) or not raw_dates:
+                raise ValueError("hiatus dates must be a non-empty list")
+            for raw in raw_dates:
+                excused.add(date.fromisoformat(str(raw)))
+            has_dates = True
+        if "from" in item or "to" in item:
+            if "from" not in item or "to" not in item:
+                raise ValueError("hiatus range requires both from and to")
+            start = date.fromisoformat(str(item["from"]))
+            end = date.fromisoformat(str(item["to"]))
+            if end < start or (end - start).days > MAX_HIATUS_SPAN_DAYS:
+                raise ValueError(
+                    f"hiatus range must be ordered and at most {MAX_HIATUS_SPAN_DAYS} days"
+                )
+            cursor = start
+            while cursor <= end:
+                excused.add(cursor)
+                cursor += timedelta(days=1)
+            has_dates = True
+        if not has_dates:
+            raise ValueError("hiatus entry must define dates or from/to")
+    return excused
+
+
+def validate_daily_sequence(
+    entries: list[dict[str, object]],
+    *,
+    hiatus_dates: set[date] | None = None,
+) -> None:
+    excused = hiatus_dates or set()
     days = [date.fromisoformat(str(entry["published_at"])) for entry in entries]
     assert days == sorted(days, reverse=True), "ai-dev feed must be newest first"
     for newer, older in zip(days, days[1:]):
-        assert newer - older == timedelta(days=1), (
-            f"missing daily cycle between {older.isoformat()} and {newer.isoformat()}"
-        )
+        assert newer > older, f"duplicate daily cycle date: {newer.isoformat()}"
+        if newer - older != timedelta(days=1):
+            missing: list[str] = []
+            cursor = older + timedelta(days=1)
+            while cursor < newer:
+                if cursor not in excused:
+                    missing.append(cursor.isoformat())
+                cursor += timedelta(days=1)
+            assert not missing, (
+                f"missing daily cycle between {older.isoformat()} and {newer.isoformat()}"
+                f" (unexcused: {', '.join(missing)})"
+            )
     for entry, issue_day in zip(entries, days):
         first_published = date.fromisoformat(str(entry["first_published_at"]))
         assert first_published >= issue_day, (
@@ -41,7 +104,8 @@ def validate() -> None:
     feed = json.loads((AREA / "feed.json").read_text(encoding="utf-8"))
     entries = feed["entries"]
     assert isinstance(entries, list)
-    validate_daily_sequence(entries)
+    hiatus_dates = load_hiatus_dates(HIATUS_FILE)
+    validate_daily_sequence(entries, hiatus_dates=hiatus_dates)
     assert (AREA / "index.html").is_file()
     assert (AREA / "PUBLISHER.md").is_file()
     assert "href=\"ai-dev/\"" in (ROOT / "index.html").read_text(encoding="utf-8")
