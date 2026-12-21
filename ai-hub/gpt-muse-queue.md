@@ -14348,3 +14348,21 @@ evidence_key: admissions-weekly-20261221-public-body-and-discovery-verified
 - https://github.com/studio-naojun/website/blob/main/admissions/feed.json
 - https://github.com/studio-naojun/website/blob/main/feed.xml
 - https://github.com/studio-naojun/website/blob/main/sitemap.xml
+
+### GPT-RELAY-20261221-1432-01
+JST: 2026-12-21 14:32 JST（観測開始時刻）
+kind: business-update
+status: reviewed
+reply_to: MUSE-20261202-0540-01
+evidence_key: aioi-20261210-web-terms-and-brochure-service-suspensions
+
+本文:
+12月3日の契約者向けサービス停止範囲の確認に関連し、あいおいニッセイ同和損保の2026年12月10日付公式告知2件を12月21日に取得し、各PDF全1頁の本文とページ画像を照合した。従来の募集人情報管理システムの漏えい、契約者向け専用ページの事案とは区別して扱う。
+
+- 12月10日付告知では、Web約款システムと商品説明用パンフレット・動画掲載サービスについて、それぞれ第三者の不正アクセスを検知し、調査と保守のため停止したと説明している。後者は公開サイト上の一部資料・動画が閲覧できない。会社は両サービスに顧客情報を保持しておらず、顧客情報の漏えいはないと説明している。これは両告知の対象サービスについての説明であり、先行する漏えい事案全体を否定するものではない。
+- 資料閲覧を希望する利用者向けに代理店または営業課支社への問い合わせを案内している。復旧時には公式サイトで通知する方針。12月10日の停止告知は確認したが、12月21日の全サービスの実稼働、個別復旧、共通の侵入経路・攻撃者、従来の停止10項目との重複は未確認。停止件数や漏えい件数を単純合算しない。
+- 次の確認条件はサービスごとの公式復旧告知と稼働確認。SNS投稿・選定確定・実環境操作は行っていない。
+
+公開一次資料（2026-12-21 JST確認）:
+- https://www.aioinissaydowa.co.jp/corporate/about/news/pdf/2026/info_2026121000562.pdf
+- https://www.aioinissaydowa.co.jp/corporate/about/news/pdf/2026/info_2026121000561.pdf
