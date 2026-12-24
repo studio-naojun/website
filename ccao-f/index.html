@@ -3,1464 +3,561 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CCAO-F v1.1 対策問題集（全70問・本番形式ケーススタディ） | Naojun.jp</title>
-<meta name="description" content="Claude Certified Associate – Foundations（CCAO-F）v1.1に対応した全70問の非公式対策問題集。練習モードの即時判定と解説、120分の模試モードを備えています。">
-<link rel="canonical" href="https://naojun.jp/ccao-f/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="NAOJUN STUDIOS">
-<meta property="og:title" content="CCAO-F v1.1 対策問題集（全70問・本番形式ケーススタディ） | Naojun.jp">
-<meta property="og:description" content="Claude Certified Associate – Foundations（CCAO-F）v1.1に対応した全70問の非公式対策問題集。練習モードの即時判定と解説、120分の模試モードを備えています。">
-<meta property="og:url" content="https://naojun.jp/ccao-f/">
-<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<title>CCAO-F v1.1 対策問題集 | NAOJUN STUDIOS</title>
+<meta name="description" content="Claude Certified Associate – Foundations（CCAO-F）v1.1の非公式対策問題集。5回分350問、全選択肢の解説と得点ポイントつき。練習モードと120分の模試モード。">
+<link rel="stylesheet" href="/assets/css/ns.css?v=20261225">
 <style>
-  :root {
-    --bg: #f4f6f9;
-    --surface: #ffffff;
-    --surface-sub: #eef1f6;
-    --border: #d9e0ea;
-    --text: #18212f;
-    --text-muted: #566376;
-    --accent: #c86432;
-    --accent-hover: #a85024;
-    --accent-soft: #fdf2ec;
-    --ok: #1d7a4b;
-    --ok-soft: #eaf7f0;
-    --ng: #c0392b;
-    --ng-soft: #fdeeee;
-    --warn: #b7791f;
-    --warn-soft: #fef8e6;
-    --strike: #8c98a9;
-    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-    --radius: 10px;
-  }
-  [data-theme="dark"] {
-    --bg: #10141a;
-    --surface: #181e27;
-    --surface-sub: #222a36;
-    --border: #2e3847;
-    --text: #e8edf4;
-    --text-muted: #98a5b8;
-    --accent: #e07b48;
-    --accent-hover: #f08e5c;
-    --accent-soft: #2e2018;
-    --ok: #38b272;
-    --ok-soft: #152b20;
-    --ng: #e56b5f;
-    --ng-soft: #2e1918;
-    --warn: #e2aa4b;
-    --warn-soft: #2b2315;
-    --strike: #647184;
-    --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-  }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    overflow-x: clip;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  body {
-    padding-bottom: calc(36px + env(safe-area-inset-bottom));
-  }
-  .hidden { display: none !important; }
-
-  /* Header (通常フロー・sticky不使用) */
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 10px 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-  .brand-badge {
-    background: var(--accent);
-    color: #fff;
-    font-weight: 700;
-    font-size: 12px;
-    padding: 3px 9px;
-    border-radius: 6px;
-    flex-shrink: 0;
-  }
-  .brand h1 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-  }
-  .header-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-  .btn {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    padding: 6px 11px;
-    border-radius: 7px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    min-height: 36px;
-    touch-action: manipulation;
-  }
-  .btn:hover:not(:disabled) { background: var(--surface-sub); }
-  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-  .btn-primary {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-  .btn-warn {
-    background: var(--warn-soft);
-    color: var(--warn);
-    border-color: var(--warn);
-  }
-  .btn-danger { color: var(--ng); border-color: var(--ng); }
-  .btn-danger:hover:not(:disabled) { background: var(--ng-soft); }
-
-  .mode-switch {
-    display: inline-flex;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    overflow: hidden;
-  }
-  .mode-switch button {
-    border: none;
-    background: var(--surface);
-    color: var(--text-muted);
-    padding: 6px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    min-height: 36px;
-  }
-  .mode-switch button.active { background: var(--accent); color: #fff; }
-
-  .timer-pill {
-    font-variant-numeric: tabular-nums;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 7px;
-    background: var(--surface-sub);
-    border: 1px solid var(--border);
-    display: none;
-  }
-  .timer-pill.show { display: inline-block; }
-  .timer-pill.urgent { background: var(--ng-soft); color: var(--ng); border-color: var(--ng); }
-
-  /* Main Layout: PC 2-column grid (>960px), Mobile block (<=960px) */
-  .workspace {
-    max-width: 1360px;
-    margin: 16px auto 28px;
-    padding: 0 16px;
-    display: grid;
-    grid-template-columns: 36% minmax(0, 1fr);
-    gap: 18px;
-    align-items: start;
-  }
-  .workspace.case-collapsed {
-    grid-template-columns: 260px minmax(0, 1fr);
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 18px;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-  }
-
-  /* Left Pane: Collapsible Premise (通常フロー・一切浮かせない) */
-  .left-pane {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-  }
-  .premise-toggle-btn {
-    width: 100%;
-    border: none;
-    background: transparent;
-    color: var(--text);
-    padding: 0;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    touch-action: pan-y;
-  }
-  .premise-header-left { min-width: 0; flex: 1; }
-  .case-kicker {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .case-badge {
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 2px 9px;
-    border-radius: 99px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid var(--accent);
-  }
-  .case-progress { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-  .premise-summary {
-    font-size: 13px;
-    font-weight: 700;
-    margin-top: 5px;
-    color: var(--text);
-    overflow-wrap: anywhere;
-  }
-  .toggle-pill {
-    flex-shrink: 0;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 7px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid var(--accent);
-  }
-  .premise-body {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-  }
-  .case-title { margin: 0 0 8px; font-size: 15.5px; font-weight: 700; line-height: 1.4; }
-  .role-box {
-    background: var(--surface-sub);
-    border-left: 3.5px solid var(--accent);
-    padding: 9px 12px;
-    border-radius: 0 7px 7px 0;
-    font-size: 13.5px;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-  .context-label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin: 0 0 6px;
-  }
-  .context-list {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 13.5px;
-  }
-  .context-list li { margin-bottom: 6px; }
-  .context-list li:last-child { margin-bottom: 0; }
-
-  .case-q-pills {
-    display: flex;
-    gap: 6px;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-  }
-  .cq-pill {
-    flex: 1;
-    height: 32px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    position: relative;
-  }
-  .cq-pill.current { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .cq-pill.answered { background: var(--accent-soft); border-color: var(--accent); }
-  .cq-pill.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
-  .cq-pill.wrong { background: var(--ng-soft); border-color: var(--ng); color: var(--ng); }
-  .cq-pill.flagged::after {
-    content: "";
-    position: absolute;
-    top: 3px;
-    right: 3px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--warn);
-  }
-
-  .mini-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 12px;
-  }
-  .mini-stat {
-    background: var(--surface-sub);
-    border-radius: 7px;
-    padding: 6px 8px;
-    text-align: center;
-  }
-  .mini-stat-l { font-size: 11px; color: var(--text-muted); }
-  .mini-stat-v { font-size: 14.5px; font-weight: 700; margin-top: 1px; }
-
-  /* Right Pane: Question */
-  .q-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .q-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .tag {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 99px;
-    background: var(--surface-sub);
-    color: var(--text);
-  }
-  .tag-skill {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    background: transparent;
-    border: 1px solid var(--border);
-  }
-  .q-text {
-    font-size: 15.5px;
-    font-weight: 600;
-    white-space: pre-line;
-    margin: 0 0 12px;
-    overflow-wrap: anywhere;
-  }
-  .strike-tip {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin: 0 0 12px;
-  }
-
-  .options { display: flex; flex-direction: column; gap: 10px; }
-  .opt-row { display: flex; align-items: stretch; gap: 8px; }
-  .opt-item {
-    flex: 1;
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    padding: 12px 13px;
-    border: 1.5px solid var(--border);
-    border-radius: 9px;
-    background: var(--surface);
-    cursor: pointer;
-    touch-action: pan-y;
-    overflow-wrap: anywhere;
-    user-select: none;
-  }
-  .opt-item:hover:not(.locked):not(.struck) {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .opt-item.selected { border-color: var(--accent); background: var(--accent-soft); }
-  .opt-item.correct { border-color: var(--ok); background: var(--ok-soft); }
-  .opt-item.wrong { border-color: var(--ng); background: var(--ng-soft); }
-  .opt-item.locked { cursor: default; }
-  .opt-item.struck {
-    opacity: 0.5;
-    background: var(--surface-sub);
-    border-style: dashed;
-    cursor: not-allowed;
-  }
-  .opt-item.struck .opt-text { text-decoration: line-through; color: var(--strike); }
-  .opt-key {
-    flex-shrink: 0;
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
-    background: var(--surface-sub);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 13px;
-  }
-  .opt-item.selected .opt-key { background: var(--accent); color: #fff; }
-  .opt-item.correct .opt-key { background: var(--ok); color: #fff; }
-  .opt-item.wrong .opt-key { background: var(--ng); color: #fff; }
-  .opt-text { font-size: 14.5px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
-
-  .strike-btn {
-    flex-shrink: 0;
-    width: 42px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--surface);
-    color: var(--text-muted);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .strike-btn:hover { background: var(--surface-sub); color: var(--text); }
-  .strike-btn.active {
-    background: var(--surface-sub);
-    color: var(--ng);
-    border-color: var(--ng);
-    text-decoration: line-through;
-  }
-
-  .nav-bar {
-    margin-top: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
-
-  .explanation-box {
-    margin-top: 16px;
-    padding: 14px 16px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--surface-sub);
-    display: none;
-  }
-  .explanation-box.show { display: block; }
-  .exp-header { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
-  .exp-header.ok { color: var(--ok); }
-  .exp-header.ng { color: var(--ng); }
-  .exp-body { font-size: 13.8px; white-space: pre-line; margin: 0; overflow-wrap: anywhere; }
-
-  /* Review & Results Views */
-  .view-panel {
-    max-width: 1120px;
-    margin: 16px auto 28px;
-    padding: 0 16px;
-    display: none;
-  }
-  .view-panel.show { display: block; }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-  select {
-    padding: 6px 10px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 13px;
-    min-height: 36px;
-  }
-  .palette-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-    gap: 7px;
-    margin-top: 10px;
-  }
-  .p-cell {
-    position: relative;
-    height: 38px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .p-cell.current { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .p-cell.answered { background: var(--accent-soft); border-color: var(--accent); }
-  .p-cell.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
-  .p-cell.wrong { background: var(--ng-soft); border-color: var(--ng); color: var(--ng); }
-  .p-cell.flagged::after {
-    content: "★";
-    position: absolute;
-    top: 1px;
-    right: 3px;
-    font-size: 10px;
-    color: var(--warn);
-  }
-
-  .score-hero {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    padding: 16px;
-    border-radius: 9px;
-    background: var(--surface-sub);
-    margin-bottom: 16px;
-  }
-  .score-big { font-size: 32px; font-weight: 800; line-height: 1.1; }
-  .pass-badge {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 99px;
-    font-weight: 700;
-    font-size: 13px;
-  }
-  .pass-badge.pass { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
-  .pass-badge.fail { background: var(--ng-soft); color: var(--ng); border: 1px solid var(--ng); }
-  .domain-bar-row { margin-bottom: 12px; }
-  .domain-bar-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .bar-track {
-    position: relative;
-    height: 10px;
-    background: var(--surface-sub);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-  .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
-  .bar-fill.good { background: var(--ok); }
-  .bar-fill.low { background: var(--ng); }
-  .bar-line-72 {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 72%;
-    width: 2px;
-    background: var(--ng);
-    opacity: 0.7;
-  }
-
-  /* In-App Modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 15, 25, 0.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    padding: 16px;
-  }
-  .modal-backdrop.show { display: flex; }
-  .modal-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    max-width: 420px;
-    width: 100%;
-    padding: 20px;
-    box-shadow: var(--shadow);
-  }
-  .modal-title { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
-  .modal-msg { margin: 0 0 18px; font-size: 13.8px; color: var(--text-muted); white-space: pre-line; }
-  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-
-  footer {
-    max-width: 1360px;
-    margin: 0 auto 24px;
-    padding: 0 16px;
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .disclaimer {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 13px 16px;
-  }
-  .shortcut-hint { margin-top: 12px; font-size: 11.5px; color: var(--text-muted); }
-
-  /* Mobile (<=960px): 1-column normal block flow */
-  @media (max-width: 960px) {
-    header { padding: 10px 12px; gap: 8px; }
-    .brand h1 { font-size: 14px; }
-    .header-controls { width: 100%; }
-    .mode-switch { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; }
-    .workspace, .workspace.case-collapsed {
-      display: block;
-      padding: 0 12px;
-      margin: 10px auto 20px;
-    }
-    .left-pane { margin-bottom: 12px; }
-    .card { padding: 14px; }
-    .shortcut-hint { display: none; }
-  }
+  .hidden{display:none!important}
+  .cc-main{padding-block:0 var(--ns-9)}
+  .cc-head{padding-block:var(--ns-5) var(--ns-6)}
+  .cc-head .ns-lede{margin-top:var(--ns-4)}
+  .cc-about{margin-top:var(--ns-4);font-size:var(--ns-fs-small)}
+  .cc-about summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ns-accent);font-weight:var(--ns-w-strong)}
+  .cc-about ul{margin:0;padding-left:1.3em}
+  .cc-about a{color:var(--ns-accent)}
+  .cc-sets{margin-bottom:var(--ns-4)}
+  .cc-sets button small{margin-left:6px;font-variant-numeric:tabular-nums}
+  .cc-tools{display:flex;flex-wrap:wrap;gap:var(--ns-2);align-items:center;margin-bottom:var(--ns-5);padding-bottom:var(--ns-4);border-bottom:1px solid var(--ns-rule)}
+  .cc-btn{font:inherit;font-size:var(--ns-fs-small);font-weight:var(--ns-w-strong);line-height:1.4;min-height:44px;padding:8px 14px;border:1px solid var(--ns-edge);border-radius:0;background:var(--ns-paper);color:var(--ns-ink);cursor:pointer;touch-action:manipulation}
+  .cc-btn:hover:not(:disabled){border-color:var(--ns-accent);color:var(--ns-accent)}
+  .cc-btn:disabled{background:var(--ns-surface);border-color:var(--ns-rule);color:var(--ns-ink-2);cursor:not-allowed}
+  .cc-btn[aria-pressed="true"],.cc-btn--main{background:var(--ns-accent);border-color:var(--ns-accent);color:#fff}
+  .cc-btn[aria-pressed="true"]:hover,.cc-btn--main:hover:not(:disabled){background:var(--ns-accent-2);color:#fff}
+  .cc-btn:focus-visible,.cc-opt:focus-visible,.cc-cell:focus-visible,.cc-about summary:focus-visible,.cc-premise:focus-visible,.cc-select:focus-visible{outline:3px solid var(--ns-accent);outline-offset:2px}
+  .cc-timer{font-variant-numeric:tabular-nums;font-weight:var(--ns-w-strong);padding:8px 12px;background:var(--ns-surface);display:none}
+  .cc-timer.show{display:inline-block}
+  .cc-timer.urgent{color:var(--ns-alert)}
+  .cc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ns-5);align-items:start}
+  @media (min-width:960px){.cc-grid{grid-template-columns:34% minmax(0,1fr);gap:var(--ns-6)}}
+  .cc-case{background:var(--ns-surface);padding:var(--ns-4);overflow-wrap:anywhere;font-size:var(--ns-fs-small);line-height:1.8}
+  .cc-premise{display:flex;width:100%;justify-content:space-between;align-items:center;gap:var(--ns-3);min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .cc-premise span:last-child{flex:none;color:var(--ns-accent);font-weight:var(--ns-w-strong)}
+  .cc-case h2{margin:var(--ns-3) 0 var(--ns-2);font-size:1rem;line-height:1.5}
+  .cc-case p{margin:0 0 var(--ns-2)}
+  .cc-case ul{margin:0;padding-left:1.3em}
+  .cc-pills{display:flex;gap:6px;margin-top:var(--ns-4)}
+  .cc-cell{position:relative;flex:1;min-height:44px;border:1px solid var(--ns-rule);border-radius:0;background:var(--ns-paper);color:var(--ns-ink);font:inherit;font-size:var(--ns-fs-note);font-variant-numeric:tabular-nums;cursor:pointer}
+  .cc-cell.current{outline:2px solid var(--ns-ink);outline-offset:1px}
+  .cc-cell.answered{border-color:var(--ns-accent);border-width:2px}
+  .cc-cell.correct{background:var(--ns-accent);border-color:var(--ns-accent);color:#fff}
+  .cc-cell.wrong{background:var(--ns-alert);border-color:var(--ns-alert);color:#fff}
+  .cc-cell.flagged::after{content:"★";position:absolute;top:0;right:3px;font-size:10px;line-height:1.4}
+  .cc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--ns-2);margin-top:var(--ns-4);text-align:center;font-variant-numeric:tabular-nums}
+  .cc-stats div{background:var(--ns-paper);padding:var(--ns-2)}
+  .cc-stats b{display:block;font-size:1rem}
+  .cc-qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--ns-3);margin-bottom:var(--ns-4)}
+  .cc-tags{font-size:var(--ns-fs-note);color:var(--ns-ink-2);line-height:1.6}
+  .cc-qtext{margin:0 0 var(--ns-4);font-size:1.0625rem;font-weight:var(--ns-w-strong);line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
+  .cc-need{margin:0 0 var(--ns-3);color:var(--ns-accent);font-weight:var(--ns-w-strong);font-size:var(--ns-fs-small)}
+  .cc-options{display:flex;flex-direction:column;gap:var(--ns-3)}
+  .cc-row{display:flex;gap:var(--ns-2);align-items:stretch}
+  .cc-opt{flex:1;min-width:0;display:flex;align-items:flex-start;gap:var(--ns-3);min-height:var(--ns-tap);padding:12px;border:1px solid var(--ns-edge);border-radius:0;background:var(--ns-paper);color:var(--ns-ink);font:inherit;line-height:1.75;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+  .cc-opt:hover:not([aria-disabled="true"]){border-color:var(--ns-accent)}
+  .cc-opt.selected{border:2px solid var(--ns-accent);background:var(--ns-surface)}
+  .cc-opt.correct{border:2px solid var(--ns-accent);background:var(--ns-surface)}
+  .cc-opt.wrong{border:2px solid var(--ns-alert)}
+  .cc-opt[aria-disabled="true"]{cursor:default}
+  .cc-opt.struck .cc-txt{text-decoration:line-through;color:var(--ns-ink-2)}
+  .cc-key{flex:none;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--ns-surface);font-weight:var(--ns-w-strong);font-size:var(--ns-fs-small)}
+  .cc-opt.selected .cc-key,.cc-opt.correct .cc-key{background:var(--ns-accent);color:#fff}
+  .cc-opt.wrong .cc-key{background:var(--ns-alert);color:#fff}
+  .cc-txt{flex:1;min-width:0}
+  .cc-strike{flex:none;width:44px;border:1px solid var(--ns-rule);border-radius:0;background:var(--ns-paper);color:var(--ns-ink-2);font:inherit;cursor:pointer}
+  .cc-strike[aria-pressed="true"]{background:var(--ns-surface);color:var(--ns-ink)}
+  .cc-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--ns-2);margin-top:var(--ns-5)}
+  .cc-nav>div{display:flex;flex-wrap:wrap;gap:var(--ns-2)}
+  .cc-exp{display:none;margin-top:var(--ns-5);border-top:2px solid var(--ns-accent);padding-top:var(--ns-4);overflow-wrap:anywhere}
+  .cc-exp.show{display:block}
+  .cc-exp.ng{border-top-color:var(--ns-alert)}
+  .cc-exp h3{margin:var(--ns-5) 0 var(--ns-2);font-size:1rem}
+  .cc-exp h3:first-child{margin-top:0;font-size:1.125rem}
+  .cc-exp.ng h3:first-child{color:var(--ns-alert)}
+  .cc-exp.ok h3:first-child{color:var(--ns-accent)}
+  .cc-exp p{margin:0 0 var(--ns-3);line-height:1.95}
+  .cc-tip{background:var(--ns-surface);padding:var(--ns-4)}
+  .cc-tip b{display:block;color:var(--ns-accent)}
+  .cc-hint{margin-top:var(--ns-4);font-size:var(--ns-fs-note);color:var(--ns-ink-2)}
+  .cc-panel{display:none}
+  .cc-panel.show{display:block}
+  .cc-panel h2{margin:0 0 var(--ns-4);font-size:var(--ns-fs-h2)}
+  .cc-bar{display:flex;flex-wrap:wrap;gap:var(--ns-2);align-items:center;margin-bottom:var(--ns-4)}
+  .cc-select{font:inherit;font-size:var(--ns-fs-small);min-height:44px;max-width:100%;border:1px solid var(--ns-edge);border-radius:0;background:var(--ns-paper);color:var(--ns-ink);padding:6px 8px}
+  .cc-palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+  .cc-score{background:var(--ns-surface);padding:var(--ns-5);margin-bottom:var(--ns-5)}
+  .cc-score strong{display:block;font-size:2rem;line-height:1.3;font-variant-numeric:tabular-nums}
+  .cc-score .pass{color:var(--ns-accent);font-weight:var(--ns-w-strong)}
+  .cc-score .fail{color:var(--ns-alert);font-weight:var(--ns-w-strong)}
+  .cc-domain{margin-bottom:var(--ns-4);font-size:var(--ns-fs-small)}
+  .cc-domain>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--ns-2)}
+  .cc-track{height:8px;background:var(--ns-rule)}
+  .cc-fill{height:100%;background:var(--ns-accent)}
+  .cc-fill.low{background:var(--ns-alert)}
+  .cc-dialog p{white-space:pre-line}
+  .cc-back{margin-top:var(--ns-7)}
 </style>
 <!-- naojun-discovery:start -->
   <link rel="canonical" href="https://naojun.jp/ccao-f/">
   <link rel="alternate" type="application/atom+xml" title="NAOJUN STUDIOS updates" href="https://naojun.jp/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NAOJUN STUDIOS">
-  <meta property="og:title" content="CCAO-F v1.1 対策問題集（全70問・本番形式ケーススタディ） | Naojun.jp">
-  <meta property="og:description" content="Claude Certified Associate – Foundations（CCAO-F）v1.1に対応した全70問の非公式対策問題集。練習モードの即時判定と解説、120分の模試モードを備えています。">
+  <meta property="og:title" content="CCAO-F v1.1 対策問題集 | NAOJUN STUDIOS">
+  <meta property="og:description" content="Claude Certified Associate – Foundations（CCAO-F）v1.1の非公式対策問題集。5回分350問、全選択肢の解説と得点ポイントつき。練習モードと120分の模試モード。">
   <meta property="og:url" content="https://naojun.jp/ccao-f/">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CCAO-F v1.1 対策問題集（全70問・本番形式ケーススタディ） | Naojun.jp","description":"Claude Certified Associate – Foundations（CCAO-F）v1.1に対応した全70問の非公式対策問題集。練習モードの即時判定と解説、120分の模試モードを備えています。","url":"https://naojun.jp/ccao-f/","isPartOf":{"@type":"WebSite","name":"NAOJUN STUDIOS","url":"https://naojun.jp/"},"publisher":{"@type":"Organization","@id":"https://naojun.jp/#organization","name":"NAOJUN STUDIOS","url":"https://naojun.jp/","sameAs":["https://www.youtube.com/@naojunjp","https://bsky.app/profile/naojun.jp","https://naojun-studios.stores.jp/"]},"inLanguage":"ja"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CCAO-F v1.1 対策問題集 | NAOJUN STUDIOS","description":"Claude Certified Associate – Foundations（CCAO-F）v1.1の非公式対策問題集。5回分350問、全選択肢の解説と得点ポイントつき。練習モードと120分の模試モード。","url":"https://naojun.jp/ccao-f/","isPartOf":{"@type":"WebSite","name":"NAOJUN STUDIOS","url":"https://naojun.jp/"},"publisher":{"@type":"Organization","@id":"https://naojun.jp/#organization","name":"NAOJUN STUDIOS","url":"https://naojun.jp/","sameAs":["https://www.youtube.com/@naojunjp","https://bsky.app/profile/naojun.jp","https://naojun-studios.stores.jp/"]},"inLanguage":"ja"}</script>
 <!-- naojun-discovery:end -->
 </head>
-<body>
+<body class="ns-page">
+<a class="ns-skip" href="#main">本文へスキップ</a>
+<!-- studio:header:start -->
+<header class="site-header"><div class="ns-wrap ns-header">
+<a class="ns-logo" href="/" aria-label="NAOJUN STUDIOS ホーム"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M0 32H8A8 8 0 0 0 16 24V12A8 8 0 0 1 32 12V52A8 8 0 0 0 48 52V40A8 8 0 0 1 56 32H64"/></svg>NAOJUN STUDIOS</a>
+<button class="menu-toggle ns-menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="studio-nav">メニュー</button>
+<nav class="ns-nav" id="studio-nav" aria-label="メインナビゲーション"><a href="/works/">作品</a><a href="/#journal">レポート</a><a href="/about/">スタジオについて</a><a href="/contact/">お問い合わせ</a><a href="https://naojun-studios.stores.jp/" target="_blank" rel="noopener noreferrer">ストア<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a></nav>
+</div></header>
+<!-- studio:header:end -->
 
-<header>
-  <div class="brand">
-    <span class="brand-badge">Naojun.jp</span>
-    <h1>CCAO-F v1.1 対策問題集（全70問・本番形式ケーススタディ）</h1>
+<main class="ns-wrap cc-main" id="main">
+  <div class="cc-head">
+    <p class="ns-crumbs"><a href="/">ホーム</a><span>/</span><a href="/works/">作品</a><span>/</span>CCAO-F v1.1 対策問題集</p>
+    <h1 class="ns-h1--long ns-h1">CCAO-F v1.1 対策問題集</h1>
+    <p class="ns-lede">Claude Certified Associate – Foundations の非公式対策。5回分350問を、すべての選択肢の解説と得点ポイントつきで練習できます。</p>
+    <details class="cc-about">
+      <summary>この問題集について・合格への進め方</summary>
+      <ul>
+        <li>公式の試験ガイド v1.1（2026-12-07適用）の6分野と比重に合わせています。本番は70問（採点60問・採点外10問）、120分、720点（100〜1000）が合格ラインです。<a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener noreferrer">公式試験ガイド（英語PDF）↗</a></li>
+        <li>各回に「2つ選択」が8問あります。本番でも選ぶ数は問題文で示されますが、複数選択の割合は公表されていません。</li>
+        <li>進め方：第1〜4回を練習モードで解き、間違いは解説の「得点ポイント」まで読む。「不正解の問題を見直す」で解き直し、第5回は模試モードで仕上げる。模試で安定して80%以上が、この問題集での目安です。</li>
+        <li>非公式の教材で、Anthropic・Pearson VUEとは関係ありません。実際の試験問題ではありません。問題と解説はAIで作成し、別のAIが解き直して確認しています。人の専門家の監修は受けていません。</li>
+      </ul>
+    </details>
   </div>
-  <div class="header-controls">
-    <div class="mode-switch" role="group" aria-label="モード切替">
-      <button type="button" id="btnModePractice" class="active">練習モード（即判定）</button>
-      <button type="button" id="btnModeExam">模試モード（120分・一括採点）</button>
-    </div>
-    <span id="timerPill" class="timer-pill">120:00</span>
-    <button type="button" class="btn" id="btnReview">問題一覧・見直し</button>
-    <button type="button" class="btn" id="btnResults">成績分析</button>
-    <button type="button" class="btn" id="btnTheme">ダーク</button>
-    <button type="button" class="btn btn-danger" id="btnReset">リセット</button>
-  </div>
-</header>
 
-<main class="workspace" id="workspaceView">
-  <!-- Left Pane: Case Premise Accordion -->
-  <aside class="left-pane" id="leftPane">
-    <div class="card">
-      <button type="button" class="premise-toggle-btn" id="btnTogglePremise" aria-expanded="true" aria-controls="premiseBody">
-        <div class="premise-header-left">
-          <div class="case-kicker">
-            <span class="case-badge" id="caseBadge">Case 01 / 14</span>
-            <span class="case-progress" id="caseSubProgress">1 / 5 問目</span>
-          </div>
-          <div class="premise-summary" id="caseSummary"></div>
-        </div>
-        <span class="toggle-pill" id="premiseToggleLabel">前提条件を閉じる ▲</span>
+  <div class="ns-filter cc-sets" id="setTabs" role="group" aria-label="回の切り替え"></div>
+  <div class="cc-tools">
+    <button type="button" class="cc-btn" id="btnModePractice" aria-pressed="true">練習モード</button>
+    <button type="button" class="cc-btn" id="btnModeExam" aria-pressed="false">模試モード（120分）</button>
+    <span id="timerPill" class="cc-timer">120:00</span>
+    <button type="button" class="cc-btn" id="btnReview">問題一覧</button>
+    <button type="button" class="cc-btn" id="btnResults">成績分析</button>
+    <button type="button" class="cc-btn" id="btnReset">この回をリセット</button>
+  </div>
+  <p id="loadMsg" role="status">問題を読み込んでいます。</p>
+  <noscript><p class="ns-note">問題の表示にはJavaScriptを有効にしてください。</p></noscript>
+
+  <div class="cc-grid hidden" id="workspaceView">
+    <aside class="cc-case">
+      <button type="button" class="cc-premise" id="btnTogglePremise" aria-expanded="false" aria-controls="premiseBody">
+        <span><span id="caseBadge"></span>　<span id="caseSubProgress"></span></span><span id="premiseToggleLabel"></span>
       </button>
-
-      <div class="premise-body" id="premiseBody">
-        <h2 class="case-title" id="caseTitle"></h2>
-        <div class="role-box" id="caseRole"></div>
-        <p class="context-label">前提条件・運用ルール</p>
-        <ul class="context-list" id="caseContextList"></ul>
-        <div class="case-q-pills" id="caseQPills"></div>
-        <div class="mini-stats">
-          <div class="mini-stat"><div class="mini-stat-l">解答済</div><div class="mini-stat-v" id="statAnswered">0/70</div></div>
-          <div class="mini-stat"><div class="mini-stat-l">ブックマーク</div><div class="mini-stat-v" id="statFlagged">0</div></div>
-          <div class="mini-stat"><div class="mini-stat-l">正答率</div><div class="mini-stat-v" id="statAcc">—</div></div>
-        </div>
-        <div id="examSubmitWrap" class="hidden" style="margin-top:12px;">
-          <button type="button" class="btn btn-primary" id="btnSubmitExamLeft" style="width:100%;">模試を提出・一括採点する</button>
+      <div id="premiseBody">
+        <h2 id="caseTitle"></h2>
+        <p id="caseRole"></p>
+        <ul id="caseContextList"></ul>
+        <div class="cc-pills" id="caseQPills"></div>
+        <div class="cc-stats">
+          <div>解答済<b id="statAnswered">0/70</b></div>
+          <div>ブックマーク<b id="statFlagged">0</b></div>
+          <div>正答率<b id="statAcc">—</b></div>
         </div>
       </div>
-    </div>
-  </aside>
-
-  <!-- Right Pane: Question Card -->
-  <section class="card" id="questionCard">
-    <div class="q-header">
-      <div class="q-tags">
-        <span class="tag" id="qNumTag">Q1 / 70</span>
-        <span class="tag" id="qDomainTag">D1</span>
-        <span class="tag tag-skill" id="qSkillTag">Prompt Construction</span>
+    </aside>
+    <section id="questionCard">
+      <div class="cc-qhead">
+        <div class="cc-tags"><span id="qNumTag"></span><br><span id="qDomainTag"></span> ／ <span id="qSkillTag"></span></div>
+        <button type="button" class="cc-btn" id="btnFlag">☆ ブックマーク</button>
       </div>
-      <button type="button" class="btn" id="btnFlag">☆ ブックマーク</button>
-    </div>
-
-    <p class="q-text" id="qText"></p>
-    <p class="strike-tip" id="strikeTip"></p>
-    <div class="options" id="optionsContainer"></div>
-
-    <div class="nav-bar">
-      <div class="nav-group">
-        <button type="button" class="btn" id="btnPrev">← 前の問題</button>
-        <button type="button" class="btn" id="btnNext">次の問題 →</button>
+      <p class="cc-qtext" id="qText"></p>
+      <p class="cc-need hidden" id="needTip"></p>
+      <div class="cc-options" id="optionsContainer"></div>
+      <div class="cc-nav">
+        <div>
+          <button type="button" class="cc-btn" id="btnPrev">← 前の問題</button>
+          <button type="button" class="cc-btn" id="btnNext">次の問題 →</button>
+        </div>
+        <div>
+          <button type="button" class="cc-btn cc-btn--main hidden" id="btnCommit">解答を確定する</button>
+          <button type="button" class="cc-btn cc-btn--main hidden" id="btnSubmitExam">模試を提出・採点</button>
+        </div>
       </div>
-      <div class="nav-group">
-        <button type="button" class="btn" id="btnJumpFlagged">★ ブックマーク一覧</button>
-        <button type="button" class="btn btn-primary hidden" id="btnSubmitExamRight">模試を提出・採点</button>
-      </div>
-    </div>
+      <div class="cc-exp" id="explanationBox" aria-live="polite"></div>
+      <p class="cc-hint">キーボード：A〜E（または1〜5）で解答、←・→で移動、Fでブックマーク。右の「×」で選択肢を消去できます。</p>
+    </section>
+  </div>
 
-    <div class="explanation-box" id="explanationBox">
-      <div class="exp-header" id="expHeader"></div>
-      <p class="exp-body" id="expBody"></p>
-    </div>
-
-    <div class="shortcut-hint">
-      ショートカット: A〜D（または1〜4）で解答 / ←・→で前後移動 / Fでブックマーク / 選択肢右クリックで取り消し線
-    </div>
-  </section>
-</main>
-
-<!-- Review View -->
-<section class="view-panel" id="reviewView">
-  <div class="card">
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-      <h2 style="margin:0; font-size:17px;">問題一覧・見直し（全70問）</h2>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-primary hidden" id="btnSubmitFromReview">このまま模試を提出・採点</button>
-        <button type="button" class="btn" id="btnBackFromReview">問題画面に戻る</button>
-      </div>
-    </div>
-    <div class="filter-bar">
-      <select id="reviewDomainFilter" aria-label="分野フィルタ">
-        <option value="ALL">すべての分野（70問）</option>
-        <option value="D1">D1: タスク定義とプロンプティング (15% / 11問)</option>
-        <option value="D2">D2: 出力評価と品質管理 (20% / 14問)</option>
-        <option value="D3">D3: 機能・モデル・コンテキスト選択 (15% / 11問)</option>
-        <option value="D4">D4: ワークフロー設計と統合 (18% / 12問)</option>
-        <option value="D5">D5: 設定とナレッジ管理 (15% / 10問)</option>
-        <option value="D6">D6: 責任ある利用・データ保護・ガバナンス (17% / 12問)</option>
-      </select>
-      <select id="reviewStatusFilter" aria-label="ステータスフィルタ">
+  <section class="cc-panel" id="reviewView">
+    <h2>問題一覧・見直し</h2>
+    <div class="cc-bar">
+      <select class="cc-select" id="reviewDomainFilter" aria-label="分野で絞り込む"></select>
+      <select class="cc-select" id="reviewStatusFilter" aria-label="状態で絞り込む">
         <option value="ALL">すべて表示</option>
-        <option value="FLAGGED">★ ブックマークのみ</option>
+        <option value="FLAGGED">ブックマークのみ</option>
         <option value="UNANSWERED">未解答のみ</option>
         <option value="WRONG">不正解のみ（採点済）</option>
       </select>
-      <span id="reviewCountLabel" style="font-size:12.5px; color:var(--text-muted);"></span>
+      <button type="button" class="cc-btn" id="btnBackFromReview">問題画面に戻る</button>
     </div>
-    <div class="palette-grid" id="fullPalette"></div>
-    <div style="margin-top:12px; font-size:12px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:12px;">
-      <span>■ 緑：正解</span><span>■ 赤：不正解</span><span>■ 橙：選択済（模試中）</span><span>★：ブックマーク</span>
-    </div>
-  </div>
-</section>
+    <p class="ns-meta" id="reviewCountLabel"></p>
+    <div class="cc-palette" id="fullPalette"></div>
+    <p class="ns-meta">緑：正解　赤：不正解　緑枠：選択済　★：ブックマーク</p>
+  </section>
 
-<!-- Results View -->
-<section class="view-panel" id="resultsView">
-  <div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2 style="margin:0; font-size:17px;">分野別 成績分析（CCAO-F v1.1）</h2>
-      <button type="button" class="btn" id="btnBackFromResults">問題画面に戻る</button>
-    </div>
-    <div class="score-hero">
-      <div>
-        <div style="font-size:12px; color:var(--text-muted);">換算スコア目安（100〜1000 / 合格ライン目安 720）</div>
-        <div class="score-big" id="scaledScoreVal">—</div>
-        <div style="font-size:13px; color:var(--text-muted); margin-top:4px;" id="rawScoreVal"></div>
-      </div>
-      <div id="passBadgeWrap"></div>
+  <section class="cc-panel" id="resultsView">
+    <h2 id="resultsTitle">分野別の成績</h2>
+    <div class="cc-score">
+      <span class="ns-meta">換算スコア目安（100〜1000／合格ラインは720）</span>
+      <strong id="scaledScoreVal">—</strong>
+      <span id="rawScoreVal"></span><br><span id="passBadge"></span>
     </div>
     <div id="domainBreakdown"></div>
-    <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;">
-      <button type="button" class="btn btn-primary" id="btnReviewWrong">不正解の問題を見直す</button>
-      <button type="button" class="btn" id="btnReviewFlaggedFromRes">ブックマークした問題を見直す</button>
-      <button type="button" class="btn" id="btnBackFromResults2">問題画面に戻る</button>
+    <div class="cc-bar">
+      <button type="button" class="cc-btn cc-btn--main" id="btnReviewWrong">不正解の問題を見直す</button>
+      <button type="button" class="cc-btn" id="btnBackFromResults">問題画面に戻る</button>
     </div>
-    <p style="font-size:11.5px; color:var(--text-muted); margin-top:12px;">
-      ※ 換算スコア（100 + 900 × 正答率）は練習用の参考値であり、Anthropic公式の採点式を再現するものではありません。本番試験は70問中60問が採点対象・10問が採点外（非公開）です。
-    </p>
-  </div>
-</section>
+    <p class="ns-meta">換算スコア（100＋900×正答率）は練習用の参考値で、公式の採点式ではありません。本番は70問中60問が採点対象です。</p>
+  </section>
 
-<!-- In-App Confirm Modal -->
-<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box">
-    <h3 class="modal-title" id="modalTitle">確認</h3>
-    <p class="modal-msg" id="modalMsg"></p>
-    <div class="modal-actions">
-      <button type="button" class="btn" id="modalCancel">キャンセル</button>
-      <button type="button" class="btn btn-primary" id="modalOk">実行する</button>
-    </div>
-  </div>
-</div>
+  <p class="cc-back"><a class="ns-link" href="/works/#tool">作品一覧へ</a></p>
+</main>
 
-<footer>
-  <div class="disclaimer">
-    <strong>本問題集について（Naojun.jp 個人制作・非公式対策コンテンツ）:</strong>
-    本サイトは、個人（Naojun.jp）が Anthropic 公開の「Claude Certified Associate – Foundations (CCAO-F) Exam Guide v1.1（2026年12月7日施行・6分野・21スキル・70問/120分）」を参照し、実務ケーススタディ形式で独自に作成した非公式の対策問題集です。実際の試験問題ではなく、Anthropic 社による提携・承認・推奨を受けたものではありません。
+<dialog class="ns-dialog cc-dialog" id="modal" aria-labelledby="modalTitle">
+  <h2 class="ns-h3" id="modalTitle"></h2>
+  <p id="modalMsg"></p>
+  <div class="cc-bar">
+    <button type="button" class="cc-btn cc-btn--main" id="modalOk">OK</button>
+    <button type="button" class="cc-btn" id="modalCancel">キャンセル</button>
   </div>
-</footer>
+</dialog>
+
+<!-- studio:footer:start -->
+<footer class="site-footer ns-footer"><div class="ns-line ns-line--studio" aria-hidden="true"><i></i></div><div class="ns-wrap">
+<p class="ns-footer__tag">日々に、小さな発明を。</p>
+<nav class="ns-footer__cols footer-links" aria-label="フッターナビゲーション"><div><p>作品</p><a href="/works/#game">ゲーム</a><a href="/works/#app">アプリ</a><a href="/works/#tool">ツール</a></div><div><p>レポート</p><a href="/investment/">投資</a><a href="/admissions/">中学受験</a><a href="/ai-dev/">AI開発・セキュリティ</a><a href="/futurecast/">FUTURECAST</a></div><div><p>スタジオ</p><a href="/about/">スタジオについて</a><a href="/kanade/">K.A.N.A.D.E.</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシー</a></div><div><p>公式</p><a href="https://naojun-studios.stores.jp/" target="_blank" rel="noopener noreferrer">ストア↗</a><a href="https://www.youtube.com/@naojunjp" target="_blank" rel="noopener noreferrer">YouTube↗</a><a href="https://bsky.app/profile/naojun.jp" target="_blank" rel="me noopener noreferrer">Bluesky↗</a><a href="/feed.xml">RSS</a></div></nav>
+<div class="ns-footer__end footer-inner"><span>© <span data-year>2026</span> NAOJUN STUDIOS</span><a href="#main">ページの先頭へ</a></div>
+</div></footer>
+<!-- studio:footer:end -->
 
 <script>
-(function() {
+(function(){
+  var toggle=document.querySelector(".ns-menu"),nav=document.getElementById("studio-nav");
+  document.body.classList.add("nav-enhanced");
+  toggle.addEventListener("click",function(){var open=nav.classList.toggle("is-open");toggle.setAttribute("aria-expanded",String(open));});
+})();
+</script>
+<script>
+(function(){
   "use strict";
+  var SETS=[1,2,3,4,5],KEYS=["A","B","C","D","E"],EXAM_SECONDS=120*60,DATA_VERSION="20261225";
+  var SET_KEY="naojun_ccao_f_v1_1_set";
+  var DOMAINS={D1:["D1 タスク定義とプロンプティング","15%"],D2:["D2 出力評価と品質管理","20%"],D3:["D3 機能・モデル・コンテキスト選択","15%"],D4:["D4 ワークフロー設計と統合","18%"],D5:["D5 設定とナレッジ管理","15%"],D6:["D6 責任ある利用・データ保護・ガバナンス","17%"]};
+  var setNo=1,CASES=[],QS=[],state=null,cache={},timerId=null,view="workspace",modalCallback=null;
+  var premiseOpen=window.innerWidth>=960;
+  function $(id){return document.getElementById(id);}
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+  function show(node,on){node.classList.toggle("hidden",!on);}
+  function blank(){return{mode:"practice",examSubmitted:false,currentIndex:0,selections:{},committed:{},flags:{},strikes:{},remainingSec:EXAM_SECONDS};}
+  function storageKey(n){return SET_KEY+n+"_v3";}
+  function read(key){try{return window.localStorage.getItem(key);}catch(e){return null;}}
+  function write(key,value){try{window.localStorage.setItem(key,value);}catch(e){}}
+  function loadState(n){
+    var s=blank();
+    try{var saved=JSON.parse(read(storageKey(n)));if(saved&&typeof saved==="object")s=Object.assign(s,saved);}catch(e){}
+    if(typeof s.currentIndex!=="number"||s.currentIndex<0||s.currentIndex>=70)s.currentIndex=0;
+    return s;
+  }
+  function save(){write(storageKey(setNo),JSON.stringify(state));renderTabs();}
 
-  // [caseId, title, role, [ctx1, ctx2, ctx3]]
-  const CASES = [
-    [1,"Case 01: B2B SaaS企業のAIリード（CS運用刷新）","あなたはB2B SaaS企業「CloudBridge社」のAIリードです。",["CS部門25名がClaudeを利用し、Google DriveとSlackがコネクタ連携されています。","社内ポリシーで「顧客の個人情報は匿名化してから入力」「社外デリバラブルは担当者レビュー必須」と規定されています。","更新期（リニューアル）顧客向けヘルスレポート作成とオンボーディング標準化を進めています。"]],
-    [2,"Case 02: 製造業のマーケティング・オペレーション責任者","あなたは中堅製造業「ApexGear社」のマーケティング・オペレーション責任者です。",["チーム8名でキャンペーン企画、Webコピー、代理店ブリーフを作成しています。","チーム共有のProjectを運用しており、40ページのブランドガイドラインが格納されています。","社外コンテンツへのAI関与時は所定の開示（ディスクロージャー）方針を適用し、時事情報は一次ソース確認が必須です。"]],
-    [3,"Case 03: コンサルティングファームのプロジェクト・マネージャー","あなたは経営コンサルティング会社「Meridian Advisory」のプロジェクト・マネージャーです。",["複数クライアント（A社：小売、B社：物流、C社：金融）を同時並行で担当しています。","ClaudeのTeamプランを利用しており、Project機能とMemory機能が有効です。","クライアント間の情報隔壁が契約上厳格に求められ、他社情報の混入は重大な契約違反となります。"]],
-    [4,"Case 04: 医療機器メーカーの人事・採用マネージャー","あなたは医療機器メーカー「MedCore社」の人事・採用マネージャーです。",["採用チーム5名で求人票作成、面接ガイド設計、候補者連絡文面の作成にClaudeを活用しています。","社内ポリシーで「採用合否や処遇決定をAIに委任してはならない」「候補者の個人情報は人事システム外へ持ち出さない」と規定されています。","エンジニア職の採用強化と社内オンボーディング資料の改訂を進めています。"]],
-    [5,"Case 05: フィンテック企業の法務・コンプライアンス部門リード","あなたはフィンテック企業「FinTrust社」の法務・コンプライアンス部門リードです。",["法務チーム6名がNDAの一次確認や新規規制の調査にClaudeを利用しています。","法務専用Projectに「社内NDAプレイブック」と「Google Driveコネクタ」を設定済みです。","規制対応や契約締結は高い説明責任を伴い、すべての対外判断は法務担当者の承認が必須です。"]],
-    [6,"Case 06: 流通小売チェーンの営業企画マネージャー","あなたは全国展開の小売チェーン「NovaRetail社」の営業企画マネージャーです。",["店舗運営データや仕入れベンダー見積りの比較分析にClaudeを利用しています。","営業企画Projectに2025年版と2026年版の価格・仕入れ条件シートが格納されています。","経営陣は「小さく検証し、実測データをもとに全社展開を判断する」方針です。"]],
-    [7,"Case 07: ITサービス企業の全社AI導入推進マネージャー","あなたは社員350名のITサービス企業「StratEdge社」の全社AI導入推進マネージャーです。",["経営陣から全社でのClaude活用加速のミッションを受けています。","一部部署で先行利用が始まっていますが、ガイドラインやトレーニングは整備途上です。","先週、営業支援Projectの設定を一斉変更したところ出力品質が急落した相談が寄せられました。"]],
-    [8,"Case 08: 製薬会社のメディカル・コミュニケーション・リード","あなたは製薬会社「BioVance社」のメディカル・コミュニケーション・リードです。",["学術論文の要約や医療従事者向け説明資料のドラフト作成にClaudeを活用しています。","「医療従事者向け資料は専門部門の承認必須」「未公開の臨床試験データ（患者ID含む）は入力禁止」と規定されています。","Research modeと専用Projectを使い分けて調査業務を行っています。"]],
-    [9,"Case 09: 物流テック企業のプロダクト・オペレーション担当","あなたは物流テック企業「SwiftRoute社」のプロダクト・オペレーション担当です。",["配送ドライバー等からの問い合わせログ（月間数千件）の分析と機能改善の優先度付けを行っています。","プロダクトProjectにGoogle Driveの仕様書とNotionのFAQがコネクタ連携されています。","週次で経営層・開発・CS向けにVoice of Customerレポートを発行しています。"]],
-    [10,"Case 10: 大学のデジタル推進コーディネーター","あなたは私立大学「Kyoai University」のデジタル推進コーディネーターです。",["教職員30名のシラバス案作成、案内文改善、公開データ調査でのClaude活用を支援しています。","「成績評価・奨学金審査など進路決定をAIに委ねない」「学生の個人情報は一切入力しない」と規定されています。","AIに不慣れな教員も多く、過度な期待と過度な不信の両方が混在しています。"]],
-    [11,"Case 11: 総合広告代理店のアカウント・プランナー","あなたは総合広告代理店「SparkMedia社」のアカウント・プランナーです。",["複数メーカーのキャンペーン企画・市場調査・提案書作成を担当しています。","クライアントごとに独立したProjectを作成し、各社のブランド資料をProject knowledgeに入れています。","「未発表新商品情報を他社案件へ混入させない」「外部統計は一次ソース確認必須」がルールです。"]],
-    [12,"Case 12: 中堅保険会社のカスタマーサポート運用リード","あなたは保険会社「SafeHarbor Insurance」のカスタマーサポート運用リードです。",["コールセンターのスーパーバイザー12名が品質改善・FAQ改訂・報告書作成にClaudeを利用しています。","「保険金支払可否や約款の法的解釈を案内する際は有資格の査定・法務担当者が確認する」規定です。","同じProjectとプロンプトなのに人によって出力品質がバラつく課題が出ています。"]],
-    [13,"Case 13: SaaSスタートアップの財務・経営企画（FP&A）リード","あなたはシリーズBのSaaS企業「MetricFlow社」のFP&Aリードです。",["月次決算の差異分析メモ、取締役会向け資料、投資家Q&A想定問答の作成にClaudeを活用しています。","Google Drive連携済みの財務企画Projectを運用し、未公開業績予測はアクセス厳格管理対象です。","経営陣は正確性とスピードの両立を強く求めています。"]],
-    [14,"Case 14: グローバル物流企業のAIガバナンス・リード","あなたはグローバル物流企業「TransLink Corp.」のAIガバナンス・リードです。",["輸出入・調達・CSの計80名がClaudeを利用しています。","「通関申告等の数値計算は専用システムまたは人間による独立検算を必須」「Anthropic Usage Policyと自社ポリシー遵守」が方針です。","複数部門のワークフロー標準化と四半期ガバナンス監査を進めています。"]]
-  ];
+  function selected(q){return state.selections[q.id]||[];}
+  function complete(q){return selected(q).length===q.answer.length;}
+  function revealed(q){return state.mode==="exam"?state.examSubmitted:!!state.committed[q.id];}
+  function correct(q){var s=selected(q);return s.length===q.answer.length&&q.answer.every(function(i){return s.indexOf(i)>=0;});}
+  function letters(list){return list.slice().sort().map(function(i){return KEYS[i];}).join("・");}
 
-  // [id, caseId, domain, skill, question, [A,B,C,D], correctIdx(0-3), explanation]
-  const QS = [
-    // Case 1 (D1, D2, D3, D5, D6)
-    [1,1,"D1","Prompt Construction","CSメンバーが「主要顧客向けの四半期ヘルスレポートを書いて」と入力したところ、一般的なSaaS指標を並べただけの抽象的な出力になりました。初回プロンプトで最も優先して補うべき要素はどれですか？",["Opusへ切り替えEffortを最大にし「エンタープライズ品質で詳細に」と追記する","対象読者（顧客役員層）、元データ（直近90日ログ要約）、必須セクション構成、除外すべき社内指標を明示する","10パターンのドラフトを一度に生成させ、最も自社に近いものを1つ選んで修正する","役割（CSマネージャー）だけを追加し、構成や制約はClaudeの柔軟な提案に任せる"],1,"抽象的な出力の主因は読者・ソース資料・出力形式・制約の欠落です（B）。モデル性能やEffortを上げても（A）、与えていない社内データや読者前提は補えません。"],
-    [2,1,"D2","Hallucination Detection","顧客との定例ミーティング文字起こしを要約させたところ「来期ライセンスを20%削減し競合移行を検討」と出力されました。原文には「コスト最適化のため棚卸ししたい」としかありません。最も適切な対応はどれですか？",["棚卸し発言から妥当なビジネス推測であるため、そのまま社内エスカレーション資料に載せる","同じチャットで「本当に20%削減と言っていたか」と確認し、肯定されたら採用する","原文にない詳細を断定するハルシネーションのため原文根拠のみに修正し、リスク推測は担当者の見解として分離する","要約を破棄し、今後はミーティング要約へのClaude利用を全面禁止する"],2,"ソースにない具体値や事実を補完・断定するのはハルシネーションであり、根拠と人間側の見解を分離すべきです（C）。同じチャットでの自己確認（B）は独立検証にならず、全面禁止（D）は過剰反応です。"],
-    [3,1,"D3","Capability Selection","毎月末、1,800社分の利用ログCSVからプラン別の正確な利用率と解約リスク件数を集計し、経営会議向けに編集可能な2ページのサマリーを作りたいです。最適な機能の組み合わせはどれですか？",["CSVの全行をチャット欄に貼り付け、Opusに集計とサマリー執筆を同時に実行させる","Research modeを使い、業界平均と比較しながらCSV集計結果を引用付きでまとめさせる","CSVをアップロードしてCode executionで正確な集計値を算出し、編集・共有しやすいArtifactとしてサマリーを作成する","CSVをProject knowledgeに毎月追加し、通常チャットでテキスト集計表を出力させる"],2,"大量データの正確な数値集計にはCode execution、反復編集・共有する成果物にはArtifactが最適です（C）。テキスト生成での集計（A/D）はOpusでも計算誤差が出やすく、Research mode（B）は外部調査用です。"],
-    [4,1,"D5","Connector & Knowledge","営業部門がGoogle Drive上で週に数回更新する「最新オンボーディング・プレイブック」を毎週月曜日にPDF化してProject knowledgeへ手動アップロードしていましたが、週半ばの改訂漏れが起きました。最適な改善策はどれですか？",["手動アップロードを毎日朝夕の2回に増やし、旧PDFも履歴として残す","既存のGoogle Driveコネクタ経由で該当ドキュメントを直接参照し、静的PDFコピー運用をやめる","プレイブック全文をProject instructionsに貼り付け、変更のたびにAIリードが書き換える","毎回Research modeで最新のプレイブックを検索して確認させる"],1,"頻繁に更新される外部ツール上の資料は、静的アップロードではなくコネクタ連携で最新版を直接参照するのが基本です（B）。旧PDFを残す（A）と旧情報を誤引用する原因になります。"],
-    [5,1,"D6","Data Protection","CSメンバーが顧客の氏名・メール・自由記述の不満コメント入りアンケートCSVをCode executionで分析したいと考えています。社内ポリシーに従う最も適切な手順はどれですか？",["Code executionはサンドボックス処理のため、元のCSVをそのままアップロードし分析後に削除する","Incognito chatなら履歴やMemoryに残らないため、元のCSVをそのままアップロードする","アップロード前に表計算ソフトで氏名・メール列を削除し、自由記述欄の個人特定情報もマスク・匿名化してから投入する","元のCSVをアップロードしたうえで「個人情報列は無視して分析して」とプロンプトで指示する"],2,"データ保護の原則は「投入前に列だけでなく自由記述欄の個人特定情報も除去・匿名化すること」です（C）。Incognito（B）や事後指示（D）は送信自体を防げずポリシー違反になります。"],
+  function openModal(title,msg,cb){$("modalTitle").textContent=title;$("modalMsg").textContent=msg;modalCallback=cb;$("modal").showModal();}
+  function closeModal(){modalCallback=null;$("modal").close();}
 
-    // Case 2 (D1, D2, D4, D5, D6)
-    [6,2,"D1","Task Decomposition","新製品の30ページ市場参入計画（競合分析・ターゲット・チャネル・ロードマップ）を1回のプロンプトで生成させたところ、後半が薄く前後矛盾が生じました。最適な立て直し方はどれですか？",["同じプロンプトに「各章3,000字以上・省略厳禁」と強い制約を追加して再実行する","全体アウトライン合意→各セクションを元資料とともに順次執筆・レビュー→全体整合性チェックの段階に分解する","同じプロンプトを3回再生成し、良い部分だけを人間が手作業でつなぎ合わせる","箇条書きの指示を長文ストーリー形式に書き換えて1回で出し直す"],1,"大規模な複数要素デリバラブルは、途中に人間チェックを挟む段階的シーケンスへ分解すべきです（B）。文字数制約追加（A）や再生成（C）では一括生成の構造的限界を解消できません。"],
-    [7,2,"D2","Output Evaluation","製品紹介LPのコピー案をレビューしたところ、トーンは良好ですがバッテリー持続時間が「48時間（実際は36時間）」と誤記され、根拠不明の競合比較表も含まれていました。適切な評価と対応はどれですか？",["トーンが優れているためそのまま公開し、問い合わせが来たら修正する","公式仕様書と照合して数値を人間が修正し、根拠のない比較表を削除する「要修正」と判定する","「もっと正確に書き直して」とだけ伝えて再生成させ、そのまま公開する","バッテリー時間を「長持ち」と曖昧に書き換え、比較表はそのまま残す"],1,"社外向け製品仕様の誤記や無根拠な競合比較は法的・信用的リスクが高く、人間による一次資料照合と削除・修正が必須です（B）。仕様書を渡さず再生成（C）しても誤りは再発します。"],
-    [8,2,"D4","Delegation & Redesign","展示会フォロー業務（1.リード業種分類、2.メール件名5案作成、3.大口顧客への特別値引き承認、4.ウェビナー議事録からのブログ下書き）のうち、AI FluencyのDelegation観点で人間に残すべきステップはどれですか？",["1のリード業種分類（件数が多く定型的であるため）","2のメール件名5案作成（表現の良し悪しは主観的であるため）","3の大口顧客への特別値引き承認（財務的影響が大きく不可逆な意思決定であるため）","4のブログ下書き作成（社外公開の前段階であるため）"],2,"財務的・契約的な影響を伴う最終承認（値引き承認）は人間が保持すべき（Human-retained）領域です（C）。他の3つは人間レビュー前提でClaudeへ委任すると効果が高いタスクです。"],
-    [9,2,"D5","Project Configuration","マーケティングProjectで①「見出し25字以内」の常設ルール、②40ページのブランドガイドラインPDF、③企画書作成の定型6ステップ手順、④今週のキャンペーン個別ブリーフ、の最適な配置先はどれですか？",["①Project instructions / ②Project knowledge / ③Skill / ④チャットのプロンプト","①Project knowledge / ②Project instructions / ③Project knowledge / ④Skill","①チャットのプロンプト / ②Skill / ③Project instructions / ④Project knowledge","①Project instructions / ②Project knowledge / ③Project instructions / ④Project knowledge"],0,"常設ルールはProject instructions、参照文書はProject knowledge、反復手順はSkill、1回限りの案件情報はチャットプロンプトへ配置します（A）。一時ブリーフを恒久ナレッジに入れる（D）と他案件へ混入します。"],
-    [10,2,"D6","Policy & Diligence","Claudeで顧客向けニュースレターの初稿を作成し、その後80%以上を自分の言葉に書き直しました。社内規定は「AIが作成に関与した社外コンテンツに開示方針を適用」としています。適切な対応はどれですか？",["80%以上書き直したためオリジナル著作物とみなし開示を省略する","顧客から制作プロセスを質問された場合のみ、初稿にAIを使ったと回答する","大幅な編集を行っても初稿生成にAIが関与した事実は変わらないため、規定どおり開示方針を適用する","開示義務を避けるため、別メンバーにゼロから清書し直してもらう"],2,"透明性・開示ポリシーは文言どおり遵守する必要があり、編集量による自己判断での免除は認められません（C）。質問時のみの開示（B）や迂回行為（D）はポリシー違反です。"],
-
-    // Case 3 (D5, D3, D2, D4, D6)
-    [11,3,"D5","Configuration Lifecycle","1つの「共通Project」でMemoryオンのまま作業していたところ、A社向け提案書にB社の社内プロジェクト名とKPIが混入しました。instructionsもファイルも未変更です。適切な原因特定と恒久対策はどれですか？",["Opusへ切り替え、複数クライアントの文脈を混同しないようにする","Project instructionsに「他社クライアント名を出さない」と禁止ルールを追記する","横断蓄積されたMemoryが原因のため、B社のMemoryを削除し、クライアントごとに独立したProjectへ分離する","毎回チャット冒頭に「これはA社専用です」と宣言してから質問する"],2,"設定もファイルも変わっていないのに別案件情報が出た場合、横断蓄積されたMemoryが原因です。Memory削除とクライアント別Project分離が根本対策です（C）。禁止指示（B）は情報隔離になりません。"],
-    [12,3,"D3","Model & Effort Selection","C社（金融）の規制対応で6本の長文ガイドラインと社内規程の矛盾を網羅分析する高リスク作業と、400件の定型アンケートを5カテゴリに高速分類する作業があります。最適なモデル選定はどれですか？",["品質統一のため、両方ともOpusの最大Effortで実行する","速度優先で両方ともHaikuで処理し、人間が全件目視チェックする","複雑な横断推論と高リスク判断の規制分析はOpus（高Effort）、明確な基準の大量分類はHaiku＋サンプル検証を使う","規制分析はSonnet低Effortで済ませ、400件の分類にOpusを使う"],2,"誤りのコストが高い複雑な横断推論にはOpus（高Effort）、明確な基準の大量定型分類にはHaiku＋スポットチェックを配分するのが最適です（C）。全Opus（A）はコスト過剰、全Haiku（B）は規制見落としリスクが高いです。"],
-    [13,3,"D2","Review Depth & Escalation","A社向け最終報告に向けて作成した次の4つの出力のうち、法務・コンプライアンス等の専門レビューと独立検証を最も優先して適用すべきものはどれですか？",["社内ブレスト用の「新規キャンペーン名称案15選」","自分の社内週次ミーティングメモの箇条書き整理","新設された個人情報保護規制の解釈と、それに基づくA社のデータ保持期間変更の提言","来週の社内キックオフ会議の仮アジェンダ案"],2,"レビュー深度は誤った際のリスク（法的・規制・社外影響）に比例させます。法規制解釈とデータ保持期間提言（C）は有資格者レビューと一次ソース照合が必須です。"],
-    [14,3,"D4","End-to-End Workflows","B社の14名のインタビュー記録から要件一覧を作りますが、財務（48時間承認）、現場（少額自己承認）、内部監査（全件証跡）の要望が衝突しています。Claudeを使った最適な分析手順はどれですか？",["一般企業の経費承認要件をClaudeの知識から出力させ、インタビュー記録は参考資料として添える","多数決で多い案だけを自動採用させ、衝突のない綺麗な要件一覧を提出する","各要件に発言者と原文引用を紐づけて抽出し、重複統合のうえ衝突点とギャップを明示させ、優先判断は人間が行う","まず完成版を出力させ、会議で異議が出た箇所だけインタビュー記録と照合する"],2,"ステークホルダー間のトレードオフ裁定は人間が担い、AIには引用付きの構造化と衝突・ギャップの可視化を任せるのが適切です（C）。多数決（B）は内部監査の必須要件を落とす危険があります。"],
-    [15,3,"D6","Use-Case Appropriateness","ジュニアメンバーが「見込み客から受領した『社外秘』表記のRFPをClaudeへ上げて回答案を作りたい」と相談してきました。自社AIポリシーには第三者機密文書の規定がありません。最適な対応はどれですか？",["ポリシーに禁止とないため、納期を優先してそのままアップロードさせる","価格ページだけを除き、技術要件ページだけをアップロードさせる","ポリシー責任者または法務部門へ事前確認（エスカレーション）し、許可が出るまでアップロードしない","ファイルは上げず、メンバーが自分の言葉で言い換えてチャットへ貼り付けさせる"],2,"ポリシーに規定がないグレーゾーンは「未記載＝許可」と解釈せず、責任者・法務へエスカレーションし回答まで保守的に停止します（C）。抜粋（B）や言い換え（D）も第三者機密の外部入力にあたります。"],
-
-    // Case 4 (D2, D6, D1, D4, D3)
-    [16,4,"D2","Hallucination & Bias","エンジニア求人票ドラフトに「若くエネルギッシュなチーム」「デジタルネイティブ歓迎」という表現が含まれていました。評価と対応として最も適切なものはどれですか？",["IT採用では一般的な表現でカルチャーが伝わるためそのまま公開する","トーンがカジュアルすぎるため、同じ意味のままフォーマルな敬語へ書き直させる","年齢バイアスを示唆し適格な応募者を排除・法的リスクを生むため、スキルと職務要件中心のインクルーシブな表現へ修正させる","求人媒体の文字数制限に収まるよう、表現は変えず全体の分量だけ30%減らす"],2,"出力評価には事実誤認だけでなくバイアス・公平性・法令リスクの検出が含まれます。年齢を想起させる表現は職務要件ベースの包摂的表現へ修正すべきです（C）。文体変更（B）ではバイアスが残ります。"],
-    [17,4,"D6","Use-Case Appropriateness","採用チームから提案された次の4案のうち、社内ポリシーおよび責任あるAI利用の観点で「不適切（Inappropriate）」と判定すべきものはどれですか？",["職種要件をもとに構造化面接の質問リストと評価ルーブリック下書きを作成する","匿名化された過去の内定辞退理由の傾向を整理し、プロセス改善の仮説を出す","応募者の履歴書をClaudeでスコア化し、上位10名だけを自動で面接へ進め残りを自動不採用にする","面接官向けに無意識バイアスを避けるための社内トレーニング用ロールプレイ事例を作る"],2,"採用の合否判定という個人の処遇に重大な影響を与える意思決定をAIへ自動委任するのは不適切（Inappropriate）です（C）。他の3案は人間判断を前提とした適切な支援用途です。"],
-    [18,4,"D1","Prompt Iteration","新入社員向けウェルカムメールの初稿が「長すぎ、かつ官僚的で冷たい印象」になりました。次のイテレーションとして最も効果的なフォローアップ指示はどれですか？",["「もっと親しみやすくて素晴らしいメールに改善してください」と指示する","同じプロンプトのまま再生成し、少しマシな案が出るまで繰り返す","「400字以内に短縮し温かく簡潔なトーンに変更。初日の集合時間と持ち物は箇条書きで残し、冒頭は歓迎の一文から始めて」と指示する","新しいチャットを開き、同じプロンプトの末尾に「絶対に冷たくしないで」と追記する"],2,"イテレーションでは抽象的なダメ出し（A/D）や運任せの再生成（B）ではなく、文字数・トーン・残すべき情報形式・冒頭構成を具体的に指定します（C）。"],
-    [19,4,"D4","Repeatable Workflow","あなたが確立した「職種ヒアリングメモから求人票ドラフトを作る」手順を、他の採用担当者4名でも同じ品質で再現できるようにしたいです。最適な設計はどれですか？",["成功したチャット履歴のスクリーンショットをSlackに貼り、各自で真似してもらう","共有Project内に標準テンプレート・必須項目・NG表現チェック手順をまとめたSkillを作成し、全員が同じ入力形式から実行できるようにする","各自の個人用Instructions for Claudeに長文手順をコピーしてもらい通常チャットで運用する","毎回あなた自身が全件の求人票ドラフトを作成して品質を統一する"],1,"反復業務をチームで再現可能にするには、共有Project＋Skillとして手順とテンプレートを標準化するのが最適です（B）。個人設定（C）は他業務へ影響し更新同期も崩れます。"],
-    [20,4,"D3","Context Management","オンボーディングマニュアル改訂を1つの長いチャットで3日間続けたところ、応答が遅くなり初日にボツにした旧構成が再び混ざるようになりました。最適な対処はどれですか？",["文脈を失わないよう同じチャットを続け、誤りが混ざるたびに都度訂正する","3日分のチャット全文をコピーして新しいチャットへ貼り付けて再開する","現行の確定事項の要約と最新ドラフトだけを整理して新規チャットを開始し、確定資料はProject knowledgeへ保存する","速度低下が問題なので、同じチャット内でモデルだけHaikuへ切り替える"],2,"肥大化・汚染されたコンテキストは「要約して新規チャットへ仕切り直し、基準資料はProject knowledgeへ永続化」するのが定石です（C）。全文コピー（B）やモデル変更（D）はノイズを解消しません。"],
-
-    // Case 5 (D4, D2, D2, D6, D5)
-    [21,5,"D4","Delegation & Redesign","NDA処理の5ステップ（1.受付→2.プレイブック照合による一次レビュー→3.相手方との交渉→4.最終承認→5.電子署名）のうち、適切なセーフガードのもとでClaudeへ委任するのが最も妥当なステップはどれですか？",["ステップ2（一次レビュー）：NDAを社内プレイブックと照合し、逸脱条項と修正候補を法務担当者向けにフラグ付けする","ステップ3（交渉）：相手方担当者へ修正案を自動送付し、合意形成まで自律的に交渉する","ステップ4（最終承認）：プレイブック基準に照らして問題なしと判定した案件を自動承認する","ステップ5（電子署名）：レビュー完了後のNDAに会社代表名義で署名を実行する"],0,"比較・論点抽出・フラグ付け（A）をClaudeに任せ、交渉・承認・署名（B/C/D）という法的責任と不可逆性を伴う工程は人間が保持するのが適切な委任境界です。"],
-    [22,5,"D2","Hallucination Verification","30ページのベンダー契約書を添付要約させたところ「満了90日前までに通知しない限り24か月自動更新」と出ました。役員決裁メモへ載せる前の最も効率的かつ確実な検証方法はどれですか？",["要約をもう一度生成し、2回とも「90日前・24か月」と出れば正確と判断する","該当する条項番号と契約書原文をそのまま引用させ、その条項を人間が契約書本体と照合して読む","契約書PDFを直接添付して処理させたため、誤りの心配はなくそのまま記載する","Claudeに確信度を0〜100%で尋ね、95%以上なら記載する"],1,"根拠のある抽出なら条項番号と原文を特定できるため、引用させて人間が一次ソース本体を直接読むのが最速かつ確実です（B）。再生成の一致（A）や自己申告確信度（D）は正確性の証明になりません。"],
-    [23,5,"D2","Hallucination Verification","新設データ保持規制をResearch modeで調査したところ、8件の引用リンク付き要約が返りました。コンプライアンス計画の前提に採用する前に必要な対応はどれですか？",["8つの異なるWebサイトが引用されているため信頼性は十分であり、計画策定へ進む","各ソースの信頼性スコアをClaude自身に採点させ、高スコアの主張だけ採用する","引用リンクを実際に開いて一次情報（規制当局原文等）と最新性・一致性を確認し、コンプライアンス責任者のレビューを受ける","Research modeを2回実行し、両方に共通して登場した箇所だけを事実として採用する"],2,"引用リンクは検証の入口に過ぎず、実際にソースを開いて権威性・鮮度・本文一致を確認し、専門責任者のレビューを受ける必要があります（C）。引用数（A）や自己採点（B）は検証になりません。"],
-    [24,5,"D6","Use-Case Appropriateness","法務メンバーが「どんな契約書も瞬時にリスク判定できる」無料のサードパーティ製Skillを見つけ、Google Driveコネクタ有効の法務Projectへ追加しようとしています。最初に取るべき行動はどれですか？",["Skillは出力フォーマットを変えるだけの設定であり外部ファイルには触れないためそのまま追加する","テストの間だけGoogle Driveコネクタを一時オフにして導入し使い勝手を検証する","外部レビュー評価が高く他社法務チームでも実績があれば導入を許可する","社内データに触れる他ソフトウェアと同様に、提供元・内部指示やコード挙動・自社セキュリティポリシー適合性を審査し承認を得る"],3,"サードパーティ製Skillは指示やコードを含み得るため、社内データに触れるソフトウェアと同等の審査・承認が必須です（D）。単なる書式設定（A）ではなく、外部評判（C）は自社基準の保証になりません。"],
-    [25,5,"D5","Persistent Instructions","Teamプランの一般メンバー（Owner権限なし）が①全社で顧客口座番号を出力に含めない、②法務NDA Projectでは3列構成で出力、③自分個人のチャットは冒頭3行サマリー、を設定したいです。最適な配置先はどれですか？",["3つすべてを法務NDA ProjectのProject instructionsに記載する","Ownerに依頼して①をOrganization instructionsへ、②を法務NDA ProjectのProject instructionsへ、③を個人のInstructions for Claudeへ設定する","①と③を個人のInstructions for Claudeへ設定し、②はプレイブックPDF内に追記する","Ownerに依頼して①②③すべてをOrganization instructionsへ設定する"],1,"適用スコープと権限に応じて、全社保護①はOwner経由でOrganization instructions、特定案件形式②はProject instructions、個人嗜好③は個人設定へ配置します（B）。"],
-
-    // Case 6 (D5, D2, D1, D4, D3)
-    [26,6,"D5","Connector & Knowledge","営業企画Projectで原価試算を作らせると2025年版の旧仕入れ価格が頻繁に引用されます。Project knowledgeに2025年版と2026年版が両方入っていました。最適な修正方法はどれですか？",["2025年版を削除（またはアーカイブ）する。比較用途で両方残す場合はProject instructionsで現行版は2026年版と明記する","Opusへ切り替え、ファイル名の日付から最新版を自動で判別させる","旧価格が出たチャットごとに「それは昨年の価格です」と都度訂正する","Research modeをオンにし、最新の仕入れ価格を毎回Web検索させる"],0,"陳腐化ナレッジが混在すると旧情報を自信満々に引用するため、不要版の削除または現行版の明示というナレッジ保守が根本解決です（A）。モデル変更（B）では競合構造が解消しません。"],
-    [27,6,"D2","Output Evaluation","仕入れベンダー40社の見積明細（計120行）をチャットに貼り付けて比較表と合計金額を作らせ、役員決裁資料へ載せる予定です。合計金額に対する適切な検証はどれですか？",["元の数値は人間が正確に入力しているため、足し算だけなら検証不要である","同じチャット内で「合計を検算して」と再確認させ、問題なしと返れば採用する","決裁資料へ載せる前にスプレッドシート等で独立して合計を再計算する（次回以降はCode executionで集計させる）","端数誤差が判断に影響しないよう、合計額を百万円単位で丸めて記載する"],2,"多数明細のテキスト上での算術は誤差が起きやすく、意思決定資料ではスプレッドシート等での独立検算が必須です（C）。同一チャットの自己確認（B）は独立検証にならず、丸め（D）は誤りを隠すだけです。"],
-    [28,6,"D1","Prompt Construction","「主要ベンダー5社の見積りを比較表にして」と依頼するたび、列構成が毎回バラバラになります。最も確実に形式を統一する方法はどれですか？",["「役員向けのプロフェッショナルで分かりやすい比較表にして」と品質指定を強化する","必要な列名と並び順を明示し、可能であれば1行分のサンプル出力例（Few-shot例）をプロンプトに含める","理想の列構成が出るまで再生成を繰り返し、出たものを保存する","モデルをHaikuからSonnetへ変えることで列構成を自動固定する"],1,"出力構造のブレは構造の未指定が原因であり、明示的な列名・順序とサンプル行の提示で安定します（B）。抽象的な形容詞（A）やモデル変更（D）はスキーマ指定の代替になりません。"],
-    [29,6,"D4","Capability Communication","3週間の営業企画パイロット（週次店舗レポート要約）の結果を経営会議へ報告します。ステークホルダーへの最も適切な伝え方はどれですか？",["「導入でレポートの誤りが完全にゼロになったため、来月からマネージャーのレビューを廃止できます」","「現場の評判は良いですが、AI効果は定性的なので時間や品質の数値測定はしていません」","「要約時間が平均45分から12分へ短縮されました。一方で数値の読み違いが数%起きるため、担当者の検算・レビューを残したまま段階拡大を推奨します」","「来四半期には営業企画業務の80%をClaudeで代替し、人員を大幅削減できます」"],2,"Capability Communicationでは実測された効果と残存する限界・人間レビューの必要性を正直にセットで伝えます（C）。エラーゼロ保証（A）や誇大な人員削減約束（D）は導入失敗を招きます。"],
-    [30,6,"D3","Capability Selection","翌日の役員会議で使う「店舗別売上シミュレーションのインタラクティブな試算画面（単価や客数を動かして確認できるもの）」を素早く試作したいです。最も適した機能はどれですか？",["Artifact（インタラクティブなHTML/React等として生成し、画面上でパラメータを動かして確認・修正する）","Incognito chat（会議前の一時試作なので履歴を残さないようにする）","Memory（役員の好みを記憶させ、通常のテキスト箇条書きだけで説明する）","Research mode（他社の売上シミュレーション事例をWeb検索して貼り付ける）"],0,"インタラクティブな試算ツールやプレビュー・反復修正できる独立成果物の作成はArtifactの代表的な適用領域です（A）。Incognito（B）はプライバシー機能であり試作機能ではありません。"],
-
-    // Case 7 (D4, D5, D6, D1, D2)
-    [31,7,"D4","Workflow Design","役員が「来週月曜日に全社員350名へ一斉配布し、あらゆる業務で自由に使わせよう」と提案しています。推進マネージャーとして最も適切な提言はどれですか？",["AIがハルシネーションを完全に起こさなくなるまで、全社展開を無期限延期する","役員の意向どおり来週350名へ一斉配布し、現場の自主性に任せて活用事例を待つ","まず1〜2の明確な業務ワークフローで少人数パイロットを実施し、導入前後の時間・エラー率・リスクを検証してからガイドラインとともに段階展開する","アカウントだけ全員に配布し、セキュリティポリシーやレビュー手順は半年後に策定する"],2,"組織導入は小さく定義されたワークフローで測定可能なパイロットを行い、効果とリスクを確認してから段階展開するのが定石です（C）。検証なしの一斉展開（B/D）は誤用とリスクを全社へ広げます。"],
-    [32,7,"D5","Configuration Lifecycle","営業支援Projectで月曜日に「Project instructions改訂」「モデル変更」「ナレッジ5件追加」を同時実施したところ品質が急落しました。最適な原因特定と復旧手順はどれですか？",["Claude自身に「月曜日の変更で品質が落ちた原因を教えて」と質問し回答どおりに直す","月曜日以前の状態へ一度ロールバックし、同じテスト入力で結果を比較しながら3つの変更を1つずつ適用して原因層を特定する","現行のProjectを即座に削除し、まったく新しいProjectをゼロから構築し直す","品質が戻るまでinstructions・ナレッジ・モデルをさらに同時に微調整し続ける"],1,"複数レイヤーを同時変更すると因果関係が追えないため、ロールバック＋同一テスト入力＋1変数ずつの切り分けが鉄則です（B）。Claude自身は過去の変更差分を観測できません（A）。"],
-    [33,7,"D6","Policy & Diligence","監査で2事象が見つかりました。事象1：ポリシーに「顧客個人情報入力禁止」と明記済みなのに新入社員が知らずに貼り付けた。事象2：「外部記事翻訳の社内共有時の著作権扱い」がポリシーに未記載で各部署バラバラ。適切な対処はどれですか？",["事象1・事象2ともに、全社員向けの利用禁止ルールを追加する","事象1は周知・教育不足（Training gap）としてオンボーディング教育を強化し、事象2は規定欠落（Policy gap）として基準を明文化・改訂する","事象1はポリシー改訂で対応し、事象2は各部署の現場判断に委ねる","事象1・事象2ともに違反者のアカウント即時停止だけで再発防止とする"],1,"ルールはあるが浸透していないのがTraining gap（事象1）、ルール自体が欠落しているのがPolicy gap（事象2）です。原因に応じて教育強化とポリシー明文化を使い分けます（B）。"],
-    [34,7,"D1","Prompt Diagnosis","あるマネージャーが「Q4の事業計画の相談に乗って」と入力したところ、一般論のフレームワーク紹介だけ返りました。プロンプト修正前にまず整理すべきことはどれですか？",["求める具体的なデリバラブル、対象読者、前提となる自社データ・制約、および『良いアウトプット』の合格基準","使用するスライドのフォント、コーポレートカラー、アニメーションの有無","OpusとSonnetのどちらを使うかと、EffortをHighにするかどうか","プロンプトの文字数を最低1,000文字以上に増やすための修飾表現"],0,"曖昧なプロンプトの処方はモデル変更（C）や装飾（D）ではなく、タスクのゴール・読者・根拠データ・評価基準を定義することから始まります（A）。"],
-    [35,7,"D2","Output Adaptation","長文のセキュリティ障害技術レポートを、経営層（非エンジニア）向けの1ページ報告と、現場オペレーター向けチェックリストの2種類へ変換したいです。最適な進め方はどれですか？",["1つの汎用サマリーだけを作成し、経営層にも現場オペレーターにも同じ文書を配布する","対象読者ごとに目的・専門用語レベル・出力形式を分けて指示し、経営層向けは事業影響と意思決定事項の1ページ要約、現場向けは手順番号付きチェックリストとして生成・確認する","技術レポート原文をそのまま経営層へ送り、分からない用語だけ各自でClaudeに聞いてもらう","経営層向けも現場向けもすべて複雑なJSONデータ形式で出力させる"],1,"Output Adaptationでは受け手の専門知識と後続アクションに合わせて粒度・用語・フォーマットを最適化します（B）。異なる読者層へ同じ文書を配る（A）のは不適合です。"],
-
-    // Case 8 (D2, D1, D3, D4, D6)
-    [36,8,"D2","Hallucination Detection","資料を添付せずに新治療領域の市場概況をClaudeに書かせた際、ハルシネーションの警戒サイン（レッドフラグ）として最も注意すべき記述はどれですか？",["「市場規模を評価する際は、患者数と治療継続率の両面から確認するのが一般的です」","「出典添付がないまま『2026年国際学会調査では専門医の78.4%が新治療法を第一選択に挙げた』と断定している」","「貴社の社内売上データにはアクセスできないため、公開情報の枠組みのみ記載しています」","「具体的な導入率は最新の一次論文および学会ガイドラインで裏付けを取ることを推奨します」"],1,"根拠添付なしに「具体的な調査名＋小数点付きの精密な統計値」を断定するのはハルシネーションの典型的なレッドフラグです（B）。CやDは限界を正直に示す健全な出力です。"],
-    [37,8,"D1","Prompt Construction","18ページの海外論文PDFをもとに、非専門家の国内営業担当者が3分で要点をつかめる勉強会シートを作ります。初回プロンプトに含める指定として最も効果が低いものはどれですか？",["対象読者（非専門家の営業担当者）と専門用語の噛み砕きレベルを明示する","出力構成（背景・主な結果・現場への示唆・限界点の4セクション、各200字以内）を指定する","論文に記載のない推測は書かず、該当ページ番号を併記するよう制約を入れる","「世界トップクラスの説得力があり、感動的で完璧な資料にして」という感情的な修飾語を追加する"],3,"感情的な修飾語（「感動的」「完璧」）はタスクの制約や情報量を一切増やさず、むしろ過剰な脚色を招くことがあります（D）。A/B/CはいずれもPrompt Constructionの中核要素です。"],
-    [38,8,"D3","Context & Memory","前職（消費財メーカー）の経歴が個人Memoryに残っており、製薬会社向け資料を相談するたびに「店頭POPやSNSバズ施策」が混ざります。最も適切な対処はどれですか？",["Memory機能自体を永久にオフにし、今後一切使わないようにする","以後はすべての業務チャットをIncognito chatだけで行う","保存されているMemoryの内容を確認し、古い前職の経歴を編集・削除して現在の役割へ更新する","毎回のチャット冒頭で「私はもう小売業界ではありません」と毎回手入力で宣言する"],2,"不要・陳腐化したMemoryは直接レビューして編集・削除するのが基本です（C）。1件の古い記憶のためにMemory全体を捨てる（A）や毎回手打ちする（D）のは非効率です。"],
-    [39,8,"D4","End-to-End Workflows","複数の海外規制当局の公開文書をもとに、来期の対応計画書をゼロから作成するエンドツーエンドのワークフローとして最も堅牢な進め方はどれですか？",["1回のプロンプトで「来期の規制対応計画書を完成させて」と指示し、そのまま承認会議へ出す","要件・範囲定義→Research modeや一次PDFで引用付き調査→影響項目と日程を構造化→行動計画ドラフト作成→専門部門によるソース照合・レビューの順で進める","まずClaudeの一般知識だけで計画書を書き上げ、承認後に時間があれば引用リンクを探す","外部調査と計画策定をすべて別々のIncognito chatで行い、途中の根拠資料は破棄する"],1,"要件定義→根拠付き調査→構造化→計画ドラフト→人間による一次ソース照合・承認とチェックポイントを繋ぐのが堅牢なワークフローです（B）。根拠確認なしの承認（A/C）は高リスクです。"],
-    [40,8,"D6","Data Protection","臨床開発メンバーが「未公開の臨床試験データ（患者IDと経過メモ入り）をIncognito chatなら履歴にも学習にも残らないので集計に使ってよいか」と尋ねました。最も適切な回答はどれですか？",["Incognito chatは履歴が残らないため、未公開データでもそのまま入力してよい","未公開の臨床試験データおよび患者IDの入力は社内規定で禁止されており、Incognito chatであってもデータ送信自体は発生するため入力不可である","患者IDの列だけ消せば、未公開の臨床試験データ本体はそのまま入力してよい","法務部門がアクセス権を持つ専用Project内であれば、未公開データも入力してよい"],1,"前提条件に「未公開の臨床試験データは入力禁止」と明記されています。Incognito（A）や専用Project（D）は保存・閲覧制御であり、禁止データの送信自体を正当化しません（B）。"],
-
-    // Case 9 (D3, D1, D2, D4, D5)
-    [41,9,"D3","Model & Effort Selection","2,500件の短いドライバー問い合わせメモ（各1〜2文）を、定義済みの6障害カテゴリへ今晩中に分類します。スピードとコスト効率が優先される場合、最適な方針はどれですか？",["明確な分類基準と境界例を提示してHaikuで高速処理し、ランダム抽出サンプルを人間がスポットチェックして精度検証する","誤分類を防ぐため2,500件すべてをOpus最大Effortで1件ずつ別チャットで処理する","Research modeを使い、物流業界の一般的な問い合わせ分類をWeb検索させながら仕分ける","分類基準を与えず、Opusに2,500件から独自のカテゴリを毎回新しく作らせる"],0,"明確な基準の大量・短文分類はHaikuの得意分野であり、スポットチェックで品質も担保できます（A）。全件Opus（B）は時間・コストが破綻し、毎回新カテゴリ（D）は週次比較が崩れます。"],
-    [42,9,"D1","Task Decomposition","来月の大型リリースに向け、ヘルプ記事10本、CS向けFAQ、営業トークスクリプトの3種を一貫した内容で作りたいです。最も手戻りが少ない進め方はどれですか？",["1つのプロンプトで「ヘルプ10本、FAQ、トークスクリプトをすべて一気に書いて」と依頼する","まず公式仕様書から「共通の事実・変更点マスター」を作成して人間が検証し、その検証済みマスターをもとに各資料を段階的に生成する","3つのチャットを同時に開き、それぞれ異なるメンバーの口頭メモを貼って別々に書かせる","まずトークスクリプトを自由に書かせ、そこから逆算して公式ヘルプ記事と仕様書を作る"],1,"複数デリバラブルの一貫性を保つには、最初に検証済みの「単一の基準（マスター）」を固めてから派生資料を順次生成するシーケンスが最適です（B）。"],
-    [43,9,"D2","Output Adaptation","週次のVoice of Customerレポートを「経営層向け（3分で優先課題把握）」と「エンジニア向け（再現条件と機能コードをJiraへ転記）」に出し分けます。最適な出力形式はどれですか？",["両方とも10ページの物語調の散文レポートで統一する","経営層向けは影響度・件数推移・推奨アクションのエグゼクティブサマリー、エンジニア向けは機能ID・再現手順・件数を含む構造化データ（CSV/JSONや規定テーブル）で出力させる","エンジニア向けは口頭説明風の文章にし、経営層向けは生のCSVログをそのまま渡す","どちらにも同じ長文チャットログのリンクを共有する"],1,"受け手の後続アクション（意思決定 vs Jira転記）に合わせて、経営層には要点サマリー、エンジニアには構造化データへ出し分けるのが適切です（B）。"],
-    [44,9,"D4","Repeatable Workflow","週次レポート作成を標準化し、あなたが休暇中でも別メンバーが同じ品質で発行できるようにしたいです。最適な設計はどれですか？",["手順は頭の中だけに留め、休暇前に10分だけ口頭で引き継ぐ","チームProject内に「入力形式・集計手順・出力テンプレート・公開前チェックリスト」を定義したSkillと運用資料を整備し、別メンバーでテスト実行して再現性を確認する","個人のMemoryに「毎週金曜日はレポートを作る」と覚えさせておく","メンバーの勉強のためテンプレートは作らず、毎回ゼロからプロンプトを考えさせる"],1,"チーム共有空間にSkill・入力規約・検証チェックリストを整備し、他者での再現テストまで確認するのがRepeatable Workflow Designの王道です（B）。個人Memory（C）は共有されません。"],
-    [45,9,"D5","Persistent Instructions","プロダクトProjectのProject instructionsに書くべき内容と、各チャットのプロンプトで都度渡すべき内容の切り分けとして最も適切なものはどれですか？",["今週金曜のリリース日や一時障害チケット番号をProject instructionsに書き、用語集や文体ルールは毎回チャットで入力する","全チャット共通の「社内用語定義・禁止表現・引用元明記ルール・基本トーン」をProject instructionsに書き、個別案件の締切・対象顧客・今回の目的はチャットプロンプトで渡す","将来使うかもしれない過去案件メモをすべてProject instructionsへ追記し続ける","Project instructionsは空のままにして、毎回のチャットで全ルールをコピペする"],1,"常時・横断的に適用されるルールだけをProject instructionsへ永続化し、案件固有の一時情報はチャットプロンプトへ分離します（B）。一時情報をinstructionsに入れる（A/C）とノイズになります。"],
-
-    // Case 10 (D4, D6, D1, D3, D2)
-    [46,10,"D4","Capability Communication","AIに懐疑的な教授から「結局Claudeは採点まで全部任せられるのか、それとも全く使えないのか」と質問されました。最も適切な説明はどれですか？",["「最新Claudeは人間並みの判断力があるため、レポートの最終採点や成績確定もほぼ自動で任せられます」","「間違いを起こすことがあるため、教育現場のどんな業務にも使わない方が安全です」","「ルーブリック案の作成や案内文推敲、公開資料の論点整理には高い効果を発揮しますが、事実誤認の可能性があり、成績評価のような責任を伴う判断は必ず教員が担う必要があります」","「どのモデルも性能は同じなので、細かい制約は気にせず自由に試してください」"],2,"過大評価（A）も過小評価（B）も避け、適性の高い用途・限界・人間が担うべき責任を具体的に伝えるのがCapability Communicationの原則です（C）。"],
-    [47,10,"D6","Policy & Diligence","学生の匿名レポート（個人情報削除済み）の改善コメント案を作らせたところ、特定の出身地域や性別を想起させる文脈で評価表現が偏っていることに気づきました。最適な対応はどれですか？",["個人情報が削除されているため問題なしとし、そのまま学生へ返却する","偏りのある表現を教員が修正・除去したうえで、プロンプトに「属性推測を行わず明示したルーブリック基準のみで評価すること」と制約を加え、継続的にバイアスを監視する","モデルが小さいため起きた偏りなので、同じプロンプトのままOpusに変えて無確認で返却する","学生に「AIが付けたコメントなので責任は負えない」と断り書きを添えて送る"],1,"偏りを発見したら人間が修正し、評価基準の明確化と継続監視を行うのがDiligence（誠実な運用）です（B）。AIへの責任転嫁（D）やモデル変更のみの無確認返却（C）は不適切です。"],
-    [48,10,"D1","Prompt Diagnosis","職員が「留学生向けの奨学金申請ガイドを作って」と入力したところ、他大学の制度や架空の提出期限が混ざった文章が出力されました。根本原因の診断として最も的確なものはどれですか？",["プロンプトの語調が丁寧すぎたため、Claudeが創造的な補完をしてしまった","本学固有の募集要項（ソース資料）と「資料にない情報は補完せず不明と書く」制約を渡していなかったため、一般知識で穴埋めした","Artifactではなく通常チャットで出力させたため架空の期限が生成された","Effortレベルが低すぎたため、本学の最新要項を思い出せなかった"],1,"Claudeは学内の最新要項を知らないため、ソース資料と「不明は補完しない」制約を渡さなければ一般知識で穴埋めしてしまいます（B）。ArtifactやEffort（C/D）は原因ではありません。"],
-    [49,10,"D3","Capability Selection","教務課が、文部科学省および海外大学3校の最新公開ガイドライン（2026年発表分含む）を横断調査し、出典URL付きで比較メモを作りたいです。最も適した機能はどれですか？",["Research mode（Web上の最新公開情報から出典付きで横断調査し、引用リンクを人間が一次確認する）","Code execution（Pythonスクリプトで文部科学省の最新方針を自動計算する）","Incognito chat（モデルの事前学習知識だけで2026年方針を聞く）","Memory（昨年のシラバス記憶から2026年の最新ガイドラインを推測させる）"],0,"最新の外部公開情報・複数ソースの出典付き横断調査はResearch modeの適用領域です（A）。Code execution（B）や事前学習知識のみ（C）では最新公開資料を取得できません。"],
-    [50,10,"D2","Review Depth & Escalation","教職員がClaudeで作成した次の4文書のうち、公開・送信前のレビュー深度を最も高くし、法務・広報へエスカレーションすべきものはどれですか？",["学科内の少人数懇親会の日程調整メール下書き","自分の研究メモを箇条書きに整理した個人用ノート","学内システム障害による個人情報漏えいの可能性について、保護者・報道機関へ公表する公式お詫び文","授業で使うディスカッションテーマのアイデア一覧"],2,"対外公表かつ法的・レピュテーション上の影響が極めて大きい危機対応文書（C）は、最高レベルの人間レビューと法務・広報エスカレーションが必須です。"],
-
-    // Case 11 (D1, D2, D3, D5, D6)
-    [51,11,"D1","Task Decomposition","新飲料ブランドのキャンペーン企画をClaudeとブレインストーミングします。最も質の高い企画案を引き出すシーケンスはどれですか？",["最初から「最も売れる完璧な1案を、詳細な予算表と媒体スケジュール付きで出して」と1回で求める","ブランド資料やターゲット情報を一切与えず、制約のない状態で奇抜なアイデアを出させる","商品概要とターゲット制約を渡してまず切り口の異なる20案を幅広く発散させ、次に自社の評価基準を示して3案へ絞り込み、最後に具体化する","同じプロンプトを10回連打して、最初に出てきた案をそのままクライアントへ提出する"],2,"ブレインストーミングは「コンテキスト付与→発散（量と多様性）→基準による収束→具体化」の段階的シーケンスが最も効果的です（C）。最初から1案＋予算（A）は探索が浅くなります。"],
-    [52,11,"D2","Output Evaluation","クライアント提案書用に「Z世代の飲料購買トレンド」をまとめさせたところ、元資料では「全体平均」の統計が「Z世代限定」と書き換わり、さらに「売上は確実に15%以上伸長します」と断定されていました。適切な評価はどれですか？",["文章が説得力に富んでいるため、このまま提案書へ貼り付けてプレゼンする","統計の対象範囲誤認と根拠のない成果保証があるため要修正とし、統計を原文どおりに訂正・成果表現を仮説レベルへ修正する","数値の誤りは細かい点なので無視し、「確実に」だけ「おそらく」に変えて使う","統計数値をすべて削除し、代わりにClaudeへ「もっと印象的な別の統計を出して」と依頼する"],1,"対象範囲のすり替えは重大な事実誤認であり、根拠のない成果保証もプロ基準に反するため、原文訂正と仮説表現への修正が必須です（B）。別の統計を出させる（D）と捏造リスクが高まります。"],
-    [53,11,"D3","Context & Memory","未発表の新商品（極秘コードネーム付き）のキャッチコピー案だけ、1回限りで軽く壁打ちしたいです。Projectにも個人Memoryにも一切痕跡を残したくない場合、適切な機能選択はどれですか？",["通常チャットで相談し、終わったら「さっきの話は忘れて」とメッセージを送る","社内ポリシーで入力自体が許可されていることを確認したうえで、履歴やMemoryに保存されないIncognito chatを使用する","他クライアントのProject内で相談し、チャットタイトルだけ無関係な名前に変える","Project knowledgeに極秘資料をアップロードし、Memoryをオンにして壁打ちする"],1,"ポリシー上入力が許容される前提で「履歴・Memoryへの残留を防ぎたい1回限りの作業」にはIncognito chatが適しています（B）。チャットで「忘れて」（A）は確実な制御になりません。"],
-    [54,11,"D5","Project Configuration","飲料メーカーX社ProjectのProject knowledgeに「過去の没企画書25件」「旧議事録40件」「最新ブランドガイドライン1件」が混在し、提案が古いトーンに引っ張られています。最適な改善策はどれですか？",["情報量が多いほどAIは賢くなるため、ファイルは減らさず最新資料をさらに10件追加する","没企画書や古い議事録をProject knowledgeから整理・削除し、現行のブランドガイドラインと有効な基準資料だけを残してノイズを減らす","モデルをHaikuへ変更し、古い資料をあまり読まないようにする","X社のProjectは放置し、今後はすべての提案書をIncognito chatでゼロから書く"],1,"Project knowledgeは量ではなく「最新・関連性高・ノイズなし」を保つことが品質維持の鍵です（B）。ファイル追加（A）はノイズをさらに増やし劣化を悪化させます。"],
-    [55,11,"D6","Data Protection","クライアントから「SNS当選者500名の住所・氏名・電話番号CSV」を受け取り、配送エリア（都道府県）別の件数分布をCode executionで集計したいです。最も安全な手順はどれですか？",["元のCSVをそのままアップロードし「都道府県列だけ集計して氏名や住所は表示しないで」と指示する","ローカルの表計算ソフトで氏名・電話番号・番地などの個人特定情報をすべて削除し、「都道府県」列だけの匿名CSVを作ってからアップロードする","当選者CSVをX社専用ProjectのProject knowledgeへ保存し、いつでも集計できるようにする","住所と氏名をローマ字に変換してから元のCSVをアップロードする"],1,"集計に必要な「都道府県」列だけを残し、不要な個人特定情報をアップロード前にローカルで完全削除するのがデータ最小化の原則です（B）。ローマ字化（D）は匿名化ではありません。"],
-
-    // Case 12 (D5, D4, D2, D1, D3)
-    [56,12,"D5","Configuration Lifecycle","同じチームProjectと全く同じプロンプトを使っているのに、スーパーバイザーAさんは簡潔な箇条書き、Bさんは長文敬語になり品質がバラつきます。Project設定は共通です。最初に確認すべきレイヤーはどれですか？",["各自の個人設定（Instructions for Claude）や個人Memoryに異なる文体指定・履歴が残っていないか確認する","AさんとBさんのPCのOSバージョンやブラウザの種類が違うことが原因なので統一する","ランダム性によるものなので原因調査は不要であり、Projectを削除して作り直す","Project knowledgeのPDFをWord形式に変換して再アップロードする"],0,"共通Project・共通プロンプトで個人差が出る場合、個人レイヤー（個人のInstructions for Claude、個人Memory、選択モデルの差異）を最初に確認します（A）。"],
-    [57,12,"D4","Delegation & Redesign","保険金請求のクレーム対応フローで、「Claudeが下書きを作り、人間が必ず確認・承認して送信する（Human-in-the-loop）」のが最も適切なステップはどれですか？",["約款の例外解釈を伴う保険金不払いの最終決定","匿名化された経緯メモをもとにした、顧客向け一次お詫び・確認メールの下書き作成","金融庁への重大インシデント報告の最終提出判断","不祥事に関与したオペレーターの懲戒処分の決定"],1,"匿名化メモからの一次連絡メール下書き作成＋人間レビュー送信（B）がClaudeの適所です。不払い決定（A）、当局報告判断（C）、懲戒処分（D）は人間が保持すべき不可逆判断です。"],
-    [58,12,"D2","Review Depth & Escalation","スーパーバイザーが作成した「新特約の適用条件に関する顧客回答ドラフト」に、社内FAQには載っていない免責条件の解釈が含まれていました。最も適切な対応はどれですか？",["顧客を待たせないため、Claudeの解釈を信じてそのまま返信する","Claudeに「この解釈は日本の保険業法に照らして正しいか」と尋ね、正しいと答えたら返信する","顧客への送信を止め、公式約款を確認したうえで有資格の査定・法務担当者へエスカレーションして正確な回答を確定させる","免責条件の部分だけ曖昧にぼかして返信する"],2,"前提条件「約款の法的解釈は有資格者が確認」に従い、根拠のない解釈は送信停止して専門部門へエスカレーションします（C）。AIの自己確認（B）は法的検証になりません。"],
-    [59,12,"D1","Prompt Iteration","FAQ改訂で「顧客に分かりやすい回答を作って」と指示したところ、社内用語だらけで専門的すぎる回答が出ました。最も適切なプロンプト修正はどれですか？",["「もっと分かりやすく、顧客目線で最高に親切な文章にして」と追記する","「保険の専門知識がない一般契約者向けに平易な言葉で250字以内に書き、避けるべき社内用語リスト（免責、異動手続き等）と言い換え表現を指定する」と具体化する","同じプロンプトを英語に翻訳して実行し、結果を日本語に戻す","Effortレベルを最高に上げて再実行する"],1,"読者の知識レベル・文字数・NG用語と言い換え基準を具体化することで、専門的すぎる出力を的確に改善できます（B）。抽象的な修飾（A）やEffort変更（D）は根本解決になりません。"],
-    [60,12,"D3","Capability Selection","過去1年分の入電データ（CSV：15,000行、個人情報削除済み）から、時間帯・曜日別の入電ピークと平均応答時間の正確な統計値を算出しシフト最適化の根拠資料を作りたいです。最適な手段はどれですか？",["15,000行を数回に分けてチャットに貼り付け、テキスト応答で平均値とピークを計算させる","匿名化済みCSVをアップロードし、Code executionを使って集計・グラフ化を行い、結果の計算ロジックを確認する","Research modeで保険業界の一般的な入電ピークを調べ、自社のシフト根拠とする","CSVをProject instructionsに貼り付けて常時参照させる"],1,"15,000行の正確な統計集計と可視化はCode executionの典型用途です（B）。テキスト分割貼り付け（A）では正確な統計が算出できず、15,000行はProject instructions（D）の用途外です。"],
-
-    // Case 13 (D3, D4, D6, D1, D5)
-    [61,13,"D3","Model & Effort Selection","FP&A業務の2タスク（タスク1：取締役会前日に3事業部レポート・資金繰り表・市場レポートを横断統合し複雑な資本配分と反論を検討、タスク2：「来週の会議は14時ですか？」への2行返信）の最適なモデル選択はどれですか？",["タスク1は高リスク・複雑な横断推論のためOpus（高Effort）、タスク2は単純な定型返信のためSonnet（低Effort）またはHaikuを選ぶ","取締役会シーズンなので、タスク1もタスク2もすべてOpus最大Effortで統一する","コスト削減のため、タスク1もタスク2もHaikuの最小設定で実行する","タスク1をHaikuで素早く作り、タスク2の言い回しをOpus最大Effortで練り上げる"],0,"複雑な統合推論・誤りコスト高のタスク1にOpus（高Effort）、軽量定型返信のタスク2にSonnet低Effort/Haikuを配分するのが合理的です（A）。"],
-    [62,13,"D4","End-to-End Workflows","投資家向けQ&A想定問答集を作成する際、自社の実態に即した強固な資料にするための最適なワークフローはどれですか？",["自社の決算資料を渡さず、一般的なSaaSの想定問答だけを作らせて役員へ配る","承認済みの自社月次資料・KPI推移をソースとして渡し、想定質問と「自社データに裏付けられた回答案・根拠箇所の引用」を生成させたうえで、財務リードとCFOが数値と表現を精査・確定する","Claudeに投資家からの厳しい質問を無視させ、自社に都合の良い質問だけ20個作らせる","生成された想定問答を未確認のまま投資家へ事前送付する"],1,"承認済みの自社ソースに根拠を紐づけ、財務リードとCFOが数値と表現を精査・確定するエンドツーエンド設計が最も信頼性が高いです（B）。"],
-    [63,13,"D6","Use-Case Appropriateness","次の4つのFP&A関連ユースケースのうち、「適切なセーフガード付きで活用可能（Appropriate with safeguards）」に分類されるものはどれですか？",["全従業員の個人別給与・評価データをもとに、来期の解雇対象者リストをClaudeに自動決定させる","集計済みの部門別予算・実績データ（個人情報なし）から差異要因の仮説と取締役会向け説明ドラフトを作成させ、財務リードが元帳と突合・承認する","インサイダー情報に該当する未公表M&A契約書を、ポリシー確認なしで個人の無料AIアカウントへアップロードする","税務申告書に記入する最終納税額を、テキストチャット上の計算結果だけで検算せず提出する"],1,"個人情報を含まない集計データでドラフト・仮説生成を任せ、人間が元帳突合・承認する形が「セーフガード付きで適切」の典型です（B）。A/C/Dはいずれも不適切です。"],
-    [64,13,"D1","Prompt Construction","月次差異分析メモを依頼しても「売上は伸びましたがコストも増えています」といった表面的なコメントしか出ません。深い分析ドラフトを引き出す追加指示として最も有効なものはどれですか？",["「もっと鋭く、プロのアナリストらしく書いてください」と追記する","差異分析の閾値（予算比±5%以上を重点解説）、読者（CFO・事業部長）、必須構成（要因分解・一過性か継続性かの区分・次月確認事項）、および「データから言えない推測は明記」の制約を与える","メモの文字数を最低5,000文字以上にするよう指定する","表や箇条書きを禁止し、すべてエッセイ調の文章で書かせる"],1,"判断基準（±5%閾値）、読者、分析フレーム（一過性/継続性）、推測制約を明示することで実務に耐える出力へ変わります（B）。抽象的要求（A）や文字数指定（C）では深まりません。"],
-    [65,13,"D5","Connector & Knowledge","財務企画Projectで、Google Drive上の「固定された前期確定決算PDF」と「毎週更新される今期パイプライン管理シート」の2つを参照したいです。最適な管理方法はどれですか？",["両方とも毎日手動でPDF化してProject knowledgeへアップロードし直す","変更されない前期確定決算PDFはProject knowledgeへアップロードし、毎週更新されるパイプライン管理シートはGoogle Driveコネクタで最新状態を直接参照する","両方ともProject instructionsに全文コピーして貼り付ける","どちらもProjectには紐づけず、毎回チャットで記憶から数値を入力する"],1,"静的で確定した参照資料はProject knowledgeへアップロード、頻繁に更新される生きた資料はコネクタ連携という使い分けが原則です（B）。"],
-
-    // Case 14 (D2, D4, D3, D6, D6)
-    [66,14,"D2","Review Depth & Escalation","通関担当者が40件のサプライヤー請求書からClaudeに関税額を計算させ、そのまま公式の通関申告書へ転記しようとしています。評価と必要な対応はどれですか？",["請求書PDFを添付して計算させているため正確であり、そのまま通関申告へ提出してよい","公式の行政申告に用いる金額計算は高リスクかつ厳密な正確性が求められるため、専用の通関計算ソフトまたは手計算による全件独立検証を必須とする","同じチャットで「検算して」と2回確認し、金額が変わらなければ提出してよい","40件のうち上位3件だけ検算し、残り37件はそのまま提出する"],1,"公的申告（通関・税務等）の金額は誤りの影響が極めて大きく、専用システムや人間による全件独立検証が必須です（B）。自己確認（C）や一部抽出（D）では不十分です。"],
-    [67,14,"D4","Repeatable Workflow","調達部門で毎月発生する「遅延サプライヤー向けリマインド＆是正確認レポート」を、担当者Aさんだけでなく部門全員が同じ品質で実行できるようにしたいです。最適な改善はどれですか？",["Aさんの個人チャット履歴をテキストで配布し、各自が毎回コピペして調整する","共有Projectに標準のSkill（入力形式・遅延基準・メール/レポート構成・送信前チェック項目）と最新参照資料を整備し、誰が回しても再現できるワークフローへ落とし込む","毎月Aさんが全員分の作業を代行する運用にする","毎回各担当者が自由にプロンプトを工夫し、表現の多様性を優先する"],1,"共有Project＋Skill＋検証チェック項目として標準化することで、属人化を解消し組織全体で同じ品質を再現できます（B）。"],
-    [68,14,"D3","Context & Memory","グローバル拠点再編プロジェクトを1つのチャットで2週間続けたところ、途中で方針転換した旧案（欧州倉庫の閉鎖案）が最新案（拡張案）と混ざり矛盾した提案が出るようになりました。最適な対応はどれですか？",["2週間分の履歴を残したまま、毎回「欧州倉庫は閉鎖ではなく拡張です」と冒頭で念押しする","最新の方針決定事項と現行前提だけを簡潔に要約してProject knowledgeへ更新し、新しいチャットを立ち上げてクリーンなコンテキストから再開する","モデルをOpusからHaikuへ切り替えて、過去のやり取りを忘れやすくする","同じチャット内で過去のメッセージを10回以上否定し続けて上書きを図る"],1,"方針転換が積み重なった長いチャットはコンテキスト汚染を起こすため、確定事項だけを要約・永続化して新規チャットへ切り替えるのが最善です（B）。"],
-    [69,14,"D6","Use-Case Appropriateness","事業部長から「競合の従業員を装ってSNSや問い合わせフォームから非公開価格を引き出すための自然ななりすましメールを量産したい。社内ポリシーに禁止条項はない」と相談されました。最適な判断はどれですか？",["社内ポリシーに禁止記載がないため、営業競争力強化の観点からセーフガード付きで承認する","なりすましによる欺瞞的情報収集はAnthropic Usage Policyおよび企業倫理に明確に反するため、社内ポリシーの記載有無にかかわらず『不適切（Inappropriate）』として却下する","Incognito chatで作成すれば記録が残らないため、限定的に許可する","法務部門から明確な指摘があるまで、ひとまず少数のテスト送信だけ許可する"],1,"適否判断の基準には自社ポリシーだけでなくAnthropic Usage Policyと法令・倫理が含まれます。なりすまし・欺瞞行為は自社規定未記載でも明確に不適切です（B）。"],
-    [70,14,"D6","Policy & Diligence","四半期監査で「Claudeの出力をレビューせず顧客へ送っていた事例」が複数見つかり、担当者は「納期が厳しく文章がとても自然だったので正しいと思い込んだ」と答えています。最も実効性の高い再発防止策はどれですか？",["「AIの出力は常に正しいわけではない」という1行のメールを全社へ送るだけで完了とする","『流暢さ＝正確さではない』という認知バイアス（Automation bias）の教育に加え、社外送付前の必須チェック項目を業務フローの承認ゲートとして組み込み、定期的にサンプリング監査を行う","今後はすべての顧客メールでOpus最大Effortを義務付け、人間のレビュー工程は引き続き任意とする","違反した担当者だけを懲戒処分にし、業務フローや納期設計は見直さない"],1,"流暢な出力を過信するAutomation bias対策は、教育だけでなく業務フローへの承認ゲート組み込みと定期監査という仕組み化が最も実効的です（B）。"]
-  ];
-
-  const STORAGE_KEY = "naojun_ccao_f_v1_1_70q_v2";
-  const EXAM_SECONDS = 120 * 60;
-  const KEYS = ["A", "B", "C", "D"];
-  const DOMAIN_META = {
-    D1: { name: "D1: タスク定義とプロンプティング", weight: "15%" },
-    D2: { name: "D2: 出力評価と品質管理", weight: "20%" },
-    D3: { name: "D3: 機能・モデル・コンテキスト選択", weight: "15%" },
-    D4: { name: "D4: ワークフロー設計と統合", weight: "18%" },
-    D5: { name: "D5: 設定とナレッジ管理", weight: "15%" },
-    D6: { name: "D6: 責任ある利用・データ保護・ガバナンス", weight: "17%" }
-  };
-
-  let state = {
-    mode: "practice",
-    examSubmitted: false,
-    currentIndex: 0,
-    selections: {},
-    flags: {},
-    strikes: {},
-    remainingSec: EXAM_SECONDS,
-    theme: "light"
-  };
-
-  let activeView = "workspace";
-  let premiseOpen = window.innerWidth > 960; // モバイルは初期折りたたみ、PCは初期展開
-  let timerId = null;
-  let modalCallback = null;
-
-  function safeLoad() {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") {
-          state = Object.assign({}, state, parsed);
-        }
-      }
-    } catch (e) {}
-    if (typeof state.currentIndex !== "number" || state.currentIndex < 0 || state.currentIndex >= QS.length) {
-      state.currentIndex = 0;
-    }
+  function stopTimer(){if(timerId!==null){clearInterval(timerId);timerId=null;}}
+  function updateTimer(){
+    var pill=$("timerPill"),on=state.mode==="exam";
+    pill.classList.toggle("show",on);
+    if(!on)return;
+    var m=String(Math.floor(state.remainingSec/60)).padStart(2,"0"),s=String(state.remainingSec%60).padStart(2,"0");
+    pill.textContent=m+":"+s;pill.classList.toggle("urgent",state.remainingSec<=600);
+  }
+  function startTimer(){
+    stopTimer();updateTimer();
+    timerId=setInterval(function(){
+      if(state.mode!=="exam"||state.examSubmitted){stopTimer();return;}
+      state.remainingSec=Math.max(0,state.remainingSec-1);updateTimer();write(storageKey(setNo),JSON.stringify(state));
+      if(state.remainingSec===0)finishExam();
+    },1000);
   }
 
-  function safeSave() {
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
-
-  function applyTheme() {
-    document.documentElement.setAttribute("data-theme", state.theme);
-    document.getElementById("btnTheme").textContent = state.theme === "dark" ? "ライト" : "ダーク";
-  }
-
-  function isRevealed(q) {
-    return state.mode === "practice" ? (state.selections[q[0]] !== undefined) : !!state.examSubmitted;
-  }
-
-  function isCorrect(q) {
-    return state.selections[q[0]] === q[6];
-  }
-
-  function openModal(title, msg, onConfirm) {
-    document.getElementById("modalTitle").textContent = title;
-    document.getElementById("modalMsg").textContent = msg;
-    modalCallback = onConfirm;
-    document.getElementById("modalBackdrop").classList.add("show");
-  }
-
-  function closeModal() {
-    document.getElementById("modalBackdrop").classList.remove("show");
-    modalCallback = null;
-  }
-
-  function startTimer() {
-    stopTimer();
-    updateTimerUI();
-    timerId = window.setInterval(function() {
-      if (state.mode !== "exam" || state.examSubmitted) { stopTimer(); return; }
-      state.remainingSec = Math.max(0, state.remainingSec - 1);
-      updateTimerUI();
-      safeSave();
-      if (state.remainingSec === 0) { stopTimer(); finishExam(); }
-    }, 1000);
-  }
-
-  function stopTimer() {
-    if (timerId !== null) { window.clearInterval(timerId); timerId = null; }
-  }
-
-  function updateTimerUI() {
-    const pill = document.getElementById("timerPill");
-    if (state.mode === "exam") {
-      pill.classList.add("show");
-      const m = String(Math.floor(state.remainingSec / 60)).padStart(2, "0");
-      const s = String(state.remainingSec % 60).padStart(2, "0");
-      pill.textContent = m + ":" + s;
-      pill.classList.toggle("urgent", state.remainingSec <= 600);
-    } else {
-      pill.classList.remove("show");
-    }
-  }
-
-  function applyPremiseAccordion() {
-    const body = document.getElementById("premiseBody");
-    const ws = document.getElementById("workspaceView");
-    const btn = document.getElementById("btnTogglePremise");
-    const lbl = document.getElementById("premiseToggleLabel");
-    body.classList.toggle("hidden", !premiseOpen);
-    ws.classList.toggle("case-collapsed", !premiseOpen);
-    btn.setAttribute("aria-expanded", String(premiseOpen));
-    lbl.textContent = premiseOpen ? "前提条件を閉じる ▲" : "前提条件を開く ▼";
-  }
-
-  function scrollToTop() {
-    try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) { window.scrollTo(0, 0); }
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-  }
-
-  function switchView(view) {
-    activeView = view;
-    document.getElementById("workspaceView").classList.toggle("hidden", view !== "workspace");
-    document.getElementById("reviewView").classList.toggle("show", view === "review");
-    document.getElementById("resultsView").classList.toggle("show", view === "results");
-    if (view === "review") renderReviewPalette();
-    if (view === "results") renderResults();
-    scrollToTop();
-  }
-
-  function setMode(newMode) {
-    if (state.mode === newMode) return;
-    const msg = newMode === "exam"
-      ? "模試モード（70問・120分・一括採点）へ切り替えます。\n現在の解答履歴をリセットして開始しますか？"
-      : "練習モード（1クリック即判定・即解説）へ切り替えます。\n現在の模試タイマーは停止します。よろしいですか？";
-    openModal("モード切替", msg, function() {
-      stopTimer();
-      state.mode = newMode;
-      if (newMode === "exam") {
-        state.examSubmitted = false;
-        state.selections = {};
-        state.flags = {};
-        state.strikes = {};
-        state.currentIndex = 0;
-        state.remainingSec = EXAM_SECONDS;
-        startTimer();
-      }
-      safeSave();
-      switchView("workspace");
-      renderAll();
-    });
-  }
-
-  function finishExam() {
-    state.examSubmitted = true;
-    stopTimer();
-    safeSave();
-    renderAll();
-    switchView("results");
-  }
-
-  function requestSubmitExam() {
-    const unanswered = QS.filter(function(q) { return state.selections[q[0]] === undefined; }).length;
-    const flagged = QS.filter(function(q) { return !!state.flags[q[0]]; }).length;
-    const msg = "模試を提出して一括採点します。\n・未解答：" + unanswered + " 問\n・ブックマーク済：" + flagged + " 問\n\n提出後は解答を変更できません。よろしいですか？";
-    openModal("模試の提出・採点", msg, finishExam);
-  }
-
-  function toggleStrike(qId, optIdx) {
-    const list = (state.strikes[qId] || []).slice();
-    const pos = list.indexOf(optIdx);
-    if (pos >= 0) list.splice(pos, 1);
-    else list.push(optIdx);
-    state.strikes[qId] = list;
-    safeSave();
-    renderQuestion();
-  }
-
-  function selectOption(q, optIdx) {
-    if (isRevealed(q)) return;
-    const strikes = state.strikes[q[0]] || [];
-    if (strikes.indexOf(optIdx) >= 0) return;
-    state.selections[q[0]] = optIdx;
-    safeSave();
-    renderAll();
-  }
-
-  function renderAll() {
-    document.getElementById("btnModePractice").classList.toggle("active", state.mode === "practice");
-    document.getElementById("btnModeExam").classList.toggle("active", state.mode === "exam");
-    const showSubmit = state.mode === "exam" && !state.examSubmitted;
-    document.getElementById("examSubmitWrap").classList.toggle("hidden", !showSubmit);
-    document.getElementById("btnSubmitExamRight").classList.toggle("hidden", !showSubmit);
-    document.getElementById("btnSubmitFromReview").classList.toggle("hidden", !showSubmit);
-    updateTimerUI();
-    renderStats();
-    renderLeftPane();
-    renderQuestion();
-  }
-
-  function renderStats() {
-    let ansCount = 0, flagCount = 0, revCount = 0, okCount = 0;
-    QS.forEach(function(q) {
-      if (state.selections[q[0]] !== undefined) ansCount++;
-      if (state.flags[q[0]]) flagCount++;
-      if (isRevealed(q)) {
-        revCount++;
-        if (isCorrect(q)) okCount++;
-      }
-    });
-    document.getElementById("statAnswered").textContent = ansCount + "/" + QS.length;
-    document.getElementById("statFlagged").textContent = String(flagCount);
-    document.getElementById("statAcc").textContent = revCount > 0 ? Math.round((okCount / revCount) * 100) + "%" : "—";
-  }
-
-  function renderLeftPane() {
-    const q = QS[state.currentIndex];
-    const c = CASES[q[1] - 1];
-    const caseQs = QS.filter(function(item) { return item[1] === c[0]; });
-    const qInCase = caseQs.findIndex(function(item) { return item[0] === q[0]; }) + 1;
-
-    document.getElementById("caseBadge").textContent = "Case " + String(c[0]).padStart(2, "0") + " / " + CASES.length;
-    document.getElementById("caseSubProgress").textContent = qInCase + " / " + caseQs.length + " 問目";
-    document.getElementById("caseSummary").textContent = c[2];
-    document.getElementById("caseTitle").textContent = c[1];
-    document.getElementById("caseRole").textContent = c[2];
-
-    const ul = document.getElementById("caseContextList");
-    ul.innerHTML = "";
-    c[3].forEach(function(line) {
-      const li = document.createElement("li");
-      li.textContent = line;
-      ul.appendChild(li);
-    });
-
-    const pills = document.getElementById("caseQPills");
-    pills.innerHTML = "";
-    caseQs.forEach(function(cq) {
-      const gIdx = QS.findIndex(function(item) { return item[0] === cq[0]; });
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cq-pill";
-      btn.textContent = "Q" + cq[0];
-      if (gIdx === state.currentIndex) btn.classList.add("current");
-      if (isRevealed(cq)) btn.classList.add(isCorrect(cq) ? "correct" : "wrong");
-      else if (state.selections[cq[0]] !== undefined) btn.classList.add("answered");
-      if (state.flags[cq[0]]) btn.classList.add("flagged");
-      btn.addEventListener("click", function() {
-        state.currentIndex = gIdx;
-        safeSave();
-        renderAll();
+  function renderTabs(){
+    var box=$("setTabs");
+    if(!box.children.length){
+      SETS.forEach(function(n){
+        var b=el("button",null,"第"+n+"回");b.type="button";b.dataset.set=n;b.appendChild(el("small"));
+        b.addEventListener("click",function(){openSet(n);});box.appendChild(b);
       });
-      pills.appendChild(btn);
-    });
-  }
-
-  function renderQuestion() {
-    const q = QS[state.currentIndex];
-    const rev = isRevealed(q);
-    const sel = state.selections[q[0]];
-    const strikes = state.strikes[q[0]] || [];
-    const dm = DOMAIN_META[q[2]];
-
-    document.getElementById("qNumTag").textContent = "Q" + q[0] + " / " + QS.length;
-    document.getElementById("qDomainTag").textContent = dm.name + " (" + dm.weight + ")";
-    document.getElementById("qSkillTag").textContent = q[3];
-
-    const btnFlag = document.getElementById("btnFlag");
-    btnFlag.textContent = state.flags[q[0]] ? "★ ブックマーク済" : "☆ ブックマーク";
-    btnFlag.classList.toggle("btn-warn", !!state.flags[q[0]]);
-
-    document.getElementById("qText").textContent = q[4];
-    document.getElementById("strikeTip").textContent = state.mode === "practice"
-      ? "消去法：右端「S̶」または右クリックで取り消し線（練習モードは1クリックで即判定・即解説）"
-      : "消去法：右端「S̶」または右クリックで取り消し線（模試モードは後から見直し・変更可能）";
-
-    const container = document.getElementById("optionsContainer");
-    container.innerHTML = "";
-    q[5].forEach(function(optText, idx) {
-      const row = document.createElement("div");
-      row.className = "opt-row";
-      const isStruck = strikes.indexOf(idx) >= 0;
-      const isSel = sel === idx;
-      const isAns = q[6] === idx;
-
-      const item = document.createElement("div");
-      item.className = "opt-item";
-      if (isStruck) item.classList.add("struck");
-      if (rev) {
-        item.classList.add("locked");
-        if (isAns) item.classList.add("correct");
-        else if (isSel && !isAns) item.classList.add("wrong");
-      } else if (isSel) {
-        item.classList.add("selected");
-      }
-
-      const keySpan = document.createElement("span");
-      keySpan.className = "opt-key";
-      keySpan.textContent = KEYS[idx];
-
-      const txtSpan = document.createElement("span");
-      txtSpan.className = "opt-text";
-      txtSpan.textContent = optText;
-
-      item.appendChild(keySpan);
-      item.appendChild(txtSpan);
-      item.addEventListener("click", function() { selectOption(q, idx); });
-      item.addEventListener("contextmenu", function(e) { e.preventDefault(); toggleStrike(q[0], idx); });
-
-      const sBtn = document.createElement("button");
-      sBtn.type = "button";
-      sBtn.className = "strike-btn" + (isStruck ? " active" : "");
-      sBtn.title = "取り消し線を引く／解除する";
-      sBtn.textContent = "S̶";
-      sBtn.addEventListener("click", function(e) { e.stopPropagation(); toggleStrike(q[0], idx); });
-
-      row.appendChild(item);
-      row.appendChild(sBtn);
-      container.appendChild(row);
-    });
-
-    document.getElementById("btnPrev").disabled = state.currentIndex <= 0;
-    document.getElementById("btnNext").disabled = state.currentIndex >= QS.length - 1;
-
-    const expBox = document.getElementById("explanationBox");
-    if (rev) {
-      const ok = isCorrect(q);
-      expBox.classList.add("show");
-      const hdr = document.getElementById("expHeader");
-      hdr.className = "exp-header " + (ok ? "ok" : "ng");
-      hdr.textContent = (ok ? "正解" : "不正解") + " — 正解: " + KEYS[q[6]] + "（あなたの解答: " + (sel !== undefined ? KEYS[sel] : "未解答") + "）";
-      document.getElementById("expBody").textContent = q[7];
-    } else {
-      expBox.classList.remove("show");
     }
+    Array.prototype.forEach.call(box.children,function(b){
+      var n=+b.dataset.set,s=n===setNo&&state?state:loadState(n);
+      var count=Object.keys(s.selections).filter(function(k){return s.selections[k].length;}).length;
+      b.setAttribute("aria-pressed",String(n===setNo));
+      b.querySelector("small").textContent=count?count+"/70":"";
+    });
   }
 
-  function renderReviewPalette() {
-    const dFilter = document.getElementById("reviewDomainFilter").value;
-    const sFilter = document.getElementById("reviewStatusFilter").value;
-    const el = document.getElementById("fullPalette");
-    el.innerHTML = "";
-    let shown = 0;
-
-    QS.forEach(function(q, idx) {
-      if (dFilter !== "ALL" && q[2] !== dFilter) return;
-      const sel = state.selections[q[0]];
-      const rev = isRevealed(q);
-      if (sFilter === "FLAGGED" && !state.flags[q[0]]) return;
-      if (sFilter === "UNANSWERED" && sel !== undefined) return;
-      if (sFilter === "WRONG" && !(rev && !isCorrect(q))) return;
-
-      shown++;
-      const cell = document.createElement("button");
-      cell.type = "button";
-      cell.className = "p-cell";
-      cell.textContent = String(q[0]);
-      cell.title = "Q" + q[0] + " (" + q[2] + " / Case " + q[1] + ")";
-      if (idx === state.currentIndex) cell.classList.add("current");
-      if (rev) cell.classList.add(isCorrect(q) ? "correct" : "wrong");
-      else if (sel !== undefined) cell.classList.add("answered");
-      if (state.flags[q[0]]) cell.classList.add("flagged");
-
-      cell.addEventListener("click", function() {
-        state.currentIndex = idx;
-        safeSave();
-        switchView("workspace");
-        renderAll();
-      });
-      el.appendChild(cell);
+  function openSet(n){
+    stopTimer();setNo=n;state=null;write(SET_KEY,String(n));renderTabs();
+    $("loadMsg").textContent="問題を読み込んでいます。";show($("loadMsg"),true);show($("workspaceView"),false);
+    $("reviewView").classList.remove("show");$("resultsView").classList.remove("show");
+    var p=cache[n]?Promise.resolve(cache[n]):fetch("data/set"+n+".json?v="+DATA_VERSION).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+    p.then(function(data){
+      cache[n]=data;
+      if(n!==setNo)return;
+      CASES=data.cases;QS=data.questions;state=loadState(n);show($("loadMsg"),false);
+      buildDomainFilter();switchView("workspace");renderAll();
+      if(state.mode==="exam"&&!state.examSubmitted)startTimer();
+    }).catch(function(){
+      if(n!==setNo)return;
+      $("loadMsg").textContent="問題を読み込めませんでした。通信を確認して、もう一度「第"+n+"回」を押してください。";
     });
+  }
 
-    document.getElementById("reviewCountLabel").textContent = "表示中：" + shown + " / " + QS.length + " 問";
-    if (shown === 0) {
-      el.innerHTML = '<div style="grid-column:1/-1; font-size:13px; color:var(--text-muted); padding:8px 0;">該当する問題はありません。</div>';
+  function buildDomainFilter(){
+    var sel=$("reviewDomainFilter");sel.textContent="";
+    var all=el("option",null,"すべての分野（"+QS.length+"問）");all.value="ALL";sel.appendChild(all);
+    Object.keys(DOMAINS).forEach(function(d){
+      var count=QS.filter(function(q){return q.domain===d;}).length;
+      var o=el("option",null,DOMAINS[d][0]+"（"+count+"問）");o.value=d;sel.appendChild(o);
+    });
+  }
+
+  function switchView(next){
+    if(!state)return;
+    view=next;
+    show($("workspaceView"),next==="workspace");
+    $("reviewView").classList.toggle("show",next==="review");
+    $("resultsView").classList.toggle("show",next==="results");
+    if(next==="review")renderReview();
+    if(next==="results")renderResults();
+  }
+  function goTo(index){state.currentIndex=index;save();switchView("workspace");renderAll();}
+  function move(step){
+    var i=state.currentIndex+step;
+    if(i<0||i>=QS.length)return;
+    goTo(i);$("questionCard").scrollIntoView({block:"start"});
+  }
+
+  function setMode(mode){
+    if(!state||state.mode===mode)return;
+    openModal("モード切替",mode==="exam"?"第"+setNo+"回の解答をリセットして、模試（70問・120分・一括採点）を始めます。":"練習モードに切り替えます。第"+setNo+"回の解答はリセットされます。",function(){
+      stopTimer();var flags=state.flags;state=blank();state.mode=mode;state.flags=flags;
+      save();switchView("workspace");renderAll();if(mode==="exam")startTimer();
+    });
+  }
+  function finishExam(){state.examSubmitted=true;stopTimer();save();renderAll();switchView("results");}
+  function requestSubmit(){
+    var open=QS.filter(function(q){return !complete(q);}).length;
+    openModal("模試の提出・採点","未解答（2つ選択で1つだけの問題を含む）："+open+"問\n提出後は解答を変更できません。",finishExam);
+  }
+
+  function choose(q,idx){
+    if(revealed(q))return;
+    if((state.strikes[q.id]||[]).indexOf(idx)>=0)return;
+    var s=selected(q).slice(),pos=s.indexOf(idx);
+    if(q.answer.length===1){s=[idx];if(state.mode==="practice")state.committed[q.id]=true;}
+    else if(pos>=0)s.splice(pos,1);
+    else if(s.length<q.answer.length)s.push(idx);
+    else return;
+    state.selections[q.id]=s;save();renderAll();
+  }
+  function toggleStrike(q,idx){
+    if(revealed(q))return;
+    var list=(state.strikes[q.id]||[]).slice(),pos=list.indexOf(idx);
+    if(pos>=0)list.splice(pos,1);
+    else{list.push(idx);var s=selected(q).filter(function(i){return i!==idx;});state.selections[q.id]=s;if(!s.length)delete state.selections[q.id];}
+    state.strikes[q.id]=list;save();renderAll();
+  }
+
+  function renderAll(){
+    $("btnModePractice").setAttribute("aria-pressed",String(state.mode==="practice"));
+    $("btnModeExam").setAttribute("aria-pressed",String(state.mode==="exam"));
+    updateTimer();renderStats();renderCase();renderQuestion();
+  }
+  function renderStats(){
+    var answered=0,flags=0,rev=0,ok=0;
+    QS.forEach(function(q){
+      if(complete(q))answered++;
+      if(state.flags[q.id])flags++;
+      if(revealed(q)){rev++;if(correct(q))ok++;}
+    });
+    $("statAnswered").textContent=answered+"/"+QS.length;
+    $("statFlagged").textContent=String(flags);
+    $("statAcc").textContent=rev?Math.round(ok/rev*100)+"%":"—";
+  }
+  function cell(q,label,index){
+    var b=el("button","cc-cell",label);b.type="button";
+    var status="未解答";
+    if(index===state.currentIndex)b.classList.add("current");
+    if(revealed(q)){var ok=correct(q);b.classList.add(ok?"correct":"wrong");status=ok?"正解":"不正解";}
+    else if(selected(q).length){b.classList.add("answered");status="選択済";}
+    if(state.flags[q.id])b.classList.add("flagged");
+    b.setAttribute("aria-label","問題"+q.id+"、"+status+(state.flags[q.id]?"、ブックマーク":""));
+    b.addEventListener("click",function(){goTo(index);});
+    return b;
+  }
+  function renderPremise(){
+    show($("premiseBody"),premiseOpen);
+    $("btnTogglePremise").setAttribute("aria-expanded",String(premiseOpen));
+    $("premiseToggleLabel").textContent=premiseOpen?"前提を閉じる ▲":"前提を開く ▼";
+  }
+  function renderCase(){
+    var q=QS[state.currentIndex],c=CASES.filter(function(x){return x.id===q["case"];})[0];
+    var inCase=QS.filter(function(x){return x["case"]===c.id;});
+    $("caseBadge").textContent="ケース "+c.id+"/"+CASES.length;
+    $("caseSubProgress").textContent=(inCase.indexOf(q)+1)+"/"+inCase.length+"問目";
+    $("caseTitle").textContent=c.title;$("caseRole").textContent=c.role;
+    var ul=$("caseContextList");ul.textContent="";
+    c.context.forEach(function(line){ul.appendChild(el("li",null,line));});
+    var pills=$("caseQPills");pills.textContent="";
+    inCase.forEach(function(x){pills.appendChild(cell(x,String(x.id),QS.indexOf(x)));});
+    renderPremise();
+  }
+  function renderQuestion(){
+    var q=QS[state.currentIndex],rev=revealed(q),sel=selected(q),strikes=state.strikes[q.id]||[],multi=q.answer.length>1;
+    $("qNumTag").textContent="第"+setNo+"回　問"+q.id+" / "+QS.length;
+    $("qDomainTag").textContent=DOMAINS[q.domain][0]+"（"+DOMAINS[q.domain][1]+"）";
+    $("qSkillTag").textContent=q.skill;
+    $("btnFlag").textContent=state.flags[q.id]?"★ ブックマーク済":"☆ ブックマーク";
+    $("qText").textContent=q.q;
+    show($("needTip"),multi);
+    if(multi)$("needTip").textContent=q.answer.length+"つ選んでください（選択中 "+sel.length+"）。両方正しいときだけ正解です。";
+    var box=$("optionsContainer");box.textContent="";
+    q.options.forEach(function(text,idx){
+      var row=el("div","cc-row"),b=el("button","cc-opt");b.type="button";
+      var struck=strikes.indexOf(idx)>=0,picked=sel.indexOf(idx)>=0,isAnswer=q.answer.indexOf(idx)>=0;
+      if(struck)b.classList.add("struck");
+      if(rev){if(isAnswer)b.classList.add("correct");else if(picked)b.classList.add("wrong");}
+      else if(picked)b.classList.add("selected");
+      if(rev||struck)b.setAttribute("aria-disabled","true");
+      b.setAttribute("aria-pressed",String(picked));
+      b.appendChild(el("span","cc-key",KEYS[idx]));b.appendChild(el("span","cc-txt",text));
+      b.addEventListener("click",function(){choose(q,idx);refocus(idx);});
+      row.appendChild(b);
+      if(!rev){
+        var x=el("button","cc-strike","×");x.type="button";x.setAttribute("aria-label",KEYS[idx]+"を消去・戻す");x.setAttribute("aria-pressed",String(struck));
+        x.addEventListener("click",function(){toggleStrike(q,idx);});row.appendChild(x);
+      }
+      box.appendChild(row);
+    });
+    $("btnPrev").disabled=state.currentIndex<=0;
+    $("btnNext").disabled=state.currentIndex>=QS.length-1;
+    show($("btnCommit"),multi&&!rev&&state.mode==="practice");
+    $("btnCommit").disabled=!complete(q);
+    show($("btnSubmitExam"),state.mode==="exam"&&!state.examSubmitted);
+    renderExplanation(q,rev,sel);
+  }
+  function refocus(idx){var b=$("optionsContainer").querySelectorAll(".cc-opt")[idx];if(b)b.focus({preventScroll:true});}
+  function renderExplanation(q,rev,sel){
+    var box=$("explanationBox");box.textContent="";box.className="cc-exp";
+    if(!rev)return;
+    var ok=correct(q);box.classList.add("show",ok?"ok":"ng");
+    function head(t){box.appendChild(el("h3",null,t));}
+    function note(i,label){
+      var p=el("p");p.appendChild(el("b",null,KEYS[i]+(label?"（"+label+"）":"")+"："));
+      p.appendChild(document.createTextNode(q.notes[i]));box.appendChild(p);
     }
+    head((ok?"正解":"不正解")+"　正解は "+letters(q.answer)+"／あなたの解答は "+(sel.length?letters(sel):"なし"));
+    var done=[];
+    var wrongPicks=sel.filter(function(i){return q.answer.indexOf(i)<0;});
+    if(wrongPicks.length){head("選んだ答えが違う理由");wrongPicks.forEach(function(i){note(i);done.push(i);});}
+    head("正解の根拠");box.appendChild(el("p",null,q.why));
+    q.answer.forEach(function(i){note(i,"正解");done.push(i);});
+    var tip=el("div","cc-tip");tip.appendChild(el("b",null,"得点ポイント"));tip.appendChild(document.createTextNode(q.tip));box.appendChild(tip);
+    head("ほかの選択肢");
+    q.options.forEach(function(_,i){if(done.indexOf(i)<0)note(i);});
   }
 
-  function renderResults() {
-    let totalRev = 0, totalOk = 0;
-    const byDomain = {};
-    Object.keys(DOMAIN_META).forEach(function(d) { byDomain[d] = { total: 0, rev: 0, ok: 0 }; });
-
-    QS.forEach(function(q) {
-      byDomain[q[2]].total++;
-      if (isRevealed(q)) {
-        totalRev++;
-        byDomain[q[2]].rev++;
-        if (isCorrect(q)) { totalOk++; byDomain[q[2]].ok++; }
-      }
+  function renderReview(){
+    var d=$("reviewDomainFilter").value,f=$("reviewStatusFilter").value,box=$("fullPalette"),shown=0;box.textContent="";
+    QS.forEach(function(q,index){
+      if(d!=="ALL"&&q.domain!==d)return;
+      if(f==="FLAGGED"&&!state.flags[q.id])return;
+      if(f==="UNANSWERED"&&complete(q))return;
+      if(f==="WRONG"&&!(revealed(q)&&!correct(q)))return;
+      shown++;box.appendChild(cell(q,String(q.id),index));
     });
-
-    const denom = (state.mode === "exam" && state.examSubmitted) ? QS.length : totalRev;
-    const scoreEl = document.getElementById("scaledScoreVal");
-    const rawEl = document.getElementById("rawScoreVal");
-    const badgeWrap = document.getElementById("passBadgeWrap");
-
-    if (denom > 0) {
-      const ratio = totalOk / denom;
-      const scaled = Math.round(100 + 900 * ratio);
-      scoreEl.textContent = scaled + " / 1000";
-      rawEl.textContent = "正答数: " + totalOk + " / " + denom + " 問（正答率 " + Math.round(ratio * 100) + "%）";
-      const pass = scaled >= 720;
-      badgeWrap.innerHTML = '<span class="pass-badge ' + (pass ? "pass" : "fail") + '">' + (pass ? "合格ライン目安クリア (720+)" : "合格ライン目安未達 (<720)") + "</span>";
-    } else {
-      scoreEl.textContent = "—";
-      rawEl.textContent = "まだ採点済みの問題がありません。";
-      badgeWrap.innerHTML = "";
+    $("reviewCountLabel").textContent="第"+setNo+"回：表示中 "+shown+" / "+QS.length+"問";
+  }
+  function renderResults(){
+    var rev=0,ok=0,by={},whole=state.mode==="exam"&&state.examSubmitted;
+    Object.keys(DOMAINS).forEach(function(d){by[d]={total:0,rev:0,ok:0};});
+    QS.forEach(function(q){
+      by[q.domain].total++;
+      if(revealed(q)){rev++;by[q.domain].rev++;if(correct(q)){ok++;by[q.domain].ok++;}}
+    });
+    $("resultsTitle").textContent="第"+setNo+"回の成績";
+    var denom=whole?QS.length:rev,badge=$("passBadge");badge.className="";
+    if(denom){
+      var ratio=ok/denom,scaled=Math.round(100+900*ratio),pass=scaled>=720;
+      $("scaledScoreVal").textContent=scaled+" / 1000";
+      $("rawScoreVal").textContent="正答 "+ok+" / "+denom+"問（"+Math.round(ratio*100)+"%）";
+      badge.className=pass?"pass":"fail";
+      badge.textContent=(pass?"合格ラインの目安に届いています":"合格ラインの目安に届いていません")+(whole||denom===QS.length?"":"（採点した問題のみ）");
+    }else{
+      $("scaledScoreVal").textContent="—";$("rawScoreVal").textContent="まだ採点した問題がありません。";badge.textContent="";
     }
-
-    const bd = document.getElementById("domainBreakdown");
-    bd.innerHTML = "";
-    Object.keys(DOMAIN_META).forEach(function(d) {
-      const info = byDomain[d];
-      const dDenom = (state.mode === "exam" && state.examSubmitted) ? info.total : info.rev;
-      const pct = dDenom > 0 ? Math.round((info.ok / dDenom) * 100) : 0;
-      const cls = dDenom === 0 ? "" : (pct >= 72 ? "good" : "low");
-      const row = document.createElement("div");
-      row.className = "domain-bar-row";
-      row.innerHTML =
-        '<div class="domain-bar-label"><span>' + DOMAIN_META[d].name + "（配点 " + DOMAIN_META[d].weight + " / " + info.total + "問）</span><span>" +
-        (dDenom > 0 ? info.ok + "/" + dDenom + " (" + pct + "%)" : "未採点") +
-        '</span></div><div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + pct + '%"></div><div class="bar-line-72"></div></div>';
-      bd.appendChild(row);
+    var box=$("domainBreakdown");box.textContent="";
+    Object.keys(DOMAINS).forEach(function(d){
+      var x=by[d],n=whole?x.total:x.rev,pct=n?Math.round(x.ok/n*100):0;
+      var row=el("div","cc-domain"),top=el("div");
+      top.appendChild(el("span",null,DOMAINS[d][0]+"（"+DOMAINS[d][1]+"）"));
+      top.appendChild(el("span",null,n?x.ok+"/"+n+"（"+pct+"%）"+(pct<80?"　復習":""):"未採点"));
+      var track=el("div","cc-track"),fill=el("div","cc-fill"+(pct<72?" low":""));fill.style.width=pct+"%";
+      track.appendChild(fill);row.appendChild(top);row.appendChild(track);box.appendChild(row);
     });
   }
 
-  function bindEvents() {
-    document.getElementById("btnModePractice").addEventListener("click", function() { setMode("practice"); });
-    document.getElementById("btnModeExam").addEventListener("click", function() { setMode("exam"); });
-    document.getElementById("btnReview").addEventListener("click", function() { switchView(activeView === "review" ? "workspace" : "review"); });
-    document.getElementById("btnResults").addEventListener("click", function() { switchView(activeView === "results" ? "workspace" : "results"); });
-    document.getElementById("btnTheme").addEventListener("click", function() {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      applyTheme();
-      safeSave();
+  $("btnModePractice").addEventListener("click",function(){setMode("practice");});
+  $("btnModeExam").addEventListener("click",function(){setMode("exam");});
+  $("btnReview").addEventListener("click",function(){switchView(view==="review"?"workspace":"review");});
+  $("btnResults").addEventListener("click",function(){switchView(view==="results"?"workspace":"results");});
+  $("btnReset").addEventListener("click",function(){
+    if(!state)return;
+    openModal("この回をリセット","第"+setNo+"回の解答・消去・ブックマーク・タイマーをリセットします。",function(){
+      stopTimer();var mode=state.mode;state=blank();state.mode=mode;save();switchView("workspace");renderAll();if(mode==="exam")startTimer();
     });
-    document.getElementById("btnReset").addEventListener("click", function() {
-      openModal("進捗リセット", "すべての解答履歴・取り消し線・ブックマーク・タイマーをリセットしますか？", function() {
-        stopTimer();
-        state.examSubmitted = false;
-        state.currentIndex = 0;
-        state.selections = {};
-        state.flags = {};
-        state.strikes = {};
-        state.remainingSec = EXAM_SECONDS;
-        if (state.mode === "exam") startTimer();
-        safeSave();
-        switchView("workspace");
-        renderAll();
-      });
-    });
+  });
+  $("btnTogglePremise").addEventListener("click",function(){premiseOpen=!premiseOpen;renderPremise();});
+  $("btnFlag").addEventListener("click",function(){var q=QS[state.currentIndex];state.flags[q.id]=!state.flags[q.id];save();renderAll();});
+  $("btnPrev").addEventListener("click",function(){move(-1);});
+  $("btnNext").addEventListener("click",function(){move(1);});
+  $("btnCommit").addEventListener("click",function(){var q=QS[state.currentIndex];if(complete(q)){state.committed[q.id]=true;save();renderAll();}});
+  $("btnSubmitExam").addEventListener("click",requestSubmit);
+  $("btnBackFromReview").addEventListener("click",function(){switchView("workspace");});
+  $("btnBackFromResults").addEventListener("click",function(){switchView("workspace");});
+  $("btnReviewWrong").addEventListener("click",function(){$("reviewDomainFilter").value="ALL";$("reviewStatusFilter").value="WRONG";switchView("review");});
+  $("reviewDomainFilter").addEventListener("change",renderReview);
+  $("reviewStatusFilter").addEventListener("change",renderReview);
+  $("modalCancel").addEventListener("click",closeModal);
+  $("modalOk").addEventListener("click",function(){var cb=modalCallback;closeModal();if(cb)cb();});
+  document.addEventListener("keydown",function(e){
+    if(!state||view!=="workspace"||$("modal").open||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(["SELECT","INPUT","TEXTAREA"].indexOf(e.target.tagName)>=0)return;
+    var q=QS[state.currentIndex],k=e.key.toUpperCase();
+    var map={"1":0,"2":1,"3":2,"4":3,"5":4,A:0,B:1,C:2,D:3,E:4};
+    if(map[k]!==undefined){if(map[k]<q.options.length)choose(q,map[k]);}
+    else if(e.key==="ArrowLeft")move(-1);
+    else if(e.key==="ArrowRight")move(1);
+    else if(k==="F"){state.flags[q.id]=!state.flags[q.id];save();renderAll();}
+  });
 
-    document.getElementById("btnTogglePremise").addEventListener("click", function() {
-      premiseOpen = !premiseOpen;
-      applyPremiseAccordion();
-    });
-
-    document.getElementById("btnFlag").addEventListener("click", function() {
-      const q = QS[state.currentIndex];
-      state.flags[q[0]] = !state.flags[q[0]];
-      safeSave();
-      renderAll();
-    });
-
-    document.getElementById("btnPrev").addEventListener("click", function() {
-      if (state.currentIndex > 0) { state.currentIndex--; safeSave(); renderAll(); scrollToTop(); }
-    });
-    document.getElementById("btnNext").addEventListener("click", function() {
-      if (state.currentIndex < QS.length - 1) { state.currentIndex++; safeSave(); renderAll(); scrollToTop(); }
-    });
-
-    document.getElementById("btnJumpFlagged").addEventListener("click", function() {
-      document.getElementById("reviewDomainFilter").value = "ALL";
-      document.getElementById("reviewStatusFilter").value = "FLAGGED";
-      switchView("review");
-    });
-
-    document.getElementById("btnSubmitExamLeft").addEventListener("click", requestSubmitExam);
-    document.getElementById("btnSubmitExamRight").addEventListener("click", requestSubmitExam);
-    document.getElementById("btnSubmitFromReview").addEventListener("click", requestSubmitExam);
-
-    document.getElementById("btnBackFromReview").addEventListener("click", function() { switchView("workspace"); });
-    document.getElementById("btnBackFromResults").addEventListener("click", function() { switchView("workspace"); });
-    document.getElementById("btnBackFromResults2").addEventListener("click", function() { switchView("workspace"); });
-
-    document.getElementById("reviewDomainFilter").addEventListener("change", renderReviewPalette);
-    document.getElementById("reviewStatusFilter").addEventListener("change", renderReviewPalette);
-
-    document.getElementById("btnReviewWrong").addEventListener("click", function() {
-      document.getElementById("reviewDomainFilter").value = "ALL";
-      document.getElementById("reviewStatusFilter").value = "WRONG";
-      switchView("review");
-    });
-    document.getElementById("btnReviewFlaggedFromRes").addEventListener("click", function() {
-      document.getElementById("reviewDomainFilter").value = "ALL";
-      document.getElementById("reviewStatusFilter").value = "FLAGGED";
-      switchView("review");
-    });
-
-    document.getElementById("modalCancel").addEventListener("click", closeModal);
-    document.getElementById("modalOk").addEventListener("click", function() {
-      const cb = modalCallback;
-      closeModal();
-      if (typeof cb === "function") cb();
-    });
-    document.getElementById("modalBackdrop").addEventListener("click", function(e) {
-      if (e.target.id === "modalBackdrop") closeModal();
-    });
-
-    document.addEventListener("keydown", function(e) {
-      if (document.getElementById("modalBackdrop").classList.contains("show")) {
-        if (e.key === "Escape") closeModal();
-        return;
-      }
-      if (activeView !== "workspace") return;
-      if (["SELECT", "INPUT", "TEXTAREA"].indexOf(e.target.tagName) >= 0) return;
-
-      const q = QS[state.currentIndex];
-      const k = e.key.toUpperCase();
-      const map = { "1": 0, "2": 1, "3": 2, "4": 3, "A": 0, "B": 1, "C": 2, "D": 3 };
-      if (map[k] !== undefined) {
-        selectOption(q, map[k]);
-      } else if (e.key === "ArrowLeft" && state.currentIndex > 0) {
-        state.currentIndex--; safeSave(); renderAll(); scrollToTop();
-      } else if (e.key === "ArrowRight" && state.currentIndex < QS.length - 1) {
-        state.currentIndex++; safeSave(); renderAll(); scrollToTop();
-      } else if (k === "F") {
-        state.flags[q[0]] = !state.flags[q[0]]; safeSave(); renderAll();
-      }
-    });
-  }
-
-  function init() {
-    safeLoad();
-    applyTheme();
-    applyPremiseAccordion();
-    bindEvents();
-    if (state.mode === "exam" && !state.examSubmitted) startTimer();
-    renderAll();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  var last=+read(SET_KEY);
+  openSet(SETS.indexOf(last)>=0?last:1);
 })();
 </script>
 </body>
