@@ -34,8 +34,9 @@ const page=pathToFileURL(fileURLToPath(new URL('../ai-shiritori/index.html',impo
 const read=id=>evalJS("document.getElementById("+JSON.stringify(id)+").textContent");
 const event=async snippet=>evalJS("(() => {"+snippet+"})()");
 const click=id=>event("document.getElementById("+JSON.stringify(id)+").click()");
-const select=(id,value)=>event("const e=document.getElementById("+JSON.stringify(id)+"); e.value="+JSON.stringify(String(value))+"; e.dispatchEvent(new Event('change',{bubbles:true}));");
-const level=x=>event("document.querySelector('input[value="+x+"]').click()");
+// People, character etc. are radio groups; sound settings are still <select>.
+const select=(id,value)=>event("const v="+JSON.stringify(String(value))+";const radio=[...document.querySelectorAll('input[type=radio][name="+id+"]')].find(r=>r.value===v);if(radio){radio.click();return;}const e=document.getElementById("+JSON.stringify(id)+"); e.value=v; e.dispatchEvent(new Event('change',{bubbles:true}));");
+const level=x=>event("document.querySelector('input[name=level][value="+x+"]').click()");
 await cmd('Page.enable');await cmd('Runtime.enable');await cmd('Network.enable');
 await cmd('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
 async function load(width,mobile=width<=430){
@@ -107,6 +108,21 @@ assert.match(await read('calcText'),/差.*0.*1文字目/);
 await active();await click('said');assert.match(await read('calcText'),/2〜8文字の外/);
 await screenshot('super-390');
 log('super uses exact example (first kana of previous word), ten seconds, position & out-of-range fallback');
+await load(390);await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:740,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:740});
+const cast=()=>evalJS("(() => {const s=document.querySelector('#cast svg');return {name:document.body.dataset.cast,mood:s.dataset.mood,drawn:s.getBBox().width>200,moods:['idle','count','win','out'].map(k=>[...s.querySelectorAll('.m.'+k)].filter(g=>getComputedStyle(g).display!=='none').length)}})()");
+for(const who of ['tobari','rino','noto']){
+ await select('character',who);const c=await cast();
+ assert.equal(c.name,who);assert.equal(c.drawn,true);assert.equal(c.mood,'idle');assert.ok(c.moods[0]>0);assert.deepEqual(c.moods.slice(1),[0,0,0]);
+}
+await click('sound');await select('people',4);await level('super');await event("document.querySelector('input[name=seconds][value=\"5\"]').click()");
+await click('startGame');await active();
+for(let i=0;i<4;i++){await click('said');assert.equal((await cast()).mood,'win');await active();}
+const button=await evalJS("(() => {const r=document.querySelector('#said').getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,scroll:scrollY}})()");
+assert.ok(button.scroll===0&&button.top>=0&&button.bottom<=740&&button.height>=44,'言えた！ must be visible without scrolling at 390x740 '+JSON.stringify(button));
+await until(async()=>(await cast()).mood==='count','urgent expression');
+await until(async()=>(await cast()).mood==='out','time-up expression',5000);
+assert.match(await read('resultDesc'),/時間切れ/);
+log('three original hosts draw and react (idle, count, win, out); 言えた！ stays on screen at 390x740');
 const mock="window.spoken=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{name:'remote',localService:false,lang:'ja-JP'},{name:'localJP',localService:true,lang:'ja-JP'},{name:'localEN',localService:true,lang:'en-US'}],speak(x){window.spoken.push([x.text,x.voice?.name]);setTimeout(()=>x.onend?.(),100);},cancel(){},addEventListener(){}}});";
 let voiceSpy=await cmd('Page.addScriptToEvaluateOnNewDocument',{source:mock});await load(390);
 await select('people',2);
