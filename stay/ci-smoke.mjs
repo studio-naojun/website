@@ -46,22 +46,55 @@ try {
   });
 
   await openPage('/stay/', async page => {
-    await page.waitForFunction(() => Number(document.querySelector('#hotelCount')?.textContent || 0) > 100);
-    const hotelCount = Number(await page.locator('#hotelCount').innerText());
-    const initialResults = Number(await page.locator('#resultCount').innerText());
-    assert(hotelCount > 100, `Expected >100 hotels, got ${hotelCount}`);
-    assert(initialResults > 100, `Expected >100 visible hotels, got ${initialResults}`);
+    const count = async () => Number(await page.locator('#resultCount').innerText());
+    await page.waitForFunction(() => Number(document.querySelector('#resultCount')?.textContent || 0) > 100);
+    const initialResults = await count();
 
-    await page.selectOption('#qualityFilter', 'official');
-    await page.waitForFunction(() => Number(document.querySelector('#resultCount')?.textContent || 0) >= 21);
-    const officialResults = Number(await page.locator('#resultCount').innerText());
-    assert(officialResults >= 21, `Expected at least 21 officially curated hotels, got ${officialResults}`);
-    assert(officialResults < initialResults, 'Official verification filter did not narrow the public result set');
+    // Verification state is internal: it must never reach visitors.
+    const publicText = await page.locator('body').innerText();
+    assert(!/未検証|未確認|要確認|競合/.test(publicText), 'Public page exposes internal verification wording');
+    assert(await page.locator('.stay-official').count() >= initialResults, 'Every listed hotel needs an official or search link');
 
-    await page.selectOption('#qualityFilter', 'field_conflict');
-    await page.waitForFunction(() => Number(document.querySelector('#resultCount')?.textContent || 0) > 0);
-    const conflictResults = Number(await page.locator('#resultCount').innerText());
-    assert(conflictResults > 0, 'Expected at least one public record with a field-level source conflict');
+    await page.click('[data-amenity="pool"]');
+    const poolResults = await count();
+    assert(poolResults > 0 && poolResults < initialResults, `Pool filter did not narrow the list: ${poolResults}`);
+    await page.waitForFunction(() => location.search === '?pool=1');
+    await page.click('#clear');
+    assert(await count() === initialResults, 'Clearing the conditions did not restore the list');
+
+    await page.fill('#q', '京都');
+    const kyoto = await page.locator('.pref:visible .pref-name').allInnerTexts();
+    assert(kyoto.includes('京都府') && !kyoto.includes('東京都'), `Place search is wrong: ${kyoto}`);
+    await page.fill('#q', '');
+
+    await page.locator('.stay-name').first().click();
+    await page.waitForSelector('#room[open]');
+    assert((await page.locator('#roomName').innerText()).length > 0, 'Hotel panel has no name');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('#room').open && !location.hash);
+
+    // Pictures of the public page for review (uploaded by the workflow).
+    for (const [width, height, name] of [[390, 844, 'phone'], [1440, 900, 'wide']]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(2200);
+      await page.screenshot({ path: `stay-shots/${name}-top.png` });
+      await page.locator('#results').scrollIntoViewIfNeeded();
+      await page.evaluate(() => document.querySelector('#finder').scrollIntoView());
+      await page.screenshot({ path: `stay-shots/${name}-list.png` });
+      await page.locator('.stay-name').first().click();
+      await page.waitForSelector('#room[open]');
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: `stay-shots/${name}-detail.png` });
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('#room').open);
+    }
+
+    for (const width of [360, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert(overflow <= 0, `Public page scrolls sideways by ${overflow}px at ${width}px`);
+    }
   });
 
   await openPage('/stay/admin.html', async page => {

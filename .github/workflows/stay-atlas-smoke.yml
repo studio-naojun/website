@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'stay/**'
+      - 'assets/css/ns.css'
       - '.github/workflows/stay-atlas-smoke.yml'
   workflow_dispatch:
 
@@ -160,8 +161,19 @@ jobs:
           cat /tmp/stay-atlas-http.log
           exit 1
 
+      - name: Install Japanese fonts for screenshots
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+
       - name: Run headless browser validation
         run: node stay/ci-smoke.mjs
+
+      - name: Upload page screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stay-shots
+          path: stay-shots/
+          if-no-files-found: ignore
 
       - name: Print server log on failure
         if: failure()
