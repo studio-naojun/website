@@ -34,7 +34,7 @@
     "category": "game",
     "label": "BROWSER GAME",
     "status": "無料 / ブラウザ",
-    "summary": "AIの声でカウントダウン。ひとりでも親子でも、文字数や四則演算で難しさを選べるしりとり。",
+    "summary": "3人の司会が声でカウントダウン。ひとりでもみんなでも、文字数や計算で難しさを選べるしりとり。",
     "cover": "_partials/covers/ai-shiritori.html",
     "featured": false
   },
