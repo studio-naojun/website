@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AREA = ROOT / "ai-dev"
 HIATUS_FILE = AREA / "hiatus.json"
 MAX_HIATUS_SPAN_DAYS = 62
+MISSED_FILE = AREA / "missed.json"
 
 
 class Links(HTMLParser):
@@ -72,6 +73,33 @@ def load_hiatus_dates(path: Path = HIATUS_FILE) -> set[date]:
     return excused
 
 
+def load_missed_dates(path: Path = MISSED_FILE) -> set[date]:
+    """Load days that were due but not published (欠号), recorded by the publisher.
+
+    A recorded miss is public and explicit, so later issues are not blocked by it.
+    Malformed records fail closed; an unrecorded gap is still rejected.
+    """
+    if not path.exists():
+        return set()
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+        raise ValueError("missed file must be a JSON object with schema_version=1")
+    items = payload.get("missed")
+    if not isinstance(items, list):
+        raise ValueError("missed field must be a list")
+    result: set[date] = set()
+    for item in items:
+        if not isinstance(item, dict) or not str(item.get("reason") or "").strip():
+            raise ValueError("missed entry requires a reason")
+        day = date.fromisoformat(str(item.get("date")))
+        if date.fromisoformat(str(item.get("recorded_at"))[:10]) <= day:
+            raise ValueError("missed entry must be recorded after the missed day")
+        if day in result:
+            raise ValueError(f"duplicate missed entry: {day.isoformat()}")
+        result.add(day)
+    return result
+
+
 def validate_daily_sequence(
     entries: list[dict[str, object]],
     *,
@@ -104,8 +132,8 @@ def validate() -> None:
     feed = json.loads((AREA / "feed.json").read_text(encoding="utf-8"))
     entries = feed["entries"]
     assert isinstance(entries, list)
-    hiatus_dates = load_hiatus_dates(HIATUS_FILE)
-    validate_daily_sequence(entries, hiatus_dates=hiatus_dates)
+    excused = load_hiatus_dates(HIATUS_FILE) | load_missed_dates(MISSED_FILE)
+    validate_daily_sequence(entries, hiatus_dates=excused)
     assert (AREA / "index.html").is_file()
     assert (AREA / "PUBLISHER.md").is_file()
     assert "href=\"ai-dev/\"" in (ROOT / "index.html").read_text(encoding="utf-8")
