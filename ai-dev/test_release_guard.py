@@ -37,6 +37,34 @@ class ReleaseGuardTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "predates issue date"):
             smoke.validate_daily_sequence([item("2026-11-04", "2026-11-03")])
 
+    def _missed(self, items: object) -> set[date]:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "missed.json"
+            path.write_text(json.dumps({"schema_version": 1, "missed": items}), encoding="utf-8")
+            return smoke.load_missed_dates(path)
+
+    def test_recorded_miss_does_not_block_later_issues(self) -> None:
+        entries = [item("2026-12-31"), item("2026-12-29")]
+        with self.assertRaisesRegex(AssertionError, "missing daily cycle"):
+            smoke.validate_daily_sequence(entries)
+        missed = self._missed([{"date": "2026-12-30", "recorded_at": "2026-12-31T07:05:00+09:00", "reason": "x"}])
+        smoke.validate_daily_sequence(entries, hiatus_dates=missed)
+
+    def test_only_the_recorded_day_is_excused(self) -> None:
+        missed = self._missed([{"date": "2026-12-30", "recorded_at": "2026-12-31", "reason": "x"}])
+        with self.assertRaisesRegex(AssertionError, "2026-12-29"):
+            smoke.validate_daily_sequence([item("2026-12-31"), item("2026-12-28")], hiatus_dates=missed)
+
+    def test_malformed_missed_records_fail_closed(self) -> None:
+        good = {"date": "2026-12-30", "recorded_at": "2026-12-31", "reason": "x"}
+        for bad in ({}, [{**good, "reason": ""}], [{**good, "date": "bad"}], [good, good],
+                    [{**good, "recorded_at": "2026-12-30"}], [{**good, "recorded_at": None}]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self._missed(bad)
+
+    def test_repository_missed_file_is_valid(self) -> None:
+        smoke.load_missed_dates(smoke.MISSED_FILE)
+
     def test_repository_hiatus_file_covers_approved_periods(self) -> None:
         hiatus = smoke.load_hiatus_dates(smoke.HIATUS_FILE)
         self.assertNotIn(date(2026, 11, 19), hiatus)
