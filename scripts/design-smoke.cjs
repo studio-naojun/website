@@ -49,7 +49,7 @@ const shots = {'':'home','works/':'works','reports/':'reports','about/':'about',
       await page.setViewportSize({width,height:width<600?844:900});
       for (const route of routes) {
         await page.goto(base+'/'+route,{waitUntil:'load'});
-        await page.evaluate(async()=>{await document.fonts.ready;document.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager');await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));});
+        await page.evaluate(async()=>{await document.fonts.ready;document.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager');await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
         await check(`${route||'/'} @${width}: shared chrome, one h1, no overflow`, async () => {
           const state = await page.evaluate(()=>({
             h1: document.querySelectorAll('h1').length,
