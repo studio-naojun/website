@@ -18,9 +18,7 @@
  "cases": 6,
  "perCase": 15,
  "multi": 0,
- "sets": [
-  1
- ],
+ "sets": [1,2,3],
  "domains": [
   {
    "id": "D1",
