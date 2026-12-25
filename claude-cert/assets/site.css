@@ -1,0 +1,67 @@
+/* Claude認定試験 対策室 — 独立したサイトなので /assets/css は読み込まない */
+:root{
+  --paper:#fff;--tint:#f1f5fd;--tint-2:#e2eafa;
+  --ink:#121a2e;--ink-2:#4d5870;--rule:#d3dbea;--edge:#74809b;
+  --blue:#1c46b8;--blue-2:#12307f;--marker:#ffe866;
+  --ok:#0a6e4d;--ok-bg:#eaf6f0;--ng:#b02a1c;--ng-bg:#fdf0ee;
+  --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Hiragino Sans","Noto Sans JP",monospace;
+  --pad:20px
+}
+@media (min-width:720px){:root{--pad:40px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.85;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+h1,h2,h3{line-height:1.4;font-weight:700;font-feature-settings:"palt";text-wrap:balance;word-break:auto-phrase}
+a{color:var(--blue);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--blue-2);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[tabindex="-1"]:focus{outline:0}
+.hidden,[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:min(100% - 2*var(--pad),1180px);margin-inline:auto}
+.skip{position:fixed;z-index:20;top:8px;left:8px;padding:12px 20px;background:var(--ink);color:#fff;transform:translateY(-200%);opacity:0}
+.skip:focus{transform:none;opacity:1;color:#fff}
+.note{font-size:.875rem;color:var(--ink-2);line-height:1.8}
+
+/* マークシートの楕円。ロゴ・選択肢・試験選びで同じ形を使う */
+.mark{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:34px;border:1.5px solid var(--blue);border-radius:50%;color:var(--blue);background:var(--paper);font-size:.8125rem;font-weight:700;line-height:1}
+
+.head{border-bottom:1px solid var(--rule)}
+.head__top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-weight:700;text-decoration:none;line-height:1.3;white-space:nowrap}
+@media (max-width:479px){.head__top{gap:8px}.brand{font-size:.9375rem;gap:8px}.by{font-size:.6875rem!important}}
+@media (max-width:359px){.by{display:none!important}}
+.brand:hover{color:var(--blue)}
+.brand svg{flex:none;width:34px;height:22px}
+.by{display:inline-flex;align-items:center;min-height:44px;font-size:.75rem;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.by:hover{text-decoration:underline}
+.codes{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px}
+.codes a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:.8125rem;font-weight:700;color:var(--ink-2);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.codes a:hover{color:var(--blue);border-color:var(--rule)}
+.codes a[aria-current]{color:var(--blue);border-color:var(--blue)}
+@media (min-width:960px){
+  .head>.wrap{display:flex;align-items:stretch;gap:40px}
+  .head__top{flex:1;gap:20px;justify-content:flex-start}.by{font-size:.8125rem}
+  .codes{order:0;grid-template-columns:repeat(5,92px)}.codes a{font-size:.875rem}
+}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:1.5px solid var(--blue);border-radius:4px;background:var(--paper);color:var(--blue);font:inherit;font-weight:700;line-height:1.4;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.btn:hover:not(:disabled){background:var(--tint);color:var(--blue-2)}
+.btn--main{background:var(--blue);color:#fff}
+.btn--main:hover:not(:disabled){background:var(--blue-2);color:#fff}
+.btn:disabled{border-color:var(--rule);background:var(--tint);color:var(--ink-2);cursor:not-allowed}
+
+.foot{margin-top:96px;background:var(--ink);color:#dfe5f3;font-size:.875rem}
+.foot .wrap{padding-block:48px 40px;display:grid;gap:32px}
+.foot a{color:#fff}
+.foot :focus-visible{outline-color:var(--marker)}
+.foot b{display:block;color:#fff;font-size:1rem;margin-bottom:8px}
+.foot ul{list-style:none;padding:0}
+.foot li a{display:inline-flex;align-items:center;min-height:44px}
+.foot__end{border-top:1px solid #3a4560;padding-top:20px}
+@media (min-width:800px){.foot .wrap{grid-template-columns:1.6fr 1fr 1fr;gap:48px}.foot__end{grid-column:1/-1}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{.head,.foot,.skip{display:none}}

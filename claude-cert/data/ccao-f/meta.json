@@ -1,0 +1,78 @@
+{
+ "code": "CCAO-F",
+ "name": "Claude Certified Associate – Foundations",
+ "track": "Associate",
+ "level": "Foundations",
+ "items": 70,
+ "scored": 60,
+ "unscored": 10,
+ "minutes": 120,
+ "pass": 720,
+ "fee": 99,
+ "version": "1.1",
+ "effective": "2026-12-07",
+ "certUrl": "https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification",
+ "guideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+ "mode": "fixed",
+ "draw": null,
+ "cases": 14,
+ "perCase": 5,
+ "multi": 8,
+ "sets": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "domains": [
+  {
+   "id": "D1",
+   "name_en": "Task Definition and Prompting",
+   "name_ja": "タスク定義とプロンプティング",
+   "weight": 15,
+   "count": 11,
+   "skills": []
+  },
+  {
+   "id": "D2",
+   "name_en": "Output Evaluation and Quality Control",
+   "name_ja": "出力評価と品質管理",
+   "weight": 20,
+   "count": 14,
+   "skills": []
+  },
+  {
+   "id": "D3",
+   "name_en": "Capability, Model, and Context Selection",
+   "name_ja": "機能・モデル・コンテキスト選択",
+   "weight": 15,
+   "count": 11,
+   "skills": []
+  },
+  {
+   "id": "D4",
+   "name_en": "Workflow Design and Integration",
+   "name_ja": "ワークフロー設計と統合",
+   "weight": 18,
+   "count": 12,
+   "skills": []
+  },
+  {
+   "id": "D5",
+   "name_en": "Configuration and Knowledge Management",
+   "name_ja": "設定とナレッジ管理",
+   "weight": 15,
+   "count": 10,
+   "skills": []
+  },
+  {
+   "id": "D6",
+   "name_en": "Responsible Use, Data Protection, and Governance",
+   "name_ja": "責任ある利用・データ保護・ガバナンス",
+   "weight": 17,
+   "count": 12,
+   "skills": []
+  }
+ ]
+}

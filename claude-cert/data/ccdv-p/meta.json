@@ -1,0 +1,123 @@
+{
+ "code": "CCDV-P",
+ "name": "Claude Certified Developer – Professional",
+ "track": "Developer",
+ "level": "Professional",
+ "items": 70,
+ "scored": 60,
+ "unscored": 10,
+ "minutes": 120,
+ "pass": 720,
+ "fee": 175,
+ "version": "1.0",
+ "effective": "2026-11",
+ "certUrl": "https://anthropic-partners.skilljar.com/claude-certified-developer-professional-certification",
+ "guideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
+ "mode": "fixed",
+ "draw": null,
+ "cases": 14,
+ "perCase": 5,
+ "multi": 8,
+ "sets": [
+  1
+ ],
+ "domains": [
+  {
+   "id": "D1",
+   "name_en": "Advanced Agent Architecture and Orchestration",
+   "name_ja": "高度なエージェント設計と編成",
+   "weight": 17,
+   "count": 12,
+   "skills": [
+    "Multi-Agent Orchestration",
+    "Durable Execution and State Management",
+    "Architecture Selection at Scale",
+    "Context and Memory Architecture"
+   ]
+  },
+  {
+   "id": "D2",
+   "name_en": "Production Integration, Reliability, and Knowledge Grounding",
+   "name_ja": "本番統合・信頼性・知識の根拠付け",
+   "weight": 20,
+   "count": 14,
+   "skills": [
+    "Reliability Engineering for Claude Services",
+    "Scale and Throughput Management",
+    "Production MCP and Change Management",
+    "Retrieval and Knowledge Grounding at Scale"
+   ]
+  },
+  {
+   "id": "D3",
+   "name_en": "Observability and Production Monitoring",
+   "name_ja": "可観測性と本番監視",
+   "weight": 12,
+   "count": 8,
+   "skills": [
+    "Telemetry and Instrumentation",
+    "Production Monitoring and Alerting",
+    "Trace Analysis at Scale"
+   ]
+  },
+  {
+   "id": "D4",
+   "name_en": "Advanced Debugging and Incident Response",
+   "name_ja": "高度なデバッグと障害対応",
+   "weight": 10,
+   "count": 7,
+   "skills": [
+    "Complex Failure Diagnosis",
+    "Incident Response and Learning Loops"
+   ]
+  },
+  {
+   "id": "D5",
+   "name_en": "Evaluation Engineering and Quality Assurance",
+   "name_ja": "評価設計と品質保証",
+   "weight": 12,
+   "count": 8,
+   "skills": [
+    "Evaluation System Design",
+    "LLM-as-Judge Engineering",
+    "Online Quality Measurement"
+   ]
+  },
+  {
+   "id": "D6",
+   "name_en": "Cost and Latency Optimization at Scale",
+   "name_ja": "大規模でのコストと遅延の最適化",
+   "weight": 8,
+   "count": 6,
+   "skills": [
+    "Cost Architecture at Scale",
+    "Latency Engineering"
+   ]
+  },
+  {
+   "id": "D7",
+   "name_en": "Runtime Guardrails and Production Security",
+   "name_ja": "実行時ガードレールと本番セキュリティ",
+   "weight": 11,
+   "count": 8,
+   "skills": [
+    "Runtime Guardrail Systems",
+    "Threat Defense and Adversarial Testing for Agentic Systems",
+    "Identity, Secrets, and Audit at Scale"
+   ]
+  },
+  {
+   "id": "D8",
+   "name_en": "Agent Fleet Operations for Software Delivery",
+   "name_ja": "ソフトウェア開発向けエージェント群の運用",
+   "weight": 10,
+   "count": 7,
+   "skills": [
+    "Parallel Agent Orchestration for Engineering Work",
+    "Verification and AI Code Review Operations",
+    "Unattended and Event-Driven Agent Operations",
+    "Organization-Wide Coding Agent Configuration"
+   ]
+  }
+ ]
+}
