@@ -1,129 +1,35 @@
 {
   "art": {
-    "artwork": "Adventurer by Lisa Wischofsky, DiceBear remix",
-    "artworkLicense": "CC BY 4.0",
-    "credit": "Adventurer / Lisa Wischofsky (DiceBear remix), CC BY 4.0. Hairstyles, expressions and colors selected and adapted for AI Shiritori.",
-    "source": "https://www.dicebear.com/styles/adventurer",
-    "original": "https://www.figma.com/community/file/1184595184137881796",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "generator": "@dicebear/core@9.4.2 + @dicebear/adventurer@9.4.2, local render. Attribution preserved in manifest/UI. Render dependencies not included in game.",
-    "variants": [
+    "artwork": "AIしりとり original cast: トバリ / リノ / ノト",
+    "origin": "Original vector drawings made for this game as hand-authored SVG paths (2026-12, drawn with Claude Opus 5.6). No third-party artwork, stock, image generator output or traced reference was used.",
+    "format": "Inline SVG in <template id=\"art-*\"> of ai-shiritori/index.html, shared gradients and clip path in the page's <defs>",
+    "expressions": [
+      "idle",
+      "count",
+      "win",
+      "out"
+    ],
+    "characters": [
       {
-        "file": "adventurer-popo.svg",
-        "bytes": 8294,
-        "sha256": "e2085c96056c3832c97c7925215a89aa94e5d58b4d500af8657af0c7185c5585",
-        "options": {
-          "seed": "Studio-NaoJun-065-popo",
-          "glassesProbability": 0,
-          "earringsProbability": 0,
-          "features": [
-            "blush"
-          ],
-          "featuresProbability": 100,
-          "hair": [
-            "long15"
-          ],
-          "eyes": [
-            "variant24"
-          ],
-          "mouth": [
-            "variant30"
-          ],
-          "eyebrows": [
-            "variant05"
-          ],
-          "hairColor": [
-            "654135"
-          ],
-          "skinColor": [
-            "f2d3b1"
-          ]
-        },
-        "tags": [
-          "svg",
-          "mask",
-          "rect",
-          "g",
-          "path"
-        ]
+        "id": "tobari",
+        "name": "トバリ",
+        "personality": "マイペース。いそがせない司会",
+        "bytes": 19320,
+        "sha256": "31100c1500eeb93f8f94d26d67f27551c7aee608db8916ea2335269940423dae"
       },
       {
-        "file": "adventurer-sumi.svg",
-        "bytes": 6877,
-        "sha256": "699dbfea0be3b8eba94f6536a3b316e7a3ba43c18bd17dbeffa2ee663bd08d95",
-        "options": {
-          "seed": "Studio-NaoJun-065-sumi",
-          "glassesProbability": 0,
-          "earringsProbability": 0,
-          "features": [
-            "blush"
-          ],
-          "featuresProbability": 100,
-          "hair": [
-            "long05"
-          ],
-          "eyes": [
-            "variant19"
-          ],
-          "mouth": [
-            "variant19"
-          ],
-          "eyebrows": [
-            "variant05"
-          ],
-          "hairColor": [
-            "423452"
-          ],
-          "skinColor": [
-            "f2d3b1"
-          ]
-        },
-        "tags": [
-          "svg",
-          "mask",
-          "rect",
-          "g",
-          "path"
-        ]
+        "id": "rino",
+        "name": "リノ",
+        "personality": "いつも全力。勢いで引っぱる司会",
+        "bytes": 25432,
+        "sha256": "1795c3bd5c4308f82ed385cf538b95abbb2540b1f5be3f2e182fe5a11e094b26"
       },
       {
-        "file": "adventurer-ten.svg",
-        "bytes": 16821,
-        "sha256": "05fce516ad6dd19f1929724ce2f0bfdea1a27561afd287693a2c962ccdaf0d9b",
-        "options": {
-          "seed": "Studio-NaoJun-065-ten",
-          "glassesProbability": 0,
-          "earringsProbability": 0,
-          "features": [
-            "blush"
-          ],
-          "featuresProbability": 100,
-          "hair": [
-            "long03"
-          ],
-          "eyes": [
-            "variant09"
-          ],
-          "mouth": [
-            "variant01"
-          ],
-          "eyebrows": [
-            "variant05"
-          ],
-          "hairColor": [
-            "8f492f"
-          ],
-          "skinColor": [
-            "ecad80"
-          ]
-        },
-        "tags": [
-          "svg",
-          "mask",
-          "rect",
-          "g",
-          "path"
-        ]
+        "id": "noto",
+        "name": "ノト",
+        "personality": "いつも冷静。記録と計算の司会",
+        "bytes": 22284,
+        "sha256": "82b0c861a9a683d42361814aa5f30e479469dec95d0d6f148091fd07421ec827"
       }
     ]
   },

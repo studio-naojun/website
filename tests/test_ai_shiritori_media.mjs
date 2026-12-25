@@ -4,14 +4,15 @@ import { readFileSync } from 'node:fs';
 const source=readFileSync(new URL('../ai-shiritori/index.html',import.meta.url),'utf8');
 const pack=()=>JSON.parse(source.match(/<script id="mediaPack" type="application\/json">([\s\S]+?)<\/script>/)?.[1]||'{}');
 
+const art=()=>Object.fromEntries([...source.matchAll(/<template id="art-(\w+)">([\s\S]*?)<\/template>/g)].map(m=>[m[1],m[2]]));
+
 test('AI is host only; fixed Kohaku is default and attribution is visible',()=>{
- const p=pack();
  assert.doesNotMatch(source,/<select id="aiRole"|game\.players\.push|R\.pick\(/);
  assert.match(source,/<option value="kohaku" selected>/);
  assert.match(source,/AivisSpeech: コハク/);
- assert.match(source,/Lisa Wischofsky/);
- assert.match(source,/CC BY 4\.0/);
- assert.equal(Object.keys(p.art||{}).length,3);
+ assert.match(source,/絵：このゲームのためのオリジナル/);
+ assert.doesNotMatch(source,/DiceBear|Lisa Wischofsky/);
+ assert.deepEqual(Object.keys(art()),['tobari','rino','noto']);
 });
 test('portable fixed WAV cues, no external media or microphone path',()=>{
  const p=pack(); const names=['5','4','3','2','1','ready','start','linked','time','sample','done','turn1','turn2','turn3','turn4'];
@@ -25,8 +26,8 @@ test('portable fixed WAV cues, no external media or microphone path',()=>{
    assert.equal(bytes.readUInt32LE(24),22050,name+' sampling');
  }
  assert.doesNotMatch(source,/\b(?:fetch\(|XMLHttpRequest|SpeechRecognition|getUserMedia|sendBeacon)\b/);
- for(const art of Object.values(p.art)){
-  const svg=Buffer.from(art,'base64').toString('utf8');
+ for(const svg of Object.values(art())){
+  for(const mood of ['idle','count','win','out'])assert.match(svg,new RegExp('class="m '+mood+'"'));
   assert.match(svg,/<svg\b/);
   assert.doesNotMatch(svg,/<(?:script|image|foreignObject)|on\w+=|(?:href=["']https?:)/i);
  }
