@@ -97,8 +97,112 @@ def iter_index_pages() -> list[Path]:
     return sorted(pages)
 
 
+APP_SCHEMAS: dict[str, dict[str, object]] = {
+    "/stay/": {
+        "@type": "WebApplication",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+    },
+    "/tools/jan/": {
+        "@type": "WebApplication",
+        "applicationCategory": "ShoppingApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+    },
+    "/tools/3lines/": {
+        "@type": "WebApplication",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+    },
+    "/works/ametsuta/": {
+        "@type": "WebApplication",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+    },
+    "/works/ametsuta/play/": {
+        "@type": "WebApplication",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+    },
+    "/ai-shiritori/": {
+        "@type": "WebApplication",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+    },
+}
+
+BREADCRUMB_SECTIONS: dict[str, tuple[str, str]] = {
+    "works": ("作品", f"{SITE_URL}/works/"),
+    "reports": ("レポート", f"{SITE_URL}/reports/"),
+    "admissions": ("中学受験レポート", f"{SITE_URL}/admissions/"),
+    "investment": ("投資レポート", f"{SITE_URL}/investment/"),
+    "ai-dev": ("AI開発・セキュリティ日報", f"{SITE_URL}/ai-dev/"),
+    "stay": ("NaoJun Stay Atlas", f"{SITE_URL}/stay/"),
+    "koechara": ("Koechara", f"{SITE_URL}/koechara/"),
+    "tools": ("作品", f"{SITE_URL}/works/#tool"),
+}
+
+
+def breadcrumb_list(url: str, title: str) -> dict[str, object] | None:
+    path = url.removeprefix(SITE_URL)
+    if path == "/":
+        return None
+    parts = [p for p in path.strip("/").split("/") if p]
+    items: list[dict[str, object]] = [
+        {"@type": "ListItem", "position": 1, "name": "ホーム", "item": SITE_URL + "/"}
+    ]
+    pos = 2
+    if len(parts) >= 2 and parts[0] in ("admissions", "investment", "ai-dev"):
+        items.append({"@type": "ListItem", "position": pos, "name": "レポート", "item": f"{SITE_URL}/reports/"})
+        pos += 1
+        sec_name, sec_url = BREADCRUMB_SECTIONS[parts[0]]
+        items.append({"@type": "ListItem", "position": pos, "name": sec_name, "item": sec_url})
+        pos += 1
+    elif len(parts) >= 2 and parts[0] in BREADCRUMB_SECTIONS:
+        sec_name, sec_url = BREADCRUMB_SECTIONS[parts[0]]
+        items.append({"@type": "ListItem", "position": pos, "name": sec_name, "item": sec_url})
+        pos += 1
+        if parts[0] == "tools" and len(parts) >= 3:
+            tool_labels = {"jan": "商品横断検索", "3lines": "究極の3行"}
+            if parts[1] in tool_labels:
+                items.append(
+                    {
+                        "@type": "ListItem",
+                        "position": pos,
+                        "name": tool_labels[parts[1]],
+                        "item": f"{SITE_URL}/tools/{parts[1]}/",
+                    }
+                )
+                pos += 1
+    elif len(parts) == 1 and parts[0] in ("admissions", "investment", "ai-dev"):
+        items.append({"@type": "ListItem", "position": pos, "name": "レポート", "item": f"{SITE_URL}/reports/"})
+        pos += 1
+    elif len(parts) == 1 and parts[0] in ("stay", "koechara", "ai-shiritori"):
+        items.append({"@type": "ListItem", "position": pos, "name": "作品", "item": f"{SITE_URL}/works/"})
+        pos += 1
+
+    clean_title = title.split(" | ")[0].split("｜")[0].strip() or title
+    items.append({"@type": "ListItem", "position": pos, "name": clean_title, "item": url})
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": items,
+    }
+
+
 def discovery_block(url: str, title: str, description: str, article: dict[str, str] | None) -> str:
     page_type = "article" if article else "website"
+    path = url.removeprefix(SITE_URL)
     structured: dict[str, object]
     organization = {
         "@type": "Organization",
@@ -107,18 +211,20 @@ def discovery_block(url: str, title: str, description: str, article: dict[str, s
         "url": SITE_URL + "/",
         "sameAs": SAME_AS,
     }
+    crumbs = breadcrumb_list(url, title)
     if article:
-        structured = {
-            "@context": "https://schema.org",
+        node: dict[str, object] = {
             "@type": "Article",
             "headline": article["title"] or title,
             "description": article["summary"] or description,
             "datePublished": article["first_published_at"] or article["published_at"],
             "mainEntityOfPage": url,
             "publisher": organization,
+            "inLanguage": "ja",
         }
         if article.get("updated_at") and article["updated_at"] != article["published_at"]:
-            structured["dateModified"] = article["updated_at"]
+            node["dateModified"] = article["updated_at"]
+        structured = {"@context": "https://schema.org", "@graph": [node, crumbs]} if crumbs else {"@context": "https://schema.org", **node}
     elif url == SITE_URL + "/":
         structured = {
             "@context": "https://schema.org",
@@ -128,6 +234,8 @@ def discovery_block(url: str, title: str, description: str, article: dict[str, s
                     "@type": "WebSite",
                     "@id": f"{SITE_URL}/#website",
                     "name": "NAOJUN STUDIOS",
+                    "alternateName": "naojun.jp",
+                    "description": description,
                     "url": SITE_URL + "/",
                     "publisher": {"@id": f"{SITE_URL}/#organization"},
                     "inLanguage": "ja",
@@ -135,16 +243,31 @@ def discovery_block(url: str, title: str, description: str, article: dict[str, s
             ],
         }
     else:
-        structured = {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": title,
-            "description": description,
-            "url": url,
-            "isPartOf": {"@type": "WebSite", "name": "NAOJUN STUDIOS", "url": SITE_URL + "/"},
-            "publisher": organization,
-            "inLanguage": "ja",
-        }
+        app_spec = APP_SCHEMAS.get(path)
+        if app_spec:
+            main_node: dict[str, object] = {
+                **app_spec,
+                "name": title,
+                "description": description,
+                "url": url,
+                "publisher": organization,
+                "inLanguage": "ja",
+            }
+        else:
+            main_node = {
+                "@type": "WebPage",
+                "name": title,
+                "description": description,
+                "url": url,
+                "isPartOf": {"@type": "WebSite", "name": "NAOJUN STUDIOS", "url": SITE_URL + "/"},
+                "publisher": organization,
+                "inLanguage": "ja",
+            }
+        structured = (
+            {"@context": "https://schema.org", "@graph": [main_node, crumbs]}
+            if crumbs
+            else {"@context": "https://schema.org", **main_node}
+        )
 
     json_ld = json.dumps(structured, ensure_ascii=False, separators=(",", ":"))
     esc_title = html.escape(title, quote=True)
@@ -210,7 +333,12 @@ def build_sitemap(pages: list[tuple[str, dict[str, str] | None]], site_updated_a
     for url, article in pages:
         rows.append("  <url>")
         rows.append(f"    <loc>{html.escape(url)}</loc>")
-        lastmod = article.get("updated_at", article.get("published_at", "")) if article else site_updated_at
+        if article:
+            lastmod = article.get("updated_at", article.get("published_at", ""))
+        elif url == SITE_URL + "/":
+            lastmod = site_updated_at
+        else:
+            lastmod = ""
         if lastmod:
             rows.append(f"    <lastmod>{html.escape(lastmod)}</lastmod>")
         rows.append("  </url>")
