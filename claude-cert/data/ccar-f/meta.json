@@ -12,12 +12,12 @@
  "version": "1.2",
  "effective": "2026-12",
  "certUrl": "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification",
- "guideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+ "guideUrl": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+(v1.2).pdf",
  "mode": "scenario-draw",
  "draw": 4,
  "cases": 6,
  "perCase": 15,
- "multi": 12,
+ "multi": 0,
  "sets": [
   1
  ],
@@ -28,7 +28,15 @@
    "name_ja": "エージェント設計と編成",
    "weight": 27,
    "count": 24,
-   "skills": []
+   "skills": [
+    "Agentic Loops",
+    "Coordinator-Subagent Orchestration",
+    "Subagent Invocation, Context Passing, and Spawning",
+    "Multi-step Workflow Enforcement and Handoff",
+    "Agent SDK Hooks",
+    "Task Decomposition Strategies",
+    "Session State, Resumption, and Forking"
+   ]
   },
   {
    "id": "D2",
@@ -36,7 +44,13 @@
    "name_ja": "ツール設計とMCP統合",
    "weight": 18,
    "count": 16,
-   "skills": []
+   "skills": [
+    "Tool Interface Design",
+    "Structured MCP Error Responses",
+    "Tool Distribution and Tool Choice",
+    "MCP Server Integration",
+    "Built-in Tools"
+   ]
   },
   {
    "id": "D3",
@@ -44,7 +58,14 @@
    "name_ja": "Claude Codeの設定とワークフロー",
    "weight": 20,
    "count": 18,
-   "skills": []
+   "skills": [
+    "CLAUDE.md Hierarchy and Modular Organization",
+    "Custom Slash Commands and Skills",
+    "Path-Specific Rules",
+    "Plan Mode vs Direct Execution",
+    "Iterative Refinement",
+    "CI/CD Integration"
+   ]
   },
   {
    "id": "D4",
@@ -52,7 +73,14 @@
    "name_ja": "プロンプト設計と構造化出力",
    "weight": 20,
    "count": 18,
-   "skills": []
+   "skills": [
+    "Explicit Criteria",
+    "Few-Shot Prompting",
+    "Structured Output with Tool Use and JSON Schemas",
+    "Validation, Retry, and Feedback Loops",
+    "Batch Processing Strategies",
+    "Multi-Instance and Multi-Pass Review"
+   ]
   },
   {
    "id": "D5",
@@ -60,7 +88,14 @@
    "name_ja": "コンテキスト管理と信頼性",
    "weight": 15,
    "count": 14,
-   "skills": []
+   "skills": [
+    "Context Preservation",
+    "Escalation and Ambiguity Resolution",
+    "Error Propagation in Multi-Agent Systems",
+    "Large Codebase Exploration",
+    "Human Review and Confidence Calibration",
+    "Information Provenance and Uncertainty"
+   ]
   }
  ]
 }

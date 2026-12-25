@@ -28,7 +28,12 @@
    "name_ja": "高度なエージェント設計と編成",
    "weight": 17,
    "count": 12,
-   "skills": []
+   "skills": [
+    "Multi-Agent Orchestration",
+    "Durable Execution and State Management",
+    "Architecture Selection at Scale",
+    "Context and Memory Architecture"
+   ]
   },
   {
    "id": "D2",
@@ -36,7 +41,12 @@
    "name_ja": "本番統合・信頼性・知識の根拠付け",
    "weight": 20,
    "count": 14,
-   "skills": []
+   "skills": [
+    "Reliability Engineering for Claude Services",
+    "Scale and Throughput Management",
+    "Production MCP and Change Management",
+    "Retrieval and Knowledge Grounding at Scale"
+   ]
   },
   {
    "id": "D3",
@@ -44,7 +54,11 @@
    "name_ja": "可観測性と本番監視",
    "weight": 12,
    "count": 8,
-   "skills": []
+   "skills": [
+    "Telemetry and Instrumentation",
+    "Production Monitoring and Alerting",
+    "Trace Analysis at Scale"
+   ]
   },
   {
    "id": "D4",
@@ -52,7 +66,10 @@
    "name_ja": "高度なデバッグと障害対応",
    "weight": 10,
    "count": 7,
-   "skills": []
+   "skills": [
+    "Complex Failure Diagnosis",
+    "Incident Response and Learning Loops"
+   ]
   },
   {
    "id": "D5",
@@ -60,7 +77,11 @@
    "name_ja": "評価設計と品質保証",
    "weight": 12,
    "count": 8,
-   "skills": []
+   "skills": [
+    "Evaluation System Design",
+    "LLM-as-Judge Engineering",
+    "Online Quality Measurement"
+   ]
   },
   {
    "id": "D6",
@@ -68,7 +89,10 @@
    "name_ja": "大規模でのコストと遅延の最適化",
    "weight": 8,
    "count": 6,
-   "skills": []
+   "skills": [
+    "Cost Architecture at Scale",
+    "Latency Engineering"
+   ]
   },
   {
    "id": "D7",
@@ -76,7 +100,11 @@
    "name_ja": "実行時ガードレールと本番セキュリティ",
    "weight": 11,
    "count": 8,
-   "skills": []
+   "skills": [
+    "Runtime Guardrail Systems",
+    "Threat Defense and Adversarial Testing for Agentic Systems",
+    "Identity, Secrets, and Audit at Scale"
+   ]
   },
   {
    "id": "D8",
@@ -84,7 +112,12 @@
    "name_ja": "ソフトウェア開発向けエージェント群の運用",
    "weight": 10,
    "count": 7,
-   "skills": []
+   "skills": [
+    "Parallel Agent Orchestration for Engineering Work",
+    "Verification and AI Code Review Operations",
+    "Unattended and Event-Driven Agent Operations",
+    "Organization-Wide Coding Agent Configuration"
+   ]
   }
  ]
 }

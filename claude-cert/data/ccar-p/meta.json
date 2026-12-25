@@ -28,7 +28,14 @@
    "name_ja": "ソリューション設計とアーキテクチャ",
    "weight": 18,
    "count": 13,
-   "skills": []
+   "skills": [
+    "Task Delegation Between Claude and Humans",
+    "End-to-End Architecture Evaluation",
+    "Architectural Pattern Selection",
+    "Orchestrator and Subagent Decomposition",
+    "Value-Based Architectural Decisions",
+    "Deployment Surface and Agent Runtime Selection"
+   ]
   },
   {
    "id": "D2",
@@ -36,7 +43,14 @@
    "name_ja": "モデル・プロンプト・コンテキスト設計",
    "weight": 13,
    "count": 9,
-   "skills": []
+   "skills": [
+    "Model Tier Selection",
+    "System Prompt Diagnosis and Revision",
+    "Prompting Technique Selection",
+    "Context Composition and Token Economics",
+    "Cache Breakpoints and Reusable Packaging",
+    "Reasoning Effort and Context Lifecycle"
+   ]
   },
   {
    "id": "D3",
@@ -44,7 +58,16 @@
    "name_ja": "統合",
    "weight": 21,
    "count": 15,
-   "skills": []
+   "skills": [
+    "Least-Privilege Tool Configuration",
+    "Authentication and Authorization Posture",
+    "Relieving the Binding Performance Constraint",
+    "Instrumentation and Monitoring Gaps",
+    "Retrieval Architecture Selection",
+    "Connection Mechanism Selection",
+    "Progressive Discovery vs. Monolithic Context Loading",
+    "Production Reliability Controls"
+   ]
   },
   {
    "id": "D4",
@@ -52,7 +75,15 @@
    "name_ja": "評価・テスト・最適化",
    "weight": 17,
    "count": 12,
-   "skills": []
+   "skills": [
+    "Evaluation Coverage Gaps",
+    "Deriving Evaluations from Business Processes",
+    "LLM-as-Judge Design and Bias",
+    "Experimental Design for Configuration Comparison",
+    "Root-Cause Isolation from Logs and Traces",
+    "Cost and Latency Optimization",
+    "Model Version Migration"
+   ]
   },
   {
    "id": "D5",
@@ -60,7 +91,14 @@
    "name_ja": "ガバナンス・安全・リスク管理",
    "weight": 16,
    "count": 11,
-   "skills": []
+   "skills": [
+    "Guardrail Placement",
+    "Prompt Injection Surface and Controls",
+    "Risk Assessment and Ranking",
+    "Human-in-the-Loop Checkpoints",
+    "Architectural Controls for Compliance Obligations",
+    "Bias Source Identification and Mitigation"
+   ]
   },
   {
    "id": "D6",
@@ -68,7 +106,11 @@
    "name_ja": "関係者との対話とライフサイクル管理",
    "weight": 7,
    "count": 5,
-   "skills": []
+   "skills": [
+    "Unsupportable Commitments in Requirements and SLAs",
+    "Architecture Decision Records",
+    "Operational Handoff Completeness"
+   ]
   },
   {
    "id": "D7",
@@ -76,7 +118,11 @@
    "name_ja": "開発生産性と運用支援",
    "weight": 8,
    "count": 5,
-   "skills": []
+   "skills": [
+    "Packaging and Distributing Claude Code Workflows",
+    "Agent SDK and Claude Code Configuration",
+    "Accountability for AI-Generated Code"
+   ]
   }
  ]
 }
