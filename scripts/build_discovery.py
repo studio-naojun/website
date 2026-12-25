@@ -218,57 +218,6 @@ def build_sitemap(pages: list[tuple[str, dict[str, str] | None]], site_updated_a
     return "\n".join(rows) + "\n"
 
 
-def render_section_links(section: str, entries: list[dict[str, str]]) -> str:
-    items = [item for item in entries if item["section"] == section]
-    if section == "investment":
-        return "\n".join(
-            f'<a class="article-entry" href="{html.escape(item["url"].removeprefix(SITE_URL + "/investment/"), quote=True)}">'
-            f'<div class="article-kicker">{html.escape(item["type"].upper())} · {html.escape(item["published_at"])}</div>'
-            f'<div><div class="article-title">{html.escape(item["title"])}</div><p class="article-summary">{html.escape(item["summary"])}</p></div>'
-            '<div class="article-arrow" aria-hidden="true">→</div></a>'
-            for item in items
-        )
-    if section == "admissions":
-        return "\n".join(
-            '<article class="admissions-report-card">'
-            f'<div class="report-meta">{"SPECIAL" if item["type"] == "special" else "WEEKLY"} / {html.escape(item["published_at"])}</div>'
-            f'<div><h3>{html.escape(item["title"])}</h3><p>{html.escape(item["summary"])}</p></div>'
-            f'<a class="report-link" href="{html.escape(item["url"].removeprefix(SITE_URL + "/admissions/"), quote=True)}">読む</a>'
-            '</article>'
-            for item in items
-        )
-    if section == "ai-dev":
-        return "\n".join(
-            f'<a class="article-entry" href="{html.escape(item["url"].removeprefix(SITE_URL + "/ai-dev/"), quote=True)}">'
-            f'<div><div class="article-kicker">DAILY · {html.escape(item["published_at"])}</div>'
-            f'<div class="article-title">{html.escape(item["title"])}</div>'
-            f'<p class="article-summary">{html.escape(item["summary"])}</p></div>'
-            '<div class="article-arrow" aria-hidden="true">→</div></a>'
-            for item in items
-        )
-    raise ValueError(f"Unsupported section: {section}")
-
-
-def with_static_section_links(source: str, section: str, entries: list[dict[str, str]]) -> str:
-    if section == "investment":
-        pattern = r'(<div id="article-list" class="article-list">).*?(</div>\s*</div>\s*</section>)'
-    elif section == "admissions":
-        pattern = r'(<div id="admissions-report-list" class="admissions-report-list">).*?(</div>\s*</div>\s*</section>)'
-    elif section == "ai-dev":
-        pattern = r'(<div id="ai-dev-article-list" class="article-list">).*?(</div>\s*<p class="ai-dev-empty")'
-    else:
-        raise ValueError(f"Unsupported section: {section}")
-    rendered = render_section_links(section, entries)
-    replacement = lambda match: match.group(1) + "\n" + rendered + "\n        " + match.group(2)
-    source, count = re.subn(pattern, replacement, source, count=1, flags=re.DOTALL)
-    if count != 1:
-        raise ValueError(f"Could not render static {section} article links")
-    if section == "ai-dev":
-        # The empty message remains accessible when the feed has no entries.
-        source = re.sub(r'(<p class="ai-dev-empty")(?: hidden)?', r'\1 hidden' if rendered else r'\1', source, count=1)
-    return source
-
-
 def build_feed(entries: list[dict[str, str]], updated_at: str) -> str:
     if not updated_at and entries:
         updated_at = entries[0]["published_at"] + "T00:00:00+09:00"
@@ -315,12 +264,6 @@ def desired_files() -> dict[Path, str]:
         article = article_by_url.get(url)
         source = page.read_text(encoding="utf-8")
         rendered = with_discovery_metadata(source, url, article)
-        if url == SITE_URL + "/investment/":
-            rendered = with_static_section_links(rendered, "investment", entries)
-        elif url == SITE_URL + "/admissions/":
-            rendered = with_static_section_links(rendered, "admissions", entries)
-        elif url == SITE_URL + "/ai-dev/":
-            rendered = with_static_section_links(rendered, "ai-dev", entries)
         outputs[page] = rendered
         sitemap_pages.append((url, article))
 

@@ -33,7 +33,7 @@ const officialLink = (chart, className, label = `TradingViewで ${chart.name} �
   a.append(label);
   const arrow = el('span', '', '↗');
   arrow.setAttribute('aria-hidden', 'true');
-  a.append(arrow, el('span', 'sr-only', '（新しいタブ）'));
+  a.append(arrow, el('span', 'ns-sr', '（新しいタブ）'));
   return a;
 };
 
@@ -71,10 +71,10 @@ function setupExternalChart() {
     const a = actions || el('span', 'mk-provider-links');
     if (chart.etf) {
       a.append(
-        etfPage(chart, actions ? 'mk-action mk-action-primary' : '', `${chart.code}連動ETFのチャートを開く `),
-        officialLink(chart, actions ? 'mk-action' : '', `${chart.name}指数そのものを開く `),
+        etfPage(chart, actions ? 'ns-btn' : '', `${chart.code}連動ETFのチャートを開く `),
+        officialLink(chart, actions ? 'ns-btn ns-btn--line' : '', `${chart.name}指数そのものを開く `),
       );
-    } else a.append(officialLink(chart, actions ? 'mk-action mk-action-primary' : '', 'BTC/USD現物をTradingViewで開く '));
+    } else a.append(officialLink(chart, actions ? 'ns-btn' : '', 'BTC/USD現物をTradingViewで開く '));
     return a;
   }
 
@@ -100,11 +100,9 @@ function setupExternalChart() {
     stage.setAttribute('aria-busy', 'false');
     const chart = CHARTS[state.selected];
     const view = el('div', 'mk-idle mk-error');
-    const mark = el('span', 'mk-idle-mark', chart.code);
-    mark.setAttribute('aria-hidden', 'true');
-    view.append(mark, el('h2', 'mk-idle-title', 'TradingViewのチャートに接続できませんでした。'));
+    view.append(el('h2', 'mk-idle-title', 'TradingViewのチャートに接続できませんでした。'));
     view.append(el('p', 'mk-idle-copy', '通信障害や広告ブロッカーなどで接続できない場合があります。連動ETFと指数は異なる商品です。公式ページでも確認できます。'));
-    const actions = el('div', 'mk-idle-actions');
+    const actions = el('div', 'ns-actions');
     sourceLinks(chart, actions);
     view.append(actions);
     stage.replaceChildren(view);
@@ -356,7 +354,7 @@ async function refreshPublishedArticles() {
     const fragment=document.createDocumentFragment();
     for (const item of recent) {
       const a=document.createElement('a');a.className='markets-related-entry';a.href='/investment/'+item.path;
-      const stamp=document.createElement('span');stamp.className='markets-related-date';stamp.textContent=item.type.toUpperCase()+' · '+item.published_at;
+      const stamp=document.createElement('span');stamp.className='markets-related-date';stamp.textContent=({weekly:'週刊',monthly:'月刊'}[item.type]||'')+'　'+item.published_at;
       const title=document.createElement('strong');title.className='markets-related-title';title.textContent=item.title;
       a.append(stamp,title);fragment.append(a);
     }

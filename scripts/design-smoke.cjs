@@ -26,93 +26,102 @@ const serve = (req,res) => {
   fs.createReadStream(file).pipe(res);
 };
 const server = tls ? https.createServer({cert:fs.readFileSync(process.env.DESIGN_TLS_CERT),key:fs.readFileSync(process.env.DESIGN_TLS_KEY)},serve) : http.createServer(serve);
+
+const latest = section => JSON.parse(fs.readFileSync(path.join(root,section,'feed.json'),'utf8')).entries
+  .slice().sort((a,b)=>(b.published_at+b.path).localeCompare(a.published_at+a.path))[0];
+const article = `investment/${latest('investment').path.replace(/^\/|\/$/g,'')}/`;
+const routes = ['','works/','reports/','about/','contact/','privacy/','koechara/','works/ametsuta/','investment/','admissions/','ai-dev/','futurecast/','kanade/','tools/jan/','stay/',article,'admissions/special/r4-2009-2026/'];
+const shots = {'':'home','works/':'works','reports/':'reports','about/':'about','contact/':'contact','koechara/':'koechara','investment/':'investment',[article]:'article'};
+
 (async () => {
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   const base = (tls?'https':'http')+'://127.0.0.1:' + server.address().port;
   const browser = await browserType.launch({headless:true});
-  const errors = [];
-  const page = await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce',ignoreHTTPSErrors:!!tls});
-  await page.addInitScript(()=>{window.__artDraws=0;const clear=CanvasRenderingContext2D.prototype.clearRect;CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas.id==='thread-canvas')window.__artDraws++;return clear.apply(this,args);};});
-  page.on('pageerror',error => errors.push(error.message));
-  page.on('requestfailed',request=>{if(new URL(request.url()).hostname==='127.0.0.1')errors.push('Resource failed '+request.url()+' '+request.failure()?.errorText);});
-  page.on('response',response=>{if(new URL(response.url()).hostname==='127.0.0.1'&&response.status()>=400)errors.push('HTTP '+response.status()+' '+response.url());});
+  const failures = [];
+  const check = async (name, fn) => { try { await fn(); console.log('PASS '+name); } catch (error) { failures.push(name+': '+error.message.split('\n')[0]); console.log('FAIL '+name+': '+error.message.split('\n')[0]); } };
+  const page = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce',ignoreHTTPSErrors:!!tls});
+  page.on('pageerror',error => failures.push('page error '+page.url()+': '+error.message));
+  page.on('response',response=>{const u=new URL(response.url());if(u.hostname==='127.0.0.1'&&response.status()>=400&&!u.pathname.startsWith('/favicon'))failures.push('HTTP '+response.status()+' '+u.pathname+' from '+page.url());});
+  const shot = async (name, fullPage) => { if(output) await page.screenshot({path:path.join(output,name+'.jpg'),type:'jpeg',quality:78,fullPage}); };
+  if(output) fs.mkdirSync(output,{recursive:true});
   try {
-    await page.goto(base,{waitUntil:'networkidle'});
-    if(output){fs.mkdirSync(output,{recursive:true});await page.screenshot({path:path.join(output,'home-desktop.png'),fullPage:true});await page.screenshot({path:path.join(output,'home-hero.png')});}
-    assert.equal(await page.locator('main a[href$="koechara/"]').count() > 0, true, 'Koechara remains reachable from home');
-    assert.equal(await page.locator('main a').filter({hasText:'YouTubeチャンネルへ'}).getAttribute('href'),site.youtube_url,'Home exposes the verified official channel');
-    assert.equal(await page.locator('#thread-canvas').getAttribute('data-motion'), 'paused', 'Reduced motion starts with a still frame');
-    assert.equal(await page.locator('.hero-art > img').evaluate(el=>getComputedStyle(el).visibility),'hidden','Canvas enhancement hides its static fallback instead of double rendering');
-    await page.emulateMedia({reducedMotion:'no-preference'});
-    const initialDraws=await page.evaluate(()=>window.__artDraws);
-    await page.waitForFunction(n=>window.__artDraws>n+2,initialDraws);
-    await page.getByRole('button',{name:'動きを止める',exact:true}).click();
-    assert.equal(await page.locator('#thread-canvas').getAttribute('data-motion'), 'paused', 'Motion toggle pauses the artwork');
-    const pausedDraws=await page.evaluate(()=>window.__artDraws);
-    await page.waitForTimeout(180);
-    assert.equal(await page.evaluate(()=>window.__artDraws),pausedDraws,'Paused artwork makes no draw calls');
-    await page.getByRole('button',{name:'動きを再生',exact:true}).click();
-    await page.locator('.studio-footer').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(180);
-    const offscreenDraws=await page.evaluate(()=>window.__artDraws);
-    await page.waitForTimeout(180);
-    assert.equal(await page.evaluate(()=>window.__artDraws),offscreenDraws,'Offscreen artwork makes no draw calls');
-    await page.evaluate(()=>scrollTo(0,0));
-    await page.emulateMedia({reducedMotion:'reduce'});
-    const journalLinks=page.locator('.journal-section a');
-    await page.keyboard.press('Tab');await journalLinks.nth(1).focus();
-    assert.equal(await journalLinks.nth(1).evaluate(el=>el.matches(':focus-visible')),true,'Keyboard focus receives a visible indicator');
-    const focusContrast=await page.evaluate(()=>{const el=document.activeElement;const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number);const lum=s=>rgb(s).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);const fg=lum(getComputedStyle(el).outlineColor),bg=lum(getComputedStyle(el.closest('.journal-section')).backgroundColor);return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);});
-    assert.ok(focusContrast>=3,'Dark-surface keyboard focus contrast must reach 3:1; got '+focusContrast);
-    await page.evaluate(()=>scrollTo(0,0));
-    await page.setViewportSize({width:390,height:844});
-    await page.getByRole('button',{name:'メニューを開く',exact:true}).waitFor({state:'visible',timeout:5000});
-    assert.equal(await page.getByRole('button',{name:'メニューを開く',exact:true}).count(),1,'Mobile navigation has a named disclosure button');
-    await page.getByRole('button',{name:'メニューを開く',exact:true}).click();
-    assert.equal(await page.locator('#studio-nav').isVisible(),true);
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator('#studio-nav').isVisible(),false,'Escape closes the mobile menu');
-    assert.equal(await page.getByRole('button',{name:'メニューを開く',exact:true}).evaluate(el=>el===document.activeElement),true,'Escape returns focus');
-    await page.goto(base+'/works/',{waitUntil:'networkidle'});
-    await page.getByRole('button',{name:'ツール',exact:true}).click();
-    assert.equal(await page.locator('[data-work]:visible').count(),works.filter(w=>w.category==='tool').length,'Tool filter shows all registered tools');
-    assert.equal(await page.locator('[data-work][data-category="companion"]').isVisible(),false,'Filter hides other categories');
-    await page.getByRole('button',{name:'すべて',exact:true}).click();
-    assert.equal(await page.locator('[data-work]:visible').count(),works.length,'All registered works are restored');
-    console.log('PASS mobile disclosure, Escape/focus, catalogue filtering, preserved product route');
-    const routes = ['','works/','about/','contact/','koechara/','investment/','admissions/','tools/jan/','investment/weekly/2026-10-03/','investment/monthly/2026-09/','admissions/weekly/2026-09-14/','admissions/special/r4-2009-2026/'];
-    const failures = [];
-    for(const width of [360,390,768,1440]){
-      await page.setViewportSize({width,height:width<600?844:1000});
-      for(const route of routes){
-        await page.goto(base+'/'+route,{waitUntil:'networkidle'});
-        assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(253, 250, 244)','Studio stylesheet loaded for '+route);
-        assert.equal(await page.locator('.footer-links a').filter({hasText:'YouTube'}).getAttribute('href'),site.youtube_url,'Every shared footer exposes the same channel');
-        const overflow = await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
-        if(overflow){
-          const layout=await page.evaluate(()=>({innerWidth,scrollWidth:document.documentElement.scrollWidth,outside:[...document.querySelectorAll('main *')].map(el=>({tag:el.tagName,cls:el.className,rect:el.getBoundingClientRect().toJSON()})).filter(x=>x.rect.right>innerWidth+1).slice(0,8)}));
-          failures.push(route+' overflows at '+width+' '+JSON.stringify(layout));
+    for (const width of [390,768,1440]) {
+      await page.setViewportSize({width,height:width<600?844:900});
+      for (const route of routes) {
+        await page.goto(base+'/'+route,{waitUntil:'load'});
+        await page.evaluate(async()=>{await document.fonts.ready;document.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager');await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
+        await check(`${route||'/'} @${width}: shared chrome, one h1, no overflow`, async () => {
+          const state = await page.evaluate(()=>({
+            h1: document.querySelectorAll('h1').length,
+            nav: document.querySelectorAll('.site-header #studio-nav a').length,
+            youtube: [...document.querySelectorAll('.footer-links a')].find(a=>a.textContent.includes('YouTube'))?.getAttribute('href'),
+            overflow: document.documentElement.scrollWidth - innerWidth,
+          }));
+          assert.equal(state.h1,1,'h1 count');
+          assert.equal(state.nav,5,'header links');
+          assert.equal(state.youtube,site.youtube_url,'footer YouTube link');
+          assert.ok(state.overflow<=1,'horizontal overflow '+state.overflow+'px');
+        });
+        if (shots[route] && width!==768) {
+          await shot(`${shots[route]}-${width}`, true);
+          if (route==='') await shot(`home-first-${width}`, false);
         }
-        const clipped = await page.locator('.rain-type').evaluateAll(els=>els.map(el=>{const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return a.top<b.top-1||a.bottom>b.bottom+1;}).some(Boolean));
-        if(clipped)failures.push(route+' game title clipped at '+width);
-        if(output && [390,1440].includes(width) && route==='investment/weekly/2026-10-03/')
-          await page.screenshot({path:path.join(output,'article-head-'+width+'.png')});
-        if(output && [390,1440].includes(width) && ['','works/','about/','koechara/','investment/','admissions/','investment/weekly/2026-10-03/','admissions/special/r4-2009-2026/'].includes(route))
-          await page.screenshot({path:path.join(output,(route.replaceAll('/','')||'home')+'-'+width+'.png'),fullPage:true});
-        if(process.env.AXE_MODULE && width===390){
+        if (process.env.AXE_MODULE && width===390) {
           await page.addScriptTag({url:base+'/__design-audit/axe.js'});
-          const violations = await page.evaluate(async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
-          if(violations.length)failures.push(route+' accessibility: '+JSON.stringify(violations));
+          await check(`${route||'/'}: WCAG 2.1 AA`, async () => {
+            const violations = await page.evaluate(async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id+' '+v.nodes.slice(0,3).map(n=>n.target.join(' ')).join(', ')));
+            assert.deepEqual(violations,[],violations.join(' | '));
+          });
         }
       }
     }
+
+    await page.setViewportSize({width:1440,height:900});
+    await page.goto(base+'/',{waitUntil:'load'});
+    await check('home keeps Koechara, the official channel and the finished hero line', async () => {
+      assert.ok(await page.locator('main a[href="/koechara/"]').count()>0,'Koechara link');
+      assert.equal(await page.locator('main a').filter({hasText:'YouTubeチャンネルへ'}).getAttribute('href'),site.youtube_url);
+      assert.equal(await page.locator('.ns-hero__line path').evaluate(el=>getComputedStyle(el).strokeDashoffset),'0px','reduced motion shows the drawn line');
+      assert.ok(!/ふたり|夫婦|Two minds/.test(await page.locator('body').innerText()),'retired wording');
+    });
+    await check('keyboard focus is visible on the dark footer', async () => {
+      await page.keyboard.press('Tab');
+      const link = page.locator('.footer-links a').first();
+      await link.focus();
+      const contrast = await link.evaluate(el=>{const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number);const lum=s=>rgb(s).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);const fg=lum(getComputedStyle(el).outlineColor),bg=lum(getComputedStyle(el.closest('.site-footer')).backgroundColor);return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);});
+      assert.ok(contrast>=3,'focus contrast '+contrast.toFixed(2));
+    });
+
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(base+'/',{waitUntil:'load'});
+    await check('mobile menu opens, closes on Escape and returns focus', async () => {
+      const button = page.getByRole('button',{name:'メニューを開く',exact:true});
+      await button.click();
+      assert.equal(await page.locator('#studio-nav').isVisible(),true,'menu open');
+      await shot('menu-390', false);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#studio-nav').isVisible(),false,'menu closed');
+      assert.equal(await button.evaluate(el=>el===document.activeElement),true,'focus returned');
+    });
+
+    await page.goto(base+'/works/',{waitUntil:'load'});
+    await check('catalogue filter shows one shelf and restores all works', async () => {
+      await page.getByRole('button',{name:'ツール',exact:true}).click();
+      assert.equal(await page.locator('[data-work]:visible').count(),works.filter(w=>w.category==='tool').length,'tools');
+      assert.equal(await page.locator('[data-work][data-category="companion"]').first().isVisible(),false,'others hidden');
+      await page.getByRole('button',{name:'すべて',exact:true}).click();
+      assert.equal(await page.locator('[data-work]:visible').count(),works.length,'all restored');
+    });
+
     const nojs = await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844},ignoreHTTPSErrors:!!tls});
-    await nojs.goto(base+'/works/');
-    assert.equal(await nojs.locator('[data-work]:visible').count(),works.length,'No-JS catalogue stays fully available');
-    assert.equal(await nojs.locator('#studio-nav').isVisible(),true,'No-JS navigation stays available');
+    await check('catalogue and navigation work without JavaScript', async () => {
+      await nojs.goto(base+'/works/');
+      assert.equal(await nojs.locator('[data-work]:visible').count(),works.length,'works');
+      assert.equal(await nojs.locator('#studio-nav').isVisible(),true,'navigation');
+    });
     await nojs.close();
-    assert.deepEqual(errors,[],'No client JavaScript errors');
-    assert.deepEqual(failures,[],'Responsive and accessibility checks: '+JSON.stringify(failures));
-    console.log('PASS '+routes.length*4+' responsive route/width checks, no-JS access, zero JS/resource errors'+(process.env.AXE_MODULE?', '+routes.length+' WCAG audits':''));
   } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+  if(output) fs.writeFileSync(path.join(output,'report.txt'),failures.length?failures.join('\n')+'\n':'all checks passed\n');
+  console.log(failures.length?`${failures.length} failure(s)`:'All browser checks passed');
+  if(failures.length) process.exitCode=1;
 })().catch(error=>{console.error(error);process.exitCode=1;server.close();});

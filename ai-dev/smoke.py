@@ -136,7 +136,7 @@ def validate() -> None:
     validate_daily_sequence(entries, hiatus_dates=excused)
     assert (AREA / "index.html").is_file()
     assert (AREA / "PUBLISHER.md").is_file()
-    assert "href=\"ai-dev/\"" in (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "href=\"/ai-dev/\"" in (ROOT / "index.html").read_text(encoding="utf-8")
     seen: set[str] = set()
     for entry in entries:
         day = date.fromisoformat(entry["published_at"]).isoformat()

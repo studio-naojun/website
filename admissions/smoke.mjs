@@ -6,7 +6,6 @@ const required = [
   'index.html',
   'feed.json',
   'assets/admissions.css',
-  'assets/admissions.js',
   'PUBLISHER.md',
   '_templates/report-template.html'
 ];
@@ -90,10 +89,9 @@ if (feed) {
 }
 
 const landing = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-for (const marker of ['中学受験', 'WEEKLY', 'SPECIAL', 'feed.json']) {
-  if (!landing.includes(marker) && marker !== 'feed.json') {
-    fail(`landing page missing marker: ${marker}`);
-  }
+if (!landing.includes('中学受験')) fail('landing page missing marker: 中学受験');
+for (const entry of feed?.entries || []) {
+  if (!landing.includes(`href="${entry.path}"`)) fail(`landing page does not link report: ${entry.id}`);
 }
 
 if (failed) process.exit(1);
