@@ -90,6 +90,9 @@ def iter_index_pages() -> list[Path]:
         robots = extract(r'<meta\s+name=["\']robots["\'][^>]+content=["\']([^"\']+)["\']', source)
         if "noindex" in robots.lower():
             continue
+        # A moved page only forwards visitors; its destination is listed instead.
+        if re.search(r'<meta\s+http-equiv=["\']refresh["\']', source, flags=re.IGNORECASE):
+            continue
         pages.append(path)
     return sorted(pages)
 

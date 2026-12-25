@@ -1,0 +1,122 @@
+{
+ "code": "CCDV-F",
+ "name": "Claude Certified Developer – Foundations",
+ "track": "Developer",
+ "level": "Foundations",
+ "items": 70,
+ "scored": 60,
+ "unscored": 10,
+ "minutes": 120,
+ "pass": 720,
+ "fee": 125,
+ "version": "1.1",
+ "effective": "2026-12-07",
+ "certUrl": "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
+ "guideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+ "mode": "fixed",
+ "draw": null,
+ "cases": 14,
+ "perCase": 5,
+ "multi": 8,
+ "sets": [
+  1
+ ],
+ "domains": [
+  {
+   "id": "D1",
+   "name_en": "Agents and Workflows",
+   "name_ja": "エージェントとワークフロー",
+   "weight": 17,
+   "count": 12,
+   "skills": [
+    "Architecture and Runtime Selection",
+    "Agent SDK Construction and Hooks",
+    "Agent Pattern Diagnosis"
+   ]
+  },
+  {
+   "id": "D2",
+   "name_en": "Applications and Integration",
+   "name_ja": "アプリケーションと統合",
+   "weight": 20,
+   "count": 14,
+   "skills": [
+    "Messages API Mechanics",
+    "Application Boundary and Surface Behavior",
+    "Configuration and SDLC Integration",
+    "Integration Resilience"
+   ]
+  },
+  {
+   "id": "D3",
+   "name_en": "Claude Code",
+   "name_ja": "Claude Code",
+   "weight": 8,
+   "count": 6,
+   "skills": [
+    "Claude Code Operation",
+    "Claude Code Customization and Extension"
+   ]
+  },
+  {
+   "id": "D4",
+   "name_en": "Eval, Testing, and Debugging",
+   "name_ja": "評価・テスト・デバッグ",
+   "weight": 10,
+   "count": 7,
+   "skills": [
+    "Evaluation Design",
+    "Failure-Mode Diagnosis"
+   ]
+  },
+  {
+   "id": "D5",
+   "name_en": "Model Selection and Optimization",
+   "name_ja": "モデル選択と最適化",
+   "weight": 12,
+   "count": 8,
+   "skills": [
+    "Generation Mechanics and Model Options",
+    "Model Tier Selection and Release Planning",
+    "Cost Diagnosis and Optimization"
+   ]
+  },
+  {
+   "id": "D6",
+   "name_en": "Prompt and Context Engineering",
+   "name_ja": "プロンプトとコンテキスト設計",
+   "weight": 15,
+   "count": 10,
+   "skills": [
+    "Context Management for Long-Running Sessions",
+    "Prompt Revision",
+    "Structured Output and Defensive Parsing",
+    "Grounding and Source Citation"
+   ]
+  },
+  {
+   "id": "D7",
+   "name_en": "Security and Safety",
+   "name_ja": "セキュリティと安全性",
+   "weight": 8,
+   "count": 6,
+   "skills": [
+    "Prompt Injection and Jailbreak Defense",
+    "Deterministic Guardrails and Least Privilege",
+    "API Key and Credential Handling"
+   ]
+  },
+  {
+   "id": "D8",
+   "name_en": "Tools and MCP",
+   "name_ja": "ツールとMCP",
+   "weight": 10,
+   "count": 7,
+   "skills": [
+    "Tool Design and Response Shaping",
+    "MCP Server Development and Integration",
+    "Capability Mechanism Selection"
+   ]
+  }
+ ]
+}
