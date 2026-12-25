@@ -1,4 +1,4 @@
-"""Regression checks for HUB-095 recirculation blocks, UTM share buttons, and staged social queue."""
+"""Regression checks for HUB-095 recirculation blocks, UTM share buttons, and no unapproved social queue additions."""
 from __future__ import annotations
 
 import json
@@ -39,7 +39,7 @@ class RecirculationShare095Test(unittest.TestCase):
             res = subprocess.run(["node", "--check", str(ROOT / js_rel)], capture_output=True, text=True)
             self.assertEqual(res.returncode, 0, res.stderr)
 
-    def test_social_queue_has_staged_flagship_items(self):
+    def test_social_queue_excludes_unapproved_flagship_items(self):
         data = json.loads((ROOT / "content/social.json").read_text(encoding="utf-8"))
         ids = {item["id"] for item in data["items"]}
         for expected in (
@@ -47,7 +47,7 @@ class RecirculationShare095Test(unittest.TestCase):
             "stay-atlas-guide-20261225",
             "ametsuta-renewal-20261225",
         ):
-            self.assertIn(expected, ids)
+            self.assertNotIn(expected, ids)
 
 
 if __name__ == "__main__":
