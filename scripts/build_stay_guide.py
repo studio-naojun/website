@@ -177,6 +177,8 @@ def render_html(payload: dict) -> str:
 <p><a class="ns-link" href="/stay/">NaoJun Stay Atlas（地図・条件検索）へ戻る</a></p>
 </section>
 </div>
+<!-- studio:related:start -->
+<!-- studio:related:end -->
 </main>
 <footer class="site-footer ns-footer"><div class="ns-line ns-line--studio" aria-hidden="true"><i></i></div><div class="ns-wrap">
 <p class="ns-footer__tag">日々に、小さな発明を。</p>

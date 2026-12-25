@@ -271,7 +271,7 @@ def practice(c):
 <section class="panel hidden" id="resultsView"><h2 id="resultsTitle">成績</h2>
 <div class="score"><span class="note">換算スコアの目安（100〜1000）</span><strong id="scaledScoreVal">—</strong><div class="gauge" aria-hidden="true"><i id="gaugeFill"></i><span id="gaugeLine"></span><small id="gaugeLabel"></small></div><p id="rawScoreVal"></p><p id="passBadge"></p><p class="note" id="drawnCases"></p></div>
 <div id="domainBreakdown"></div>
-<div class="bar"><button type="button" class="btn btn--main" id="btnReviewWrong">不正解の問題を見直す</button><button type="button" class="btn" id="btnRetake">模試をやり直す</button><button type="button" class="btn" id="btnBackFromResults">問題に戻る</button></div>
+<div class="bar"><button type="button" class="btn btn--main" id="btnReviewWrong">不正解の問題を見直す</button><button type="button" class="btn" id="btnShareResult">結果をコピーして共有</button><button type="button" class="btn" id="btnRetake">模試をやり直す</button><button type="button" class="btn" id="btnBackFromResults">問題に戻る</button></div>
 <p class="note">換算スコア（100＋900×正答率）は練習用の参考値で、公式の採点式ではありません。{scored}</p></section>
 </main>
 <dialog class="dlg" id="modal" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><p id="modalMsg"></p><div class="bar"><button type="button" class="btn btn--main" id="modalOk">OK</button><button type="button" class="btn" id="modalCancel">キャンセル</button></div></dialog>'''

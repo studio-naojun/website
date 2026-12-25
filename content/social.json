@@ -1,7 +1,34 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-21",
+  "updated_at": "2026-12-25",
   "items": [
+    {
+      "id": "claude-cert-hub-20261225",
+      "topic": "tool",
+      "priority": 115,
+      "url": "https://naojun.jp/claude-cert/",
+      "title": "Claude認定試験 対策室｜全5試験・1,250問の無料練習問題",
+      "text": "Claude認定試験（CCAO-F・CCDV-F/P・CCAR-F/P）の非公式対策サイトを公開しました。公式ガイドの範囲と比重に合わせた日本語の練習問題1,250問、全選択肢の解説、本番形式の模試モードを無料・登録不要で使えます。\n#Claude #認定試験",
+      "not_before": "2026-12-26T09:00:00+09:00"
+    },
+    {
+      "id": "stay-atlas-guide-20261225",
+      "topic": "tool",
+      "priority": 114,
+      "url": "https://naojun.jp/stay/guide/",
+      "title": "ヒルトン・マリオット子連れホテル一覧（全133軒）と条件検索",
+      "text": "子連れ旅行でヒルトン・マリオット系の宿を比べるとき、添い寝の上限年齢や子ども朝食、プール・温泉の有無はホテルごとに異なります。国内133軒を地域別にまとめた一覧ガイドと地図・条件検索を無料で公開しています。予約前は公式サイトで最新条件を確認してください。\n#子連れ旅行 #ホテル検索",
+      "not_before": "2026-12-27T09:00:00+09:00"
+    },
+    {
+      "id": "ametsuta-renewal-20261225",
+      "topic": "game",
+      "priority": 113,
+      "url": "https://naojun.jp/works/ametsuta/",
+      "title": "アメツタ｜こはるとてるまるの無料ワンタッチブラウザゲーム",
+      "text": "雨の鳥居の前で、押してツタを伸ばし、離して葉から葉へ渡る無料ブラウザゲーム『アメツタ』を新しくしました。スマホもPCもワンタッチですぐ遊べます。自己ベストの記録はそのまま共有できます。\n#ブラウザゲーム #無料ゲーム",
+      "not_before": "2026-12-28T09:00:00+09:00"
+    },
     {
       "id": "three-lines-travel-booking-20261121",
       "topic": "tool",
