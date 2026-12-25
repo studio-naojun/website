@@ -10,7 +10,7 @@ test('AI is host only; fixed Kohaku is default and attribution is visible',()=>{
  assert.doesNotMatch(source,/<select id="aiRole"|game\.players\.push|R\.pick\(/);
  assert.match(source,/<option value="kohaku" selected>/);
  assert.match(source,/AivisSpeech: コハク/);
- assert.match(source,/絵：このゲームのためのオリジナル/);
+ assert.match(source,/絵：VRoid StudioのCC0サンプルモデルをもとに作成/);
  assert.doesNotMatch(source,/DiceBear|Lisa Wischofsky/);
  assert.deepEqual(Object.keys(art()),['tobari','rino','noto']);
 });
@@ -29,6 +29,14 @@ test('portable fixed WAV cues, no external media or microphone path',()=>{
  for(const svg of Object.values(art())){
   for(const mood of ['idle','count','win','out'])assert.match(svg,new RegExp('class="m '+mood+'"'));
   assert.match(svg,/<svg\b/);
-  assert.doesNotMatch(svg,/<(?:script|image|foreignObject)|on\w+=|(?:href=["']https?:)/i);
+  assert.doesNotMatch(svg,/<(?:script|foreignObject)|on\w+=|(?:href=["'](?!art\/))/i);
+  // every picture is a local WebP file that ships with the game
+  const files=[...svg.matchAll(/href="(art\/[a-z]+-[a-z]+\.webp)"/g)].map(m=>m[1]);
+  assert.equal(files.length,4);
+  for(const file of files){
+   const image=readFileSync(new URL('../ai-shiritori/'+file,import.meta.url));
+   assert.equal(image.toString('ascii',0,4),'RIFF',file);assert.equal(image.toString('ascii',8,12),'WEBP',file);
+   assert.ok(image.length<150000,file+' is too large');
+  }
  }
 });

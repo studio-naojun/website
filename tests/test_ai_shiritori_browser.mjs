@@ -126,6 +126,7 @@ assert.ok(button.scroll===0&&button.top>=0&&button.bottom<=740&&button.height>=4
 await until(async()=>(await cast()).mood==='count','urgent expression');
 await until(async()=>(await cast()).mood==='out','time-up expression',5000);
 assert.match(await read('resultDesc'),/時間切れ/);
+assert.equal(await evalJS("Promise.all([...document.querySelectorAll('template')].flatMap(t=>[...t.content.querySelectorAll('image')]).map(e=>{const i=new Image();i.src=e.getAttribute('href');return i.decode().then(()=>i.naturalWidth)})).then(w=>w.length===12&&w.every(x=>x===720))"),true,'all 12 host pictures decode');
 log('three original hosts draw and react (idle, count, win, out); 言えた！ stays on screen at 390x740');
 const mock="window.spoken=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{name:'remote',localService:false,lang:'ja-JP'},{name:'localJP',localService:true,lang:'ja-JP'},{name:'localEN',localService:true,lang:'en-US'}],speak(x){window.spoken.push([x.text,x.voice?.name]);setTimeout(()=>x.onend?.(),100);},cancel(){},addEventListener(){}}});";
 let voiceSpy=await cmd('Page.addScriptToEvaluateOnNewDocument',{source:mock});await load(390);

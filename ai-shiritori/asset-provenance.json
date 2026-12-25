@@ -1,41 +1,81 @@
 {
   "art": {
-    "artwork": "AIしりとり original cast: トバリ / リノ / ノト",
-    "origin": "Original vector drawings made for this game as hand-authored SVG paths (2026-12, drawn with Claude Opus 5.6). No third-party artwork, stock, image generator output or traced reference was used.",
-    "format": "Inline SVG in <template id=\"art-*\"> of ai-shiritori/index.html; shared gradients, clip paths, hands and mirrored costume parts in the page's <defs>, repeated paint values as short CSS classes",
-    "expressions": [
-      "idle",
-      "count",
-      "win",
-      "out"
-    ],
-    "characters": [
-      {
-        "id": "tobari",
-        "name": "トバリ",
-        "personality": "マイペース。いそがせない司会",
-        "bytes": 30189,
-        "sha256": "3c9deea27e8fabffe84cb15fbf160792e52c31a7f3a51902b266a1dd16b438d0",
-        "design": "Calm young woman: long blue-violet hair, crescent-and-star pin, beauty mark, white short cape over a midnight dress, folding fan"
+    "credit": "VRoid Studio sample models (CC0), posed, recoloured and rendered for AI Shiritori",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "termsOverview": "https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use",
+    "obtainedFrom": "https://github.com/madjin/vrm-samples (vroid/beta, commit e16eb18); licenseName in each file is CC0",
+    "renderer": "three.js 0.180 + @pixiv/three-vrm 3 in headless Chromium; models are not shipped with the game",
+    "hosts": {
+      "tobari": {
+        "model": "Sendagaya_Shino",
+        "officialPage": "https://vroid.pixiv.help/hc/en-us/articles/360013482714-Sendagaya-Shino",
+        "modelSha256": "1e177c1a7b14f783a9c48395831db8616260d3bddd4154cb2784b779adca49b5",
+        "images": {
+          "idle": {
+            "file": "art/tobari-idle.webp",
+            "sha256": "ce800c7a40f39f6d6dc006317f304ec709ff5e6c16e2f76323ff3e573695a8da"
+          },
+          "count": {
+            "file": "art/tobari-count.webp",
+            "sha256": "921366bf1351b00e921a7a64e2d74817541d103cb85ad929153b3eab1da0fdf7"
+          },
+          "win": {
+            "file": "art/tobari-win.webp",
+            "sha256": "4e9027f65090f3fa82f6b4975632d4e5519014634fa91a78206c880c2d5bb133"
+          },
+          "out": {
+            "file": "art/tobari-out.webp",
+            "sha256": "e8d702ff0bf59dae3a046ba4b017170af5da23f7029cd281cf372531d1b6e213"
+          }
+        }
       },
-      {
-        "id": "rino",
-        "name": "リノ",
-        "personality": "いつも全力。勢いで引っぱる司会",
-        "bytes": 30734,
-        "sha256": "eb133cdf1bd8fbb86a02ce65377a19c56fe8b3cc296db8cd5e3e42713af2e903",
-        "design": "Energetic young woman: crimson side ponytail with a white ribbon, white and crimson stage jacket, gold bow, microphone"
+      "rino": {
+        "model": "Darkness_Shibu",
+        "officialPage": "https://vroid.pixiv.help/hc/en-us/articles/360012381793-Sendagaya-Shibu",
+        "modelSha256": "0b50573d2d054d98c0a6fc5a5ce872e1b2c8bff8718476ff72a9a68c48674fd8",
+        "images": {
+          "idle": {
+            "file": "art/rino-idle.webp",
+            "sha256": "f7ad0681951c40e9477d7c834ca4e2709ec18fc565dfdca2d5b53f452a0416ab"
+          },
+          "count": {
+            "file": "art/rino-count.webp",
+            "sha256": "e45b2b032cb8c8b2156c9878929af8f0437d29a4adfdade176bc228fc30f8f5c"
+          },
+          "win": {
+            "file": "art/rino-win.webp",
+            "sha256": "945d5b5f0f809dc61e986827006f83f53d5b57920172d7f86c3f25357d90885b"
+          },
+          "out": {
+            "file": "art/rino-out.webp",
+            "sha256": "a174cd1fe70ea72e2ba0e180cc20df030af67ec9fd14260d23127beecd73597f"
+          }
+        }
       },
-      {
-        "id": "noto",
-        "name": "ノト",
-        "personality": "いつも冷静。記録と計算の司会",
-        "bytes": 25461,
-        "sha256": "2d63258e6332951fbcca765368648d42e793926e10e55a56008bbef272b7e212",
-        "design": "Composed young man: short pale silver-mint hair, slim glasses, dark teal tailored coat, waistcoat and tie, tablet"
+      "noto": {
+        "model": "Sakurada_Fumiriya",
+        "officialPage": "https://vroid.pixiv.help/hc/en-us/articles/360014788554-Sakurada-Fumiriya",
+        "modelSha256": "d8fb05f33e377df028cb6b9d58c441ce68326c41fa23f6c735d40c65ae3dc710",
+        "images": {
+          "idle": {
+            "file": "art/noto-idle.webp",
+            "sha256": "4afc7a06aed7957e2542634c4b4be379e81d1f0db58e2c2024b213b0eac61819"
+          },
+          "count": {
+            "file": "art/noto-count.webp",
+            "sha256": "b5f8982d72fbe620d4e238e3ef368464d1c347f4a21a26c08882ba301106006c"
+          },
+          "win": {
+            "file": "art/noto-win.webp",
+            "sha256": "681a38763c4819dda9df291bf3ae6853978559ae3d5ac7c290c967bdef005bdf"
+          },
+          "out": {
+            "file": "art/noto-out.webp",
+            "sha256": "fc8805400ed8ac54df5b38a584ce29953694d4249849f8ab73cecc7972179c2d"
+          }
+        }
       }
-    ],
-    "style": "Near-adult proportions (about 1:7), non-chibi. Original character designs; no existing franchise, performer or artist style referenced."
+    }
   },
   "voice": {
     "credit": "AivisSpeech: コハク",
