@@ -1,6 +1,9 @@
-"""Materialize shared NaoJun chrome/catalogue into static HTML; --check never writes."""
+"""Materialize the shared NAOJUN STUDIOS chrome, shelves and article shell into static HTML; --check never writes.
+
+Sources of truth: content/works.json (every public work), content/site.json (official links),
+_partials/ (header and footer) and each series' feed.json. Nothing here is edited by hand in HTML.
+"""
 import argparse
-import calendar
 import html
 import json
 import re
@@ -8,87 +11,304 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='20261103r'
+VERSION='20261225a'
 
 SECTIONS={'investment':'投資レポート','admissions':'中学受験レポート','ai-dev':'AI開発・セキュリティ日報'}
-# Edition identity: an English cover word, a short subtitle and the real publishing cadence per series.
-EDITIONS={'investment':('INVESTMENT','Observatory','週刊・月刊'),'admissions':('ADMISSIONS','School Notes','週刊・特集'),'ai-dev':('AI-DEV','Security Daily','日報')}
 ISSUE_TYPES={'weekly':'週刊','monthly':'月刊','special':'特集','daily':'日報'}
-PREVIEW_CHAPTERS=4
+# The five fixed shelves: id, name, works.json category and one-line promise. Order is the display order.
+SHELVES=[
+    ('game','ゲーム','game','ブラウザを開けば、すぐに遊べます。'),
+    ('app','アプリ','companion','パソコンに入れて、長く使うソフトウェア。'),
+    ('tool','ツール','tool','調べる、比べる、まとめる。ブラウザで使える道具。'),
+    ('report','レポート','research','一次資料にあたり、根拠とともに記録する定期レポート。'),
+    ('film','映像','film','作品と制作の映像。'),
+]
+CATEGORIES={category for _,_,category,_ in SHELVES}
+HOME_ROWS=4          # rows shown under a lead on the home page (five without a lead)
+FOOTER_REPORTS=4     # further series collapse into /reports/
+RECENT_ISSUES=10
+SHARED_CSS=('ns','site')
+RETIRED_BODY={'studio-site','studio-interior','studio-article','studio-index','edition-investment','edition-admissions','edition-ai-dev'}
+ARTICLE=r'<article class="(?:investment|admissions|ai-dev)-article(?: ns-prose)?"'
+
+def esc(value):
+    return html.escape(str(value),quote=True)
 
 def feed_entries(root,section):
     return sorted(json.loads((root/section/'feed.json').read_text(encoding='utf-8'))['entries'],key=lambda e:(e['published_at'],e['path']),reverse=True)
 
-def entry_link(section,item,summary=False):
-    e=lambda value:html.escape(str(value),quote=True)
-    return (f'<a class="reading-entry" href="/{section}/{e(item["path"].strip("/"))}/">'
-            f'<time datetime="{e(item["published_at"])}">{e(item["published_at"])}</time>'
-            f'<h3>{e(item["title"])}</h3>'
-            +(f'<p>{e(item["summary"])}</p>' if summary else '')
-            +'<span class="entry-arrow" aria-hidden="true">↗</span></a>')
+def issue_href(section,item):
+    return f'/{section}/{item["path"].strip("/")}/'
 
-def cover_art(section,date):
-    """Decorative, category-specific cover illustration. Hidden from assistive technology."""
-    e=lambda value:html.escape(str(value),quote=True)
-    word,sub,_=EDITIONS[section]
-    y,m,d=(date.split('-')+['','',''])[:3]
-    if section=='investment':
-        orbits=''.join(f'<ellipse cx="300" cy="300" rx="{r}" ry="{round(r*.42)}" transform="rotate({-18+i*9} 300 300)"/>' for i,r in enumerate([70,130,190,250,290]))
-        marks=''.join(f'<circle cx="{x}" cy="{cy}" r="{r}"/>' for x,cy,r in [(512,236,9),(118,352,6),(372,174,5),(232,442,7)])
-        art=(f'<svg class="cover-figure" viewBox="0 0 600 600" focusable="false"><g class="orbit-lines">{orbits}'
-             '<line x1="300" y1="0" x2="300" y2="600"/><line x1="0" y1="300" x2="600" y2="300"/></g>'
-             f'<g class="orbit-marks">{marks}</g></svg>')
-        numerals=f'<span class="cover-numerals">{e(m)}<i>.</i>{e(d)}</span>' if d else ''
-    elif section=='admissions':
-        cells=''
-        if y.isdigit() and m.isdigit():
-            for week in calendar.Calendar(firstweekday=6).monthdayscalendar(int(y),int(m)):
-                for day in week:
-                    mark=' class="is-issue"' if d.isdigit() and day==int(d) else ''
-                    cells+=f'<i{mark}>{day or ""}</i>'
-        art=f'<div class="cover-figure cover-calendar"><b>{e(y)}.{e(m)}</b><div class="calendar-cells">{cells}</div></div>'
-        numerals='<span class="cover-numerals cover-kanji">受験</span>'
-    else:
-        traces=['M0 60H140V20H260','M0 140H90V200H300','M60 300V240H200V120H300','M140 0V60','M200 300V250','M260 20V90H300']
-        nodes=[(260,20),(300,200),(140,60),(200,120),(90,200),(200,250),(300,90)]
-        art=('<svg class="cover-figure cover-circuit" viewBox="0 0 300 300" focusable="false"><g class="circuit-lines">'
-             +''.join(f'<path d="{t}"/>' for t in traces)+'</g><g class="circuit-nodes">'
-             +''.join(f'<circle cx="{x}" cy="{y_}" r="7"/>' for x,y_ in nodes)+'</g><rect class="circuit-chip" x="150" y="150" width="70" height="70"/></svg>')
-        numerals=f'<span class="cover-numerals">[{e(m)}.{e(d)}]</span>' if d else ''
-    return (f'<div class="cover-art cover-art-{section}" aria-hidden="true">{art}{numerals}'
-            f'<span class="cover-word">{e(word)}<small>{e(sub)}</small></span></div>')
+def issue_row(section,item,heading='h3',series=False,href=None):
+    """One published issue as the shared row component."""
+    note=SECTIONS[section] if series else ISSUE_TYPES.get(item.get('type'),'')
+    return (f'<li class="ns-row ns-row--issue"><{heading} class="ns-row__name ns-h3"><a class="ns-row__link" href="{esc(href or issue_href(section,item))}">{esc(item["title"])}</a></{heading}>'
+            f'<p class="ns-row__desc">{esc(item["summary"])}</p>'
+            f'<p class="ns-row__meta ns-meta"><time datetime="{esc(item["published_at"])}">{esc(item["published_at"])}</time><br>{esc(note)}</p></li>')
 
-def chapter_preview(headings):
-    """Small cover contents list built only from the article's real h2 headings."""
-    if not headings:return ''
-    e=lambda value:html.escape(str(value),quote=True)
-    # The cover supplies its own issue ordinals; do not double-number headings such as "1. 結論".
-    label=lambda value:re.sub(r'^\s*\d+[.．、)]\s*','',value)
-    items=''.join(f'<li><a href="#{e(a)}"><span class="chapter-no" aria-hidden="true">{n:02d}</span><span class="chapter-title">{e(label(t))}</span></a></li>' for n,(a,t) in enumerate(headings[:PREVIEW_CHAPTERS],1))
-    more=f'<a class="cover-chapters-all" href="#reading-toc">全{len(headings)}章の目次へ <span aria-hidden="true">↓</span></a>' if len(headings)>PREVIEW_CHAPTERS else ''
-    return (f'<nav class="cover-chapters" aria-label="この号の章立て"><p class="cover-chapters-label"><span>IN THIS ISSUE</span><span>この号の内容・全{len(headings)}章</span></p>'
-            f'<ol>{items}</ol>{more}</nav>')
+# --- Registry -------------------------------------------------------------------------------------
 
-def editorial_article(root,section,rel,source):
+def validate_works(items):
+    ids=set()
+    for item in items:
+        if not re.fullmatch(r'[a-z0-9-]+',item['id']) or item['id'] in ids:
+            raise ValueError('Invalid or duplicate work id: '+item['id'])
+        ids.add(item['id'])
+        href=item['href'];u=urlsplit(href)
+        if not ((href.startswith('/') and not href.startswith('//') and not u.netloc) or (u.scheme=='https' and u.netloc)):
+            raise ValueError('Work URL must be a local absolute path or HTTPS: '+href)
+        if item['category'] not in CATEGORIES:
+            raise ValueError('Unknown work category: '+item['category'])
+        for key in ['title','summary','status']:
+            if not isinstance(item.get(key),str) or not item[key].strip():raise ValueError('Missing '+key)
+        if not isinstance(item.get('featured'),bool):raise ValueError('featured must be boolean')
+        if 'specimen' in item:
+            image=item['specimen']
+            if not (isinstance(image,dict) and re.fullmatch(r'/[a-z0-9/_.-]+\.(?:webp|png|jpg)',str(image.get('src',''))) and isinstance(image.get('width'),int) and isinstance(image.get('height'),int) and str(image.get('alt','')).strip()):
+                raise ValueError('specimen needs a local image src, integer width/height and alt: '+item['id'])
+            if 'focus' in image and not re.fullmatch(r'\d{1,3}% \d{1,3}%',str(image['focus'])):
+                raise ValueError('specimen focus must look like "50% 62%": '+item['id'])
+
+def load_works(root):
+    items=json.loads((root/'content/works.json').read_text(encoding='utf-8'))
+    validate_works(items)
+    for item in items:
+        if item['href'].startswith('/') and not (root/item['href'].strip('/')/'index.html').exists():
+            raise ValueError('Work destination does not exist: '+item['href'])
+        if 'specimen' in item and not (root/item['specimen']['src'].lstrip('/')).is_file():
+            raise ValueError('Specimen image does not exist: '+item['specimen']['src'])
+    return items
+
+def series_latest(root,item):
+    """(section, newest feed entry) for a report series, or (None, None) when it has no feed."""
+    section=item['href'].strip('/')
+    if section not in SECTIONS:return None,None
+    entries=feed_entries(root,section)
+    return (section,entries[0]) if entries else (None,None)
+
+def shelf_items(root,items,category):
+    found=[item for item in items if item['category']==category]
+    if category!='research':return found
+    # Reports: newest issue first; series without a feed keep registry order at the end.
+    dated=[(series_latest(root,item)[1],item) for item in found]
+    fresh=sorted((pair for pair in dated if pair[0]),key=lambda pair:pair[0]['published_at'],reverse=True)
+    return [item for _,item in fresh]+[item for latest,item in dated if not latest]
+
+# --- Shelves --------------------------------------------------------------------------------------
+
+def link_attrs(href):
+    return ' target="_blank" rel="noopener noreferrer"' if href.startswith('https://') else ''
+
+def link_tail(href):
+    return '<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span>' if href.startswith('https://') else ''
+
+def work_data(item):
+    return f'data-work data-work-id="{esc(item["id"])}" data-category="{esc(item["category"])}"'
+
+def work_row(root,item,heading='h3'):
+    href=item['href'];section,latest=series_latest(root,item)
+    if latest:
+        return (f'<li class="ns-row ns-row--series" {work_data(item)}><{heading} class="ns-row__name ns-h3"><a href="{esc(href)}">{esc(item["title"])}</a></{heading}>'
+                f'<div class="ns-row__desc"><a href="{esc(issue_href(section,latest))}">{esc(latest["title"])}</a></div>'
+                f'<p class="ns-row__meta ns-meta"><time datetime="{esc(latest["published_at"])}">{esc(latest["published_at"])}</time><br>{esc(item["status"])}</p></li>')
+    return (f'<li class="ns-row" {work_data(item)}><{heading} class="ns-row__name ns-h3"><a class="ns-row__link" href="{esc(href)}"{link_attrs(href)}>{esc(item["title"])}{link_tail(href)}</a></{heading}>'
+            f'<p class="ns-row__desc">{esc(item["summary"])}</p><p class="ns-row__meta ns-meta">{esc(item["status"])}</p></li>')
+
+def work_lead(item):
+    image=item['specimen'];href=item['href']
+    focus=f' style="--ns-focus:{esc(image["focus"])}"' if image.get('focus') else ''
+    return (f'<article class="ns-lead" {work_data(item)}>\n'
+            f'<figure class="ns-lead__media"><img src="{esc(image["src"])}" width="{image["width"]}" height="{image["height"]}" alt="{esc(image["alt"])}" loading="lazy" decoding="async"{focus}></figure>\n'
+            f'<div class="ns-lead__body"><h3 class="ns-h2"><a class="ns-lead__title" href="{esc(href)}"{link_attrs(href)}>{esc(item["title"])}{link_tail(href)}</a></h3>'
+            f'<p>{esc(item["summary"])}</p><p class="ns-meta">{esc(item["status"])}</p></div>\n</article>')
+
+def lead_of(items):
+    candidates=[item for item in items if 'specimen' in item and item['category']!='research']
+    return next((item for item in candidates if item['featured']),candidates[0] if candidates else None)
+
+def render_shelves(root,items,home):
+    """Every shelf that has at least one work. The home page shortens long shelves; /works/ never does."""
+    out=[]
+    for key,name,category,promise in SHELVES:
+        found=shelf_items(root,items,category)
+        if not found:continue
+        lead=lead_of(found)
+        rows=[item for item in found if item is not lead]
+        shown=rows[:HOME_ROWS if lead else HOME_ROWS+1] if home else rows
+        anchor='journal' if home and key=='report' else key
+        parts=[f'<section class="ns-shelf" id="{anchor}" data-shelf="{category}" aria-labelledby="shelf-{key}">',
+               f'<div class="ns-line ns-line--{key}" aria-hidden="true"><i></i></div>','<div class="ns-wrap">',
+               f'<div class="ns-shelf__head"><h2 class="ns-h2" id="shelf-{key}">{name}</h2><p>{promise}</p></div>']
+        if lead:parts.append(work_lead(lead))
+        if shown:parts+=['<ul class="ns-rows">',*[work_row(root,item) for item in shown],'</ul>']
+        if home and key=='report':parts.append('<p class="ns-shelf__more"><a class="ns-link" href="/reports/">レポート一覧へ</a></p>')
+        elif home and len(shown)<len(rows):parts.append(f'<p class="ns-shelf__more"><a class="ns-link" href="/works/#{key}">{name}をすべて見る（{len(found)}件）</a></p>')
+        parts+=['</div>','</section>'];out.append('\n'.join(parts))
+    return '\n'.join(out)
+
+def render_hero(spotlight):
+    verb='遊ぶ' if spotlight['category']=='game' else '見る'
+    return ('<h1 class="ns-display ns-hero__title" id="studio-title">日々に、<br>小さな発明を。</h1>\n'
+            '<div class="ns-hero__line" aria-hidden="true"><svg viewBox="0 0 64 64"><path pathLength="1" d="M0 32H8A8 8 0 0 0 16 24V12A8 8 0 0 1 32 12V52A8 8 0 0 0 48 52V40A8 8 0 0 1 56 32H64"/></svg></div>\n'
+            '<div class="ns-hero__body"><p class="ns-lede">NAOJUN STUDIOSは、ゲーム、アプリ、ツールの制作と、調査レポートの発行を行うクリエイティブスタジオです。</p>'
+            f'<div class="ns-actions"><a class="ns-btn" href="/works/">作品を見る</a><a class="ns-btn ns-btn--line" href="{esc(spotlight["href"])}">{esc(spotlight["title"])}を{verb}</a></div></div>')
+
+def render_film_note(items,youtube):
+    if any(item['category']=='film' for item in items):return ''
+    return ('<div class="ns-wrap ns-section"><ul class="ns-rows"><li class="ns-row"><h2 class="ns-row__name ns-h3">映像</h2>'
+            '<p class="ns-row__desc">作品の映像は公式YouTubeで公開しています。</p>'
+            f'<p class="ns-row__meta ns-meta"><a class="ns-row__link" href="{esc(youtube)}" target="_blank" rel="noopener noreferrer">YouTubeチャンネルへ<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a></p></li></ul></div>')
+
+def render_filter(items):
+    present=[(category,name) for _,name,category,_ in SHELVES if any(item['category']==category for item in items)]
+    return ('<div class="ns-filter" role="group" aria-label="作品の種類で絞り込む" hidden><button type="button" data-filter="all" aria-pressed="true">すべて</button>'
+            +''.join(f'<button type="button" data-filter="{category}" aria-pressed="false">{name}</button>' for category,name in present)+'</div>'
+            f'<p class="ns-meta ns-count" role="status" aria-live="polite">{len(items)}件</p>')
+
+def render_recent(root):
+    merged=[(section,entry) for section in SECTIONS for entry in feed_entries(root,section)]
+    merged.sort(key=lambda pair:(pair[1]['published_at'],pair[0]),reverse=True)
+    return '<ul class="ns-rows">\n'+'\n'.join(issue_row(section,entry,'h3',True) for section,entry in merged[:RECENT_ISSUES])+'\n</ul>'
+
+def render_latest(root,section):
+    entries=feed_entries(root,section)
+    if not entries:return '<p>初回の記事は未公開です。公開が確認された記事から掲載します。</p>'
+    item=entries[0]
+    return (f'<article class="ns-latest"><p class="ns-meta">最新号　{ISSUE_TYPES.get(item.get("type"),"")}　<time datetime="{esc(item["published_at"])}">{esc(item["published_at"])}</time></p>'
+            f'<h2 class="ns-h2"><a href="{esc(item["path"])}">{esc(item["title"])}</a></h2><p class="ns-lede">{esc(item["summary"])}</p>'
+            f'<div class="ns-actions"><a class="ns-btn" href="{esc(item["path"])}">この号を読む</a></div></article>')
+
+def render_issues(root,section):
+    """Every earlier issue as static HTML, grouped by month of publication."""
+    months={}
+    for item in feed_entries(root,section)[1:]:months.setdefault(item['published_at'][:7],[]).append(item)
+    if not months:return '<p>バックナンバーはまだありません。</p>'
+    return '\n'.join(f'<h3 class="ns-h3 ns-month">{month[:4]}年{int(month[5:])}月</h3>\n<ul class="ns-rows">\n'
+                     +'\n'.join(issue_row(section,item,'h4',href=item['path']) for item in items)+'\n</ul>' for month,items in months.items())
+
+def render_related(root,items,href):
+    """Up to two neighbours on the same shelf; a shelf of one falls back to featured works elsewhere."""
+    here=next((item for item in items if item['href']==href),None)
+    if not here:raise ValueError('Related works need a registered work: '+href)
+    others=[item for item in items if item is not here and item['category']==here['category']]
+    if not others:others=sorted((item for item in items if item is not here and item['category']!='research'),key=lambda item:not item['featured'])
+    key=next(key for key,_,category,_ in SHELVES if category==here['category'])
+    rows='\n'.join(work_row(root,item) for item in others[:2])
+    return (f'<div class="ns-wrap ns-section"><h2 class="ns-h2 ns-blockhead">ほかの作品</h2>\n<ul class="ns-rows">\n{rows}\n</ul>'
+            f'<p class="ns-shelf__more"><a class="ns-link" href="/works/#{key}">作品一覧へ</a></p></div>')
+
+# --- Chrome ---------------------------------------------------------------------------------------
+
+def site_config(root):
+    config=json.loads((root/'content/site.json').read_text(encoding='utf-8'))
+    youtube=urlsplit(config['youtube_url']);store=urlsplit(config['store_url'])
+    if youtube.hostname!='www.youtube.com' or youtube.scheme!='https':raise ValueError('Official YouTube URL must use https://www.youtube.com/')
+    if store.scheme!='https' or store.hostname!='naojun-studios.stores.jp':raise ValueError('Official store URL must use https://naojun-studios.stores.jp/')
+    return config
+
+def chrome(root,current=None):
+    """The shared (header, footer) markup. current is the URL of the page itself, for aria-current."""
+    config=site_config(root);items=load_works(root)
+    # Registry order, not issue order: a new weekly issue must not rewrite every footer.
+    works=''.join(f'<a href="/works/#{key}">{name}</a>' for key,name,category,_ in SHELVES if category!='research' and any(item['category']==category for item in items))
+    series=[item for item in items if item['category']=='research']
+    reports=''.join(f'<a href="{esc(item["href"])}">{esc(item["title"])}</a>' for item in series[:FOOTER_REPORTS])
+    if len(series)>FOOTER_REPORTS:reports+='<a href="/reports/">すべてのレポート</a>'
+    values={'{{STORE_URL}}':esc(config['store_url']),'{{YOUTUBE_URL}}':esc(config['youtube_url']),'{{WORK_LINKS}}':works,'{{REPORT_LINKS}}':reports}
+    parts=[]
+    for name in ['header','footer']:
+        markup=(root/f'_partials/{name}.html').read_text(encoding='utf-8').strip()
+        for key,value in values.items():markup=markup.replace(key,value)
+        parts.append(markup)
+    header,footer=parts
+    if current in {'/works/','/reports/','/about/','/contact/'}:header=header.replace(f'href="{current}"',f'href="{current}" aria-current="page"',1)
+    return header,footer
+
+def with_chrome(source,rel,header,footer):
+    for tag,css,markup in [('header','site-header',header),('footer','site-footer',footer)]:
+        marker=f'<!-- studio:{tag}:start -->'
+        if marker in source:source=replace_block(source,tag,markup);continue
+        pattern=r'<'+tag+r'\b(?=[^>]*\bclass=["\'][^"\']*\b'+css+r'\b)[^>]*>.*?</'+tag+'>'
+        if len(re.findall(pattern,source,re.S))!=1:raise ValueError(rel+': expected exactly one shared '+tag)
+        source=re.sub(pattern,lambda m:markup,source,count=1,flags=re.S)
+    return source
+
+def with_shared_assets(source):
+    """ns.css and site.css first, page sheets after them, retired sheets out, one cache key for all."""
+    source=re.sub(r'[ \t]*<link rel="stylesheet" href="[^"]*assets/css/(?:style|studio|ns|site)\.css(?:\?v=[^"]*)?">\n?','',source)
+    links=''.join(f'  <link rel="stylesheet" href="/assets/css/{name}.css?v={VERSION}">\n' for name in SHARED_CSS)
+    # Before the page's own sheets, else before the generated metadata: the same spot on every run.
+    first=re.search(r'[ \t]*<link rel="stylesheet" |<!-- naojun-discovery:start -->|</head>',source)
+    at=first.start()
+    source=source[:at]+links+source[at:]
+    source=re.sub(r'(<link rel="stylesheet" href="(?!https?:)[^"?]+\.css)(?:\?v=[^"]*)?"',lambda m:f'{m[1]}?v={VERSION}"',source)
+    if '<meta name="theme-color"' in source:source=re.sub(r'<meta name="theme-color" content="[^"]*">','<meta name="theme-color" content="#ffffff">',source)
+    else:source=source.replace('<title>','<meta name="theme-color" content="#ffffff">\n  <title>',1)
+    return source
+
+def with_body_class(source,required):
+    def body(match):
+        tag=match[0];classes=re.search(r'\bclass=(["\'])(.*?)\1',tag)
+        if not classes:return tag[:-1]+' class="'+' '.join(required)+'">'
+        kept=[c for c in classes[2].split() if c not in RETIRED_BODY and c not in required]
+        return tag[:classes.start(2)]+' '.join(required+kept)+tag[classes.end(2):]
+    return re.sub(r'<body\b[^>]*>',body,source,count=1)
+
+def with_scripts(source):
+    # One analytics and one enhancement script, versioned together across generated pages.
+    source=re.sub(r'(assets/js/main\.js)(?:\?v=[^"\s]+)?',r'\g<1>?v=20261025a',source)
+    source=re.sub(r'<script src="/assets/js/threads\.js[^"]*" defer></script>','',source)
+    if '/assets/js/studio.js' not in source:source=source.replace('</body>','  <script src="/assets/js/studio.js" defer></script>\n</body>',1)
+    return re.sub(r'/assets/js/studio\.js(?:\?v=[^"\s]+)?','/assets/js/studio.js?v='+VERSION,source)
+
+# --- Articles -------------------------------------------------------------------------------------
+
+def masthead(section,parts):
+    """Series, issue type and dates in one line, from the publisher's own eyebrow text."""
+    issue=parts[-1]
+    for old,new in [('WEEKLY','週刊'),('MONTHLY','月刊'),('SPECIAL','特集'),('DAILY','日報'),(' INVESTMENT',''),(' UPDATE',' 更新版'),(' BACKFILL',' ／ 遅延公開')]:issue=issue.replace(old,new)
+    issue=re.sub(r'\s*/\s*(\d{4}-\d\d-\d\d)T(\d\d:\d\d)(?::\d\d)?\+09:00',r' / 更新 \1 \2 JST',issue)
+    issue=re.sub(r'\s*[/／]\s*','　',issue.strip())
+    return f'<p class="ns-meta ns-issue">{SECTIONS[section]}　{issue}</p>'
+
+def article_head(section,source):
+    """Turn a publisher's hero header (old or new markup) into the shared page head; text is untouched."""
+    pattern=r'<header class="(?P<kind>(?:investment|admissions|ai-dev)-article-hero)(?: ns-pagehead ns-articlehead)?">(?P<body>.*?)</header>'
+    def head(match):
+        body=match['body']
+        for key in ['coverart','covernav','crumbs']:
+            body=re.sub(rf'\n?<!-- studio:{key}:start -->.*?<!-- studio:{key}:end -->\n?','',body,flags=re.S)
+        body=re.sub(r'<div class="(?:container|ns-wrap)[^"]*">','<div class="ns-wrap">',body,count=1)
+        eyebrows=re.findall(r'<div class="eyebrow">(.*?)</div>',body,re.S)
+        previous=re.search(r'<div class="issue-masthead">(.*?)</div>',body,re.S)
+        if eyebrows:body=re.sub(r'(?:<div class="eyebrow">.*?</div>\s*)+',lambda m:masthead(section,eyebrows)+'\n',body,count=1,flags=re.S)
+        elif previous:body=body.replace(previous[0],masthead(section,re.findall(r'<span>(.*?)</span>',previous[1],re.S)),1)
+        body=body.replace('<span class="issue-title-unit">日報</span>','日報')
+        crumbs=(f'\n<!-- studio:crumbs:start --><nav class="ns-crumbs" aria-label="パンくず"><a href="/">ホーム</a><span aria-hidden="true">/</span>'
+                f'<a href="/reports/">レポート</a><span aria-hidden="true">/</span><a href="/{section}/">{SECTIONS[section]}</a></nav><!-- studio:crumbs:end -->\n')
+        body=re.sub(r'<div class="ns-wrap">\n?',lambda m:'<div class="ns-wrap">'+crumbs,body,count=1)
+        return f'<header class="{match["kind"]} ns-pagehead ns-articlehead">\n{body.lstrip(chr(10))}</header>'
+    source=re.sub(r'[ \t]*<nav class="article-breadcrumb[^>]*>.*?</nav>\n?','',source,flags=re.S)
+    source=re.sub(r'[ \t]*<!-- (?:Cover spread \(|パンくず・目次|sync_studio\.py builds).*?-->\n?','',source,flags=re.S)
+    return re.sub(pattern,head,source,count=1,flags=re.S)
+
+def accessible_tables(source):
+    index=0
+    def table(match):
+        nonlocal index
+        index+=1;tag=match[0]
+        if not re.search(r'\btabindex=',tag):tag=tag[:-1]+' tabindex="0">'
+        if not re.search(r'\baria-label(?:ledby)?=',tag):tag=tag[:-1]+f' aria-label="表{index}（横にスクロールできます）">'
+        return tag
+    return re.sub(r'<table\b[^>]*>',table,source)
+
+def article_shell(root,section,rel,source):
     # Remove only our generated shell before rebuilding. Published prose stays intact.
-    source=re.sub(r'<!-- studio:reading:start -->.*?<!-- studio:reading:body -->\n?', '',source,flags=re.S)
-    source=re.sub(r'\n?<!-- studio:reading:tail -->.*?<!-- studio:reading:end -->', '',source,flags=re.S)
-    source=re.sub(r'\n<!-- studio:coverart:start -->.*?<!-- studio:coverart:end -->', '',source,flags=re.S)
-    source=re.sub(r'<!-- studio:covernav:start -->.*?<!-- studio:covernav:end -->\n', '',source,flags=re.S)
-    # Unwrap our display-only span before rebuilding to make repeated sync idempotent.
-    source=source.replace('<span class="issue-title-unit">日報</span>','日報')
-    hero_pattern=r'(<header class="(?:investment|admissions|ai-dev)-article-hero">)(.*?)(</header>)'
-    def masthead(match):
-        hero=match[2]
-        eyebrows=re.findall(r'<div class="eyebrow">(.*?)</div>',hero,re.S)
-        if eyebrows:
-            issue=eyebrows[-1]
-            for old,new in [('WEEKLY','週刊'),('MONTHLY','月刊'),('SPECIAL','特集'),('DAILY','日報')]:issue=issue.replace(old,new)
-            line=f'<div class="issue-masthead"><span>{SECTIONS[section]}</span><span>{issue}</span></div>'
-            hero=re.sub(r'(?:<div class="eyebrow">.*?</div>\s*)+',lambda m:line+'\n',hero,count=1,flags=re.S)
-        return match[1]+hero+match[3]
-    source=re.sub(hero_pattern,masthead,source,count=1,flags=re.S)
-    match=re.search(r'<article class="(?:investment|admissions|ai-dev)-article"[^>]*>(.*?)</article>',source,re.S)
+    source=re.sub(r'<!-- studio:reading:start -->.*?<!-- studio:reading:body -->\n?','',source,flags=re.S)
+    source=re.sub(r'\n?<!-- studio:reading:tail -->.*?<!-- studio:reading:end -->','',source,flags=re.S)
+    source=article_head(section,source)
+    match=re.search(ARTICLE+r'[^>]*>(.*?)</article>',source,re.S)
     if not match:return source
     ids=set(re.findall(r'\bid=["\']([^"\']+)',source));headings=[]
     def heading(m):
@@ -101,109 +321,22 @@ def editorial_article(root,section,rel,source):
         headings.append((anchor,html.unescape(re.sub('<[^>]+>','',text)).strip()))
         return '<h2'+attrs+'>'+text+'</h2>'
     article=re.sub(r'<h2([^>]*)>(.*?)</h2>',heading,match[0],flags=re.S)
-    links=''.join(f'<li><a href="#{html.escape(a,quote=True)}">{html.escape(t)}</a></li>' for a,t in headings)
-    toc=(f'<aside class="reading-rail"><details class="reading-toc" id="reading-toc" open><summary>このページの内容<span class="toc-count">{len(headings)}項目</span></summary>'
-         f'<nav aria-label="記事の目次"><ol>{links}</ol></nav></details><a class="rail-back" href="/{section}/">← {SECTIONS[section]}一覧</a></aside>') if headings else ''
-    entries=[e for e in feed_entries(root,section) if f'{section}/{e["path"].strip("/")}/index.html'!=rel]
-    current=next((e for e in feed_entries(root,section) if f'{section}/{e["path"].strip("/")}/index.html'==rel),None)
-    older=[e for e in entries if current and e['published_at']<=current['published_at']]
-    related=(older or entries)[:1]
-    footer=f'<footer class="reading-footer"><p class="reading-end">読み終えたら、もうひとつ。</p>'+''.join(entry_link(section,e) for e in related)+f'<a class="arrow-link" href="/{section}/">{SECTIONS[section]}一覧へ <span aria-hidden="true">↗</span></a></footer>'
-    shell='<!-- studio:reading:start -->\n<div class="reading-layout container">'+toc+'\n<!-- studio:reading:body -->\n'+article+'\n<!-- studio:reading:tail -->\n'+footer+'</div>\n<!-- studio:reading:end -->'
-    source=source[:match.start()]+shell+source[match.end():]
-    # Cover spread: decorative art opens the hero; the real-chapter preview closes it.
-    issue_date=current['published_at'] if current else ''
-    def cover(m):
-        word,sub,cadence=EDITIONS[section]
-        plate=f'<div class="cover-nameplate" aria-hidden="true"><span>{word}</span><small>{sub} / {cadence}</small></div>'
-        art='\n<!-- studio:coverart:start -->'+cover_art(section,issue_date)+plate+'<!-- studio:coverart:end -->'
-        nav=chapter_preview(headings)
-        nav=('<!-- studio:covernav:start -->'+nav+'<!-- studio:covernav:end -->\n') if nav else ''
-        hero_body=m[2]
-        if section=='ai-dev':
-            # Preserve the article's text and published metadata; keep the two-character
-            # title unit together instead of splitting 日 / 報 at narrow widths.
-            hero_body=re.sub(r'(<h1\b[^>]*>[^<]*?)日報(?=｜)',r'\1<span class="issue-title-unit">日報</span>',hero_body,count=1)
-        return m[1]+art+hero_body+nav+m[3]
-    return re.sub(hero_pattern,cover,source,count=1,flags=re.S)
+    article=re.sub(r'^<article class="([a-z-]+-article)(?: ns-prose)?"',r'<article class="\1 ns-prose"',article)
+    links=''.join(f'<li><a href="#{esc(a)}">{html.escape(t)}</a></li>' for a,t in headings)
+    toc=(f'<aside class="ns-toc"><details class="reading-toc" id="reading-toc" open><summary>目次</summary>'
+         f'<nav aria-label="記事の目次"><ol>{links}</ol></nav></details></aside>') if headings else ''
+    feed=feed_entries(root,section)
+    at=lambda e:f'{section}/{e["path"].strip("/")}/index.html'==rel
+    current=next((e for e in feed if at(e)),None);others=[e for e in feed if not at(e)]
+    older=[e for e in others if current and e['published_at']<=current['published_at']]
+    previous=(older or others)[:1]
+    label='前の号' if older else 'ほかの号'
+    tail=(f'<footer class="ns-nextissue"><h2 class="ns-h3">{label}</h2><ul class="ns-rows">'+''.join(issue_row(section,e) for e in previous)+'</ul>' if previous else '<footer class="ns-nextissue">')
+    tail+=f'<p class="ns-shelf__more"><a class="ns-link" href="/{section}/">{SECTIONS[section]}一覧へ</a></p></footer>'
+    shell='<!-- studio:reading:start -->\n<div class="ns-reading ns-wrap">'+toc+'\n<!-- studio:reading:body -->\n'+article+'\n<!-- studio:reading:tail -->\n'+tail+'</div>\n<!-- studio:reading:end -->'
+    return source[:match.start()]+shell+source[match.end():]
 
-def front_cover(root,items,spotlight):
-    """Home cover: the playable spotlight work and Koechara's real screen, both from the registry."""
-    e=lambda value:html.escape(str(value),quote=True)
-    koechara=next(item for item in items if item['id']=='koechara')
-    shot=re.search(r'<img\b[^>]*>',(root/koechara['cover']).read_text(encoding='utf-8'))[0].replace(' loading="lazy"','')
-    image=spotlight.get('specimen')
-    frame=(f'<span class="play-frame"><img src="{e(image["src"])}" width="{int(image["width"])}" height="{int(image["height"])}" alt="{e(image["alt"])}" fetchpriority="high"></span>') if image else ''
-    return (f'<div class="front-type"><p class="front-folio"><span>NAOJUN STUDIOS</span><span>ふたりの小さな制作スタジオ</span></p>'
-            '<h1 id="studio-title" class="front-title">日々に、<br>小さな発明を。</h1>'
-            '<ol class="front-lines" aria-label="このサイトでできること">'
-            f'<li><a href="{e(spotlight["href"])}"><b>遊ぶ。</b><span>{e(spotlight["title"])}／{e(spotlight["status"])}</span></a></li>'
-            '<li><a href="/works/"><b>つくる。</b><span>Koecharaと、スタジオの作品</span></a></li>'
-            '<li><a href="#journal"><b>確かめる。</b><span>投資・中学受験・AI開発の三誌</span></a></li></ol>'
-            '<figure class="hero-art" aria-label="ふたつの線が交わる、スタジオのシンボル"><img src="/assets/art/two-threads.svg" width="700" height="700" alt=""><canvas id="thread-canvas" width="700" height="700" aria-hidden="true"></canvas><figcaption class="art-caption"><button class="motion-toggle" type="button" hidden>動きを止める</button></figcaption></figure></div>'
-            f'<a class="front-play" href="{e(spotlight["href"])}">{frame}<span class="play-copy"><span class="play-status">{e(spotlight["status"])}</span>'
-            f'<strong>{e(spotlight["title"])}を遊ぶ</strong><span class="play-note">{e(spotlight["summary"])}</span><span class="play-go" aria-hidden="true">PLAY NOW ↗</span></span></a>'
-            f'<a class="front-specimen" href="{e(koechara["href"])}"><span class="specimen-crop">{shot}</span>'
-            f'<span class="specimen-tag"><b>{e(koechara["title"])}</b><span>{e(koechara["label"])}・{e(koechara["status"])}</span></span></a>')
-
-def editions(root):
-    """Three live issue covers from each series feed: latest issue, two back numbers."""
-    e=lambda value:html.escape(str(value),quote=True)
-    rows=[]
-    for section,label in SECTIONS.items():
-        entries=feed_entries(root,section)
-        if not entries:continue
-        latest,back=entries[0],entries[1:3]
-        href=f'/{section}/{e(latest["path"].strip("/"))}/'
-        issue=ISSUE_TYPES.get(latest.get('type'),'')
-        backlist=''.join(f'<li><a href="/{section}/{e(b["path"].strip("/"))}/"><time datetime="{e(b["published_at"])}">{e(b["published_at"])}</time><span>{e(b["title"])}</span></a></li>' for b in back)
-        rows.append(f'<article class="edition edition-{section}" aria-labelledby="edition-{section}-title">{cover_art(section,latest["published_at"])}'
-                    f'<p class="edition-mast"><span>{label}</span><span>{EDITIONS[section][2]}</span></p>'
-                    f'<p class="edition-issue"><span>{issue}</span><time datetime="{e(latest["published_at"])}">{e(latest["published_at"])}</time></p>'
-                    f'<h3 id="edition-{section}-title"><a class="edition-link" href="{href}">{e(latest["title"])}</a></h3><p class="edition-summary">{e(latest["summary"])}</p>'
-                    f'<div class="edition-back"><p>バックナンバー</p><ul>{backlist}</ul><a class="edition-all" href="{section}/">{label}一覧へ <span aria-hidden="true">↗</span></a></div></article>')
-    return '\n'.join(rows) or '<p>公開記事を準備しています。</p>'
-
-def validate_works(items):
-    ids=set()
-    for item in items:
-        if not re.fullmatch(r'[a-z0-9-]+',item['id']) or item['id'] in ids:
-            raise ValueError('Invalid or duplicate work id: '+item['id'])
-        ids.add(item['id'])
-        href=item['href'];u=urlsplit(href)
-        if not ((href.startswith('/') and not href.startswith('//') and not u.netloc) or (u.scheme=='https' and u.netloc)):
-            raise ValueError('Work URL must be a local absolute path or HTTPS: '+href)
-        if item['category'] not in {'companion','game','tool','research','film'}:
-            raise ValueError('Unknown work category: '+item['category'])
-        for key in ['title','summary','label','status','cover']:
-            if not isinstance(item.get(key),str) or not item[key].strip():raise ValueError('Missing '+key)
-        if not isinstance(item.get('featured'),bool):raise ValueError('featured must be boolean')
-        if 'specimen' in item:
-            image=item['specimen']
-            if not (isinstance(image,dict) and re.fullmatch(r'/[a-z0-9/_.-]+\.(?:webp|png|jpg)',str(image.get('src',''))) and isinstance(image.get('width'),int) and isinstance(image.get('height'),int) and str(image.get('alt','')).strip()):
-                raise ValueError('specimen needs a local image src, integer width/height and alt: '+item['id'])
-
-def load_works(root):
-    items=json.loads((root/'content/works.json').read_text(encoding='utf-8'))
-    validate_works(items)
-    for item in items:
-        cover=(root/item['cover']).resolve()
-        if not cover.is_relative_to((root/'_partials/covers').resolve()) or not cover.is_file():
-            raise ValueError('Cover must exist under _partials/covers: '+item['cover'])
-        if item['href'].startswith('/') and not (root/item['href'].strip('/')/'index.html').exists():
-            raise ValueError('Work destination does not exist: '+item['href'])
-        if 'specimen' in item and not (root/item['specimen']['src'].lstrip('/')).is_file():
-            raise ValueError('Specimen image does not exist: '+item['specimen']['src'])
-    return items
-
-def render_cards(root,items,featured):
-    rows=[];heading='h3' if featured else 'h2'
-    for index,item in enumerate(items,1):
-        if featured and not item['featured']:continue
-        e={key:html.escape(str(value),quote=True) for key,value in item.items()}
-        cover=(root/item['cover']).read_text(encoding='utf-8').strip().replace('{{STATUS}}',e['status'])
-        rows.append(f'<a class="project" href="{e["href"]}" data-work data-work-id="{e["id"]}" data-category="{e["category"]}">\n{cover}\n<div class="project-meta"><span>{index:02d} / {e["label"]}</span><span>{e["status"]}</span></div>\n<{heading}>{e["title"]}<span class="arrow" aria-hidden="true">↗</span></{heading}><p>{e["summary"]}</p></a>')
-    return '\n'.join(rows)
+# --- Pages ----------------------------------------------------------------------------------------
 
 def replace_block(source,key,body):
     start=f'<!-- studio:{key}:start -->';end=f'<!-- studio:{key}:end -->'
@@ -211,95 +344,63 @@ def replace_block(source,key,body):
     if not re.search(pattern,source,re.S):raise ValueError('Missing managed block '+key)
     return re.sub(pattern,lambda m:start+'\n'+body+'\n'+end,source,flags=re.S)
 
+def page_kind(path,source):
+    """article: a published issue; page: a full studio page; app: a standalone app that only borrows marked chrome."""
+    if '<!-- studio:header:start -->' in source:return 'app'
+    return 'article' if re.search(ARTICLE,source) and '_templates' not in path.parts else 'page'
+
 def sync_page(root,path,source):
     rel=path.relative_to(root).as_posix()
-    article=bool(re.search(r'<article class="(?:investment|admissions|ai-dev)-article"',source))
-    config=json.loads((root/'content/site.json').read_text(encoding='utf-8'))
-    youtube=config['youtube_url']
-    store=config['store_url']
-    if urlsplit(youtube).hostname!='www.youtube.com' or urlsplit(youtube).scheme!='https':raise ValueError('Official YouTube URL must use https://www.youtube.com/')
-    store_parts=urlsplit(store)
-    if store_parts.scheme!='https' or store_parts.hostname!='naojun-studios.stores.jp':raise ValueError('Official store URL must use https://naojun-studios.stores.jp/')
-    header=(root/'_partials/header.html').read_text(encoding='utf-8').strip().replace('{{STORE_URL}}',html.escape(store,quote=True))
-    current={'works/index.html':'/works/','about/index.html':'/about/','contact/index.html':'/contact/'}.get(rel)
-    if current:header=header.replace(f'href="{current}"',f'href="{current}" aria-current="page"')
-    footer=(root/'_partials/footer.html').read_text(encoding='utf-8').strip().replace('{{YOUTUBE_URL}}',html.escape(youtube,quote=True))
-    for tag,css,markup in [('header','site-header',header),('footer','site-footer',footer)]:
-        pattern=r'<'+tag+r'\b(?=[^>]*\bclass=["\'][^"\']*\b'+css+r'\b)[^>]*>.*?</'+tag+'>'
-        if len(re.findall(pattern,source,re.S))!=1:raise ValueError(rel+': expected exactly one shared '+tag)
-        source=re.sub(pattern,lambda m:markup,source,count=1,flags=re.S)
-    section='investment' if rel.startswith('investment/') else ('ai-dev' if rel.startswith('ai-dev/') else 'admissions')
-    if not article and rel in {'investment/index.html','admissions/index.html','ai-dev/index.html'}:
-        source=re.sub(r'(<body\b[^>]*\bclass=")([^"]*)(")',lambda m:m[1]+(m[2] if 'edition-'+section in m[2].split() else m[2]+' edition-'+section)+m[3],source,count=1)
-    if article:
-        def article_body(match):
-            tag=match[0];classes=re.search(r'\bclass=(["\'])(.*?)\1',tag)
-            required=['studio-site','studio-interior','studio-article','edition-'+section]
-            if classes:
-                existing=classes[2].split();merged=existing+[c for c in required if c not in existing]
-                return tag[:classes.start(2)]+' '.join(merged)+tag[classes.end(2):]
-            return tag[:-1]+' class="'+' '.join(required)+'">'
-        source=re.sub(r'<body\b[^>]*>',article_body,source,count=1)
-        table_index=0
-        def accessible_table(match):
-            nonlocal table_index
-            table_index+=1;tag=match[0]
-            if not re.search(r'\btabindex=',tag):tag=tag[:-1]+' tabindex="0">'
-            if not re.search(r'\baria-label(?:ledby)?=',tag):tag=tag[:-1]+f' aria-label="表{table_index}（横にスクロールできます）">'
-            return tag
-        source=re.sub(r'<table\b[^>]*>',accessible_table,source)
-        label={'investment':'投資レポート','admissions':'中学受験レポート','ai-dev':'AI開発・セキュリティ日報'}[section]
-        if 'class="article-breadcrumb ' not in source:
-            crumb=f'<nav class="article-breadcrumb container" aria-label="パンくず"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/{section}/">{label}</a></nav>'
-            source=source.replace('<main>','<main>\n'+crumb,1).replace('<main id="main">','<main id="main">\n'+crumb,1)
-        source=editorial_article(root,section,rel,source)
-    source=source.replace('<main>','<main id="main">',1)
-    if 'class="skip-link"' not in source:source=re.sub(r'(<body[^>]*>)',r'\1\n<a class="skip-link" href="#main">本文へスキップ</a>',source,count=1)
-    if '/assets/css/studio.css' not in source:source=source.replace('</head>','  <link rel="stylesheet" href="/assets/css/studio.css?v='+VERSION+'">\n</head>',1)
-    source=re.sub(r'/assets/css/studio\.css\?v=[^"\s]+','/assets/css/studio.css?v='+VERSION,source)
-    # Section sheets may precede this script in older publisher output.
-    # Keep the shared editorial layer last in the cascade, including AI-dev.
-    if article:
-        source=re.sub(r'[ \t]*<link rel="stylesheet" href="/assets/css/studio.css\?v=[^"]+">\n?', '',source)
-        source=source.replace('</head>','  <link rel="stylesheet" href="/assets/css/studio.css?v='+VERSION+'">\n</head>',1)
-    # Roll out the new first-party event script atomically across generated pages.
-    source=re.sub(r'(assets/js/main\.js)(?:\?v=[^"\s]+)?',r'\g<1>?v=20261025a',source)
-    if '/assets/js/studio.js' not in source:source=source.replace('</body>','  <script src="/assets/js/studio.js?v=20261004" defer></script>\n</body>',1)
-    source=re.sub(r'/assets/js/studio\.js\?v=[^"\s]+','/assets/js/studio.js?v='+VERSION,source)
-    if rel=='index.html':
-        items=load_works(root)
-        source=replace_block(source,'featured',render_cards(root,[item for item in items if item['id']!='koechara'],True))
-        spotlight=next(w for w in items if w['id']==config['spotlight_id'])
-        if 'studio:frontcover:start' in source:source=replace_block(source,'frontcover',front_cover(root,items,spotlight))
-        if 'studio:editions:start' in source:source=replace_block(source,'editions',editions(root))
-        by_url={item['href']:item for item in items}
-        def utility(match):
-            item=by_url.get('/'+match[1].lstrip('/') if not match[1].startswith('https://') else match[1])
-            if not item:raise ValueError('Home utility missing from work registry: '+match[1])
-            card=re.sub(r'<h3>.*?</h3>',lambda m:'<h3>'+html.escape(item['title'])+'</h3>',match[0],flags=re.S)
-            return re.sub(r'<p>.*?</p>',lambda m:'<p>'+html.escape(item['summary'])+'</p>',card,flags=re.S)
-        source=re.sub(r'<a class="utility" href="([^"]+)">.*?</a>',utility,source,flags=re.S)
-        channel=f'<section class="studio-channel container" aria-labelledby="channel-title"><div><span class="section-index">FILM / YOUTUBE</span><h2 id="channel-title">映像でも、NAOJUN STUDIOSを。</h2></div><a class="arrow-link" href="{html.escape(youtube,quote=True)}" target="_blank" rel="noopener noreferrer">YouTubeチャンネルへ<span class="arrow" aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a></section>'
-        if 'studio:channel:start' in source:source=replace_block(source,'channel',channel)
-        else:source=source.replace('<section class="journal-section"',f'<!-- studio:channel:start -->\n{channel}\n<!-- studio:channel:end -->\n<section class="journal-section"',1)
-    if rel=='works/index.html':
-        items=load_works(root)
-        source=replace_block(source,'catalogue',render_cards(root,items,False))
-        source=re.sub(r'\d+ WORKS / ALWAYS GROWING',f'{len(items):02d} WORKS / ALWAYS GROWING',source)
-        source=re.sub(r'(<p class="work-count"[^>]*>)\d+ 件の作品',lambda m:m[1]+f'{len(items)} 件の作品',source)
-        categories={'companion':'アプリ','game':'ゲーム','tool':'ツール','research':'読み物','film':'映像'}
-        filters='<button data-filter="all" aria-pressed="true">すべて</button>'+''.join(f'<button data-filter="{k}" aria-pressed="false">{v}</button>' for k,v in categories.items() if any(w['category']==k for w in items))
-        source=re.sub(r'(<div class="work-filters"[^>]*>).*?(</div>)',lambda m:m[1]+filters+m[2],source,count=1,flags=re.S)
+    kind=page_kind(path.relative_to(root),source)
+    url='/' if rel=='index.html' else '/'+rel.removesuffix('index.html')
+    source=with_chrome(source,rel,*chrome(root,url))
+    if kind=='app':
+        # The app owns its document; only shared chrome and the shared sheet's cache key are managed.
+        return re.sub(r'/assets/css/ns\.css(?:\?v=[^"\s]+)?',f'/assets/css/ns.css?v={VERSION}',source)
+    if kind=='article':
+        section=rel.split('/')[0]
+        source=with_body_class(source,['ns-page','ns-article'])
+        source=accessible_tables(source)
+        source=article_shell(root,section,rel,source)
+    else:source=with_body_class(source,['ns-page'])
+    source=re.sub(r'<main(?![^>]*\bid=)([^>]*)>',r'<main id="main"\1>',source,count=1)
+    source=source.replace('class="skip-link"','class="ns-skip"')
+    if 'class="ns-skip"' not in source:source=re.sub(r'(<body[^>]*>)',r'\1\n<a class="ns-skip" href="#main">本文へスキップ</a>',source,count=1)
+    source=with_shared_assets(source)
+    # Pages that promise to run without any script keep that promise.
+    if not re.search(r'<body\b[^>]*\bns-static\b',source):source=with_scripts(source)
+    if '_templates' in Path(rel).parts:return source
+    items=load_works(root);config=site_config(root)
+    spotlight=next(w for w in items if w['id']==config['spotlight_id'])
+    blocks={
+        'hero':lambda:render_hero(spotlight),
+        'shelves':lambda:render_shelves(root,items,rel=='index.html'),
+        'film':lambda:render_film_note(items,config['youtube_url']),
+        'filter':lambda:render_filter(items),
+        'series':lambda:'<ul class="ns-rows">\n'+'\n'.join(work_row(root,item,'h2') for item in shelf_items(root,items,'research'))+'\n</ul>',
+        'recent':lambda:render_recent(root),
+        'related':lambda:render_related(root,items,url),
+        'latest':lambda:render_latest(root,rel.split('/')[0]),
+        'issues':lambda:render_issues(root,rel.split('/')[0]),
+    }
+    required={'index.html':['hero','shelves','film'],'works/index.html':['filter','shelves'],'reports/index.html':['series','recent'],
+              **{f'{section}/index.html':['latest','issues'] for section in SECTIONS}}.get(rel,[])
+    for key,render in blocks.items():
+        if key in required or f'<!-- studio:{key}:start -->' in source:source=replace_block(source,key,render())
     return source
 
+def templates(root):
+    return sorted(path for pattern in ['*/_templates/*.html'] for path in root.glob(pattern))
+
 def pages(root):
+    """Every page that shows the shared chrome, plus every published issue."""
     paths=set()
     for path in root.rglob('*.html'):
         rel=path.relative_to(root)
         if any(p in {'.git','node_modules','tests','_partials','_templates'} for p in rel.parts):continue
         source=path.read_text(encoding='utf-8')
-        if 'studio-site' in source or re.search(r'<article class="(?:investment|admissions|ai-dev)-article"',source):paths.add(path)
-    for section in ['investment','admissions','ai-dev']:
+        if re.search(r'<header\b[^>]*\bsite-header\b',source) or '<!-- studio:header:start -->' in source or re.search(ARTICLE,source):paths.add(path)
+    for section in SECTIONS:
         for item in json.loads((root/section/'feed.json').read_text(encoding='utf-8'))['entries']:
             path=root/section/item['path'].strip('/')/'index.html'
             if not path.is_file():raise ValueError('Missing article '+str(path))
@@ -308,13 +409,13 @@ def pages(root):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
-    load_works(ROOT);changed=[]
-    for path in pages(ROOT):
+    load_works(ROOT);changed=[];targets=pages(ROOT)+templates(ROOT)
+    for path in targets:
         source=path.read_text(encoding='utf-8');desired=sync_page(ROOT,path,source)
         if source!=desired:
             changed.append(path.relative_to(ROOT).as_posix())
             if not args.check:path.write_text(desired,encoding='utf-8',newline='\n')
-    print(json.dumps({'changed':changed,'count':len(changed),'checked':len(pages(ROOT))},ensure_ascii=False))
+    print(json.dumps({'changed':changed,'count':len(changed),'checked':len(targets)},ensure_ascii=False))
     if args.check and changed:raise SystemExit('Run python scripts/sync_studio.py and commit the generated HTML.')
 
 if __name__=='__main__':main()

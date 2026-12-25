@@ -4,10 +4,15 @@
     "title": "Koechara",
     "href": "/koechara/",
     "category": "companion",
-    "label": "DESKTOP COMPANION",
     "status": "Windows / 販売中",
     "summary": "Windowsデスクトップに3Dキャラクターを置くマスコットアプリ。立つ・座る・歩く動き、短い会話、集中タイマーを楽しめます。",
-    "cover": "_partials/covers/koechara.html",
+    "specimen": {
+      "src": "/koechara/assets/product-rc4-desktop.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": "Koecharaの実画面。3Dキャラクターと集中タイマー、会話のパネル。",
+      "focus": "58% 50%"
+    },
     "featured": true
   },
   {
@@ -15,15 +20,14 @@
     "title": "アメツタ",
     "href": "/works/ametsuta/",
     "category": "game",
-    "label": "BROWSER GAME",
     "status": "無料 / ブラウザ",
     "summary": "押してツタを伸ばし、離して倒す。葉から葉へ登って自己ベストを目指す、無料のワンタッチゲーム。",
-    "cover": "_partials/covers/ametsuta.html",
     "specimen": {
       "src": "/works/ametsuta/assets/ametsuta-play-2026-11.webp",
       "width": 640,
       "height": 1131,
-      "alt": "アメツタの実際のプレイ画面。雨の森で、葉の上に立つ少女と、次の葉へ伸びたツタ。高度2.5m。"
+      "alt": "アメツタの実際のプレイ画面。雨の森で、葉の上に立つ少女と、次の葉へ伸びたツタ。高度2.5m。",
+      "focus": "50% 62%"
     },
     "featured": true
   },
@@ -32,10 +36,8 @@
     "title": "AIしりとり",
     "href": "/ai-shiritori/",
     "category": "game",
-    "label": "BROWSER GAME",
     "status": "無料 / ブラウザ",
     "summary": "3人の司会が声でカウントダウン。ひとりでもみんなでも、文字数や計算で難しさを選べるしりとり。",
-    "cover": "_partials/covers/ai-shiritori.html",
     "featured": false
   },
   {
@@ -43,21 +45,17 @@
     "title": "究極の3行",
     "href": "/tools/3lines/",
     "category": "tool",
-    "label": "READING TOOL",
     "status": "無料 / ブラウザ",
     "summary": "長い文章を、3つの要点へ。読み解く時間を、考える時間に変える。",
-    "cover": "_partials/covers/3lines.html",
     "featured": false
   },
   {
     "id": "investment",
-    "title": "Investment Observatory",
+    "title": "投資レポート",
     "href": "/investment/",
     "category": "research",
-    "label": "K.A.N.A.D.E. / INVESTMENT",
-    "status": "Weekly + Monthly",
+    "status": "週刊・月刊",
     "summary": "市場を観測し、前提を記し、見方を更新する。継続的な投資リサーチ。",
-    "cover": "_partials/covers/investment.html",
     "featured": false
   },
   {
@@ -65,10 +63,26 @@
     "title": "中学受験レポート",
     "href": "/admissions/",
     "category": "research",
-    "label": "K.A.N.A.D.E. / EDUCATION",
-    "status": "Weekly + Special",
+    "status": "週刊・特集",
     "summary": "学校の発表、その先へ。入試と教育の変化を一次資料から読み解く。",
-    "cover": "_partials/covers/admissions.html",
+    "featured": false
+  },
+  {
+    "id": "ai-dev",
+    "title": "AI開発・セキュリティ日報",
+    "href": "/ai-dev/",
+    "category": "research",
+    "status": "日報",
+    "summary": "個人AI開発者向けに、セキュリティ情報、障害、開発環境への影響が大きい変更を優先して記録します。",
+    "featured": false
+  },
+  {
+    "id": "futurecast",
+    "title": "FUTURECAST",
+    "href": "/futurecast/",
+    "category": "research",
+    "status": "予測台帳",
+    "summary": "未来を考え、根拠と結果を記録する予測台帳。",
     "featured": false
   },
   {
@@ -76,10 +90,8 @@
     "title": "Admissions Planner",
     "href": "https://tokyo-school-discovery-demo.studio-naoju-2747.chatgpt.site/",
     "category": "tool",
-    "label": "SCHOOL DISCOVERY",
     "status": "学校検索 / 外部サイト",
     "summary": "偏差値・受験日・通学時間から、家庭に合う受験候補校を探す。",
-    "cover": "_partials/covers/planner.html",
     "featured": false
   },
   {
@@ -87,10 +99,8 @@
     "title": "商品横断検索",
     "href": "/tools/jan/",
     "category": "tool",
-    "label": "SHOPPING TOOL",
     "status": "無料 / バーコード対応",
     "summary": "商品名、型番、JANコード。いくつものお店を、ひとつの検索語で。",
-    "cover": "_partials/covers/jan.html",
     "featured": false
   },
   {
@@ -98,10 +108,8 @@
     "title": "NaoJun Stay Atlas",
     "href": "/stay/",
     "category": "tool",
-    "label": "TRAVEL DATABASE",
-    "status": "Preview",
+    "status": "プレビュー版",
     "summary": "子どもと泊まるホテルを、地図とデータから探す。家族旅行のためのアトラス。",
-    "cover": "_partials/covers/stay.html",
     "featured": false
   },
   {
@@ -109,10 +117,8 @@
     "title": "CCAO-F v1.1 対策問題集",
     "href": "/ccao-f/",
     "category": "tool",
-    "label": "CLAUDE EXAM PRACTICE",
     "status": "無料 / ブラウザ",
     "summary": "全70問の非公式ケーススタディ。練習モードと120分の模試モードで学習できます。",
-    "cover": "_partials/covers/ccao-f.html",
     "featured": false
   }
 ]

@@ -135,7 +135,8 @@ test('static page retains no-JS paths and a sandboxed third-party chart built by
   assert.match(script, /iframe\.setAttribute\('sandbox',/);
   assert.doesNotMatch(script, /document\.createElement\('script'\)|customElements\.whenDefined|WIDGET_SCRIPT/);
   assert.match(hub, /href="\/investment\/markets\/"/);
-  assert.match(home, /href="\/investment\/markets\/"/);
+  // Home shows series only (docs/SITE-GUIDE.md §2); Market Memo stays one step away through its series page.
+  assert.match(home, /href="\/investment\/"/);
   assert.match(html, /markets:related:start/);
   assert.match(html, /\/investment\/weekly\/\d{4}-\d{2}-\d{2}\//);
   assert.match(html, /noopener noreferrer/);

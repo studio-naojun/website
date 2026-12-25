@@ -1,0 +1,163 @@
+/* NAOJUN STUDIOS — page layouts on top of ns.css.
+ * ns.css が部品、このファイルは「部品の並べ方」と、既存の記事HTMLが持つ要素の受け皿だけを持つ。
+ * 色・書体・余白は必ず --ns-* から取る。新しい色や部品をここに足さない（docs/SITE-GUIDE.md §3）。 */
+
+/* 1. 下地：詳細度0なので、ns.css の部品には必ず負ける */
+:where(.ns-page,.ns-page *,.ns-page *::before,.ns-page *::after){box-sizing:border-box}
+:where(.ns-page a){color:inherit}
+:where(.ns-page img,.ns-page video,.ns-page iframe){max-width:100%}
+:where(.ns-page img,.ns-page video){height:auto}
+:where(.ns-page figure){margin:0}
+:where(.ns-page button){font:inherit}
+.ns-page main{overflow-x:clip}
+.ns-page main:focus{outline:none}
+.ns-pagehead h1{max-width:20em}
+.ns-pagehead .ns-actions{margin-top:var(--ns-6)}
+
+/* 2. 4＋8列の並び。棚の見出し・行と同じ位置で縦の線がそろう */
+.ns-blockhead{margin-bottom:var(--ns-5)}
+.ns-split{display:grid;gap:var(--ns-5) var(--ns-gap)}
+.ns-split>*{min-width:0}
+.ns-split p{margin:0}
+.ns-split p+p{margin-top:1em}
+.ns-split .ns-facts{margin-top:0}
+.ns-split .ns-actions:first-child{margin-top:0}
+.ns-split .ns-meta:not(:first-child){margin-top:var(--ns-5)}
+.ns-split .ns-prose>:first-child{margin-top:0}
+.ns-split a:not([class]){color:var(--ns-accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.ns-split a:not([class]):hover{color:var(--ns-accent-2);text-decoration-thickness:2px}
+.ns-count{margin-bottom:0}
+.ns-filter+.ns-count{margin-top:calc(-1*var(--ns-5))}
+.ns-pagehead--tight{padding-bottom:var(--ns-6)}
+@media (min-width:960px){
+  .ns-split{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .ns-split>:first-child{grid-column:1/5}
+  .ns-split>:nth-child(2){grid-column:5/13}
+  .ns-split>:nth-child(n+3){grid-column:5/13}
+  .ns-pagehead--tight{padding-bottom:var(--ns-7)}
+}
+
+/* 3. 実画面・動画 */
+.ns-figure{background:var(--ns-surface)}
+.ns-figure :is(img,video){display:block;width:100%}
+.ns-figcaption{margin:var(--ns-3) 0 0;font-size:var(--ns-fs-note);line-height:1.7;color:var(--ns-ink-2)}
+.ns-figcaption a{text-underline-offset:.25em}
+
+/* 4. よくある質問 */
+.ns-faq{border-top:1px solid var(--ns-rule)}
+.ns-faq details{border-bottom:1px solid var(--ns-rule)}
+.ns-faq summary{position:relative;display:block;min-height:var(--ns-tap);padding:20px 40px 20px 0;font-weight:var(--ns-w-strong);line-height:1.7;cursor:pointer;list-style:none}
+.ns-faq summary::-webkit-details-marker{display:none}
+.ns-faq summary::before,.ns-faq summary::after{content:"";position:absolute;right:4px;top:50%;width:16px;height:2px;background:var(--ns-accent)}
+.ns-faq summary::after{transform:rotate(90deg);transition:transform var(--ns-t) var(--ns-ease)}
+.ns-faq details[open] summary::after{transform:none}
+.ns-faq summary:hover{color:var(--ns-accent)}
+.ns-faq details p{max-width:var(--ns-measure);margin:0;padding:0 40px 24px 0}
+
+/* 5. フォーム */
+.ns-form{max-width:var(--ns-measure)}
+.ns-form .ns-field{margin-bottom:var(--ns-6)}
+.ns-form textarea.ns-input{min-height:200px;resize:vertical}
+.ns-form .ns-note{margin-bottom:var(--ns-6)}
+.ns-form p{margin:0}
+.ns-tag{margin-left:.6em;font-size:var(--ns-fs-note);font-weight:var(--ns-w-text);color:var(--ns-ink-2)}
+.ns-check{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--ns-3);align-items:start;margin-bottom:var(--ns-6);font-size:var(--ns-fs-small);line-height:1.8;cursor:pointer}
+.ns-check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ns-accent)}
+.ns-check a{color:var(--ns-accent);text-underline-offset:.25em}
+.ns-form .ns-meta{margin-top:var(--ns-5)}
+.ns-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+/* 6. 号の行・最新号・月ごとの見出し */
+.ns-row--issue .ns-row__name{font-size:1.0625rem;line-height:1.65}
+.ns-latest{position:relative}
+.ns-latest h2{max-width:24em}
+.ns-latest h2 a{color:inherit;text-decoration:none}
+.ns-latest h2 a:hover{color:var(--ns-accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.ns-latest .ns-meta{margin-bottom:var(--ns-3)}
+.ns-latest .ns-lede{margin-top:var(--ns-4)}
+.ns-month{margin-bottom:var(--ns-4)}
+.ns-rows+.ns-month{margin-top:var(--ns-8)}
+
+/* 7. 記事：頭 */
+.ns-articlehead{padding-bottom:var(--ns-7)}
+.ns-articlehead h1{max-width:21em;margin:var(--ns-3) 0 0;font-size:var(--ns-fs-h1-long);font-weight:var(--ns-w-strong);line-height:1.5;font-feature-settings:"palt";text-wrap:balance;word-break:auto-phrase;overflow-wrap:anywhere}
+.ns-articlehead .ns-issue{margin-top:0}
+.ns-articlehead :is(.article-deck,.ai-dev-lead){max-width:36em;margin:var(--ns-5) 0 0;font-size:var(--ns-fs-lead);line-height:var(--ns-lh-text);text-wrap:pretty}
+.ns-articlehead :is(.small-note,.ai-dev-small,.article-metadata){margin:var(--ns-5) 0 0;max-width:var(--ns-measure);font-size:var(--ns-fs-note);line-height:1.8;color:var(--ns-ink-2);font-variant-numeric:tabular-nums}
+.ns-articlehead .small-note+.article-metadata{margin-top:var(--ns-1)}
+.ns-articlehead .article-metadata{display:grid;gap:var(--ns-1)}
+.ns-articlehead .small-note a{text-underline-offset:.25em}
+
+/* 8. 記事：目次と本文 */
+.ns-reading{display:grid;gap:var(--ns-6) var(--ns-gap);padding-bottom:var(--ns-section)}
+.ns-reading>*{min-width:0}
+.ns-toc details{border-block:1px solid var(--ns-rule)}
+.ns-toc summary{display:flex;align-items:center;justify-content:space-between;min-height:var(--ns-tap);font-size:var(--ns-fs-small);font-weight:var(--ns-w-strong);cursor:pointer;list-style:none}
+.ns-toc summary::-webkit-details-marker{display:none}
+.ns-toc summary::after{content:"";width:8px;height:8px;margin:0 6px 4px 0;border:solid var(--ns-accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ns-toc details[open] summary::after{margin-bottom:-4px;transform:rotate(225deg)}
+.ns-toc ol{margin:0;padding:0 0 var(--ns-3);list-style:none}
+.ns-toc li a{display:block;padding-block:10px;font-size:var(--ns-fs-small);line-height:1.65;color:var(--ns-ink-2);text-decoration:none}
+.ns-toc li a:hover,.ns-toc li a[aria-current]{color:var(--ns-accent)}
+.ns-toc li a[aria-current]{font-weight:var(--ns-w-strong)}
+@media (min-width:960px){
+  .ns-reading{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .ns-toc{grid-column:1/4}
+  .ns-toc details{position:sticky;top:var(--ns-5);max-height:calc(100dvh - 2*var(--ns-5));overflow:auto;border-bottom:0;overscroll-behavior:contain}
+  .ns-toc summary::after{display:none}
+  .ns-toc li a{padding-block:7px;font-size:var(--ns-fs-note)}
+  .ns-reading>:is(article,.ns-prose){grid-column:5/13}
+  .ns-reading>.ns-nextissue{grid-column:1/13}
+}
+
+/* 9. 本文の要素。段落は680px、表だけは列の幅まで使う */
+.ns-reading .ns-prose{max-width:none}
+.ns-reading .ns-prose>*{max-width:var(--ns-measure)}
+.ns-reading .ns-prose>:is(table,.table-wrap,.table-scroll,.investment-table-scroll,[style*="overflow"]){max-width:100%}
+.ns-prose>:first-child{margin-top:0}
+.ns-prose :is(ul,ol){padding-left:1.5em}
+.ns-prose li+li{margin-top:.5em}
+.ns-prose li::marker{color:var(--ns-ink-2);font-variant-numeric:tabular-nums}
+.ns-prose strong{font-weight:var(--ns-w-strong)}
+.ns-prose em{font-style:normal;font-weight:var(--ns-w-strong)}
+.ns-prose :is(blockquote,.article-callout){margin:2em 0;padding:var(--ns-5);background:var(--ns-surface)}
+.ns-prose blockquote>:first-child{margin-top:0}
+.ns-prose blockquote>:last-child{margin-bottom:0}
+.ns-prose hr{height:0;margin:3em 0;border:0;border-top:1px solid var(--ns-rule)}
+.ns-prose code{font-family:var(--ns-font-code);font-size:.9em;overflow-wrap:anywhere}
+.ns-prose pre{max-width:100%;padding:var(--ns-4);overflow-x:auto;background:var(--ns-surface);font-size:var(--ns-fs-small);line-height:1.7}
+.ns-prose :is(h2,h3){text-wrap:balance;word-break:auto-phrase;scroll-margin-top:var(--ns-5)}
+.ns-prose h2+h3{margin-top:0}
+.ns-prose table{display:block;width:max-content;max-width:100%;margin-block:2em;overflow-x:auto;border-collapse:collapse;font-size:var(--ns-fs-small);line-height:1.7;font-variant-numeric:tabular-nums}
+.ns-prose :is(.table-wrap,.table-scroll,.investment-table-scroll,[style*="overflow"])>table{display:table;width:auto;max-width:none;min-width:min(100%,36rem);margin-block:0}
+.ns-prose :is(.table-wrap,.table-scroll,.investment-table-scroll){margin-block:2em;overflow-x:auto}
+.ns-prose :is(th,td){min-width:6.5em;padding:12px 20px 12px 0;border-bottom:1px solid var(--ns-rule);text-align:left;vertical-align:top}
+.ns-prose td:first-child{min-width:7.5em}
+.ns-prose thead th{border-bottom:2px solid var(--ns-ink);font-weight:var(--ns-w-strong);line-height:1.5}
+.ns-prose .source-note{margin-top:4em;padding-top:var(--ns-5);border-top:2px solid var(--ns-ink);font-size:var(--ns-fs-small);line-height:1.9}
+.ns-prose .source-note h2{margin-top:0;font-size:var(--ns-fs-h3)}
+.ns-prose .source-note>strong:first-child{display:block;margin-bottom:var(--ns-3);font-size:var(--ns-fs-body)}
+.ns-prose .source-note p{margin:0 0 1em}
+.ns-prose .ns-actions a{color:var(--ns-paper);text-decoration:none}
+.ns-prose .ns-actions .ns-btn--line{color:var(--ns-ink)}
+.ns-prose .ns-actions .ns-btn--line:hover{color:var(--ns-accent)}
+.ns-prose .ns-meta{line-height:1.8}
+.ns-nextissue{margin-top:var(--ns-6)}
+.ns-nextissue h2{margin-bottom:var(--ns-4)}
+
+@media (prefers-reduced-motion:reduce){.ns-faq summary::after{transition:none}}
+@media print{.ns-toc,.ns-nextissue,.ns-filter{display:none}.ns-reading{display:block}}
+
+/* 10. ページごとの小さな並び */
+.ns-crumbs span[aria-current]{margin-inline:0}
+.ns-afterline{padding-top:var(--ns-5)}
+.ns-help{margin:0;font-size:var(--ns-fs-note);line-height:1.7;color:var(--ns-ink-2)}
+.ns-toolbar{padding-bottom:var(--ns-6)}
+.ns-play{display:grid;gap:var(--ns-7) var(--ns-gap);align-items:start}
+.ns-play__stage{width:min(100%,430px);aspect-ratio:390/844;background:var(--ns-ink)}
+.ns-play__stage iframe{display:block;width:100%;height:100%;border:0}
+@media (min-width:960px){
+  .ns-play{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .ns-play__stage{grid-area:1/8/2/13}
+  .ns-play>.ns-prose{grid-area:1/1/2/7}
+}
