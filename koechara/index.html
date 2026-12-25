@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="naojun-discovery" content="manual">
   <meta name="description" content="KoecharaはWindowsのデスクトップに3Dキャラクターを置けるマスコットアプリ。立つ・座る・歩く動き、ひとこと会話、集中タイマーや朗読に対応。実画面・動作環境・価格を購入前に確認できます。">
-  <meta name="theme-color" content="#f5f3ee">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="NAOJUN STUDIOS">
@@ -17,8 +17,6 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://naojun.jp/koechara/">
   <title>Koechara | Windows用3Dデスクトップマスコット・集中タイマー | NAOJUN STUDIOS</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="assets/koechara.css?v=20261104-film2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,443 +34,188 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="/assets/css/studio.css?v=20261103r">
+  <link rel="stylesheet" href="/assets/css/ns.css?v=20261225c">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261225c">
+  <link rel="stylesheet" href="assets/koechara.css?v=20261225c">
 </head>
-<body class="studio-site studio-interior">
-  <a class="skip-link" href="#main">本文へスキップ</a>
-<header class="site-header"><div class="container header-inner">
-<a class="logo" href="/" aria-label="NAOJUN STUDIOS ホーム"><svg class="brand-mark" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M3 29V6C3 1 12 1 12 6V24C12 32 29 33 29 22V4" stroke="currentColor" stroke-width="3"/><path d="M20 3V28" stroke="currentColor" stroke-width="3"/></svg><span>NAOJUN<span class="brand-small">STUDIOS</span></span></a>
-<button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="studio-nav">MENU <span class="menu-glyph" aria-hidden="true">＋</span></button>
-<nav class="nav" id="studio-nav" aria-label="メインナビゲーション"><a href="/works/">Works</a><a href="/#journal">Journal</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="nav-store" href="https://naojun-studios.stores.jp/" target="_blank" rel="noopener noreferrer" aria-label="NAOJUN STUDIOS Store（新しいタブ）"><svg class="nav-store-mark" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M3 29V6C3 1 12 1 12 6V24C12 32 29 33 29 22V4" stroke="currentColor" stroke-width="3"/><path d="M20 3V28" stroke="currentColor" stroke-width="3"/></svg><span>STORE</span><span aria-hidden="true">↗</span></a></nav></div></header>
-
-  <main id="main">
-    <nav class="product-sections" aria-label="Koecharaのページ内ナビゲーション"><a href="#experience">Experience</a><a href="#desktop-mode">Desktop</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#price">Price</a><a href="#faq">FAQ</a></nav>
-    <section class="kc-hero" aria-labelledby="kc-title">
-      <div class="container kc-hero-grid">
-        <div class="kc-hero-copy">
-          <div class="kc-kicker">KOECHARA / WINDOWS 1.0 / 販売中</div>
-          <h1 id="kc-title">PCの中に、<br>ひとりいる。</h1>
-          <p class="kc-lead">Koecharaは、Windowsのデスクトップに3Dキャラクターを置くマスコットアプリです。キャラクターは立ったり座ったり、ときどき歩いたりします。話したいときに少し話す。集中したいときに時間を預ける。それ以外は、ただそこにいます。</p>
-          <div class="kc-price-summary" aria-label="Koechara 1.0 価格">
-            <div>
-              <span>発売記念価格</span>
-              <strong>1,280<small>円（税込）</small></strong>
-            </div>
-            <p>通常価格 1,480円（税込）<br>STORESで販売中</p>
-          </div>
-          <div class="kc-actions">
-            <a class="kc-button kc-button-primary" href="https://naojun-studios.stores.jp/items/6ab9ef558efc7db08d696740" target="_blank" rel="noopener">1,280円で購入する</a>
-            <a class="kc-button kc-button-secondary" href="#screens">実画面を見る</a>
-            <a class="kc-button kc-button-secondary" href="#film">短い動画を見る</a>
-          </div>
-          <dl class="kc-hero-facts" aria-label="Koechara概要">
-            <div>
-              <dt>Platform</dt>
-              <dd>Windows x64</dd>
-            </div>
-            <div>
-              <dt>Data</dt>
-              <dd>Local-first</dd>
-            </div>
-            <div>
-              <dt>Candidate</dt>
-              <dd>1.0.0-rc.4</dd>
-            </div>
-          </dl>
-        </div>
-
-        <figure class="kc-hero-visual">
-          <img src="assets/product-rc4-desktop.webp" width="1440" height="900" alt="Koechara Windows版1.0 Sale Candidateの現行実画面。3Dキャラクター、立つ・座るポーズ、集中タイマー、ひとこと会話が表示されている。">
-          <figcaption>Current Windows 1.0 Sale Candidate / rc.4</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="kc-trailer kc-section" id="film" aria-labelledby="kc-film-title">
-      <div class="container kc-trailer-grid">
-        <div class="kc-trailer-copy">
-          <p class="kc-eyebrow">SHORT FILM / <span class="kc-film-duration-large">00:32</span><span class="kc-film-duration-mobile">00:24</span></p>
-          <h2 id="kc-film-title">PCの中の、<br>小さな気配。</h2>
-          <p>3Dキャラクターが、そこにいる。話す時間も、集中する時間も。Koecharaの実際の動きを短い映像で紹介します。</p>
-          <p class="kc-trailer-small">再生すると音声が流れます。字幕はプレイヤーの設定から選べます。</p>
-        </div>
-        <figure class="kc-trailer-figure">
-          <div class="kc-trailer-screen">
-            <video class="kc-trailer-video kc-trailer-video-original" controls playsinline preload="metadata"
-              poster="assets/koechara-film-20261104-cover.jpg"
-              aria-label="Koecharaの3Dキャラクター、会話、集中タイマーを紹介する約32秒の動画">
-              <source src="assets/koechara-film-20261104.mp4" type="video/mp4">
-              <track kind="captions" src="assets/koechara-film-20261104-ja.vtt" srclang="ja" label="日本語">
-              お使いのブラウザでは動画の再生に対応していません。
-            </video>
-            <video class="kc-trailer-video kc-trailer-video-mobile" controls playsinline preload="metadata"
-              poster="assets/koechara-film-20261104-mobile-cover.jpg"
-              aria-label="Koecharaの実画面を使った約24秒の縦型動画">
-              <source src="assets/koechara-film-20261104-mobile.mp4" type="video/mp4">
-              <track kind="captions" src="assets/koechara-film-20261104-mobile-ja.vtt" srclang="ja" label="日本語">
-              お使いのブラウザでは動画の再生に対応していません。
-            </video>
-          </div>
-          <figcaption>実際のKoecharaアプリ画面を収録。発売中のWindows版を紹介します。音声：コハク（AivisSpeech）、BGM：CC0。<a href="assets/koechara-film-20261104-credits.txt">素材情報</a></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="kc-section kc-intro" id="experience">
-      <div class="container kc-intro-grid">
-        <div>
-          <div class="kc-eyebrow">What is Koechara</div>
-          <h2>チャット画面ではなく、<br>キャラクターのいる場所。</h2>
-        </div>
-        <div class="kc-intro-copy">
-          <p>Koecharaの中心にあるのは、機能の多さではありません。3Dのキャラクターが動き、こちらを向き、必要なら声で返す。その存在を邪魔にならない大きさでPCの中に置くことです。</p>
-          <p>会話、集中タイマー、当日だけのリマインド、朗読、BGM。日常に少しだけ役立つものを、キャラクターのそばにまとめています。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="kc-section kc-dark-section">
-      <div class="container">
-        <div class="kc-section-head">
-          <div>
-            <div class="kc-eyebrow">Presence</div>
-            <h2>まず、そこにいる。</h2>
-          </div>
-          <p>画面の中心は3Dキャラクターです。Panel modeでは横方向へ回転し、縦方向へ視点を動かせます。Desktop modeではビュー操作を止め、キャラクターとしてデスクトップに置きます。</p>
-        </div>
-        <div class="kc-presence-grid">
-          <article class="kc-presence-card kc-presence-large">
-            <div class="kc-number">01</div>
-            <h3>姿がある</h3>
-            <p>標準キャラクターを同梱。起動したその日から、3Dキャラクターのいる画面を使い始められます。</p>
-          </article>
-          <article class="kc-presence-card">
-            <div class="kc-number">02</div>
-            <h3>視点を動かせる</h3>
-            <p>横へ回す、上から見る、下から見る、近づく。固定された立ち絵ではなく、3D空間のキャラクターとして触れられます。</p>
-          </article>
-          <article class="kc-presence-card">
-            <div class="kc-number">03</div>
-            <h3>声で返す</h3>
-            <p>標準キャラクターの発話は、同じPC内で動くローカル音声処理を使います。通常の会話をクラウド音声サービスへ送る前提にはしていません。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="kc-section kc-desktop-mode" id="desktop-mode">
-      <div class="container">
-        <div class="kc-section-head">
-          <div>
-            <div class="kc-eyebrow">Desktop companion</div>
-            <h2>ウィンドウを開かなくても、<br>デスクトップにいる。</h2>
-          </div>
-          <p>Desktop modeでは、操作パネルを閉じてキャラクターだけをWindowsデスクトップに置けます。キャラクターは現在のモニターの下端に沿って静かに過ごし、ときどき短く歩きます。</p>
-        </div>
-
-        <div class="kc-desktop-layout">
-          <div class="kc-desktop-copy">
-            <div class="kc-desktop-points">
-              <div>
-                <span>01</span>
-                <h3>デスクトップを歩く</h3>
-                <p>短い歩行では、キャラクターのアニメーションだけでなくKoecharaのウィンドウ自体が横へ移動します。現在のモニターから勝手に別のモニターへは移りません。</p>
-              </div>
-              <div>
-                <span>02</span>
-                <h3>好きな場所へ置く</h3>
-                <p>Desktop modeでのドラッグは横方向だけ。縦位置はデスクトップの床に固定され、キャラクターが空中へずれていかないようにしています。</p>
-              </div>
-              <div>
-                <span>03</span>
-                <h3>立つ / 座る</h3>
-                <p>右クリックメニューから「立つ」「座る」を切り替えられます。座っている間は歩行などの自律移動を行いません。</p>
-              </div>
-              <div>
-                <span>04</span>
-                <h3>必要ならPanelへ</h3>
-                <p>設定や細かな操作をしたいときはPanel modeへ戻せます。Panelでは回転、上下視点、ズームなど従来の3Dビュー操作を使えます。</p>
-              </div>
-            </div>
-            <p class="kc-small">自律的な動きは静かな頻度に抑え、Focus中・発話中・メニュー操作中などは移動を止めます。</p>
-          </div>
-
-          <div class="kc-pose-showcase" aria-label="Desktop modeの立つ・座るポーズ">
-            <figure>
-              <div class="kc-pose-canvas"><img src="assets/desktop-mode-standing.webp" width="192" height="348" loading="lazy" alt="Koechara Desktop modeで立っている標準キャラクター。"></div>
-              <figcaption><strong>立つ</strong><span>standing</span></figcaption>
-            </figure>
-            <figure>
-              <div class="kc-pose-canvas"><img src="assets/desktop-mode-sitting.webp" width="190" height="311" loading="lazy" alt="Koechara Desktop modeで座っている標準キャラクター。"></div>
-              <figcaption><strong>座る</strong><span>sitting</span></figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="kc-section" id="features">
-      <div class="container">
-        <div class="kc-section-head">
-          <div>
-            <div class="kc-eyebrow">A small daily loop</div>
-            <h2>必要なときだけ、少し話す。</h2>
-          </div>
-          <p>キャラクターが常に割り込んでくる設計ではありません。話す、時間を計る、読んでもらう。使うときだけ前に出ます。</p>
-        </div>
-
-        <div class="kc-feature-grid">
-          <article class="kc-feature-card">
-            <span class="kc-feature-label">TALK</span>
-            <h3>ひとこと会話</h3>
-            <p>長いチャット履歴を眺めるのではなく、今ここで短く話すための場所。返答は画面に出し、必要なら標準キャラクターの声で読ませられます。</p>
-          </article>
-
-          <article class="kc-feature-card">
-            <span class="kc-feature-label">AUTONOMOUS</span>
-            <h3>自律発話は、明示的にON</h3>
-            <p>キャラクターから時々話してほしいときだけ、自律発話をONにできます。自律発話は起動時にOFFへ戻る仕様です。「招待を受け取る」は別の機能として分けています。</p>
-          </article>
-
-          <article class="kc-feature-card">
-            <span class="kc-feature-label">FOCUS</span>
-            <h3>集中の時間</h3>
-            <p>シンプルな集中・休憩タイマーとBGMを同じ場所に。終了時には標準キャラクターがローカル音声で知らせます。</p>
-          </article>
-
-          <article class="kc-feature-card">
-            <span class="kc-feature-label">TIMER</span>
-            <h3>今日のことだけ覚える</h3>
-            <p>「20分後に休憩」「18時30分に薬を飲む」など、今日の中で使う小さなリマインドを端末に保存。繰り返し予定やカレンダー管理には広げていません。</p>
-          </article>
-
-          <article class="kc-feature-card">
-            <span class="kc-feature-label">SCENARIO</span>
-            <h3>文章を声で読む</h3>
-            <p>短いシナリオを入れて、区切りながら朗読。Pause / Resume / Stopを持ち、BGMや環境音と一緒に使えます。</p>
-          </article>
-
-          <article class="kc-feature-card">
-            <span class="kc-feature-label">SOUND</span>
-            <h3>BGM / 環境音</h3>
-            <p>静かなBGMや環境音を、その場の空気として再生。集中タイマーと一緒にも、何もしない時間にも使えます。</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="kc-section kc-privacy" id="privacy">
-      <div class="container kc-privacy-grid">
-        <div class="kc-privacy-statement">
-          <div class="kc-eyebrow">Local-first / Privacy</div>
-          <h2>会話を、預ける前提にしない。</h2>
-          <p>会話、記憶、当日タイマー、セリフ帳、ユーザーが読み込んだキャラクター素材。Koecharaの個人的なデータは、販売候補版では基本的にそのPCの中に置きます。</p>
-        </div>
-        <div class="kc-privacy-list">
-          <div class="kc-privacy-item">
-            <strong>会話・記憶</strong>
-            <span>端末内のローカルデータとして保存。</span>
-          </div>
-          <div class="kc-privacy-item">
-            <strong>音声</strong>
-            <span>標準キャラクターは同一PC上のローカル音声エンジンで処理。</span>
-          </div>
-          <div class="kc-privacy-item">
-            <strong>VRM / VRMA</strong>
-            <span>ユーザーが読み込んだ素材は端末内に保持し、外部へアップロードしない構成。</span>
-          </div>
-          <div class="kc-privacy-item">
-            <strong>クラウド同期</strong>
-            <span>会話メモリをクラウドへ自動同期することを前提にしない。</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="kc-section kc-customize">
-      <div class="container kc-customize-grid">
-        <div>
-          <div class="kc-eyebrow">Your character</div>
-          <h2>自分のキャラクターにもできる。</h2>
-          <p class="kc-copy">標準キャラクターをそのまま使うことも、手元のVRMを読み込んで置き換えることもできます。idle motionはVRMAをひとつ読み込み、標準motionとは別に差し替え可能です。</p>
-          <p class="kc-small">読み込んだVRM / VRMAはローカルの user assets として保存され、リロード後も復元されます。標準キャラクターと標準idleへ個別に戻すこともできます。</p>
-        </div>
-        <div class="kc-file-demo" aria-hidden="true">
-          <div class="kc-file-window">
-            <span class="kc-file-dot"></span>
-            <span class="kc-file-dot"></span>
-            <span class="kc-file-dot"></span>
-            <div class="kc-file-line">
-              <span>character.vrm</span>
-              <strong>LOCAL</strong>
-            </div>
-            <div class="kc-file-line">
-              <span>idle-motion.vrma</span>
-              <strong>LOCAL</strong>
-            </div>
-            <div class="kc-file-arrow">↓</div>
-            <div class="kc-file-target">KOECHARA</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="kc-section" id="screens">
-      <div class="container">
-        <div class="kc-section-head">
-          <div>
-            <div class="kc-eyebrow">Current screen</div>
-            <h2>いま動いている画面。</h2>
-          </div>
-          <p>販売ページ用の架空モックではなく、現行Windows 1.0 Sale Candidateを実際に起動して撮った画面です。</p>
-        </div>
-        <div class="kc-screen-grid">
-          <figure class="kc-screen kc-screen-desktop">
-            <img src="assets/product-rc4-desktop.webp" width="1440" height="900" loading="lazy" alt="Koechara Windows版のPanel表示。左に3Dキャラクターとポーズ切替、右に集中タイマーと会話などの機能が表示されている。">
-            <figcaption>Windows Panel / current rc.4</figcaption>
-          </figure>
-          <figure class="kc-screen kc-screen-mobile">
-            <img src="assets/product-rc4-compact.webp" width="760" height="900" loading="lazy" alt="Koechara Windows版を狭いウィンドウ幅で表示した例。3Dキャラクター、ポーズ切替、集中タイマーが縦に並ぶ。">
-            <figcaption>Compact Windows window / responsive layout</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="kc-section kc-specs" aria-labelledby="spec-title">
-      <div class="container">
-        <div class="kc-section-head">
-          <div>
-            <div class="kc-eyebrow">System</div>
-            <h2 id="spec-title">Windows版 1.0。</h2>
-          </div>
-          <p>1.0の販売対象はWindows x64です。CPU、RAM、対応OSバージョンなどの詳細な動作環境は今後このページで追記します。</p>
-        </div>
-        <div class="kc-spec-grid">
-          <div>
-            <span>販売対象</span>
-            <strong>Windows x64</strong>
-          </div>
-          <div>
-            <span>初期セットアップ</span>
-            <strong>Node.js / Python / API key不要</strong>
-          </div>
-          <div>
-            <span>標準音声</span>
-            <strong>同一PC上でローカル処理</strong>
-          </div>
-          <div>
-            <span>詳細動作環境</span>
-            <strong>順次追記</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="kc-section kc-price" id="price" aria-labelledby="price-title">
-      <div class="container kc-price-grid">
-        <div>
-          <div class="kc-eyebrow">Price</div>
-          <h2 id="price-title">1.0の価格。</h2>
-          <p class="kc-copy">Koechara 1.0はWindows x64向けです。発売記念価格1,280円（税込）で、NAOJUN STUDIOSのSTORESから購入できます。</p>
-        </div>
-        <div class="kc-price-card">
-          <div class="kc-store-lockup" aria-label="NAOJUN STUDIOS Store">
-            <svg class="kc-store-mark" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M3 29V6C3 1 12 1 12 6V24C12 32 29 33 29 22V4" stroke="currentColor" stroke-width="3"/><path d="M20 3V28" stroke="currentColor" stroke-width="3"/></svg>
-            <span><strong>NAOJUN STUDIOS</strong><small>OFFICIAL STORE / STORES</small></span>
-          </div>
-          <span class="kc-price-badge">発売記念</span>
-          <div class="kc-price-main"><strong>1,280</strong><span>円（税込）</span></div>
-          <div class="kc-price-regular">通常価格 1,480円（税込）</div>
-          <div class="kc-status-chip">ON SALE / STORES</div>
-          <p>購入・決済はNAOJUN STUDIOS公式ストア（STORES）を利用します。決済完了後、Windows x64版のダウンロード商品として提供します。</p>
-          <div class="kc-actions">
-            <a class="kc-button kc-button-primary" href="https://naojun-studios.stores.jp/items/6ab9ef558efc7db08d696740" target="_blank" rel="noopener">公式ストアで購入する</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="kc-section" aria-labelledby="buying-guide-title">
-      <div class="container">
-        <div class="kc-section-head">
-          <div>
-            <div class="kc-eyebrow">Buyer's guide</div>
-            <h2 id="buying-guide-title">デスクトップマスコットを、どう選ぶ？</h2>
-          </div>
-          <p>キャラクターの動き、会話や集中タイマー、データの保存先、VRMの読み込み、PCの対応環境。購入前に比べたい5つの視点をまとめました。</p>
-        </div>
-        <a class="kc-button kc-button-secondary" href="/koechara/desktop-mascot-guide/">Windowsデスクトップマスコットの選び方を読む</a>
-      </div>
-    </section>
-
-    <section class="kc-section kc-faq" id="faq">
-      <div class="container">
-        <div class="kc-eyebrow">FAQ</div>
-        <h2>よくある質問。</h2>
-        <div class="kc-faq-list">
-          <details>
-            <summary>Windowsのデスクトップマスコットとして使えますか？</summary>
-            <p>はい。KoecharaのDesktop modeでは、3DキャラクターだけをWindowsデスクトップ上に置き、立つ・座るを切り替えたり、ときどき歩く様子を楽しめます。会話や集中タイマーなどの操作が必要なときはPanel modeへ戻せます。</p>
-          </details>
-          <details>
-            <summary>KoecharaはAIチャットサービスですか？</summary>
-            <p>チャットだけを主役にしたサービスではありません。3Dキャラクターがいる画面を中心に、短い会話、タイマー、朗読、BGMなどをまとめたデスクトップコンパニオンです。</p>
-          </details>
-          <details>
-            <summary>会話内容はサーバーへ保存されますか？</summary>
-            <p>現行Sale Candidateでは、会話、記憶、当日タイマー、ユーザー素材などの個人データを端末内に置くLocal-first設計です。クラウド会話メモリへの自動同期を前提にしていません。</p>
-          </details>
-          <details>
-            <summary>勝手に話しかけてきますか？</summary>
-            <p>自律発話はユーザーがONにしたときだけ動き、アプリ起動時にはOFFへ戻ります。「招待を受け取る」は自律発話とは別に扱われます。</p>
-          </details>
-          <details>
-            <summary>自分のVRMを使えますか？</summary>
-            <p>はい。現行Sale CandidateではローカルのVRMをひとつ読み込んで標準キャラクターを置き換え、VRMAをひとつidle motionとして読み込めます。</p>
-          </details>
-          <details>
-            <summary>価格はいくらですか？</summary>
-            <p>通常価格は1,480円（税込）、発売記念価格は1,280円（税込）です。現在、NAOJUN STUDIOSのSTORESで購入できます。</p>
-          </details>
-          <details>
-            <summary>購入や決済はnaojun.jpで行いますか？</summary>
-            <p>商品説明はnaojun.jpで行い、実際の購入・決済はNAOJUN STUDIOSのSTORESを利用します。このページの購入ボタンから商品ページへ進めます。</p>
-          </details>
-          <details>
-            <summary>iPhone版やMac版もありますか？</summary>
-            <p>Koechara 1.0の販売対象はWindows x64です。このページをスマートフォンで閲覧することはできますが、iPhone版アプリを販売しているという意味ではありません。macOS版も1.0の販売対象には含めていません。</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="kc-ready" id="status">
-      <div class="container kc-ready-inner">
-        <div>
-          <div class="kc-eyebrow">Now on sale</div>
-          <h2>Koechara 1.0<br>販売中。</h2>
-        </div>
-        <div class="kc-ready-copy">
-          <p>Windows x64向けKoechara 1.0をNAOJUN STUDIOSのSTORESで販売しています。現在の販売パッケージは1.0.0-rc.4です。</p>
-          <div class="kc-status-chip">ON SALE / ¥1,280</div>
-          <p class="kc-small">通常価格1,480円（税込）／発売記念価格1,280円（税込）。購入・決済・ダウンロード提供はSTORESを利用します。</p>
-          <div class="kc-actions">
-            <a class="kc-button kc-button-primary" href="https://naojun-studios.stores.jp/items/6ab9ef558efc7db08d696740" target="_blank" rel="noopener">購入ページへ</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer studio-footer"><div class="container">
-<div class="footer-top"><p>日々に、小さな発明を。<br>Small studio. Useful creations.</p><nav class="footer-links" aria-label="フッターナビゲーション"><a href="/works/">Works</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://bsky.app/profile/naojun.jp" target="_blank" rel="me noopener noreferrer">Bluesky <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a><a href="https://www.youtube.com/@naojunjp" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a><a href="/feed.xml">RSS ↗</a></nav></div>
-<div class="footer-wordmark" aria-hidden="true">NAOJUN STUDIOS.</div>
-<div class="footer-inner"><span>© <span data-year>2026</span> NAOJUN STUDIOS</span><span>MADE WITH CURIOSITY.</span><a href="#main">ページの先頭へ ↑</a></div>
+<body class="ns-page">
+<a class="ns-skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="ns-wrap ns-header">
+<a class="ns-logo" href="/" aria-label="NAOJUN STUDIOS ホーム"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M0 32H8A8 8 0 0 0 16 24V12A8 8 0 0 1 32 12V52A8 8 0 0 0 48 52V40A8 8 0 0 1 56 32H64"/></svg>NAOJUN STUDIOS</a>
+<button class="menu-toggle ns-menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="studio-nav">メニュー</button>
+<nav class="ns-nav" id="studio-nav" aria-label="メインナビゲーション"><a href="/works/">作品</a><a href="/reports/">レポート</a><a href="/about/">スタジオについて</a><a href="/contact/">お問い合わせ</a><a href="https://naojun-studios.stores.jp/" target="_blank" rel="noopener noreferrer">ストア<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a></nav>
+</div></header>
+<main id="main">
+<div class="ns-wrap ns-pagehead">
+<nav class="ns-crumbs" aria-label="パンくず"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/works/">作品</a><span aria-hidden="true">/</span><span aria-current="page">Koechara</span></nav>
+<h1 class="ns-h1" id="kc-title">Koechara</h1>
+<p class="ns-lede">Koecharaは、Windowsのデスクトップに3Dキャラクターを置くマスコットアプリです。キャラクターは立ったり座ったり、ときどき歩いたりします。話したいときに少し話す。集中したいときに時間を預ける。それ以外は、ただそこにいます。</p>
+<p class="ns-meta">Windows x64　販売中　発売記念価格 1,280円（税込）　通常価格 1,480円（税込）</p>
+<div class="ns-actions"><a class="ns-btn" href="https://naojun-studios.stores.jp/items/6ab9ef558efc7db08d696740" target="_blank" rel="noopener">1,280円で購入する<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a class="ns-btn ns-btn--line" href="#film">短い動画を見る</a></div>
+</div>
+<figure class="ns-wrap ns-section" id="screens">
+<div class="ns-figure"><img src="assets/product-rc4-desktop.webp" width="1440" height="900" alt="Koechara Windows版の現行実画面。3Dキャラクター、立つ・座るポーズ、集中タイマー、ひとこと会話が表示されている。" fetchpriority="high"></div>
+<figcaption class="ns-figcaption">現行Windows 1.0 Sale Candidate（1.0.0-rc.4）を実際に起動して撮った画面です。</figcaption>
+</figure>
+<section class="ns-wrap ns-section ns-split" id="experience">
+<h2 class="ns-h2">PCの中に、ひとりいる。</h2>
+<div>
+<p>Koecharaの中心にあるのは、機能の多さではありません。3Dのキャラクターが動き、こちらを向き、必要なら声で返す。その存在を邪魔にならない大きさでPCの中に置くことです。</p>
+<p>会話、集中タイマー、当日だけのリマインド、朗読、BGM。日常に少しだけ役立つものを、キャラクターのそばにまとめています。</p>
+<dl class="ns-facts">
+<div><dt>姿がある</dt><dd>標準キャラクターを同梱。起動したその日から、3Dキャラクターのいる画面を使い始められます。</dd></div>
+<div><dt>視点を動かせる</dt><dd>横へ回す、上から見る、下から見る、近づく。固定された立ち絵ではなく、3D空間のキャラクターとして触れられます。</dd></div>
+<div><dt>声で返す</dt><dd>標準キャラクターの発話は、同じPC内で動くローカル音声処理を使います。通常の会話をクラウド音声サービスへ送る前提にはしていません。</dd></div>
+</dl>
+</div>
+</section>
+<section class="ns-wrap ns-section" id="film" aria-labelledby="kc-film-title">
+<div class="ns-split kc-film-head"><h2 class="ns-h2" id="kc-film-title">動いているところ</h2>
+<p>Koecharaの実際の動きを短い映像で紹介します（<span class="kc-film-time--wide">32秒</span><span class="kc-film-time--tall">24秒</span>）。再生すると音声が流れます。字幕はプレイヤーの設定から選べます。</p></div>
+<figure>
+<div class="ns-figure kc-film-stage">
+<video class="kc-film kc-film--wide" controls playsinline preload="metadata"
+poster="assets/koechara-film-20261104-cover.jpg"
+aria-label="Koecharaの3Dキャラクター、会話、集中タイマーを紹介する約32秒の動画">
+<source src="assets/koechara-film-20261104.mp4" type="video/mp4">
+<track kind="captions" src="assets/koechara-film-20261104-ja.vtt" srclang="ja" label="日本語">
+お使いのブラウザでは動画の再生に対応していません。
+</video>
+<video class="kc-film kc-film--tall" controls playsinline preload="metadata"
+poster="assets/koechara-film-20261104-mobile-cover.jpg"
+aria-label="Koecharaの実画面を使った約24秒の縦型動画">
+<source src="assets/koechara-film-20261104-mobile.mp4" type="video/mp4">
+<track kind="captions" src="assets/koechara-film-20261104-mobile-ja.vtt" srclang="ja" label="日本語">
+お使いのブラウザでは動画の再生に対応していません。
+</video>
+</div>
+<figcaption class="ns-figcaption">実際のKoecharaアプリ画面を収録。発売中のWindows版を紹介します。音声：コハク（AivisSpeech）、BGM：CC0。<a href="assets/koechara-film-20261104-credits.txt">素材情報</a></figcaption>
+</figure>
+</section>
+<section class="ns-wrap ns-section" id="desktop-mode" aria-labelledby="desktop-title">
+<div class="ns-split"><h2 class="ns-h2" id="desktop-title">ウィンドウを開かなくても、デスクトップにいる。</h2>
+<div>
+<p>Desktop modeでは、操作パネルを閉じてキャラクターだけをWindowsデスクトップに置けます。キャラクターは現在のモニターの下端に沿って静かに過ごし、ときどき短く歩きます。</p>
+<div class="kc-poses">
+<figure><div class="ns-figure"><img src="assets/desktop-mode-standing.webp" width="192" height="348" loading="lazy" alt="Koechara Desktop modeで立っている標準キャラクター。"></div><figcaption class="ns-figcaption">立つ</figcaption></figure>
+<figure><div class="ns-figure"><img src="assets/desktop-mode-sitting.webp" width="190" height="311" loading="lazy" alt="Koechara Desktop modeで座っている標準キャラクター。"></div><figcaption class="ns-figcaption">座る</figcaption></figure>
+</div>
+<dl class="ns-facts">
+<div><dt>デスクトップを歩く</dt><dd>短い歩行では、キャラクターのアニメーションだけでなくKoecharaのウィンドウ自体が横へ移動します。現在のモニターから勝手に別のモニターへは移りません。</dd></div>
+<div><dt>好きな場所へ置く</dt><dd>Desktop modeでのドラッグは横方向だけ。縦位置はデスクトップの床に固定され、キャラクターが空中へずれていかないようにしています。</dd></div>
+<div><dt>立つ・座る</dt><dd>右クリックメニューから「立つ」「座る」を切り替えられます。座っている間は歩行などの自律移動を行いません。</dd></div>
+<div><dt>必要ならPanelへ</dt><dd>設定や細かな操作をしたいときはPanel modeへ戻せます。Panelでは回転、上下視点、ズームなど従来の3Dビュー操作を使えます。</dd></div>
+</dl>
+<p class="ns-meta">自律的な動きは静かな頻度に抑え、Focus中・発話中・メニュー操作中などは移動を止めます。</p>
+</div></div>
+</section>
+<section class="ns-wrap ns-section ns-split" id="features">
+<h2 class="ns-h2">必要なときだけ、少し話す。</h2>
+<div>
+<p>キャラクターが常に割り込んでくる設計ではありません。話す、時間を計る、読んでもらう。使うときだけ前に出ます。</p>
+<dl class="ns-facts">
+<div><dt>ひとこと会話</dt><dd>長いチャット履歴を眺めるのではなく、今ここで短く話すための場所。返答は画面に出し、必要なら標準キャラクターの声で読ませられます。</dd></div>
+<div><dt>自律発話</dt><dd>キャラクターから時々話してほしいときだけ、自律発話をONにできます。自律発話は起動時にOFFへ戻る仕様です。「招待を受け取る」は別の機能として分けています。</dd></div>
+<div><dt>集中の時間</dt><dd>シンプルな集中・休憩タイマーとBGMを同じ場所に。終了時には標準キャラクターがローカル音声で知らせます。</dd></div>
+<div><dt>当日のリマインド</dt><dd>「20分後に休憩」「18時30分に薬を飲む」など、今日の中で使う小さなリマインドを端末に保存。繰り返し予定やカレンダー管理には広げていません。</dd></div>
+<div><dt>朗読</dt><dd>短いシナリオを入れて、区切りながら朗読。Pause / Resume / Stopを持ち、BGMや環境音と一緒に使えます。</dd></div>
+<div><dt>BGM・環境音</dt><dd>静かなBGMや環境音を、その場の空気として再生。集中タイマーと一緒にも、何もしない時間にも使えます。</dd></div>
+</dl>
+</div>
+</section>
+<section class="ns-wrap ns-section ns-split" id="customize">
+<h2 class="ns-h2">自分のキャラクターにもできる。</h2>
+<div>
+<p>標準キャラクターをそのまま使うことも、手元のVRMを読み込んで置き換えることもできます。idle motionはVRMAをひとつ読み込み、標準motionとは別に差し替え可能です。</p>
+<p>読み込んだVRM / VRMAはローカルの user assets として保存され、リロード後も復元されます。標準キャラクターと標準idleへ個別に戻すこともできます。</p>
+</div>
+</section>
+<section class="ns-wrap ns-section ns-split" id="privacy">
+<h2 class="ns-h2">会話を、預ける前提にしない。</h2>
+<div>
+<p>会話、記憶、当日タイマー、セリフ帳、ユーザーが読み込んだキャラクター素材。Koecharaの個人的なデータは、販売候補版では基本的にそのPCの中に置きます。</p>
+<dl class="ns-facts">
+<div><dt>会話・記憶</dt><dd>端末内のローカルデータとして保存。</dd></div>
+<div><dt>音声</dt><dd>標準キャラクターは同一PC上のローカル音声エンジンで処理。</dd></div>
+<div><dt>VRM / VRMA</dt><dd>ユーザーが読み込んだ素材は端末内に保持し、外部へアップロードしない構成。</dd></div>
+<div><dt>クラウド同期</dt><dd>会話メモリをクラウドへ自動同期することを前提にしない。</dd></div>
+</dl>
+</div>
+</section>
+<section class="ns-wrap ns-section ns-split" id="price">
+<h2 class="ns-h2">動作環境と価格</h2>
+<div>
+<dl class="ns-facts">
+<div><dt>販売対象</dt><dd>Windows x64</dd></div>
+<div><dt>初期セットアップ</dt><dd>Node.js / Python / API key不要</dd></div>
+<div><dt>標準音声</dt><dd>同一PC上でローカル処理</dd></div>
+<div><dt>詳細動作環境</dt><dd>CPU、RAM、対応OSバージョンなどは今後このページで追記します。</dd></div>
+<div><dt>価格</dt><dd>発売記念価格 1,280円（税込）　通常価格 1,480円（税込）</dd></div>
+<div><dt>販売パッケージ</dt><dd>1.0.0-rc.4</dd></div>
+<div><dt>購入</dt><dd>NAOJUN STUDIOS公式ストア（STORES）で決済後、Windows x64版のダウンロード商品として提供します。</dd></div>
+</dl>
+<div class="ns-actions" id="status"><a class="ns-btn" href="https://naojun-studios.stores.jp/items/6ab9ef558efc7db08d696740" target="_blank" rel="noopener">公式ストアで購入する<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a class="ns-btn ns-btn--line" href="/koechara/desktop-mascot-guide/">デスクトップマスコットの選び方</a></div>
+</div>
+</section>
+<section class="ns-wrap ns-section ns-split" id="faq">
+<h2 class="ns-h2">よくある質問</h2>
+<div>
+<div class="ns-faq">
+<details>
+<summary>Windowsのデスクトップマスコットとして使えますか？</summary>
+<p>はい。KoecharaのDesktop modeでは、3DキャラクターだけをWindowsデスクトップ上に置き、立つ・座るを切り替えたり、ときどき歩く様子を楽しめます。会話や集中タイマーなどの操作が必要なときはPanel modeへ戻せます。</p>
+</details>
+<details>
+<summary>KoecharaはAIチャットサービスですか？</summary>
+<p>チャットだけを主役にしたサービスではありません。3Dキャラクターがいる画面を中心に、短い会話、タイマー、朗読、BGMなどをまとめたデスクトップコンパニオンです。</p>
+</details>
+<details>
+<summary>会話内容はサーバーへ保存されますか？</summary>
+<p>現行Sale Candidateでは、会話、記憶、当日タイマー、ユーザー素材などの個人データを端末内に置くLocal-first設計です。クラウド会話メモリへの自動同期を前提にしていません。</p>
+</details>
+<details>
+<summary>勝手に話しかけてきますか？</summary>
+<p>自律発話はユーザーがONにしたときだけ動き、アプリ起動時にはOFFへ戻ります。「招待を受け取る」は自律発話とは別に扱われます。</p>
+</details>
+<details>
+<summary>自分のVRMを使えますか？</summary>
+<p>はい。現行Sale CandidateではローカルのVRMをひとつ読み込んで標準キャラクターを置き換え、VRMAをひとつidle motionとして読み込めます。</p>
+</details>
+<details>
+<summary>価格はいくらですか？</summary>
+<p>通常価格は1,480円（税込）、発売記念価格は1,280円（税込）です。現在、NAOJUN STUDIOSのSTORESで購入できます。</p>
+</details>
+<details>
+<summary>購入や決済はnaojun.jpで行いますか？</summary>
+<p>商品説明はnaojun.jpで行い、実際の購入・決済はNAOJUN STUDIOSのSTORESを利用します。このページの購入ボタンから商品ページへ進めます。</p>
+</details>
+<details>
+<summary>iPhone版やMac版もありますか？</summary>
+<p>Koechara 1.0の販売対象はWindows x64です。このページをスマートフォンで閲覧することはできますが、iPhone版アプリを販売しているという意味ではありません。macOS版も1.0の販売対象には含めていません。</p>
+</details>
+</div>
+<p class="ns-meta">ここに無いことは、<a href="/contact/">お問い合わせ</a>からお送りください。</p>
+</div>
+</section>
+<!-- studio:related:start -->
+<div class="ns-wrap ns-section"><h2 class="ns-h2 ns-blockhead">ほかの作品</h2>
+<ul class="ns-rows">
+<li class="ns-row" data-work data-work-id="ametsuta" data-category="game"><h3 class="ns-row__name ns-h3"><a class="ns-row__link" href="/works/ametsuta/">アメツタ</a></h3><p class="ns-row__desc">押してツタを伸ばし、離して倒す。葉から葉へ登って自己ベストを目指す、無料のワンタッチゲーム。</p><p class="ns-row__meta ns-meta">無料 / ブラウザ</p></li>
+<li class="ns-row" data-work data-work-id="ai-shiritori" data-category="game"><h3 class="ns-row__name ns-h3"><a class="ns-row__link" href="/ai-shiritori/">AIしりとり</a></h3><p class="ns-row__desc">3人の司会が声でカウントダウン。ひとりでもみんなでも、文字数や計算で難しさを選べるしりとり。</p><p class="ns-row__meta ns-meta">無料 / ブラウザ</p></li>
+</ul><p class="ns-shelf__more"><a class="ns-link" href="/works/#app">作品一覧へ</a></p></div>
+<!-- studio:related:end -->
+</main>
+<footer class="site-footer ns-footer"><div class="ns-line ns-line--studio" aria-hidden="true"><i></i></div><div class="ns-wrap">
+<p class="ns-footer__tag">日々に、小さな発明を。</p>
+<nav class="ns-footer__cols footer-links" aria-label="フッターナビゲーション">
+<div><p>作品</p><a href="/works/#game">ゲーム</a><a href="/works/#app">アプリ</a><a href="/works/#tool">ツール</a></div>
+<div><p>レポート</p><a href="/investment/">投資レポート</a><a href="/admissions/">中学受験レポート</a><a href="/ai-dev/">AI開発・セキュリティ日報</a><a href="/futurecast/">FUTURECAST</a></div>
+<div><p>スタジオ</p><a href="/about/">スタジオについて</a><a href="/kanade/">K.A.N.A.D.E.</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシー</a></div>
+<div><p>公式</p><a href="https://naojun-studios.stores.jp/" target="_blank" rel="noopener noreferrer">ストア<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a href="https://www.youtube.com/@naojunjp" target="_blank" rel="noopener noreferrer">YouTube<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a href="https://bsky.app/profile/naojun.jp" target="_blank" rel="me noopener noreferrer">Bluesky<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a href="/feed.xml">RSS</a></div>
+</nav>
+<div class="ns-footer__end footer-inner"><span>© <span data-year>2026</span> NAOJUN STUDIOS</span><a href="#main">ページの先頭へ</a></div>
 </div></footer>
-
   <script src="../assets/js/main.js?v=20261025a"></script>
-  <script src="/assets/js/studio.js?v=20261103r" defer></script>
+  <script src="/assets/js/studio.js?v=20261225c" defer></script>
 </body>
 </html>

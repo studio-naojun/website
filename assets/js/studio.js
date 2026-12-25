@@ -10,24 +10,25 @@
     nav.addEventListener('click',e=>{if(e.target.closest('a'))close();});
     matchMedia('(min-width:761px)').addEventListener('change',()=>close());
   }
-  const filters=document.querySelector('.work-filters'), works=[...document.querySelectorAll('[data-work]')], count=document.querySelector('.work-count');
-  if(filters&&works.length){
+  const filters=document.querySelector('.ns-filter'), shelves=[...document.querySelectorAll('[data-shelf]')], count=document.querySelector('.ns-count');
+  if(filters&&shelves.length){
     filters.hidden=false;
+    const shown=()=>shelves.filter(s=>!s.hidden).reduce((n,s)=>n+s.querySelectorAll('[data-work]').length,0);
     filters.addEventListener('click',e=>{
       const button=e.target.closest('button[data-filter]');if(!button)return;
       const filter=button.dataset.filter;
       filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-      works.forEach(work=>work.hidden=filter!=='all'&&work.dataset.category!==filter);
-      if(count)count.textContent=works.filter(w=>!w.hidden).length+' 件の作品';
+      shelves.forEach(shelf=>shelf.hidden=filter!=='all'&&shelf.dataset.shelf!==filter);
+      if(count)count.textContent=shown()+'件';
     });
+    // Footer links such as /works/#tool must reach their shelf even while another filter is active.
+    window.addEventListener('hashchange',()=>{const target=document.getElementById(location.hash.slice(1));if(target&&target.hidden){filters.querySelector('[data-filter="all"]').click();target.scrollIntoView();}});
   }
   const toc=document.querySelector('.reading-toc');
   if(toc){
-    const desktop=matchMedia('(min-width:1100px)');
+    const desktop=matchMedia('(min-width:960px)');
     const adapt=()=>{toc.open=desktop.matches;};
     adapt();desktop.addEventListener('change',adapt);
-    // The cover's "all chapters" link lands on the collapsed mobile contents; open it.
-    document.querySelectorAll('a[href="#reading-toc"]').forEach(link=>link.addEventListener('click',()=>{toc.open=true;}));
     const links=[...toc.querySelectorAll('nav a')];
     const headings=links.map(link=>document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
     let pending=false;
