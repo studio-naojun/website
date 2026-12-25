@@ -1,37 +1,105 @@
 {
   "art": {
-    "artwork": "AIしりとり original cast: トバリ / リノ / ノト",
-    "origin": "Original vector drawings made for this game as hand-authored SVG paths (2026-12, drawn with Claude Opus 5.6). No third-party artwork, stock, image generator output or traced reference was used.",
-    "format": "Inline SVG in <template id=\"art-*\"> of ai-shiritori/index.html, shared gradients and clip path in the page's <defs>",
-    "expressions": [
-      "idle",
-      "count",
-      "win",
-      "out"
-    ],
-    "characters": [
-      {
-        "id": "tobari",
-        "name": "トバリ",
-        "personality": "マイペース。いそがせない司会",
-        "bytes": 19320,
-        "sha256": "31100c1500eeb93f8f94d26d67f27551c7aee608db8916ea2335269940423dae"
+    "credit": "VRoid Studio sample models (CC0), posed, recoloured and rendered for AI Shiritori",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "termsOverview": "https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use",
+    "obtainedFrom": "https://github.com/madjin/vrm-samples (vroid/beta, commit e16eb18); licenseName in each file is CC0",
+    "renderer": "three.js 0.180 + @pixiv/three-vrm 3 in headless Chromium; models are not shipped with the game",
+    "hosts": {
+      "tobari": {
+        "model": "Sendagaya_Shino",
+        "officialPage": "https://vroid.pixiv.help/hc/en-us/articles/360013482714-Sendagaya-Shino",
+        "modelSha256": "1e177c1a7b14f783a9c48395831db8616260d3bddd4154cb2784b779adca49b5",
+        "images": {
+          "idle": {
+            "file": "art/tobari-idle.webp",
+            "sha256": "ce800c7a40f39f6d6dc006317f304ec709ff5e6c16e2f76323ff3e573695a8da"
+          },
+          "think": {
+            "file": "art/tobari-think.webp",
+            "sha256": "e49cc26e26f190c412871745146f66abc052cd3fea0f68e1a9e8af730902de08"
+          },
+          "count": {
+            "file": "art/tobari-count.webp",
+            "sha256": "921366bf1351b00e921a7a64e2d74817541d103cb85ad929153b3eab1da0fdf7"
+          },
+          "win": {
+            "file": "art/tobari-win.webp",
+            "sha256": "4e9027f65090f3fa82f6b4975632d4e5519014634fa91a78206c880c2d5bb133"
+          },
+          "cheer": {
+            "file": "art/tobari-cheer.webp",
+            "sha256": "beca2fd6a018950888368c546f9b54971d076fdb8b9d822c3ab916eff70e44af"
+          },
+          "out": {
+            "file": "art/tobari-out.webp",
+            "sha256": "e8d702ff0bf59dae3a046ba4b017170af5da23f7029cd281cf372531d1b6e213"
+          }
+        }
       },
-      {
-        "id": "rino",
-        "name": "リノ",
-        "personality": "いつも全力。勢いで引っぱる司会",
-        "bytes": 25432,
-        "sha256": "1795c3bd5c4308f82ed385cf538b95abbb2540b1f5be3f2e182fe5a11e094b26"
+      "rino": {
+        "model": "Darkness_Shibu",
+        "officialPage": "https://vroid.pixiv.help/hc/en-us/articles/360012381793-Sendagaya-Shibu",
+        "modelSha256": "0b50573d2d054d98c0a6fc5a5ce872e1b2c8bff8718476ff72a9a68c48674fd8",
+        "images": {
+          "idle": {
+            "file": "art/rino-idle.webp",
+            "sha256": "f7ad0681951c40e9477d7c834ca4e2709ec18fc565dfdca2d5b53f452a0416ab"
+          },
+          "think": {
+            "file": "art/rino-think.webp",
+            "sha256": "1c01b282b70436e65a9c6da195d4f08124df636e5619e102f268c2ae5f900b96"
+          },
+          "count": {
+            "file": "art/rino-count.webp",
+            "sha256": "e45b2b032cb8c8b2156c9878929af8f0437d29a4adfdade176bc228fc30f8f5c"
+          },
+          "win": {
+            "file": "art/rino-win.webp",
+            "sha256": "945d5b5f0f809dc61e986827006f83f53d5b57920172d7f86c3f25357d90885b"
+          },
+          "cheer": {
+            "file": "art/rino-cheer.webp",
+            "sha256": "874f243aeab74ac4898e4e6256a4e86e8a0c3d4ab30b0464b8daebb9471b89de"
+          },
+          "out": {
+            "file": "art/rino-out.webp",
+            "sha256": "a174cd1fe70ea72e2ba0e180cc20df030af67ec9fd14260d23127beecd73597f"
+          }
+        }
       },
-      {
-        "id": "noto",
-        "name": "ノト",
-        "personality": "いつも冷静。記録と計算の司会",
-        "bytes": 22284,
-        "sha256": "82b0c861a9a683d42361814aa5f30e479469dec95d0d6f148091fd07421ec827"
+      "noto": {
+        "model": "Sakurada_Fumiriya",
+        "officialPage": "https://vroid.pixiv.help/hc/en-us/articles/360014788554-Sakurada-Fumiriya",
+        "modelSha256": "d8fb05f33e377df028cb6b9d58c441ce68326c41fa23f6c735d40c65ae3dc710",
+        "images": {
+          "idle": {
+            "file": "art/noto-idle.webp",
+            "sha256": "4afc7a06aed7957e2542634c4b4be379e81d1f0db58e2c2024b213b0eac61819"
+          },
+          "think": {
+            "file": "art/noto-think.webp",
+            "sha256": "6048f3417e81ada0fa2f0519279cefd3605cc9a3c771d1838407972e53285a52"
+          },
+          "count": {
+            "file": "art/noto-count.webp",
+            "sha256": "b5f8982d72fbe620d4e238e3ef368464d1c347f4a21a26c08882ba301106006c"
+          },
+          "win": {
+            "file": "art/noto-win.webp",
+            "sha256": "681a38763c4819dda9df291bf3ae6853978559ae3d5ac7c290c967bdef005bdf"
+          },
+          "cheer": {
+            "file": "art/noto-cheer.webp",
+            "sha256": "f665d53fca22ff3852f6b7e8df345ac06977262143376cfa20ec0bcbc87c43d0"
+          },
+          "out": {
+            "file": "art/noto-out.webp",
+            "sha256": "fc8805400ed8ac54df5b38a584ce29953694d4249849f8ab73cecc7972179c2d"
+          }
+        }
       }
-    ]
+    }
   },
   "voice": {
     "credit": "AivisSpeech: コハク",
