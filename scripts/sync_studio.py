@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='20261225a'
+VERSION='20261225b'
 
 SECTIONS={'investment':'投資レポート','admissions':'中学受験レポート','ai-dev':'AI開発・セキュリティ日報'}
 ISSUE_TYPES={'weekly':'週刊','monthly':'月刊','special':'特集','daily':'日報'}
@@ -34,6 +34,10 @@ ARTICLE=r'<article class="(?:investment|admissions|ai-dev)-article(?: ns-prose)?
 def esc(value):
     return html.escape(str(value),quote=True)
 
+def title(value):
+    """Escaped heading text; "S&P 500" and the like stay on one line."""
+    return re.sub(r'(?<=[A-Za-z]) (?=\d)','\u00a0',esc(value))
+
 def feed_entries(root,section):
     return sorted(json.loads((root/section/'feed.json').read_text(encoding='utf-8'))['entries'],key=lambda e:(e['published_at'],e['path']),reverse=True)
 
@@ -43,7 +47,7 @@ def issue_href(section,item):
 def issue_row(section,item,heading='h3',series=False,href=None):
     """One published issue as the shared row component."""
     note=SECTIONS[section] if series else ISSUE_TYPES.get(item.get('type'),'')
-    return (f'<li class="ns-row ns-row--issue"><{heading} class="ns-row__name ns-h3"><a class="ns-row__link" href="{esc(href or issue_href(section,item))}">{esc(item["title"])}</a></{heading}>'
+    return (f'<li class="ns-row ns-row--issue"><{heading} class="ns-row__name ns-h3"><a class="ns-row__link" href="{esc(href or issue_href(section,item))}">{title(item["title"])}</a></{heading}>'
             f'<p class="ns-row__desc">{esc(item["summary"])}</p>'
             f'<p class="ns-row__meta ns-meta"><time datetime="{esc(item["published_at"])}">{esc(item["published_at"])}</time><br>{esc(note)}</p></li>')
 
@@ -110,7 +114,7 @@ def work_row(root,item,heading='h3'):
     href=item['href'];section,latest=series_latest(root,item)
     if latest:
         return (f'<li class="ns-row ns-row--series" {work_data(item)}><{heading} class="ns-row__name ns-h3"><a href="{esc(href)}">{esc(item["title"])}</a></{heading}>'
-                f'<div class="ns-row__desc"><a href="{esc(issue_href(section,latest))}">{esc(latest["title"])}</a></div>'
+                f'<div class="ns-row__desc"><a href="{esc(issue_href(section,latest))}">{title(latest["title"])}</a></div>'
                 f'<p class="ns-row__meta ns-meta"><time datetime="{esc(latest["published_at"])}">{esc(latest["published_at"])}</time><br>{esc(item["status"])}</p></li>')
     return (f'<li class="ns-row" {work_data(item)}><{heading} class="ns-row__name ns-h3"><a class="ns-row__link" href="{esc(href)}"{link_attrs(href)}>{esc(item["title"])}{link_tail(href)}</a></{heading}>'
             f'<p class="ns-row__desc">{esc(item["summary"])}</p><p class="ns-row__meta ns-meta">{esc(item["status"])}</p></li>')
@@ -150,7 +154,7 @@ def render_shelves(root,items,home):
 def render_hero(spotlight):
     verb='遊ぶ' if spotlight['category']=='game' else '見る'
     return ('<h1 class="ns-display ns-hero__title" id="studio-title">日々に、<br>小さな発明を。</h1>\n'
-            '<div class="ns-hero__line" aria-hidden="true"><svg viewBox="0 0 64 64"><path pathLength="1" d="M0 32H8A8 8 0 0 0 16 24V12A8 8 0 0 1 32 12V52A8 8 0 0 0 48 52V40A8 8 0 0 1 56 32H64"/></svg></div>\n'
+            '<div class="ns-hero__line" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M-600 32H8A8 8 0 0 0 16 24V12A8 8 0 0 1 32 12V52A8 8 0 0 0 48 52V40A8 8 0 0 1 56 32H124"/></svg></div>\n'
             '<div class="ns-hero__body"><p class="ns-lede">NAOJUN STUDIOSは、ゲーム、アプリ、ツールの制作と、調査レポートの発行を行うクリエイティブスタジオです。</p>'
             f'<div class="ns-actions"><a class="ns-btn" href="/works/">作品を見る</a><a class="ns-btn ns-btn--line" href="{esc(spotlight["href"])}">{esc(spotlight["title"])}を{verb}</a></div></div>')
 
@@ -176,7 +180,7 @@ def render_latest(root,section):
     if not entries:return '<p>初回の記事は未公開です。公開が確認された記事から掲載します。</p>'
     item=entries[0]
     return (f'<article class="ns-latest"><p class="ns-meta">最新号　{ISSUE_TYPES.get(item.get("type"),"")}　<time datetime="{esc(item["published_at"])}">{esc(item["published_at"])}</time></p>'
-            f'<h2 class="ns-h2"><a href="{esc(item["path"])}">{esc(item["title"])}</a></h2><p class="ns-lede">{esc(item["summary"])}</p>'
+            f'<h2 class="ns-h2"><a href="{esc(item["path"])}">{title(item["title"])}</a></h2><p class="ns-lede">{esc(item["summary"])}</p>'
             f'<div class="ns-actions"><a class="ns-btn" href="{esc(item["path"])}">この号を読む</a></div></article>')
 
 def render_issues(root,section):
