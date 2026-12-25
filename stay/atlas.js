@@ -380,13 +380,30 @@
     if (openedHere) { openedHere = false; history.back(); }
     else history.replaceState(null, '', location.pathname + location.search);
   }
+  const SHARE_UTM = 'utm_source=share&utm_medium=earned&utm_campaign=stay-atlas-share-202612';
+  function withShareUtm(search, hash) {
+    const q = search ? search + '&' + SHARE_UTM : '?' + SHARE_UTM;
+    return location.origin + location.pathname + q + (hash || '');
+  }
   async function share() {
     const h = byId.get(openId), button = $('#share');
     if (!h) return;
-    const url = location.origin + location.pathname + '#' + encodeURIComponent(h.id);
+    const url = withShareUtm('', '#' + encodeURIComponent(h.id));
     if (navigator.share) { try { await navigator.share({ title: h.name, url }); } catch (e) { /* closed by the visitor */ } return; }
     try { await navigator.clipboard.writeText(url); button.textContent = 'リンクをコピーしました'; }
     catch (e) { root.prompt('このリンクを送れます', url); }
+  }
+  async function shareFilter() {
+    const button = $('#shareFilter');
+    if (!button) return;
+    const url = withShareUtm(writeState(state), '');
+    const title = document.title;
+    if (navigator.share) { try { await navigator.share({ title, url }); } catch (e) { /* closed by the visitor */ } return; }
+    try {
+      await navigator.clipboard.writeText(url);
+      button.textContent = 'URLをコピーしました';
+      root.setTimeout(() => { button.textContent = '条件URLをコピー'; }, 2400);
+    } catch (e) { root.prompt('この条件のURLを共有できます', url); }
   }
 
   /* ---------- Start ---------- */
@@ -419,6 +436,7 @@
     const clear = () => { change({ ...EMPTY }); $('#area').focus({ preventScroll: true }); };
     $('#clear').addEventListener('click', clear);
     $('#emptyClear').addEventListener('click', clear);
+    if ($('#shareFilter')) $('#shareFilter').addEventListener('click', shareFilter);
     $('#jump').addEventListener('click', () => scrollToEl($('#results')));
     $('#edit').addEventListener('click', () => { scrollToEl($('#finder')); $('#area').focus({ preventScroll: true }); });
 
