@@ -124,12 +124,10 @@ Source同士の状態が一致しない場合も、都合のよい値を選び�
 
 ### Public application
 
-`/stay/` はSupabaseの公開読取を使用します。
+`/stay/` は静的ページ（`index.html` / `atlas.css` / `atlas.js`）です。
 
-- 公開ClientはAuth Sessionを保持しない匿名Clientです。
-- `hotels` はRLSにより `open` / `planned` のみ公開されます。
-- `field_verifications` も公開可能なHotelに紐づく行だけ読取可能です。
-- Live DBが一時的に利用できない場合の安全なBundled Dataset fallbackは残しています。
+- 表示データは `data/hotels.json` だけを読みます。Supabase・`core.js`・seed / patchは読み込みません。Live Adminの編集は、このJSONを更新するまで公開ページに反映されません。
+- 確認状態（未検証・競合など）は公開ページに出しません。値のない項目は公式サイトへ案内します。
 
 ### Live Admin
 
