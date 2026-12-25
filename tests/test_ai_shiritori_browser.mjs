@@ -79,6 +79,7 @@ assert.equal(await gameHasNoEditor(),true,'spoken-only game has no word editing 
 assert.equal(await evalJS("document.querySelectorAll('#history li').length"),1,'double tap must count once');
 await active();await click('said');assert.equal(await read('turnTitle'),'アオの番');
 await active();await click('pass');assert.match(await read('resultDesc'),/ギブアップ/);
+assert.match(await read('feedback'),/降参も早め|次はもうちょい粘ろ/,'pass shows a give-up line');
 await click('nextRound');assert.equal(await read('turnTitle'),'リクの番');
 log('two-player immediate one-tap handoff, automatic next count, double tap, no word input, replay');
 await load(390);await click('sound');await select('people',4);await click('startGame');await layout(390);
@@ -92,6 +93,9 @@ await load(390);await click('sound');await click('startGame');await active();
 await click('pause');assert.equal(await read('clockLabel'),'一時停止');await click('pause');
 assert.equal(await read('clockLabel'),'残り秒');
 await wait(5350);assert.match(await read('resultDesc'),/時間切れ/);
+assert.match(await read('feedback'),/ノーカン|次いこ、次/,'timeout with no answers shows a zero-count line');
+await click('nextRound');await active();await click('said');await active();await click('pass');
+assert.match(await read('feedback'),/新記録|自己ベストだって/,'beating an earlier round shows a best line');
 log('pause/resume and genuine timeout, no new history on a failed turn');
 await load(390);await click('sound');await level('high');
 assert.match(await read('modeHelp'),/4文字.*4文字.*8文字/);

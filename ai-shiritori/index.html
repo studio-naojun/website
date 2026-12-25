@@ -297,10 +297,20 @@ const R=globalThis.Shiritori,$=id=>document.getElementById(id);
 const setup=$('setup'), game=$('game'), voice=$('voice'), media=JSON.parse($('mediaPack').textContent);
 const levels={standard:'おなじ長さ',high:'計算で長さ',super:'計算＋字さがし'};
 const characters={
- tobari:{name:'トバリ',intro:'あせらないで。<br>ことばは逃げないよ。',ready:'深呼吸、ひとつ。',go:'ゆっくりでいいよ。',soon:'そろそろ、だね。',link:['きれいにつながった。','うん、いいことば。','その調子。'],mile:'つながったね。すごいな。',pause:'ひと休み。待ってるよ。',time:'時間だね。おつかれさま。',pass:'また、やろう。'},
- rino:{name:'リノ',intro:'まよったら負け！<br>最初のひらめきで！',ready:'準備いい？ いくよ！',go:'ひらめいたら即、声！',soon:'やばい、急いで！',link:['ナイス！ 次！','今のいい！','まだまだいける！'],mile:'つながった！ 最高！',pause:'ストップ！ 続きは？',time:'くやしー！ もう一回！',pass:'次は負けない！'},
- noto:{name:'ノト',intro:'文字数は数えておくよ。<br>きみは答えに集中して。',ready:'お題を確認して。',go:'指で数えるのも手だよ。',soon:'残りわずか。',link:['記録したよ。','正確だね。','次の計算も早く。'],mile:'つながった。いいペース。',pause:'時計を止めたよ。',time:'時間切れ。記録しておく。',pass:'記録したよ。次に生かそう。'}
+ tobari:{name:'トバリ',intro:'ゆっくりやろう。<br>思いついた言葉でいいよ。',ready:'じゃあ、始めようか。',go:'ゆっくりでいいよ。',soon:'あと少しだよ。',link:['いいね。','うん、きれい。','その調子。'],mile:'続いてるね。すごい。',pause:'ひと休みね。待ってる。',
+  zero:['あはは、そういう日もあるよ。','最初の一語って、意外と迷うよね。'],short:['まだ肩があったまってないかな。','惜しい。次はもう少しいけそう。'],good:['いい流れだったね。ちょっと聞き入っちゃった。','最後の一語、悩んだでしょ。'],great:['すごい、こんなに続くと思わなかった。','今の、かなり集中してたね。'],best:['自己ベストだよ。ちゃんと見てた。','記録更新。今のは自慢していいと思う。'],giveup:['うん、そこで切るのもあり。','出てこないときは、出てこないよね。']},
+ rino:{name:'リノ',intro:'いっしょに遊ぼ！<br>思いついたら、すぐ声に出してね。',ready:'準備いい？ いくよ。',go:'思いついたら言っちゃお。',soon:'あと少し、急いで！',link:['ナイス！','今のいいね。','まだいけるよ。'],mile:'続いてる！ すごくない？',pause:'ちょっと休憩？ 待ってるね。',
+  zero:['えっ、もう？ 今のはノーカンにしたい。','緊張した？ 次いこ、次。'],short:['あー、惜しい。もう一回やろ？','これからって感じだったのに。'],good:['けっこう続いたじゃん。楽しかった！','いい感じ。次もっと伸びそう。'],great:['待って、上手すぎない？','息止めて見てた。すごかった。'],best:['新記録！ 今の、ちゃんと覚えとく。','自己ベストだって。やったね。'],giveup:['降参も早めが肝心、ってことで。','くやしいね。次はもうちょい粘ろ。']},
+ noto:{name:'ノト',intro:'文字数は僕が見ておくよ。<br>きみは言葉に集中して。',ready:'お題、見えた？',go:'指で数えてもいいよ。',soon:'もうすぐ時間だよ。',link:['いい流れだね。','次もいけそうだ。','その調子。'],mile:'続いたね。いいペースだ。',pause:'時計は止めておくよ。',
+  zero:['まあ、ウォーミングアップということで。','大丈夫。最初は誰でも固まる。'],short:['惜しい。次はきっと伸びるよ。','もう少しで流れに乗れてた。'],good:['悪くないね。ちゃんとつながってた。','いい勝負だった。次も見たいな。'],great:['正直、驚いた。','ここまで続くのは、なかなかないよ。'],best:['自己ベスト更新。お見事。','記録が書き換わったよ。やるね。'],giveup:['引き際も大事だよ。','そこは難しかったね。次いこう。']}
 };
+let lastResult='';
+function resultLine(kind){
+ const n=round.history.length;
+ const key=n>0&&n>(round.prevTop??Infinity)?'best':kind==='pass'?'giveup':n===0?'zero':n<=3?'short':n<=9?'good':'great';
+ const choices=character()[key].filter(line=>line!==lastResult);
+ return lastResult=choices[Math.floor(Math.random()*choices.length)];
+}
 const checked=name=>setup.elements[name].value;
 const mode=()=>setup.elements.level.value;
 const sound=()=>$('sound').checked;
@@ -603,7 +613,7 @@ function begin(first=false){
 function tick(){
  if(round?.state!=='active')return;
  const rem=round.deadline-performance.now();
- if(rem<=0){finish('time',current().name+'、時間切れ！');return;}
+ if(rem<=0){finish('time',current().name+'の番で時間切れ。');return;}
  const sec=Math.ceil(rem/1000);drawTimer(rem,'残り秒');
  if(sec<=5&&sec!==lastCount){
   lastCount=sec;cue(String(sec),['','いち','に','さん','よん','ご'][sec],sec===1,true);
@@ -635,19 +645,19 @@ $('said').addEventListener('click',()=>{
  round.top=Math.max(round.top,round.history.length);
  round.order=(round.order+1)%round.players.length;begin();
 });
-$('pass').addEventListener('click',()=>{if(['active','paused'].includes(round?.state))finish('pass',current().name+'がギブアップ。条件に合わないときもここで終了。');});
+$('pass').addEventListener('click',()=>{if(['active','paused'].includes(round?.state))finish('pass',current().name+'がギブアップしたので、ここで終了。');});
 function finish(kind,text){
  ++phaseVersion;clearTimers();stopSound();round.state='finished';highlight();
  drawTimer(0,kind==='time'?'時間切れ':'終了');
- $('resultDesc').textContent=text+' 自己ベストは'+round.top+'回。';
+ $('resultDesc').textContent=text+' ここまでの最高は'+round.top+'回。';
  const big=document.createElement('b');big.textContent=round.history.length;$('resultHeading').replaceChildren(big,'回つながった');
  $('turnTitle').textContent=kind==='time'?'そこまで！':'おつかれさま！';
- setMood(kind==='time'?'out':'idle');feedback(kind==='time'?character().time:character().pass);drawChain();cue(kind==='time'?'time':'done',kind==='time'?'そこまで！':'おつかれさま！',true);
+ setMood(kind==='time'?'out':'idle');feedback(resultLine(kind));drawChain();cue(kind==='time'?'time':'done',kind==='time'?'そこまで！':'おつかれさま！',true);
  $('resultHeading').focus();
 }
 $('nextRound').addEventListener('click',()=>{
  if(round?.state!=='finished')return;
- warm();round.number++;round.history=[];
+ warm();round.prevTop=round.top;round.number++;round.history=[];
  round.first=(round.first+1)%round.players.length;round.order=round.first;begin(true);
 });
 $('back').addEventListener('click',()=>{
