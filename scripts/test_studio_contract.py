@@ -16,25 +16,39 @@ class StudioContractTest(unittest.TestCase):
 
     def test_new_work_updates_catalogue_count_and_home_consistently(self):
         data=self.module.load_works(ROOT)
-        item=copy.deepcopy(data[-1]);item.update(id='future-work', title='新作 & 試作', featured=True)
+        item=copy.deepcopy(next(w for w in data if w['category']=='game'))
+        item.pop('specimen',None);item.update(id='future-work', title='新作 & 試作', featured=True)
         data.append(item)
-        catalogue=self.module.render_cards(ROOT,data,False)
-        home=self.module.render_cards(ROOT,data,True)
+        catalogue=self.module.render_shelves(ROOT,data,False)
+        home=self.module.render_shelves(ROOT,data,True)
         self.assertIn('新作 &amp; 試作',catalogue)
         self.assertIn('新作 &amp; 試作',home)
         self.assertEqual(catalogue.count('data-work-id='),len(data))
+        self.assertIn(f'>{len(data)}件</p>',self.module.render_filter(data))
+
+    def test_long_shelf_is_shortened_on_home_only(self):
+        data=self.module.load_works(ROOT)
+        base=next(w for w in data if w['category']=='tool')
+        data+=[dict(base,id=f'future-tool-{n}',title=f'追加ツール{n}',featured=False) for n in range(12)]
+        total=sum(w['category']=='tool' for w in data)
+        catalogue=self.module.render_shelves(ROOT,data,False)
+        home=self.module.render_shelves(ROOT,data,True)
+        self.assertIn('追加ツール11',catalogue)
+        self.assertNotIn('追加ツール11',home)
+        self.assertIn(f'ツールをすべて見る（{total}件）',home)
 
     def test_article_body_is_preserved_and_sync_is_idempotent(self):
         path=ROOT/'investment/weekly/2026-10-03/index.html'
         source=path.read_text(encoding='utf-8')
-        body=source.split('<article class="investment-article">')[1].split('</article>')[0]
-        result=self.module.sync_page(ROOT,path,source)
         import re
-        result_body=result.split('<article class="investment-article">')[1].split('</article>')[0]
+        opening=r'<article class="investment-article(?: ns-prose)?"[^>]*>'
+        body=re.split(opening,source)[1].split('</article>')[0]
+        result=self.module.sync_page(ROOT,path,source)
+        result_body=re.split(opening,result)[1].split('</article>')[0]
         # The only permitted article-body markup change is table accessibility attributes.
         self.assertEqual(re.sub(r'<table\b[^>]*>','<table>',body),re.sub(r'<table\b[^>]*>','<table>',result_body))
         self.assertTrue(all('tabindex="0"' in tag for tag in re.findall(r'<table\b[^>]*>',result_body)))
-        self.assertIn('studio-article',result)
+        self.assertIn('ns-article',result)
         site_config=json.loads((ROOT/'content/site.json').read_text(encoding='utf-8'))
         youtube_url=site_config['youtube_url']
         self.assertIn(youtube_url,result)
