@@ -2,7 +2,7 @@
   "art": {
     "artwork": "AIしりとり original cast: トバリ / リノ / ノト",
     "origin": "Original vector drawings made for this game as hand-authored SVG paths (2026-12, drawn with Claude Opus 5.6). No third-party artwork, stock, image generator output or traced reference was used.",
-    "format": "Inline SVG in <template id=\"art-*\"> of ai-shiritori/index.html, shared gradients and clip path in the page's <defs>",
+    "format": "Inline SVG in <template id=\"art-*\"> of ai-shiritori/index.html; shared gradients, clip paths, hands and mirrored costume parts in the page's <defs>, repeated paint values as short CSS classes",
     "expressions": [
       "idle",
       "count",
@@ -14,24 +14,28 @@
         "id": "tobari",
         "name": "トバリ",
         "personality": "マイペース。いそがせない司会",
-        "bytes": 19320,
-        "sha256": "31100c1500eeb93f8f94d26d67f27551c7aee608db8916ea2335269940423dae"
+        "bytes": 30189,
+        "sha256": "3c9deea27e8fabffe84cb15fbf160792e52c31a7f3a51902b266a1dd16b438d0",
+        "design": "Calm young woman: long blue-violet hair, crescent-and-star pin, beauty mark, white short cape over a midnight dress, folding fan"
       },
       {
         "id": "rino",
         "name": "リノ",
         "personality": "いつも全力。勢いで引っぱる司会",
-        "bytes": 25432,
-        "sha256": "1795c3bd5c4308f82ed385cf538b95abbb2540b1f5be3f2e182fe5a11e094b26"
+        "bytes": 30734,
+        "sha256": "eb133cdf1bd8fbb86a02ce65377a19c56fe8b3cc296db8cd5e3e42713af2e903",
+        "design": "Energetic young woman: crimson side ponytail with a white ribbon, white and crimson stage jacket, gold bow, microphone"
       },
       {
         "id": "noto",
         "name": "ノト",
         "personality": "いつも冷静。記録と計算の司会",
-        "bytes": 22284,
-        "sha256": "82b0c861a9a683d42361814aa5f30e479469dec95d0d6f148091fd07421ec827"
+        "bytes": 25461,
+        "sha256": "2d63258e6332951fbcca765368648d42e793926e10e55a56008bbef272b7e212",
+        "design": "Composed young man: short pale silver-mint hair, slim glasses, dark teal tailored coat, waistcoat and tie, tablet"
       }
-    ]
+    ],
+    "style": "Near-adult proportions (about 1:7), non-chibi. Original character designs; no existing franchise, performer or artist style referenced."
   },
   "voice": {
     "credit": "AivisSpeech: コハク",
