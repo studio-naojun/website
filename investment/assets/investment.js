@@ -1,6 +1,13 @@
+/* 月次の投資地図（state.json）を一覧ページに表示する。記事の一覧は静的HTMLで、scripts/sync_studio.py が生成する。 */
 (() => {
   const byId = (id) => document.getElementById(id);
   const number = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
 
   function renderState(state) {
     if (!state || typeof state !== 'object') return;
@@ -11,122 +18,45 @@
     const confidence = byId('regime-confidence');
     if (confidence) {
       const bits = [];
-      if (state.regime?.confidence) bits.push(`Confidence: ${state.regime.confidence}`);
-      if (state.as_of) bits.push(`As of ${state.as_of}`);
-      confidence.textContent = bits.join(' · ');
+      if (state.regime?.confidence) bits.push(`確信度 ${state.regime.confidence}`);
+      if (state.as_of) bits.push(`基準日 ${state.as_of}`);
+      confidence.textContent = bits.join('　');
     }
 
     const scenarioRoot = byId('scenario-bars');
     if (scenarioRoot) {
-      scenarioRoot.replaceChildren();
-      for (const scenario of state.scenarios || []) {
-        const row = document.createElement('div');
-        row.className = 'scenario-row';
-
-        const label = document.createElement('div');
-        label.className = 'scenario-label';
-        label.textContent = scenario.label || scenario.id || 'Scenario';
-
-        const value = document.createElement('div');
-        value.className = 'scenario-value';
-        value.textContent = `${number(scenario.probability)}%`;
-
-        const track = document.createElement('div');
-        track.className = 'scenario-track';
-        const fill = document.createElement('div');
-        fill.className = 'scenario-fill';
-        fill.style.width = `${Math.max(0, Math.min(100, number(scenario.probability)))}%`;
-        track.appendChild(fill);
-
-        row.append(label, value, track);
-        scenarioRoot.appendChild(row);
-      }
+      scenarioRoot.replaceChildren(...(state.scenarios || []).map((scenario) => {
+        const probability = number(scenario.probability);
+        const row = el('div', 'inv-scenario');
+        const track = el('span', 'inv-scenario__track');
+        track.setAttribute('aria-hidden', 'true');
+        const fill = el('span', 'inv-scenario__fill');
+        fill.style.width = `${Math.max(0, Math.min(100, probability))}%`;
+        track.append(fill);
+        row.append(el('span', '', scenario.label || scenario.id || 'シナリオ'), el('strong', '', `${probability}%`), track);
+        return row;
+      }));
     }
 
     const forecastRoot = byId('forecast-grid');
     if (forecastRoot) {
-      forecastRoot.replaceChildren();
-      const forecasts = state.forecasts || [];
-      if (!forecasts.length) {
-        const empty = document.createElement('div');
-        empty.className = 'forecast-card';
-        empty.textContent = '最初の月次予想を準備しています。';
-        forecastRoot.appendChild(empty);
-      }
-      for (const item of forecasts) {
-        const card = document.createElement('article');
-        card.className = 'forecast-card';
-
-        const label = document.createElement('div');
-        label.className = 'forecast-label';
-        label.textContent = item.label || item.id || '';
-
-        const value = document.createElement('div');
-        value.className = 'forecast-value';
-        value.textContent = item.value ?? '—';
-
-        const range = document.createElement('div');
-        range.className = 'forecast-range';
-        range.textContent = item.range ? `Range ${item.range}` : (item.note || '');
-
-        card.append(label, value, range);
-        forecastRoot.appendChild(card);
-      }
+      forecastRoot.replaceChildren(...(state.forecasts || []).map((item) => {
+        const row = el('div');
+        const value = el('dd');
+        value.append(el('strong', '', item.value ?? '—'));
+        const range = item.range ? `範囲 ${item.range}` : (item.note || '');
+        if (range) value.append(el('span', '', range));
+        row.append(el('dt', '', item.label || item.id || ''), value);
+        return row;
+      }));
     }
 
     const updated = byId('state-updated');
     if (updated && state.updated_note) updated.textContent = state.updated_note;
   }
 
-  function renderFeed(feed) {
-    const root = byId('article-list');
-    if (!root) return;
-    if (!feed || !Array.isArray(feed.entries)) return;
-    root.replaceChildren();
-
-    const entries = feed.entries;
-    if (!entries.length) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-state';
-      empty.textContent = '最初の記事を準備しています。';
-      root.appendChild(empty);
-      return;
-    }
-
-    for (const entry of entries) {
-      const link = document.createElement('a');
-      link.className = 'article-entry';
-      link.href = entry.path || '#';
-
-      const kicker = document.createElement('div');
-      kicker.className = 'article-kicker';
-      const type = String(entry.type || 'article').toUpperCase();
-      kicker.textContent = entry.published_at ? `${type} · ${entry.published_at}` : type;
-
-      const content = document.createElement('div');
-      const title = document.createElement('div');
-      title.className = 'article-title';
-      title.textContent = entry.title || 'Untitled';
-      const summary = document.createElement('p');
-      summary.className = 'article-summary';
-      summary.textContent = entry.summary || '';
-      content.append(title, summary);
-
-      const arrow = document.createElement('div');
-      arrow.className = 'article-arrow';
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '→';
-
-      link.append(kicker, content, arrow);
-      root.appendChild(link);
-    }
-  }
-
-  Promise.all([
-    fetch('state.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null),
-    fetch('feed.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null)
-  ]).then(([state, feed]) => {
-    renderState(state);
-    renderFeed(feed);
-  });
+  fetch('state.json', { cache: 'no-store' })
+    .then((response) => response.ok ? response.json() : null)
+    .then(renderState)
+    .catch(() => {});
 })();

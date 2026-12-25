@@ -15,9 +15,8 @@ function runSmoke(extraHtml) {
   try {
     const root = path.join(temp, 'admissions');
     const files = {
-      'index.html': '\u4e2d\u5b66\u53d7\u9a13 WEEKLY SPECIAL',
+      'index.html': '\u4e2d\u5b66\u53d7\u9a13 <a href="weekly/2026-10-26/">report</a>',
       'assets/admissions.css': '',
-      'assets/admissions.js': '',
       'PUBLISHER.md': 'fixture',
       '_templates/report-template.html': '<html></html>',
       'weekly/2026-10-26/index.html': '<title>Fixture</title>\u4e2d\u5b66\u53d7\u9a13' + extraHtml,
