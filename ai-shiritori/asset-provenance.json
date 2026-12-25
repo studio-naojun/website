@@ -15,6 +15,10 @@
             "file": "art/tobari-idle.webp",
             "sha256": "ce800c7a40f39f6d6dc006317f304ec709ff5e6c16e2f76323ff3e573695a8da"
           },
+          "think": {
+            "file": "art/tobari-think.webp",
+            "sha256": "e49cc26e26f190c412871745146f66abc052cd3fea0f68e1a9e8af730902de08"
+          },
           "count": {
             "file": "art/tobari-count.webp",
             "sha256": "921366bf1351b00e921a7a64e2d74817541d103cb85ad929153b3eab1da0fdf7"
@@ -22,6 +26,10 @@
           "win": {
             "file": "art/tobari-win.webp",
             "sha256": "4e9027f65090f3fa82f6b4975632d4e5519014634fa91a78206c880c2d5bb133"
+          },
+          "cheer": {
+            "file": "art/tobari-cheer.webp",
+            "sha256": "beca2fd6a018950888368c546f9b54971d076fdb8b9d822c3ab916eff70e44af"
           },
           "out": {
             "file": "art/tobari-out.webp",
@@ -38,6 +46,10 @@
             "file": "art/rino-idle.webp",
             "sha256": "f7ad0681951c40e9477d7c834ca4e2709ec18fc565dfdca2d5b53f452a0416ab"
           },
+          "think": {
+            "file": "art/rino-think.webp",
+            "sha256": "1c01b282b70436e65a9c6da195d4f08124df636e5619e102f268c2ae5f900b96"
+          },
           "count": {
             "file": "art/rino-count.webp",
             "sha256": "e45b2b032cb8c8b2156c9878929af8f0437d29a4adfdade176bc228fc30f8f5c"
@@ -45,6 +57,10 @@
           "win": {
             "file": "art/rino-win.webp",
             "sha256": "945d5b5f0f809dc61e986827006f83f53d5b57920172d7f86c3f25357d90885b"
+          },
+          "cheer": {
+            "file": "art/rino-cheer.webp",
+            "sha256": "874f243aeab74ac4898e4e6256a4e86e8a0c3d4ab30b0464b8daebb9471b89de"
           },
           "out": {
             "file": "art/rino-out.webp",
@@ -61,6 +77,10 @@
             "file": "art/noto-idle.webp",
             "sha256": "4afc7a06aed7957e2542634c4b4be379e81d1f0db58e2c2024b213b0eac61819"
           },
+          "think": {
+            "file": "art/noto-think.webp",
+            "sha256": "6048f3417e81ada0fa2f0519279cefd3605cc9a3c771d1838407972e53285a52"
+          },
           "count": {
             "file": "art/noto-count.webp",
             "sha256": "b5f8982d72fbe620d4e238e3ef368464d1c347f4a21a26c08882ba301106006c"
@@ -68,6 +88,10 @@
           "win": {
             "file": "art/noto-win.webp",
             "sha256": "681a38763c4819dda9df291bf3ae6853978559ae3d5ac7c290c967bdef005bdf"
+          },
+          "cheer": {
+            "file": "art/noto-cheer.webp",
+            "sha256": "f665d53fca22ff3852f6b7e8df345ac06977262143376cfa20ec0bcbc87c43d0"
           },
           "out": {
             "file": "art/noto-out.webp",

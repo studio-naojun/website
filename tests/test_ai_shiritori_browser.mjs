@@ -113,21 +113,24 @@ await active();await click('said');assert.match(await read('calcText'),/2〜8文
 await screenshot('super-390');
 log('super uses exact example (first kana of previous word), ten seconds, position & out-of-range fallback');
 await load(390);await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:740,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:740});
-const cast=()=>evalJS("(() => {const s=document.querySelector('#cast svg');return {name:document.body.dataset.cast,mood:s.dataset.mood,drawn:s.getBBox().width>200,moods:['idle','count','win','out'].map(k=>[...s.querySelectorAll('.m.'+k)].filter(g=>getComputedStyle(g).display!=='none').length)}})()");
+const cast=()=>evalJS("(() => {const s=document.querySelector('#cast svg');return {name:document.body.dataset.cast,mood:s.dataset.mood,drawn:s.getBBox().width>200,moods:['idle','think','count','win','cheer','out'].map(k=>[...s.querySelectorAll('.m.'+k)].filter(g=>getComputedStyle(g).display!=='none').length)}})()");
 for(const who of ['tobari','rino','noto']){
  await select('character',who);const c=await cast();
- assert.equal(c.name,who);assert.equal(c.drawn,true);assert.equal(c.mood,'idle');assert.ok(c.moods[0]>0);assert.deepEqual(c.moods.slice(1),[0,0,0]);
+ assert.equal(c.name,who);assert.equal(c.drawn,true);assert.equal(c.mood,'idle');assert.ok(c.moods[0]>0);assert.deepEqual(c.moods.slice(1),[0,0,0,0,0]);
 }
 await click('sound');await select('people',4);await level('super');await event("document.querySelector('input[name=seconds][value=\"5\"]').click()");
 await click('startGame');await active();
 for(let i=0;i<4;i++){await click('said');assert.equal((await cast()).mood,'win');await active();}
+await until(async()=>(await cast()).mood==='think','thinking expression',3000);
+assert.deepEqual((await cast()).moods,[0,1,0,0,0,0]);
+await click('said');assert.equal((await cast()).mood,'cheer','every fifth word is a big cheer');await active();
 const button=await evalJS("(() => {const r=document.querySelector('#said').getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,scroll:scrollY}})()");
 assert.ok(button.scroll===0&&button.top>=0&&button.bottom<=740&&button.height>=44,'言えた！ must be visible without scrolling at 390x740 '+JSON.stringify(button));
 await until(async()=>(await cast()).mood==='count','urgent expression');
 await until(async()=>(await cast()).mood==='out','time-up expression',5000);
 assert.match(await read('resultDesc'),/時間切れ/);
-assert.equal(await evalJS("Promise.all([...document.querySelectorAll('template')].flatMap(t=>[...t.content.querySelectorAll('image')]).map(e=>{const i=new Image();i.src=e.getAttribute('href');return i.decode().then(()=>i.naturalWidth)})).then(w=>w.length===12&&w.every(x=>x===720))"),true,'all 12 host pictures decode');
-log('three original hosts draw and react (idle, count, win, out); 言えた！ stays on screen at 390x740');
+assert.equal(await evalJS("Promise.all([...document.querySelectorAll('template')].flatMap(t=>[...t.content.querySelectorAll('image')]).map(e=>{const i=new Image();i.src=e.getAttribute('href');return i.decode().then(()=>i.naturalWidth)})).then(w=>w.length===18&&w.every(x=>x===720))"),true,'all 18 host pictures decode');
+log('three original hosts draw and react (idle, think, count, win, cheer, out); 言えた！ stays on screen at 390x740');
 const mock="window.spoken=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{name:'remote',localService:false,lang:'ja-JP'},{name:'localJP',localService:true,lang:'ja-JP'},{name:'localEN',localService:true,lang:'en-US'}],speak(x){window.spoken.push([x.text,x.voice?.name]);setTimeout(()=>x.onend?.(),100);},cancel(){},addEventListener(){}}});";
 let voiceSpy=await cmd('Page.addScriptToEvaluateOnNewDocument',{source:mock});await load(390);
 await select('people',2);

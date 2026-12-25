@@ -27,12 +27,12 @@ test('portable fixed WAV cues, no external media or microphone path',()=>{
  }
  assert.doesNotMatch(source,/\b(?:fetch\(|XMLHttpRequest|SpeechRecognition|getUserMedia|sendBeacon)\b/);
  for(const svg of Object.values(art())){
-  for(const mood of ['idle','count','win','out'])assert.match(svg,new RegExp('class="m '+mood+'"'));
+  for(const mood of ['idle','think','count','win','cheer','out'])assert.match(svg,new RegExp('class="m '+mood+'"'));
   assert.match(svg,/<svg\b/);
   assert.doesNotMatch(svg,/<(?:script|foreignObject)|on\w+=|(?:href=["'](?!art\/))/i);
   // every picture is a local WebP file that ships with the game
   const files=[...svg.matchAll(/href="(art\/[a-z]+-[a-z]+\.webp)"/g)].map(m=>m[1]);
-  assert.equal(files.length,4);
+  assert.equal(files.length,6);
   for(const file of files){
    const image=readFileSync(new URL('../ai-shiritori/'+file,import.meta.url));
    assert.equal(image.toString('ascii',0,4),'RIFF',file);assert.equal(image.toString('ascii',8,12),'WEBP',file);

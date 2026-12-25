@@ -31,7 +31,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 .tagline{position:absolute;z-index:2;left:var(--pad);top:calc(62px + clamp(50px,15.6vw,72px)*3 + 12px);font-size:.84rem;font-weight:800;line-height:1.5;background:var(--paper);padding:2px 8px;border-left:6px solid var(--ink)}
 .cast{position:absolute;z-index:1;right:-9%;bottom:84px;height:calc(100% - 128px);aspect-ratio:6/7;pointer-events:none}
 .cast svg{display:block;width:100%;height:100%;overflow:visible}
-.m{display:none}[data-mood=idle] .idle,[data-mood=count] .count,[data-mood=win] .win,[data-mood=out] .out{display:inline}[data-mood=win] .no-win,[data-mood=out] .no-out{display:none}
+.m{display:none}[data-mood=idle] .idle,[data-mood=count] .count,[data-mood=win] .win,[data-mood=out] .out,[data-mood=think] .think,[data-mood=cheer] .cheer{display:inline}[data-mood=win] .no-win,[data-mood=out] .no-out{display:none}
 
 .hb,.hd{transform-origin:300px 262px;transform:rotate(-4deg);transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
 [data-mood=count] :is(.hb,.hd){transform:translateY(3px)}[data-mood=win] :is(.hb,.hd){transform:rotate(4deg)}[data-mood=out] :is(.hb,.hd){transform:rotate(-6deg) translateY(3px)}
@@ -147,6 +147,17 @@ summary{display:flex;align-items:center;justify-content:space-between;min-height
  .cast .blink{animation:blink 4.6s infinite;transform-box:view-box;transform-origin:0 6px}
  .cast .wave{animation:wave 1.5s ease-in-out infinite alternate;transform-origin:436px 500px}
  .cast.pop{animation:pop .42s cubic-bezier(.3,1.6,.5,1)}
+ .cast [data-mood] .fl{transform-origin:317px 595px}
+ .cast [data-mood=think] .fl{animation:sway 2.6s ease-in-out infinite alternate}
+ .cast [data-mood=count] .fl{animation:shake .5s linear infinite}
+ .cast [data-mood=win] .fl{animation:hop .5s ease-out}
+ .cast [data-mood=cheer] .fl{animation:jump .62s ease-in-out 3}
+ .cast [data-mood=out] .fl{animation:droop .9s ease-out forwards}
+ @keyframes sway{from{transform:skewX(-1.6deg)}to{transform:skewX(1.6deg)}}
+ @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+ @keyframes hop{35%{transform:scale(1.035,.965)}70%{transform:scale(.98,1.035)}}
+ @keyframes jump{30%{transform:translateY(14px) scale(1.04,.955)}65%{transform:scale(.97,1.05)}}
+ @keyframes droop{to{transform:translateY(18px) skewX(-1.4deg)}}
  [data-urgent] .timer strong{animation:beat 1s cubic-bezier(.2,.8,.3,1) infinite}
  .turn h2.in{animation:slide .34s cubic-bezier(.2,.9,.3,1)}
  .word.next.in{animation:drop .4s cubic-bezier(.3,1.5,.5,1)}
@@ -174,9 +185,9 @@ summary{display:flex;align-items:center;justify-content:space-between;min-height
 </head>
 <body data-cast="rino" data-view="setup">
 
-<template id="art-tobari"><svg><g><image class="m idle" href="art/tobari-idle.webp" x="62" y="0" width="510" height="595"/><image class="m count" href="art/tobari-count.webp" x="62" y="0" width="510" height="595"/><image class="m win" href="art/tobari-win.webp" x="62" y="0" width="510" height="595"/><image class="m out" href="art/tobari-out.webp" x="62" y="0" width="510" height="595"/></g></svg></template>
-<template id="art-rino"><svg><g><image class="m idle" href="art/rino-idle.webp" x="62" y="0" width="510" height="595"/><image class="m count" href="art/rino-count.webp" x="62" y="0" width="510" height="595"/><image class="m win" href="art/rino-win.webp" x="62" y="0" width="510" height="595"/><image class="m out" href="art/rino-out.webp" x="62" y="0" width="510" height="595"/></g></svg></template>
-<template id="art-noto"><svg><g><image class="m idle" href="art/noto-idle.webp" x="62" y="0" width="510" height="595"/><image class="m count" href="art/noto-count.webp" x="62" y="0" width="510" height="595"/><image class="m win" href="art/noto-win.webp" x="62" y="0" width="510" height="595"/><image class="m out" href="art/noto-out.webp" x="62" y="0" width="510" height="595"/></g></svg></template>
+<template id="art-tobari"><svg><g><image class="m idle" href="art/tobari-idle.webp" x="62" y="0" width="510" height="595"/><image class="m think" href="art/tobari-think.webp" x="62" y="0" width="510" height="595"/><image class="m cheer" href="art/tobari-cheer.webp" x="62" y="0" width="510" height="595"/><image class="m count" href="art/tobari-count.webp" x="62" y="0" width="510" height="595"/><image class="m win" href="art/tobari-win.webp" x="62" y="0" width="510" height="595"/><image class="m out" href="art/tobari-out.webp" x="62" y="0" width="510" height="595"/></g></svg></template>
+<template id="art-rino"><svg><g><image class="m idle" href="art/rino-idle.webp" x="62" y="0" width="510" height="595"/><image class="m think" href="art/rino-think.webp" x="62" y="0" width="510" height="595"/><image class="m cheer" href="art/rino-cheer.webp" x="62" y="0" width="510" height="595"/><image class="m count" href="art/rino-count.webp" x="62" y="0" width="510" height="595"/><image class="m win" href="art/rino-win.webp" x="62" y="0" width="510" height="595"/><image class="m out" href="art/rino-out.webp" x="62" y="0" width="510" height="595"/></g></svg></template>
+<template id="art-noto"><svg><g><image class="m idle" href="art/noto-idle.webp" x="62" y="0" width="510" height="595"/><image class="m think" href="art/noto-think.webp" x="62" y="0" width="510" height="595"/><image class="m cheer" href="art/noto-cheer.webp" x="62" y="0" width="510" height="595"/><image class="m count" href="art/noto-count.webp" x="62" y="0" width="510" height="595"/><image class="m win" href="art/noto-win.webp" x="62" y="0" width="510" height="595"/><image class="m out" href="art/noto-out.webp" x="62" y="0" width="510" height="595"/></g></svg></template>
 <main id="main" class="app">
 <section class="stage" id="hero" aria-label="司会">
 <div class="tide" id="tide" aria-hidden="true"></div><div class="ruler" aria-hidden="true"></div>
@@ -384,7 +395,7 @@ function setCharacter(){
  const key=checked('character'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),g=document.createElementNS('http://www.w3.org/2000/svg','g');
  svg.setAttribute('viewBox','62 0 510 595');g.setAttribute('class','fl');g.append(artOf(key));svg.append(g);
  $('cast').replaceChildren(svg);document.body.dataset.cast=key;setMood('idle');
- for(const mood of ['count','win','out'])new Image().src='art/'+key+'-'+mood+'.webp';
+ for(const mood of ['think','count','win','cheer','out'])new Image().src='art/'+key+'-'+mood+'.webp';
  $('characterLine').innerHTML=character().intro;$('gameChar').textContent=character().name;
 }
 let goal=4;
@@ -544,7 +555,7 @@ function begin(first=false){
  $('playerList').replaceChildren(...count);
  for(const el of [title,next]){el.classList.remove('in');void el.offsetWidth;el.classList.add('in');}
  prompt();highlight();drawHistory();document.body.classList.add('body-refill');drawTimer(round.remaining,'まもなく');
- setMood(n?'win':'idle');feedback(!n?who.ready:n%5===0?n+'回'+who.mile:who.link[n%who.link.length]);
+ setMood(!n?'idle':n%5===0||n===round.prevTop+1&&round.prevTop?'cheer':'win');feedback(!n?who.ready:n%5===0?n+'回'+who.mile:who.link[n%who.link.length]);
  $('turnTitle').focus({preventScroll:!first});
  const began=performance.now(), valid=()=>round?.state==='handoff'&&phaseVersion===epoch;
  const ready=()=>{
@@ -585,7 +596,13 @@ function startClock(resume){
  if(!round||round.state!==(resume?'paused':'handoff'))return;
  ++phaseVersion;clearTimers();stopSound();warm();lastCount=null;
  round.state='active';round.deadline=performance.now()+round.remaining;highlight();
- document.body.classList.remove('body-refill');setMood('idle');
+ document.body.classList.remove('body-refill');
+ // Let the reaction to the last word be seen before the next player starts thinking.
+ const phase=phaseVersion;
+ if(!resume&&['win','cheer'].includes($('cast').firstElementChild.dataset.mood))setTimeout(()=>{
+  if(phase===phaseVersion&&['win','cheer'].includes($('cast').firstElementChild.dataset.mood))setMood('think');
+ },1100);
+ else setMood('think');
  feedback(round.history.length<2?'声で答えたら「言えた！」を押そう。':character().go);
  $('said').focus({preventScroll:true});tick();if(round?.state==='active')gameTime=setInterval(tick,70);
 }
@@ -614,7 +631,7 @@ function finish(kind,text){
  $('resultDesc').textContent=text+' ここまでの最高は'+round.top+'回。';
  const big=document.createElement('b');big.textContent=round.history.length;$('resultHeading').replaceChildren(big,'回つながった');
  $('turnTitle').textContent=kind==='time'?'そこまで！':'おつかれさま！';
- setMood(kind==='time'?'out':'idle');feedback(resultLine(kind));drawChain();cue(kind==='time'?'time':'done',kind==='time'?'そこまで！':'おつかれさま！',true);
+ const n=round.history.length;setMood(n>0&&n>(round.prevTop??Infinity)?'cheer':kind==='time'?'out':'idle');feedback(resultLine(kind));drawChain();cue(kind==='time'?'time':'done',kind==='time'?'そこまで！':'おつかれさま！',true);
  $('resultHeading').focus();
 }
 $('nextRound').addEventListener('click',()=>{
