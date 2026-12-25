@@ -21,6 +21,7 @@
 .ns-split p{margin:0}
 .ns-split p+p{margin-top:1em}
 .ns-split .ns-facts{margin-top:0}
+.ns-split p+.ns-facts{margin-top:var(--ns-5)}
 .ns-split .ns-actions:first-child{margin-top:0}
 .ns-split .ns-meta:not(:first-child){margin-top:var(--ns-5)}
 .ns-split .ns-prose>:first-child{margin-top:0}
@@ -60,6 +61,7 @@
 .ns-form textarea.ns-input{min-height:200px;resize:vertical}
 .ns-form .ns-note{margin-bottom:var(--ns-6)}
 .ns-form p{margin:0}
+.ns-form select.ns-input{padding-right:44px;appearance:none;background:var(--ns-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23006b4f' stroke-width='2'%3E%3Cpath d='M2 5l6 6 6-6'/%3E%3C/svg%3E") right 16px center/14px no-repeat}
 .ns-tag{margin-left:.6em;font-size:var(--ns-fs-note);font-weight:var(--ns-w-text);color:var(--ns-ink-2)}
 .ns-check{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--ns-3);align-items:start;margin-bottom:var(--ns-6);font-size:var(--ns-fs-small);line-height:1.8;cursor:pointer}
 .ns-check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ns-accent)}
@@ -151,6 +153,7 @@
 /* 10. ページごとの小さな並び */
 .ns-crumbs span[aria-current]{margin-inline:0}
 .ns-afterline{padding-top:var(--ns-5)}
+.ns-afterline>.ns-rows:first-child{margin-top:calc(-1*var(--ns-4));border-top:0} /* 線のすぐ下に罫を重ねない */
 .ns-help{margin:0;font-size:var(--ns-fs-note);line-height:1.7;color:var(--ns-ink-2)}
 .ns-toolbar{padding-bottom:var(--ns-6)}
 .ns-play{display:grid;gap:var(--ns-7) var(--ns-gap);align-items:start}

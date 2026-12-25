@@ -3,7 +3,7 @@
 .kc-film{aspect-ratio:16/9;object-fit:contain;background:var(--ns-ink)}
 .kc-film--tall,.kc-film-time--tall{display:none!important}
 .kc-poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ns-gap);margin-block:var(--ns-6)}
-.kc-poses .ns-figure{display:grid;place-items:end center;height:clamp(260px,34vw,420px);padding-top:var(--ns-5)}
+.kc-poses .ns-figure{display:grid;place-items:end center;height:clamp(260px,34vw,420px);padding-top:var(--ns-5);border:1px solid var(--ns-rule);background:var(--ns-paper)}
 .kc-poses img{width:auto;max-height:100%;min-height:0;object-fit:contain;object-position:50% 100%}
 /* 横長32秒と縦長24秒は別々の映像。画面幅に合う方だけを出す */
 @media (max-width:639px){
