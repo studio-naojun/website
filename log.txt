@@ -1,0 +1,74 @@
+PASS / @390: shared chrome, one h1, no overflow
+PASS /: WCAG 2.1 AA
+PASS works/ @390: shared chrome, one h1, no overflow
+PASS works/: WCAG 2.1 AA
+PASS reports/ @390: shared chrome, one h1, no overflow
+PASS reports/: WCAG 2.1 AA
+PASS about/ @390: shared chrome, one h1, no overflow
+PASS about/: WCAG 2.1 AA
+PASS contact/ @390: shared chrome, one h1, no overflow
+PASS contact/: WCAG 2.1 AA
+PASS privacy/ @390: shared chrome, one h1, no overflow
+PASS privacy/: WCAG 2.1 AA
+PASS koechara/ @390: shared chrome, one h1, no overflow
+PASS koechara/: WCAG 2.1 AA
+PASS works/ametsuta/ @390: shared chrome, one h1, no overflow
+PASS works/ametsuta/: WCAG 2.1 AA
+PASS investment/ @390: shared chrome, one h1, no overflow
+PASS investment/: WCAG 2.1 AA
+PASS admissions/ @390: shared chrome, one h1, no overflow
+PASS admissions/: WCAG 2.1 AA
+PASS ai-dev/ @390: shared chrome, one h1, no overflow
+PASS ai-dev/: WCAG 2.1 AA
+PASS futurecast/ @390: shared chrome, one h1, no overflow
+PASS futurecast/: WCAG 2.1 AA
+PASS kanade/ @390: shared chrome, one h1, no overflow
+PASS kanade/: WCAG 2.1 AA
+PASS tools/jan/ @390: shared chrome, one h1, no overflow
+PASS tools/jan/: WCAG 2.1 AA
+PASS stay/ @390: shared chrome, one h1, no overflow
+PASS stay/: WCAG 2.1 AA
+PASS investment/weekly/2026-11-21/ @390: shared chrome, one h1, no overflow
+PASS investment/weekly/2026-11-21/: WCAG 2.1 AA
+PASS admissions/special/r4-2009-2026/ @390: shared chrome, one h1, no overflow
+PASS admissions/special/r4-2009-2026/: WCAG 2.1 AA
+PASS / @768: shared chrome, one h1, no overflow
+PASS works/ @768: shared chrome, one h1, no overflow
+PASS reports/ @768: shared chrome, one h1, no overflow
+PASS about/ @768: shared chrome, one h1, no overflow
+PASS contact/ @768: shared chrome, one h1, no overflow
+PASS privacy/ @768: shared chrome, one h1, no overflow
+PASS koechara/ @768: shared chrome, one h1, no overflow
+PASS works/ametsuta/ @768: shared chrome, one h1, no overflow
+PASS investment/ @768: shared chrome, one h1, no overflow
+PASS admissions/ @768: shared chrome, one h1, no overflow
+PASS ai-dev/ @768: shared chrome, one h1, no overflow
+PASS futurecast/ @768: shared chrome, one h1, no overflow
+PASS kanade/ @768: shared chrome, one h1, no overflow
+PASS tools/jan/ @768: shared chrome, one h1, no overflow
+PASS stay/ @768: shared chrome, one h1, no overflow
+PASS investment/weekly/2026-11-21/ @768: shared chrome, one h1, no overflow
+PASS admissions/special/r4-2009-2026/ @768: shared chrome, one h1, no overflow
+PASS / @1440: shared chrome, one h1, no overflow
+PASS works/ @1440: shared chrome, one h1, no overflow
+PASS reports/ @1440: shared chrome, one h1, no overflow
+PASS about/ @1440: shared chrome, one h1, no overflow
+PASS contact/ @1440: shared chrome, one h1, no overflow
+PASS privacy/ @1440: shared chrome, one h1, no overflow
+PASS koechara/ @1440: shared chrome, one h1, no overflow
+PASS works/ametsuta/ @1440: shared chrome, one h1, no overflow
+PASS investment/ @1440: shared chrome, one h1, no overflow
+PASS admissions/ @1440: shared chrome, one h1, no overflow
+PASS ai-dev/ @1440: shared chrome, one h1, no overflow
+PASS futurecast/ @1440: shared chrome, one h1, no overflow
+PASS kanade/ @1440: shared chrome, one h1, no overflow
+PASS tools/jan/ @1440: shared chrome, one h1, no overflow
+PASS stay/ @1440: shared chrome, one h1, no overflow
+PASS investment/weekly/2026-11-21/ @1440: shared chrome, one h1, no overflow
+PASS admissions/special/r4-2009-2026/ @1440: shared chrome, one h1, no overflow
+PASS home keeps Koechara, the official channel and the finished hero line
+PASS keyboard focus is visible on the dark footer
+PASS mobile menu opens, closes on Escape and returns focus
+PASS catalogue filter shows one shelf and restores all works
+PASS catalogue and navigation work without JavaScript
+All browser checks passed
