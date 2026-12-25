@@ -117,6 +117,8 @@
 - 操作への反応は2つ：行の下線が左から緑になる、リード画像が2%だけ寄る。スクロール出現・視差・数字のカウントアップは禁止。
 - `prefers-reduced-motion` では完成形を最初から表示（tokens.css対応済み）。
 
+**追記（2026-12-26）ホーム画面アイコン**：緑（`--ns-accent`）の地に、ロゴの一本線を白で左右の端まで通す。文字は入れない。実体は `/apple-touch-icon.png`（180）と `/assets/icons/`（192・512）、設定は `/site.webmanifest`（`start_url` は書かない：追加したページがそのまま開く）。headのタグは `sync_studio.py` が入れる。
+
 ## 9. ホームの構成（上から。これで全部）
 1. **表紙** `ns-hero`：h1「日々に、<br>小さな発明を。」→線（`<div class="ns-hero__line" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="（ロゴの線を左右に延ばした一筆。実物は sync_studio.py の render_hero）"/></svg></div>`）→ `ns-hero__body`：`ns-lede`「NAOJUN STUDIOSは、ゲーム、アプリ、ツールの制作と、調査レポートの発行を行うクリエイティブスタジオです。」＋ `ns-actions`：主ボタン「作品を見る」、枠ボタン「{spotlight作品名}を遊ぶ」（game以外は「を見る」。`spotlight_id` から生成）。DOMは h1→線→body の順。画像は置かない。
 2. **ゲーム**（リード：アメツタ） 3. **アプリ**（リード：Koechara。`specimen` に既存の `product-rc4-desktop.webp` を登録） 4. **ツール**（実画面が用意できるまで行だけ） 5. **レポート**（`id="journal"`、シリーズ行だけ、リード無し、末尾「レポート一覧へ」）

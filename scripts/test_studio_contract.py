@@ -87,4 +87,16 @@ class StudioContractTest(unittest.TestCase):
         self.assertIn('id="report" data-mode="long" dir="ltr"',result)
         self.assertEqual(result,self.module.sync_page(ROOT,path,result))
 
+    def test_home_screen_tags_are_added_once_and_icons_exist(self):
+        path=ROOT/'about/index.html';source=path.read_text(encoding='utf-8')
+        result=self.module.sync_page(ROOT,path,source)
+        self.assertEqual(result.count('rel="apple-touch-icon"'),1)
+        self.assertEqual(result.count('rel="manifest"'),1)
+        self.assertEqual(result,self.module.sync_page(ROOT,path,result))
+        manifest=json.loads((ROOT/'site.webmanifest').read_text(encoding='utf-8'))
+        self.assertNotIn('start_url',manifest)
+        self.assertEqual(manifest['display'],'standalone')
+        for icon in manifest['icons']+[{'src':'/apple-touch-icon.png'}]:
+            self.assertTrue((ROOT/icon['src'].lstrip('/')).is_file(),icon['src'])
+
 if __name__=='__main__':unittest.main()
