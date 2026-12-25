@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='20261225b'
+VERSION='20261225c'
 
 SECTIONS={'investment':'投資レポート','admissions':'中学受験レポート','ai-dev':'AI開発・セキュリティ日報'}
 ISSUE_TYPES={'weekly':'週刊','monthly':'月刊','special':'特集','daily':'日報'}
@@ -157,6 +157,19 @@ def render_hero(spotlight):
             '<div class="ns-hero__line" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M-600 32H8A8 8 0 0 0 16 24V12A8 8 0 0 1 32 12V52A8 8 0 0 0 48 52V40A8 8 0 0 1 56 32H124"/></svg></div>\n'
             '<div class="ns-hero__body"><p class="ns-lede">NAOJUN STUDIOSは、ゲーム、アプリ、ツールの制作と、調査レポートの発行を行うクリエイティブスタジオです。</p>'
             f'<div class="ns-actions"><a class="ns-btn" href="/works/">作品を見る</a><a class="ns-btn ns-btn--line" href="{esc(spotlight["href"])}">{esc(spotlight["title"])}を{verb}</a></div></div>')
+
+def render_pickup(items,config):
+    """The one featured work under the home hero, chosen by site.json pickup_id. Empty when unset."""
+    chosen=config.get('pickup_id')
+    if not chosen:return ''
+    item=next((item for item in items if item['id']==chosen),None)
+    if not item:raise ValueError('pickup_id is not a registered work: '+chosen)
+    href=item['href']
+    return ('<section class="ns-pickup" aria-labelledby="pickup-title"><div class="ns-wrap ns-pickup__inner">'
+            '<p class="ns-pickup__label">一押し</p>'
+            f'<h2 class="ns-h2 ns-pickup__title" id="pickup-title">{esc(item["title"])}</h2>'
+            f'<p class="ns-pickup__desc">{esc(item["summary"])}</p>'
+            f'<p class="ns-pickup__go"><a class="ns-btn ns-btn--line" href="{esc(href)}"{link_attrs(href)}>開く{link_tail(href)}<span class="ns-sr">：{esc(item["title"])}</span></a></p></div></section>')
 
 def render_film_note(items,youtube):
     if any(item['category']=='film' for item in items):return ''
@@ -378,6 +391,7 @@ def sync_page(root,path,source):
     spotlight=next(w for w in items if w['id']==config['spotlight_id'])
     blocks={
         'hero':lambda:render_hero(spotlight),
+        'pickup':lambda:render_pickup(items,config),
         'shelves':lambda:render_shelves(root,items,rel=='index.html'),
         'film':lambda:render_film_note(items,config['youtube_url']),
         'filter':lambda:render_filter(items),
@@ -387,7 +401,7 @@ def sync_page(root,path,source):
         'latest':lambda:render_latest(root,rel.split('/')[0]),
         'issues':lambda:render_issues(root,rel.split('/')[0]),
     }
-    required={'index.html':['hero','shelves','film'],'works/index.html':['filter','shelves'],'reports/index.html':['series','recent'],
+    required={'index.html':['hero','pickup','shelves','film'],'works/index.html':['filter','shelves'],'reports/index.html':['series','recent'],
               **{f'{section}/index.html':['latest','issues'] for section in SECTIONS}}.get(rel,[])
     for key,render in blocks.items():
         if key in required or f'<!-- studio:{key}:start -->' in source:source=replace_block(source,key,render())
