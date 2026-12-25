@@ -164,3 +164,19 @@
   .ns-play__stage{grid-area:1/8/2/13}
   .ns-play>.ns-prose{grid-area:1/1/2/7}
 }
+
+/* 一押し（ホーム表紙の直下。site.json の pickup_id の1件だけ） */
+.ns-pickup{padding-bottom:var(--ns-section)}
+.ns-pickup__inner{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ns-3)}
+.ns-pickup__inner::before{content:"";grid-column:1/-1;height:var(--ns-2);margin-bottom:var(--ns-3);background:var(--ns-accent)}
+.ns-pickup__label,.ns-pickup__title,.ns-pickup__desc,.ns-pickup__go{margin:0}
+.ns-pickup__label{color:var(--ns-accent);font-size:var(--ns-fs-small);font-weight:var(--ns-w-strong)}
+.ns-pickup__desc{max-width:40em;color:var(--ns-ink-2)}
+.ns-pickup__go{margin-top:var(--ns-3)}
+@media (min-width:960px){
+  .ns-pickup__inner{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--ns-gap);align-items:baseline}
+  .ns-pickup__label{grid-column:1/-1}
+  .ns-pickup__title{grid-column:1/5}
+  .ns-pickup__desc{grid-column:5/11}
+  .ns-pickup__go{grid-column:11/13;justify-self:end;margin-top:0;align-self:center}
+}

@@ -30,8 +30,8 @@ const server = tls ? https.createServer({cert:fs.readFileSync(process.env.DESIGN
 const latest = section => JSON.parse(fs.readFileSync(path.join(root,section,'feed.json'),'utf8')).entries
   .slice().sort((a,b)=>(b.published_at+b.path).localeCompare(a.published_at+a.path))[0];
 const article = `investment/${latest('investment').path.replace(/^\/|\/$/g,'')}/`;
-const routes = ['','works/','reports/','about/','contact/','privacy/','koechara/','works/ametsuta/','investment/','admissions/','ai-dev/','futurecast/','kanade/','tools/jan/','stay/','ccao-f/',article,'admissions/special/r4-2009-2026/'];
-const shots = {'':'home','works/':'works','reports/':'reports','about/':'about','contact/':'contact','koechara/':'koechara','investment/':'investment',[article]:'article','ccao-f/':'ccao-f'};
+const routes = ['','works/','reports/','about/','contact/','privacy/','koechara/','works/ametsuta/','investment/','admissions/','ai-dev/','futurecast/','kanade/','tools/jan/','stay/',article,'admissions/special/r4-2009-2026/'];
+const shots = {'':'home','works/':'works','reports/':'reports','about/':'about','contact/':'contact','koechara/':'koechara','investment/':'investment',[article]:'article'};
 
 (async () => {
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));

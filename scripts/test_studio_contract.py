@@ -26,6 +26,15 @@ class StudioContractTest(unittest.TestCase):
         self.assertEqual(catalogue.count('data-work-id='),len(data))
         self.assertIn(f'>{len(data)}件</p>',self.module.render_filter(data))
 
+    def test_pickup_follows_the_registry(self):
+        data=self.module.load_works(ROOT)
+        item=next(w for w in data if w['id']=='ccao-f')
+        block=self.module.render_pickup(data,{'pickup_id':'ccao-f'})
+        self.assertIn(f'href="{item["href"]}"',block)
+        self.assertIn(item['title'],block)
+        self.assertEqual(self.module.render_pickup(data,{}),'')
+        with self.assertRaises(ValueError):self.module.render_pickup(data,{'pickup_id':'missing'})
+
     def test_long_shelf_is_shortened_on_home_only(self):
         data=self.module.load_works(ROOT)
         base=next(w for w in data if w['category']=='tool')
