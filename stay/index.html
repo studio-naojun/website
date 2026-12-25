@@ -2,11 +2,12 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="NaoJun Stay Atlas。子どもと泊まるホテルを、地図とデータから探せる家族旅行向けホテルデータベース。">
+  <meta name="theme-color" content="#ffffff">
   <title>NaoJun Stay Atlas | NAOJUN STUDIOS</title>
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./verification.css">
+  <link rel="stylesheet" href="../assets/css/ns.css">
+  <link rel="stylesheet" href="./atlas.css">
 <!-- naojun-discovery:start -->
   <link rel="canonical" href="https://naojun.jp/stay/">
   <link rel="alternate" type="application/atom+xml" title="NAOJUN STUDIOS updates" href="https://naojun.jp/feed.xml">
@@ -18,87 +19,88 @@
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NaoJun Stay Atlas | NAOJUN STUDIOS","description":"NaoJun Stay Atlas。子どもと泊まるホテルを、地図とデータから探せる家族旅行向けホテルデータベース。","url":"https://naojun.jp/stay/","isPartOf":{"@type":"WebSite","name":"NAOJUN STUDIOS","url":"https://naojun.jp/"},"publisher":{"@type":"Organization","@id":"https://naojun.jp/#organization","name":"NAOJUN STUDIOS","url":"https://naojun.jp/","sameAs":["https://www.youtube.com/@naojunjp","https://bsky.app/profile/naojun.jp","https://naojun-studios.stores.jp/"]},"inLanguage":"ja"}</script>
 <!-- naojun-discovery:end -->
+  <script src="./atlas.js" defer></script>
+  <noscript><style>#loading, .map-nav, .finder { display: none !important; }</style></noscript>
 </head>
-<body>
-  <header class="atlas-header">
-    <a class="brand" href="../">NAOJUN STUDIOS</a>
-    <nav aria-label="Stay Atlas navigation"><a href="#explore">Explore</a><a href="#about">About</a></nav>
-  </header>
+<body class="ns-page is-loading">
+  <a class="ns-skip" href="#finder">宿さがしへ進む</a>
+<!-- studio:header:start -->
+  <header class="site-header"><div class="ns-wrap ns-header">
+    <a class="ns-logo" href="/" aria-label="NAOJUN STUDIOS ホーム"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M0 32H8A8 8 0 0 0 16 24V12A8 8 0 0 1 32 12V52A8 8 0 0 0 48 52V40A8 8 0 0 1 56 32H64"/></svg>NAOJUN STUDIOS</a>
+    <button class="menu-toggle ns-menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="studio-nav">メニュー</button>
+    <nav class="ns-nav" id="studio-nav" aria-label="メインナビゲーション"><a href="/works/">作品</a><a href="/#journal">レポート</a><a href="/about/">スタジオについて</a><a href="/contact/">お問い合わせ</a><a href="https://naojun-studios.stores.jp/" target="_blank" rel="noopener noreferrer">ストア<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a></nav>
+  </div></header>
+<!-- studio:header:end -->
 
-  <main>
-    <section class="hero">
-      <div>
-        <p class="eyebrow">NAOJUN STUDIOS / DATA WORK</p>
-        <h1>NaoJun<br>Stay Atlas</h1>
-        <p class="hero-copy">子どもと泊まるホテルを、<br>地図とデータから探す。</p>
+  <main id="main">
+  <div class="poster">
+    <div class="sheet">
+      <nav class="ns-crumbs" aria-label="現在地"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/works/#tool">ツール</a></nav>
+      <h1>NaoJun Stay Atlas</h1>
+      <p>子どもと泊まる、日本の宿の地図。</p>
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 594 474" aria-hidden="true"></svg>
+        <p class="legend"><i aria-hidden="true"></i>窓ひとつが、宿ひとつ。</p>
       </div>
-      <div class="hero-meta" aria-label="data status">
-        <div><span id="hotelCount">0</span><small>HOTELS</small></div>
-        <div><span id="prefectureCount">0</span><small>PREFECTURES</small></div>
-        <div><span id="reviewCount">0</span><small>NEEDS REVIEW</small></div>
+    </div>
+    <div class="map-nav">
+      <div class="places" id="places" role="group" aria-label="地域で絞り込む"></div>
+      <button class="jump ns-btn" id="jump" type="button"><span id="jumpCount">0</span>軒を見る <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+
+    <form class="finder" id="finder" tabindex="-1" aria-label="宿の条件">
+      <p class="sentence">
+        <span class="clause"><select id="area" aria-label="場所"><option value="">日本のどこか</option></select>で、</span>
+        <span class="clause" id="ageClause"><select id="age" aria-label="添い寝する子の年齢"><option value="0">添い寝の年齢は問わず</option></select>、</span>
+        <span class="clause" id="guestsClause"><select id="guests" aria-label="同じ部屋に泊まる人数"><option value="0">何人でも</option></select></span>
+        <span class="clause">泊まれる宿。</span>
+      </p>
+      <div class="switches" id="amenities" role="group" aria-label="あるとうれしい設備"></div>
+      <div class="fields">
+        <label class="field is-wide">宿の名前・地名<input id="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="80"></label>
+        <label class="field">ホテルグループ<select id="chain"><option value="">すべて</option></select></label>
+        <label class="field">ブランド<select id="brand"><option value="">すべて</option></select></label>
       </div>
+    </form>
+
+    <section class="results" id="results" aria-label="宿の一覧">
+      <div class="bar">
+        <p class="count" role="status"><strong id="resultCount">0</strong>軒<span id="conditions"></span></p>
+        <button type="button" id="clear" hidden>すべて外す</button>
+        <button type="button" id="edit">条件を変える</button>
+      </div>
+      <p class="scope" id="scopeNote" hidden>公式の案内に記載のある宿だけを並べています。</p>
+      <div class="empty" id="empty" hidden>
+        <p>この条件に合う宿は見つかりませんでした。</p>
+        <button type="button" class="ns-btn ns-btn--line" id="emptyClear">条件を外して見る</button>
+      </div>
+      <p class="loading" id="loading">宿の一覧を開いています。</p>
+      <noscript><p class="loading">宿の一覧はJavaScriptを有効にするとご覧いただけます。</p></noscript>
+      <div id="list"></div>
     </section>
-
-    <section class="about-section" aria-label="preview notice">
-      <p class="eyebrow">V1 PREVIEW / DATA NOTICE</p>
-      <div class="about-grid">
-        <p>現在のデータは旧記事を初期資料として移行中です。確認できた項目から公式Sourceによる補正を重ねています。宿泊条件・料金・特典は変更されるため、予約前に各ホテルの公式情報を確認してください。</p>
-        <p>未確認・要確認・Source間で状態が一致しない情報は区別して表示し、推測で最新情報として扱わない方針です。</p>
-      </div>
-    </section>
-
-    <section class="map-section" id="explore">
-      <div class="section-heading">
-        <div><p class="eyebrow">EXPLORE BY REGION</p><h2>地図から探す</h2></div>
-        <button class="text-button" id="clearRegion" type="button">地域選択を解除</button>
-      </div>
-      <div class="map-panel">
-        <svg class="japan-map" viewBox="0 0 760 420" role="img" aria-labelledby="mapTitle mapDesc">
-          <title id="mapTitle">日本地域マップ</title><desc id="mapDesc">地域を選択するとホテル一覧を絞り込みます。</desc>
-          <g class="region" data-region="北海道" tabindex="0" role="button"><path d="M590 28 L684 28 L715 56 L685 96 L610 91 L575 61 Z"/><text x="645" y="60">北海道</text><text class="region-count" data-count-region="北海道" x="645" y="79">0</text></g>
-          <g class="region" data-region="東北" tabindex="0" role="button"><path d="M540 108 L610 102 L625 176 L576 205 L525 162 Z"/><text x="575" y="145">東北</text><text class="region-count" data-count-region="東北" x="575" y="164">0</text></g>
-          <g class="region" data-region="関東" tabindex="0" role="button"><path d="M525 205 L600 190 L627 242 L580 275 L515 252 Z"/><text x="570" y="229">関東</text><text class="region-count" data-count-region="関東" x="570" y="248">0</text></g>
-          <g class="region" data-region="中部" tabindex="0" role="button"><path d="M418 182 L520 182 L532 252 L472 284 L397 248 Z"/><text x="467" y="221">中部</text><text class="region-count" data-count-region="中部" x="467" y="240">0</text></g>
-          <g class="region" data-region="近畿" tabindex="0" role="button"><path d="M332 224 L414 205 L430 280 L370 312 L318 276 Z"/><text x="370" y="252">近畿</text><text class="region-count" data-count-region="近畿" x="370" y="271">0</text></g>
-          <g class="region" data-region="中国" tabindex="0" role="button"><path d="M215 226 L326 224 L316 282 L225 294 L190 261 Z"/><text x="260" y="254">中国</text><text class="region-count" data-count-region="中国" x="260" y="273">0</text></g>
-          <g class="region" data-region="四国" tabindex="0" role="button"><path d="M244 306 L330 296 L346 331 L292 350 L230 334 Z"/><text x="290" y="321">四国</text><text class="region-count" data-count-region="四国" x="290" y="340">0</text></g>
-          <g class="region" data-region="九州・沖縄" tabindex="0" role="button"><path d="M120 264 L193 260 L208 330 L166 382 L112 346 Z"/><circle cx="62" cy="375" r="18"/><text x="160" y="304">九州</text><text class="region-count" data-count-region="九州・沖縄" x="160" y="323">0</text><text x="28" y="410">沖縄</text></g>
-        </svg>
-        <div class="map-summary"><p>選択中</p><strong id="selectedRegionLabel">全国</strong><span id="selectedRegionCount">0 hotels</span></div>
-      </div>
-    </section>
-
-    <section class="database-section">
-      <div class="section-heading compact">
-        <div><p class="eyebrow">HOTEL DATABASE</p><h2>ホテルを比較する</h2></div>
-        <div class="view-switch" aria-label="表示切替"><button type="button" class="is-active" data-view="table">Table</button><button type="button" data-view="cards">Cards</button></div>
-      </div>
-
-      <div class="toolbar">
-        <label class="search-box"><span>検索</span><input id="searchInput" type="search" placeholder="ホテル名・都道府県・ブランド"></label>
-        <label>チェーン<select id="chainFilter"><option value="">すべて</option></select></label>
-        <label>都道府県<select id="prefectureFilter"><option value="">すべて</option></select></label>
-        <label>定員<select id="capacityFilter"><option value="">指定なし</option><option value="3">3名以上</option><option value="4">4名以上</option></select></label>
-        <label>設備<select id="facilityFilter"><option value="">指定なし</option><option value="lounge">ラウンジ</option><option value="breakfast">朝食情報あり</option><option value="onsen">温泉</option><option value="pool">プール</option><option value="parking">駐車場情報あり</option></select></label>
-        <label>確認状態<select id="qualityFilter"><option value="">すべて</option><option value="official">公式確認あり</option><option value="field_conflict">公式Source競合あり</option><option value="verified">レコード確認済</option><option value="unverified">レコード未検証</option><option value="needs_review">要確認</option><option value="missing">不足</option><option value="conflicting">レコード競合</option></select></label>
-        <label>営業状態<select id="statusFilter"><option value="">すべて</option><option value="open">営業中</option><option value="planned">開業予定</option></select></label>
-        <label>並び順<select id="sortSelect"><option value="prefecture">都道府県</option><option value="name">ホテル名</option><option value="capacity_desc">定員が多い順</option><option value="verified_desc">公式確認日が新しい順</option></select></label>
-      </div>
-      <div class="admin-toolbar"><label><input id="child12Filter" type="checkbox"> 12歳以上まで添寝可能と確認できるホテル</label><button class="secondary-btn" id="clearFilters" type="button">条件をすべて解除</button></div>
-
-      <div class="result-line"><strong id="resultCount">0</strong> 件を表示</div>
-      <div class="table-wrap" id="tableView"><table class="hotel-table"><thead><tr><th>ホテル</th><th>エリア</th><th>添寝</th><th>定員</th><th>ラウンジ</th><th>朝食</th><th>温泉</th><th>プール</th><th>駐車場</th><th>確認</th></tr></thead><tbody id="hotelTableBody"></tbody></table></div>
-      <div class="card-grid is-hidden" id="cardView"></div>
-    </section>
-
-    <section class="about-section" id="about">
-      <p class="eyebrow">ABOUT THIS WORK</p><h2>旅行情報を、使い捨ての記事ではなく<br>更新できるデータとして残す。</h2>
-      <div class="about-grid"><p>Stay Atlasは、家族旅行で比較したいホテル情報を構造化し、検索・フィルタ・履歴管理できる形へ再編集するNAOJUN STUDIOSのデータ作品です。</p><p>情報は変わります。公開値には確認状態とSourceを持たせ、未確認情報を確定事項として扱わない設計を前提にしています。</p></div>
-    </section>
+  <div class="stay-back">
+    <p>料金や宿泊条件は変わります。予約の前に、宿の公式サイトでお確かめください。</p>
+    <a class="ns-link" href="/works/#tool">ツールの一覧へ戻る</a>
+  </div>
   </main>
 
-  <dialog id="hotelDialog" class="hotel-dialog"><button class="dialog-close" type="button" aria-label="閉じる">×</button><div id="hotelDialogContent"></div></dialog>
-  <footer class="atlas-footer"><span>© <span id="year"></span> NAOJUN STUDIOS</span><span>NaoJun Stay Atlas / v1 Preview</span></footer>
-  <script src="./supabase-config.js"></script><script src="./supabase-adapter.js"></script><script src="./data/seed.js"></script><script src="./data/verified-patches.js"></script><script src="./data/verified-patches-hilton-3.js"></script><script src="./data/verified-patches-marriott-1.js"></script><script src="./data/verified-patches-marriott-2.js"></script><script src="./core.js"></script><script src="./supabase-public-bridge.js"></script><script src="./app.js"></script>
+<!-- studio:footer:start -->
+  <footer class="site-footer ns-footer"><div class="ns-line ns-line--studio" aria-hidden="true"><i></i></div><div class="ns-wrap">
+    <p class="ns-footer__tag">日々に、小さな発明を。</p>
+    <nav class="ns-footer__cols footer-links" aria-label="フッターナビゲーション">
+      <div><p>作品</p><a href="/works/#game">ゲーム</a><a href="/works/#app">アプリ</a><a href="/works/#tool">ツール</a></div>
+      <div><p>レポート</p><a href="/investment/">投資レポート</a><a href="/admissions/">中学受験レポート</a><a href="/ai-dev/">AI開発日報</a><a href="/futurecast/">未来予測</a></div>
+      <div><p>スタジオ</p><a href="/about/">スタジオについて</a><a href="/kanade/">K.A.N.A.D.E.</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシー</a></div>
+      <div><p>公式</p><a href="https://naojun-studios.stores.jp/">ストア</a><a href="https://www.youtube.com/@naojunjp">YouTube</a><a href="https://bsky.app/profile/naojun.jp">Bluesky</a><a href="/feed.xml">RSS</a></div>
+    </nav>
+    <div class="ns-footer__end footer-inner"><span>© <span data-year>2026</span> NAOJUN STUDIOS</span><a href="#main">ページの先頭へ</a></div>
+  </div></footer>
+<!-- studio:footer:end -->
+
+  <dialog class="room ns-dialog" id="room" aria-labelledby="roomName">
+    <button class="room-close" id="roomClose" type="button" aria-label="閉じる"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+    <div id="roomContent"></div>
+  </dialog>
 </body>
 </html>

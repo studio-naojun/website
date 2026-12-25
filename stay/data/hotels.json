@@ -1,0 +1,5325 @@
+{
+ "generated_on": "2026-12-25",
+ "hotels": [
+  {
+   "id": "フェアフィールドバイマリオット三重おおだい",
+   "name_ja": "フェアフィールド・バイ・マリオット・三重奥伊勢おおだい",
+   "name_en": "Fairfield by Marriott Mie Okuise Odai",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "三重県",
+   "city": "大台町",
+   "official_url": "https://www.marriott.com/en-us/hotels/ngofi-fairfield-mie-okuise-odai/overview/",
+   "checked_on": "2026-10-19",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット三重御浜",
+   "name_ja": "フェアフィールド・バイ・マリオット・三重熊野古道みはま",
+   "name_en": "Fairfield by Marriott Mie Kumano Kodo Mihama",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "三重県",
+   "city": "御浜町",
+   "official_url": "https://www.marriott.com/en-us/hotels/ngofm-fairfield-mie-kumano-kodo-mihama/overview/",
+   "checked_on": "2026-10-19",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "志摩観光ホテルザ-ベイスイート",
+   "name_ja": "志摩観光ホテルザ ベイスイート",
+   "name_en": "Shima Kanko Hotel The Bay Suites",
+   "chain": "Hilton Honors",
+   "brand": "Hilton portfolio",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "三重県",
+   "city": "志摩市",
+   "official_url": "https://www.hilton.com/en/hotels/ngosklx-shima-kanko-hotel-the-bay-suites/",
+   "checked_on": "2026-11-04",
+   "child": {
+    "text": "12歳以下は保護者と同室で無料、13歳以上は大人料金",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "スーペリアスイート 2名（FUTONスイートは2〜3名）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": "宿泊者専用ゲストラウンジ",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "ガーデンプール（夏季のみ営業）",
+    "available": true
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "hotel-the-mitsui-kyoto-ラグジュアリーコレクションホテルスパ",
+   "name_ja": "HOTEL THE MITSUI KYOTO ラグジュアリーコレクションホテル＆スパ",
+   "name_en": "HOTEL THE MITSUI KYOTO, a Luxury Collection Hotel & Spa",
+   "chain": "Marriott Bonvoy",
+   "brand": "Luxury Collection",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osalc-hotel-the-mitsui-kyoto-a-luxury-collection-hotel-and-spa/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "大人 7,000〜7,500円、子ども 3,000円"
+   },
+   "onsen": {
+    "text": "天然温泉あり（水着着用、4〜12歳は9〜17時に保護者同伴で利用可）",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1泊 4,000円"
+   }
+  },
+  {
+   "id": "roku-kyotolxr-hotelsresorts",
+   "name_ja": "ROKU KYOTO, LXR Hotels & Resorts",
+   "name_en": "ROKU KYOTO, LXR Hotels & Resorts",
+   "chain": "Hilton Honors",
+   "brand": "LXR Hotels & Resorts",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.hilton.com/ja/hotels/itmolol-roku-kyoto/",
+   "checked_on": "2026-12-19",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "デラックスルーム 3名（温泉ガーデンルームは2名）",
+    "max_guests": 3
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "天然温泉を引いた屋外サーマルプール",
+    "available": true
+   },
+   "pool": {
+    "text": "屋外プール（天然温泉のサーマルプール）",
+    "available": true
+   },
+   "parking": {
+    "text": "無料（バレーパーキング 1,000円）"
+   }
+  },
+  {
+   "id": "そわか京都",
+   "name_ja": "そわか京都",
+   "name_en": "SOWAKA",
+   "chain": "Hilton Honors",
+   "brand": "Hilton portfolio",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.hilton.com/en/hotels/kixsklx-sowaka/",
+   "checked_on": "2026-12-09",
+   "child": {
+    "text": "6歳以下は保護者と同室で無料、7〜11歳は子ども料金",
+    "max_age": 6
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "駐車場なし"
+   }
+  },
+  {
+   "id": "ウェスティン都ホテル京都",
+   "name_ja": "ウェスティン都ホテル京都",
+   "name_en": "The Westin Miyako Kyoto",
+   "chain": "Marriott Bonvoy",
+   "brand": "Westin",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ukywi-the-westin-miyako-kyoto/overview/",
+   "checked_on": "2026-10-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "デラックスは2名（エキストラベッド不可）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（プラチナ会員以上は同伴1名まで無料）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 5,000円、小学生 2,500円、3歳以下無料"
+   },
+   "onsen": {
+    "text": "天然温泉「京都けあげ温泉」（SPA華頂、4歳から利用可、12歳未満は保護者同伴）",
+    "available": true
+   },
+   "pool": {
+    "text": "室内プールと夏季の屋外プール（無料）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 1,500円"
+   }
+  },
+  {
+   "id": "ザプリンス-京都宝ヶ池オートグラフ-コレクション",
+   "name_ja": "ザ・プリンス 京都宝ヶ池、オートグラフ コレクション",
+   "name_en": "The Prince Kyoto Takaragaike, Autograph Collection",
+   "chain": "Marriott Bonvoy",
+   "brand": "Autograph Collection",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ukyak-the-prince-kyoto-takaragaike-autograph-collection/overview/",
+   "checked_on": "2026-10-20",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（プラチナ会員以上は同伴1名まで無料、中学生未満はカクテルタイムとナイトキャップタイム不可）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 3,800円"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1泊 1,500円"
+   }
+  },
+  {
+   "id": "ザリッツカールトン京都",
+   "name_ja": "ザ・リッツ・カールトン京都",
+   "name_en": "The Ritz-Carlton, Kyoto",
+   "chain": "Marriott Bonvoy",
+   "brand": "The Ritz-Carlton",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.ritzcarlton.com/en/hotels/ukyrz-the-ritz-carlton-kyoto/overview/",
+   "checked_on": "2026-12-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（4歳から利用可、4〜15歳は保護者同伴）",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 6,000円、バレーは1日 4,000円"
+   }
+  },
+  {
+   "id": "ダブルツリーbyヒルトン京都東山",
+   "name_ja": "ダブルツリーbyヒルトン京都東山",
+   "name_en": "DoubleTree by Hilton Kyoto Higashiyama",
+   "chain": "Hilton Honors",
+   "brand": "DoubleTree by Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.hilton.com/ja/hotels/itmhadi-doubletree-kyoto-higashiyama/",
+   "checked_on": "2026-10-03",
+   "child": {
+    "text": "12歳未満は添い寝無料（ベッド1台につき1名まで）",
+    "max_age": 11
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "食事付きプランは6歳以上の添い寝の子どもに食事料金が別途必要"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "駐車場なし"
+   }
+  },
+  {
+   "id": "ダブルツリーbyヒルトン京都駅",
+   "name_ja": "ダブルツリーbyヒルトン京都駅",
+   "name_en": "DoubleTree by Hilton Kyoto Station",
+   "chain": "Hilton Honors",
+   "brand": "DoubleTree by Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.hilton.com/ja/hotels/itmksdi-doubletree-kyoto-station/",
+   "checked_on": "2026-10-03",
+   "child": {
+    "text": "5歳以下は添い寝無料（大人1名につき1名まで）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ（最上階）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 1,200円"
+   }
+  },
+  {
+   "id": "hiyoriチャプター京都トリビュートポートフォリオホテル",
+   "name_ja": "チャプター京都 トリビュートポートフォリオホテル",
+   "name_en": "The Chapter Kyoto, a Tribute Portfolio Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Tribute Portfolio",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osakt-the-chapter-kyoto-a-tribute-portfolio-hotel/overview/",
+   "checked_on": "2026-10-23",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "ホテルに駐車場なし"
+   }
+  },
+  {
+   "id": "ヒルトンガーデンイン京都四条烏丸",
+   "name_ja": "ヒルトン・ガーデン・イン京都四条烏丸",
+   "name_en": "Hilton Garden Inn Kyoto Shijo Karasuma",
+   "chain": "Hilton Honors",
+   "brand": "Hilton Garden Inn",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.hilton.com/en/hotels/itmkygi-hilton-garden-inn-kyoto-shijo-karasuma/",
+   "checked_on": "2026-12-22",
+   "child": {
+    "text": "5歳以下は添い寝無料（大人1名につき1名まで）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "駐車場なし"
+   }
+  },
+  {
+   "id": "ヒルトン京都",
+   "name_ja": "ヒルトン京都",
+   "name_en": "Hilton Kyoto",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.hilton.com/ja/hotels/itmhihi-hilton-kyoto/",
+   "checked_on": "2026-10-23",
+   "child": {
+    "text": "6歳未満は添い寝無料",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 4,000円（予約不可）"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット京都みなみやましろ",
+   "name_ja": "フェアフィールド・バイ・マリオット・京都みなみやましろ",
+   "name_en": "Fairfield by Marriott Kyoto Minamiyamashiro",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "南山城村",
+   "official_url": "https://www.marriott.com/en-us/hotels/ukyfi-fairfield-kyoto-minamiyamashiro/overview/",
+   "checked_on": "2026-10-15",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット京都京丹波",
+   "name_ja": "フェアフィールド・バイ・マリオット・京都京丹波",
+   "name_en": "Fairfield by Marriott Kyoto Kyotamba",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京丹波町",
+   "official_url": "https://www.marriott.com/en-us/hotels/ukyfk-fairfield-kyoto-kyotamba/overview/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット京都天橋立",
+   "name_ja": "フェアフィールド・バイ・マリオット・京都天橋立",
+   "name_en": "Fairfield by Marriott Kyoto Amanohashidate",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "宮津市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ukyfm-fairfield-kyoto-amanohashidate/overview/",
+   "checked_on": "2026-10-20",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "モクシー京都二条",
+   "name_ja": "モクシー京都",
+   "name_en": "Moxy Kyoto",
+   "chain": "Marriott Bonvoy",
+   "brand": "Moxy",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ukyox-moxy-kyoto/overview/",
+   "checked_on": "2026-10-21",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "ホテルに駐車場なし"
+   }
+  },
+  {
+   "id": "翠嵐-ラグジュアリーコレクションホテル-京都",
+   "name_ja": "翠嵐 ラグジュアリーコレクションホテル 京都",
+   "name_en": "Suiran, a Luxury Collection Hotel, Kyoto",
+   "chain": "Marriott Bonvoy",
+   "brand": "Luxury Collection",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ukylc-suiran-a-luxury-collection-hotel-kyoto/overview/",
+   "checked_on": "2026-10-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "39室中17室に温泉風呂付き、温泉の露天風呂もあり",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 3,300円"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット佐賀嬉野",
+   "name_ja": "フェアフィールド・バイ・マリオット・佐賀嬉野温泉",
+   "name_en": "Fairfield by Marriott Saga Ureshino Onsen",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "佐賀県",
+   "city": "嬉野市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ngssu-fairfield-saga-ureshino-onsen/overview/",
+   "checked_on": "2026-10-16",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット兵庫但馬やぶ",
+   "name_ja": "フェアフィールド・バイ・マリオット・兵庫但馬やぶ",
+   "name_en": "Fairfield by Marriott Hyogo Tajima Yabu",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "兵庫県",
+   "city": "養父市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osafy-fairfield-hyogo-tajima-yabu/overview/",
+   "checked_on": "2026-10-21",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット兵庫淡路島福良",
+   "name_ja": "フェアフィールド・バイ・マリオット・兵庫淡路島福良",
+   "name_en": "Fairfield by Marriott Hyogo Awaji Fukura",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "兵庫県",
+   "city": "南あわじ市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osafi-fairfield-hyogo-awaji-fukura/overview/",
+   "checked_on": "2026-10-18",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット兵庫高鍋高原",
+   "name_ja": "フェアフィールド・バイ・マリオット・兵庫神鍋高原",
+   "name_en": "Fairfield by Marriott Hyogo Kannabe Highland",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "兵庫県",
+   "city": "豊岡市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osafb-fairfield-hyogo-kannabe-highland/overview/",
+   "checked_on": "2026-10-16",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "神戸ベイシェラトン-ホテルタワーズ",
+   "name_ja": "神戸ベイシェラトン ホテル＆タワーズ",
+   "name_en": "Kobe Bay Sheraton Hotel & Towers",
+   "chain": "Marriott Bonvoy",
+   "brand": "Sheraton",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "兵庫県",
+   "city": "神戸市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osakb-kobe-bay-sheraton-hotel-and-towers/overview/",
+   "checked_on": "2026-10-23",
+   "child": {
+    "text": "小学生未満は添い寝無料（クラブフロアは3歳〜小学生未満 5,500円）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": "モデレートツインは2名、4名まで泊まれる部屋もあり",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（小学生以下は18時まで）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 4,427円、子ども 2,530円、小学生未満は同伴の大人の人数まで無料"
+   },
+   "onsen": {
+    "text": "天然温泉「濱泉」（宿泊者無料、一部プランを除く）",
+    "available": true
+   },
+   "pool": {
+    "text": "室内プールあり（有料）",
+    "available": true
+   },
+   "parking": {
+    "text": "宿泊者無料"
+   }
+  },
+  {
+   "id": "ウェスティンルスツリゾート",
+   "name_ja": "ウェスティン ルスツリゾート",
+   "name_en": "The Westin Rusutsu Resort",
+   "chain": "Marriott Bonvoy",
+   "brand": "Westin",
+   "status": "open",
+   "opening_note": "",
+   "region": "北海道",
+   "prefecture": "北海道",
+   "city": "留寿都村",
+   "official_url": "https://www.marriott.com/en-us/hotels/ctswi-the-westin-rusutsu-resort/overview/",
+   "checked_on": "2026-10-24",
+   "child": {
+    "text": "12歳以下は添い寝無料",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "スタンダードツインは4名まで",
+    "max_guests": 4
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "天然温泉の大浴場・露天風呂あり",
+    "available": true
+   },
+   "pool": {
+    "text": "室内プール（無料）、リゾート内の造波プールも宿泊者無料",
+    "available": true
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "カサラニセコビレッジタウンハウス",
+   "name_ja": "カサラ・ニセコビレッジ・タウンハウス",
+   "name_en": "Kasara Niseko Village Townhouse",
+   "chain": "Hilton Honors",
+   "brand": "Hilton portfolio",
+   "status": "open",
+   "opening_note": "",
+   "region": "北海道",
+   "prefecture": "北海道",
+   "city": "ニセコ町",
+   "official_url": "https://www.niseko-village.com/ja/stay/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "1棟 最大6名",
+    "max_guests": 6
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": null
+   }
+  },
+  {
+   "id": "ハイノベルティカルヒルズニセコビレッジ",
+   "name_ja": "ヒノデヒルズ・ニセコビレッジ",
+   "name_en": "Hinode Hills Niseko Village, Curio Collection by Hilton",
+   "chain": "Hilton Honors",
+   "brand": "Curio Collection by Hilton",
+   "status": "open",
+   "opening_note": "2026年11月 キュリオ・コレクションbyヒルトンとして開業",
+   "region": "北海道",
+   "prefecture": "北海道",
+   "city": "ニセコ町",
+   "official_url": "https://www.hilton.com/en/hotels/ctshnqq-hinode-hills-niseko-village/",
+   "checked_on": "2026-12-22",
+   "child": {
+    "text": "6歳未満は添い寝無料",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "6歳以上は大人扱いで朝食料金が必要"
+   },
+   "onsen": {
+    "text": "天然温泉の室内浴場（一部客室に専用温泉風呂）",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "ヒルトンニセコビレッジ",
+   "name_ja": "ヒルトンニセコビレッジ",
+   "name_en": "Hilton Niseko Village",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "北海道",
+   "prefecture": "北海道",
+   "city": "ニセコ町",
+   "official_url": "https://www.hilton.com/ja/hotels/ctsnvhi-hilton-niseko-village/",
+   "checked_on": "2026-10-20",
+   "child": {
+    "text": "6歳未満は添い寝無料（ベッド1台につき1名まで）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "6歳以上は大人扱いで朝食料金が必要"
+   },
+   "onsen": {
+    "text": "自家源泉かけ流しの温泉",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料（冬季はリゾート管理費の対象）"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット北海道えにわ",
+   "name_ja": "フェアフィールド・バイ・マリオット・北海道えにわ",
+   "name_en": "Fairfield by Marriott Hokkaido Eniwa",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "北海道",
+   "prefecture": "北海道",
+   "city": "恵庭市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ctsfe-fairfield-hokkaido-eniwa/overview/",
+   "checked_on": "2026-10-13",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット北海道南富良野",
+   "name_ja": "フェアフィールド・バイ・マリオット・北海道南富良野",
+   "name_en": "Fairfield by Marriott Hokkaido Minamifurano",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "北海道",
+   "prefecture": "北海道",
+   "city": "南富良野町",
+   "official_url": "https://www.marriott.com/en-us/hotels/ctsfm-fairfield-hokkaido-minamifurano/overview/",
+   "checked_on": "2026-09-29",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット北海道長沼マオイの丘公園",
+   "name_ja": "フェアフィールド・バイ・マリオット・北海道長沼マオイの丘公園",
+   "name_en": "Fairfield by Marriott Hokkaido Naganuma",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "北海道",
+   "prefecture": "北海道",
+   "city": "長沼町",
+   "official_url": "https://www.marriott.com/en-us/hotels/ctsfn-fairfield-hokkaido-naganuma/overview/",
+   "checked_on": "2026-10-19",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット札幌",
+   "name_ja": "フェアフィールド・バイ・マリオット札幌",
+   "name_en": "Fairfield by Marriott Sapporo",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "北海道",
+   "prefecture": "北海道",
+   "city": "札幌市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ctsfi-fairfield-sapporo/overview/",
+   "checked_on": "2026-10-19",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "無料朝食の提供なし"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 1,650円（1時間 550円）"
+   }
+  },
+  {
+   "id": "東山ニセコビレッジ-ザリッツカールトンリザーブ",
+   "name_ja": "東山ニセコビレッジ・リッツ・カールトン・リザーブ",
+   "name_en": "Higashiyama Niseko Village, a Ritz-Carlton Reserve",
+   "chain": "Marriott Bonvoy",
+   "brand": "The Ritz-Carlton",
+   "status": "open",
+   "opening_note": "",
+   "region": "北海道",
+   "prefecture": "北海道",
+   "city": "ニセコ町",
+   "official_url": "https://www.ritzcarlton.com/en/hotels/ctsrz-higashiyama-niseko-village-a-ritz-carlton-reserve/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温泉の内湯・露天風呂あり",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料（バレーも無料）"
+   }
+  },
+  {
+   "id": "シェラトングランデトーキョーベイホテル",
+   "name_ja": "シェラトン・グランデ・トーキョーベイ・ホテル",
+   "name_en": "Sheraton Grande Tokyo Bay Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Sheraton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "千葉県",
+   "city": "浦安市",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyosi-sheraton-grande-tokyo-bay-hotel/overview/",
+   "checked_on": "2026-10-02",
+   "child": {
+    "text": "6歳以下は添い寝無料（ベッド1台につき1名）",
+    "max_age": 6
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（1日 大人 6,000円、4〜12歳 3,000円、19:30以降は13歳以上のみ）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "3歳以下は無料、4歳以上は有料（ブッフェ 3,500円から）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（宿泊者無料）、夏季はガーデンプールもあり",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊目 3,100円、2泊目以降 1,600円"
+   }
+  },
+  {
+   "id": "ヒルトン成田",
+   "name_ja": "ヒルトン成田",
+   "name_en": "Hilton Tokyo Narita Airport",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "千葉県",
+   "city": "成田市",
+   "official_url": "https://www.hilton.com/ja/hotels/nrthihi-hilton-tokyo-narita-airport/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "未就学児（6歳以下）は無料、小学生以上は有料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 500円"
+   }
+  },
+  {
+   "id": "ヒルトン東京ベイ",
+   "name_ja": "ヒルトン東京ベイ",
+   "name_en": "Hilton Tokyo Bay",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "千葉県",
+   "city": "浦安市",
+   "official_url": "https://www.hilton.com/en/hotels/tyotbtw-hilton-tokyo-bay/",
+   "checked_on": "2026-12-23",
+   "child": {
+    "text": "添い寝はベッド1台につき子ども1名まで（6歳以上は大人料金）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": "オーシャン側 4名、パーク側 3名",
+    "max_guests": 4
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（通年、17m）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 4,000円、2泊 6,000円、3泊以上 8,000円"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット和歌山串本",
+   "name_ja": "フェアフィールド・バイ・マリオット・和歌山串本",
+   "name_en": "Fairfield by Marriott Wakayama Kushimoto",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "和歌山県",
+   "city": "東牟婁郡串本町",
+   "official_url": "https://www.marriott.com/en-us/hotels/osafk-fairfield-wakayama-kushimoto/overview/",
+   "checked_on": "2026-10-13",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "大人2名まで（12歳以下の添い寝は別）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食ボックス付きプランあり（別料金）"
+   },
+   "onsen": {
+    "text": "館内に温泉なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット和歌山すさみ",
+   "name_ja": "フェアフィールド・バイ・マリオット・和歌山熊野古道すさみ",
+   "name_en": "Fairfield by Marriott Wakayama Kumano Kodo Susami",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "和歌山県",
+   "city": "西牟婁郡すさみ町",
+   "official_url": "https://www.marriott.com/en-us/hotels/osafw-fairfield-wakayama-kumano-kodo-susami/overview/",
+   "checked_on": "2026-10-18",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "大人2名まで（12歳以下の添い寝は別）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食ボックス付きプランあり（別料金）"
+   },
+   "onsen": {
+    "text": "併設の温泉「望海のゆ」を宿泊者は無料で利用可",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "南紀白浜マリオットホテル",
+   "name_ja": "南紀白浜マリオットホテル",
+   "name_en": "Nanki-Shirahama Marriott Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "和歌山県",
+   "city": "西牟婁郡白浜町",
+   "official_url": "https://www.marriott.com/ja/hotels/osana-nanki-shirahama-marriott-hotel/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食は有料（Grill & Dining G）"
+   },
+   "onsen": {
+    "text": "白浜温泉の大浴場・露天風呂・貸切風呂あり",
+    "available": true
+   },
+   "pool": {
+    "text": "屋外プール（7月〜9月中旬のみ）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊1台 500円"
+   }
+  },
+  {
+   "id": "w大阪",
+   "name_ja": "W大阪",
+   "name_en": "W Osaka",
+   "chain": "Marriott Bonvoy",
+   "brand": "W Hotels",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osaow-w-osaka/overview/",
+   "checked_on": "2026-10-15",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（宿泊者無料・16歳以上。6歳以上は12〜17時のキッズタイムに事前登録で利用可）",
+    "available": true
+   },
+   "parking": {
+    "text": "1時間 1,500円、バレーパーキング 1日 5,000円"
+   }
+  },
+  {
+   "id": "アロフト大阪堂島",
+   "name_ja": "アロフト by マリオット大阪梅田",
+   "name_en": "Aloft by Marriott Osaka Umeda",
+   "chain": "Marriott Bonvoy",
+   "brand": "Aloft",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osaal-aloft-osaka-umeda/overview/",
+   "checked_on": "2026-10-15",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食は有料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1時間 800円、1日 3,300円"
+   }
+  },
+  {
+   "id": "ウェスティンホテル大阪",
+   "name_ja": "ウェスティンホテル大阪",
+   "name_en": "The Westin Osaka",
+   "chain": "Marriott Bonvoy",
+   "brand": "Westin",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osawi-the-westin-osaka/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（子どもは18時まで。プラチナ以上の会員と同伴者1名は無料）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（2,200円、17歳以下は利用不可）",
+    "available": true
+   },
+   "parking": {
+    "text": "1時間 1,000円、1日 2,000円"
+   }
+  },
+  {
+   "id": "ウォルドーフアストリア大阪",
+   "name_ja": "ウォルドーフ・アストリア大阪",
+   "name_en": "Waldorf Astoria Osaka",
+   "chain": "Hilton Honors",
+   "brand": "Waldorf Astoria",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.hilton.com/en/hotels/osawawa-waldorf-astoria-osaka/",
+   "checked_on": "2026-12-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "2クイーンデラックス 3名、キングデラックス 2名",
+    "max_guests": 3
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（子どもは9:00〜18:00、16歳未満は保護者同伴）",
+    "available": true
+   },
+   "parking": {
+    "text": "4,000円（バレーパーキング 6,000円）"
+   }
+  },
+  {
+   "id": "キャノピーbyヒルトン大阪梅田",
+   "name_ja": "キャノピーbyヒルトン大阪梅田",
+   "name_en": "Canopy by Hilton Osaka Umeda",
+   "chain": "Hilton Honors",
+   "brand": "Canopy by Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.hilton.com/ja/hotels/osapypy-canopy-osaka-umeda/",
+   "checked_on": "2026-10-05",
+   "child": {
+    "text": "12歳以下は添い寝無料",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "6歳以上の添い寝の子どもは朝食料金が別途必要"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 5,500円"
+   }
+  },
+  {
+   "id": "コンラッド大阪",
+   "name_ja": "コンラッド大阪",
+   "name_en": "Conrad Osaka",
+   "chain": "Hilton Honors",
+   "brand": "Conrad",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.hilton.com/ja/hotels/osacici-conrad-osaka/",
+   "checked_on": "2026-12-24",
+   "child": {
+    "text": "17歳以下は添い寝無料",
+    "max_age": 17
+   },
+   "capacity": {
+    "text": "1室 最大3名",
+    "max_guests": 3
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ（12歳以下は保護者同伴で17:00まで）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "6歳以上は朝食料金が別途必要"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 3,700円"
+   }
+  },
+  {
+   "id": "コートヤードバイマリオット大阪本町",
+   "name_ja": "コートヤード・バイ・マリオット大阪本町",
+   "name_en": "Courtyard by Marriott Osaka Honmachi",
+   "chain": "Marriott Bonvoy",
+   "brand": "Courtyard",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osaco-courtyard-osaka-honmachi/overview/",
+   "checked_on": "2026-10-05",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食は有料（STITCH）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "駐車場なし"
+   }
+  },
+  {
+   "id": "コートヤードバイマリオット新大阪ステーション",
+   "name_ja": "コートヤード・バイ・マリオット新大阪ステーション",
+   "name_en": "Courtyard by Marriott Shin-Osaka Station",
+   "chain": "Marriott Bonvoy",
+   "brand": "Courtyard",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.marriott.com/ja/hotels/osacy-courtyard-shin-osaka-station/overview/",
+   "checked_on": "2026-10-18",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジあり（エグゼクティブフロア宿泊者、プラチナ以上の会員と同伴者1名は無料）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "朝食は有料（LAVAROCK）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 3,000円（要予約）"
+   }
+  },
+  {
+   "id": "ザリッツカールトン大阪",
+   "name_ja": "ザ・リッツ・カールトン大阪",
+   "name_en": "The Ritz-Carlton, Osaka",
+   "chain": "Marriott Bonvoy",
+   "brand": "The Ritz-Carlton",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.ritzcarlton.com/en/hotels/osarz-the-ritz-carlton-osaka/overview/",
+   "checked_on": "2026-10-27",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（12歳以下は7:00〜19:30。追加料金 4〜5歳 5,060円、6〜12歳 10,120円、3歳以下無料）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（宿泊者無料。16歳未満は9〜19時、大人の同伴が必要）",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 2,100円、バレーパーキング 1日 5,400円"
+   }
+  },
+  {
+   "id": "シェラトン都ホテル大阪",
+   "name_ja": "シェラトン都ホテル大阪",
+   "name_en": "Sheraton Miyako Hotel Osaka",
+   "chain": "Marriott Bonvoy",
+   "brand": "Sheraton",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.miyakohotels.ne.jp/osaka/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "プレミアムツインは3名まで（客室により異なる）",
+    "max_guests": 3
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（プラチナ以上の会員と同伴者1名は無料）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 4,000円、4〜12歳 2,000円"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（有料、12歳以上）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 2,000円"
+   }
+  },
+  {
+   "id": "セントレジス大阪",
+   "name_ja": "セント レジス ホテル 大阪",
+   "name_en": "The St. Regis Osaka",
+   "chain": "Marriott Bonvoy",
+   "brand": "St. Regis",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osaxr-the-st-regis-osaka/overview/",
+   "checked_on": "2026-10-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1時間 800円、1日 3,500円"
+   }
+  },
+  {
+   "id": "ダブルツリーbyヒルトン大阪城",
+   "name_ja": "ダブルツリーbyヒルトン大阪城",
+   "name_en": "DoubleTree by Hilton Osaka Castle",
+   "chain": "Hilton Honors",
+   "brand": "DoubleTree by Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.hilton.com/ja/hotels/osaocdi-doubletree-osaka-castle/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": "12歳未満は添い寝無料（ベッド1台につき1名まで）",
+    "max_age": 11
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ",
+    "available": true
+   },
+   "breakfast": {
+    "text": "添い寝の子どもも朝食料金が別途必要"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール",
+    "available": true
+   },
+   "parking": {
+    "text": "宿泊者 1泊 3,000円"
+   }
+  },
+  {
+   "id": "ヒルトン大阪",
+   "name_ja": "ヒルトン大阪",
+   "name_en": "Hilton Osaka",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.hilton.com/ja/hotels/osahitw-hilton-osaka/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": "12歳未満は添い寝無料",
+    "max_age": 11
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 7,200円（宿泊者は30%割引）"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット大阪難波",
+   "name_ja": "フェアフィールド・バイ・マリオット大阪難波",
+   "name_en": "Fairfield by Marriott Osaka Namba",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osafn-fairfield-osaka-namba/overview/",
+   "checked_on": "2026-10-05",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食は有料（Alice's Table）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1時間 600円、1日 2,000円"
+   }
+  },
+  {
+   "id": "モクシー大阪本町",
+   "name_ja": "モクシー大阪本町",
+   "name_en": "Moxy Osaka Honmachi",
+   "chain": "Marriott Bonvoy",
+   "brand": "Moxy",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osaox-moxy-osaka-honmachi/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食は有料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "ホテル駐車場なし（近隣のコインパーキングを利用）"
+   }
+  },
+  {
+   "id": "モクシー大阪新梅田",
+   "name_ja": "モクシー大阪梅田",
+   "name_en": "Moxy Osaka Umeda",
+   "chain": "Marriott Bonvoy",
+   "brand": "Moxy",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osaoo-moxy-osaka-umeda/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食は有料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 2,200円"
+   }
+  },
+  {
+   "id": "大阪マリオット都ホテル",
+   "name_ja": "大阪マリオット都ホテル",
+   "name_en": "Osaka Marriott Miyako Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osamc-osaka-marriott-miyako-hotel/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": "12歳未満（小学生以下）は添い寝無料",
+    "max_age": 11
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（11歳以下は17:30まで）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人・中高生 5,000円、小学生 2,500円"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1泊 3,000円"
+   }
+  },
+  {
+   "id": "jwマリオットホテル奈良",
+   "name_ja": "JWマリオット・ホテル奈良",
+   "name_en": "JW Marriott Hotel Nara",
+   "chain": "Marriott Bonvoy",
+   "brand": "JW Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "奈良県",
+   "city": "奈良市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osajw-jw-marriott-hotel-nara/overview/",
+   "checked_on": "2026-10-01",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジあり（12歳以下は7:00〜17:00）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "朝食は有料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（6〜15歳は8:00〜20:00、5歳以下は利用不可）",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 2,000円、バレーパーキング 1日 5,000円"
+   }
+  },
+  {
+   "id": "フェアフィードバイマリオット奈良天理山の辺の道",
+   "name_ja": "フェアフィールド・バイ・マリオット・奈良天理山の辺の道",
+   "name_en": "Fairfield by Marriott Nara Tenri Yamanobenomichi",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "奈良県",
+   "city": "天理市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osaft-fairfield-nara-tenri-yamanobenomichi/overview/",
+   "checked_on": "2026-10-16",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "大人2名まで（12歳以下の添い寝は別）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食ボックス付きプランあり（別料金）"
+   },
+   "onsen": {
+    "text": "館内に温泉なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "紫翠-ラグジュアリーコレクションホテル-奈良",
+   "name_ja": "紫翠 ラグジュアリーコレクションホテル 奈良",
+   "name_en": "Shisui, a Luxury Collection Hotel, Nara",
+   "chain": "Marriott Bonvoy",
+   "brand": "Luxury Collection",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "奈良県",
+   "city": "奈良市",
+   "official_url": "https://www.marriott.com/en-us/hotels/osanl-shisui-a-luxury-collection-hotel-nara/overview/",
+   "checked_on": "2026-10-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 2,200円（要予約）"
+   }
+  },
+  {
+   "id": "ウェスティンホテル仙台",
+   "name_ja": "ウェスティンホテル仙台",
+   "name_en": "The Westin Sendai",
+   "chain": "Marriott Bonvoy",
+   "brand": "Westin",
+   "status": "open",
+   "opening_note": "",
+   "region": "東北",
+   "prefecture": "宮城県",
+   "city": "仙台市",
+   "official_url": "https://www.marriott.com/ja/hotels/sdjwi-the-westin-sendai/overview/",
+   "checked_on": "2026-10-27",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（プラチナ以上の会員と同伴者1名は無料）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1時間 400円、1日 1,500円"
+   }
+  },
+  {
+   "id": "シェラトングランデオーシャンリゾート",
+   "name_ja": "シェラトン・グランデ・オーシャンリゾート",
+   "name_en": "Sheraton Grande Ocean Resort",
+   "chain": "Marriott Bonvoy",
+   "brand": "Sheraton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "宮崎県",
+   "city": "宮崎市",
+   "official_url": "https://seagaia.co.jp/hotel/sgor/service-facility",
+   "checked_on": "2026-12-22",
+   "child": {
+    "text": "小学6年生まで添い寝可（1泊 2,200円の施設利用料、大人1名につき1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（クラブフロア宿泊者は無料。17〜20時は18歳未満入場不可）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 3,800円、4〜12歳 1,900円"
+   },
+   "onsen": {
+    "text": "温泉「松泉宮」あり（宿泊者は大浴場無料、貸切湯は有料）",
+    "available": true
+   },
+   "pool": {
+    "text": "室内プール（宿泊者無料。子どもは9〜18時、12歳以下は保護者同伴）",
+    "available": true
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "ダブルツリーbyヒルトン富山",
+   "name_ja": "ダブルツリーbyヒルトン富山",
+   "name_en": "DoubleTree by Hilton Toyama",
+   "chain": "Hilton Honors",
+   "brand": "DoubleTree by Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "富山県",
+   "city": "富山市",
+   "official_url": "https://www.hilton.com/ja/hotels/toyshdi-doubletree-toyama/",
+   "checked_on": "2026-10-06",
+   "child": {
+    "text": "未就学児は添い寝無料",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "駐車場なし"
+   }
+  },
+  {
+   "id": "富士マリオットホテル山中湖",
+   "name_ja": "富士マリオットホテル山中湖",
+   "name_en": "Fuji Marriott Hotel Lake Yamanaka",
+   "chain": "Marriott Bonvoy",
+   "brand": "Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "山梨県",
+   "city": "南都留郡山中湖村",
+   "official_url": "https://www.marriott.com/en-us/hotels/mmjfj-fuji-marriott-hotel-lake-yamanaka/overview/",
+   "checked_on": "2026-10-27",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温泉の大浴場・露天風呂、温泉付き客室あり",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット岐阜清流里山公園",
+   "name_ja": "フェアフィールド・バイ・マリオット・岐阜清流里山公園",
+   "name_en": "Fairfield by Marriott Gifu Seiryu Satoyama Park",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "岐阜県",
+   "city": "美濃加茂市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ngofg-fairfield-gifu-seiryu-satoyama-park/overview/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "大人2名まで（12歳以下の添い寝は別）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食ボックス付きプランあり（別料金）"
+   },
+   "onsen": {
+    "text": "館内に温泉なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット岐阜美濃",
+   "name_ja": "フェアフィールド・バイ・マリオット・岐阜美濃",
+   "name_en": "Fairfield by Marriott Gifu Mino",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "岐阜県",
+   "city": "美濃市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ngofn-fairfield-gifu-mino/overview/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "大人2名まで（12歳以下の添い寝は別）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食ボックス付きプランあり（別料金）"
+   },
+   "onsen": {
+    "text": "館内に温泉なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット岐阜郡上",
+   "name_ja": "フェアフィールド・バイ・マリオット・岐阜郡上",
+   "name_en": "Fairfield by Marriott Gifu Gujo",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "岐阜県",
+   "city": "郡上市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ngofj-fairfield-gifu-gujo/overview/",
+   "checked_on": "2026-10-18",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "大人2名まで（12歳以下の添い寝は別）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食ボックス付きプランあり（別料金）"
+   },
+   "onsen": {
+    "text": "館内に温泉なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット岐阜高山荘川",
+   "name_ja": "フェアフィールド・バイ・マリオット・岐阜高山白川郷",
+   "name_en": "Fairfield by Marriott Gifu Takayama Shirakawa Go",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "岐阜県",
+   "city": "高山市",
+   "official_url": "https://www.marriott.com/en-us/hotels/mmjfi-fairfield-gifu-takayama-shirakawa-go/overview/",
+   "checked_on": "2026-10-25",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "大人2名まで（12歳以下の添い寝は別）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食ボックス付きプランあり（別料金）"
+   },
+   "onsen": {
+    "text": "館内に温泉なし（隣の「桜香の湯」に温泉あり）",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット岡山津山",
+   "name_ja": "フェアフィールド・バイ・マリオット・岡山津山",
+   "name_en": "Fairfield by Marriott Okayama Tsuyama",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中国",
+   "prefecture": "岡山県",
+   "city": "津山市",
+   "official_url": "https://www.marriott.com/en-us/hotels/okjft-fairfield-okayama-tsuyama/overview/",
+   "checked_on": "2026-10-16",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "大人2名まで（12歳以下の添い寝は別）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食ボックス付きプランあり（別料金）"
+   },
+   "onsen": {
+    "text": "館内に温泉なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット岡山蒜山高原",
+   "name_ja": "フェアフィールド・バイ・マリオット・岡山蒜山高原",
+   "name_en": "Fairfield by Marriott Okayama Hiruzen Highland",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中国",
+   "prefecture": "岡山県",
+   "city": "真庭市",
+   "official_url": "https://www.marriott.com/en-us/hotels/okjfi-fairfield-okayama-hiruzen-highland/overview/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "大人2名まで（12歳以下の添い寝は別）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食ボックス付きプランあり（別料金）"
+   },
+   "onsen": {
+    "text": "館内に温泉なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "シェラトングランドホテル広島",
+   "name_ja": "シェラトングランドホテル広島",
+   "name_en": "Sheraton Grand Hiroshima Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Sheraton",
+   "status": "open",
+   "opening_note": "",
+   "region": "中国",
+   "prefecture": "広島県",
+   "city": "広島市",
+   "official_url": "https://www.marriott.com/ja/hotels/hijsi-sheraton-grand-hiroshima-hotel/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（13歳未満はハッピーアワーの利用に制限あり。プラチナ以上の会員は無料）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（有料）",
+    "available": true
+   },
+   "parking": {
+    "text": "近隣の提携駐車場 1泊 1,500円"
+   }
+  },
+  {
+   "id": "ヒルトン広島",
+   "name_ja": "ヒルトン広島",
+   "name_en": "Hilton Hiroshima",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "中国",
+   "prefecture": "広島県",
+   "city": "広島市",
+   "official_url": "https://www.hilton.com/ja/hotels/hijshhi-hilton-hiroshima/",
+   "checked_on": "2026-10-21",
+   "child": {
+    "text": "6歳以下は添い寝無料",
+    "max_age": 6
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ（エグゼクティブルーム・スイート宿泊者は無料、追加は大人・子ども共通 1日 7,000円）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "添い寝の6歳児は朝食 1,500円"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 2,700円"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット広島世羅",
+   "name_ja": "フェアフィールド・バイ・マリオット・広島世羅",
+   "name_en": "Fairfield by Marriott Hiroshima Sera",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中国",
+   "prefecture": "広島県",
+   "city": "世羅郡世羅町",
+   "official_url": "https://www.marriott.com/en-us/hotels/hijfi-fairfield-hiroshima-sera/overview/",
+   "checked_on": "2026-09-27",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "大人2名まで（12歳以下の添い寝は別）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食ボックス付きプランあり（別料金）"
+   },
+   "onsen": {
+    "text": "館内に温泉なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "tiadオートグラフ-コレクション",
+   "name_ja": "TIAD, オートグラフ コレクション",
+   "name_en": "TIAD, Autograph Collection",
+   "chain": "Marriott Bonvoy",
+   "brand": "Autograph Collection",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ngoak-tiad-autograph-collection/overview/",
+   "checked_on": "2026-10-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（宿泊者無料、16歳以上限定）",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 4,500円、バレーパーキング 1時間 800円"
+   }
+  },
+  {
+   "id": "コンラッド名古屋",
+   "name_ja": "コンラッド名古屋",
+   "name_en": "Conrad Nagoya",
+   "chain": "Hilton Honors",
+   "brand": "Conrad",
+   "status": "open",
+   "opening_note": "2026年7月31日開業",
+   "region": "中部",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "official_url": "https://www.hilton.com/en/hotels/ngocici-conrad-nagoya/",
+   "checked_on": "2026-12-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "デラックス 2〜3名、プレミアム・エグゼクティブ 3名",
+    "max_guests": 3
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ（エグゼクティブルーム・スイート宿泊者対象、0〜10歳は17:30まで）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（16m、4〜15歳は9:00〜18:00）",
+    "available": true
+   },
+   "parking": {
+    "text": "4,500円（バレーパーキング 6,000円）"
+   }
+  },
+  {
+   "id": "コートヤードバイマリオット名古屋",
+   "name_ja": "コートヤード・バイ・マリオット名古屋",
+   "name_en": "Courtyard by Marriott Nagoya",
+   "chain": "Marriott Bonvoy",
+   "brand": "Courtyard",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "official_url": "https://www.marriott.com/ja/hotels/ngocy-courtyard-nagoya/overview/",
+   "checked_on": "2026-10-20",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食は有料（CRUST and THE LOUNGE）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 2,200円"
+   }
+  },
+  {
+   "id": "ザタワーホテルナゴヤ",
+   "name_ja": "ザ・タワーホテル・ナゴヤ",
+   "name_en": "THE TOWER HOTEL NAGOYA",
+   "chain": "Hilton Honors",
+   "brand": "Hilton portfolio",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "official_url": "https://www.hilton.com/en/hotels/ngothlx-the-tower-hotel-nagoya/",
+   "checked_on": "2026-12-23",
+   "child": {
+    "text": "11歳以上から宿泊可（大人料金）",
+    "max_age": null
+   },
+   "capacity": {
+    "text": "1室 1〜2名",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "全プラン朝食無料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "提携駐車場 1泊 2,500円（電話で要問い合わせ）"
+   }
+  },
+  {
+   "id": "ヒルトン名古屋",
+   "name_ja": "ヒルトン名古屋",
+   "name_en": "Hilton Nagoya",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "official_url": "https://www.hilton.com/en/hotels/naghitw-hilton-nagoya/",
+   "checked_on": "2026-12-23",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき1名まで）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ（6〜12歳 3,500円）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "6〜12歳 2,500円"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（宿泊者無料）",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 3,000円"
+   }
+  },
+  {
+   "id": "フォーポイントバイシェラトン名古屋-中部国際空港",
+   "name_ja": "フォーポイントバイシェラトン名古屋 中部国際空港",
+   "name_en": "Four Points by Sheraton Nagoya, Chubu International Airport",
+   "chain": "Marriott Bonvoy",
+   "brand": "Sheraton",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "愛知県",
+   "city": "常滑市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ngofp-four-points-nagoya-chubu-international-airport/overview/",
+   "checked_on": "2026-09-28",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食は有料（Evolution）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 990円"
+   }
+  },
+  {
+   "id": "名古屋マリオットアソシアホテル",
+   "name_ja": "名古屋マリオットアソシアホテル",
+   "name_en": "Nagoya Marriott Associa Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "official_url": "https://www.associa.com/nma/information/",
+   "checked_on": "2026-12-19",
+   "child": {
+    "text": "小学生までは添い寝無料（大人1名・ベッド1台につき1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（小学生は保護者同伴で19時まで。添い寝の4歳〜小学生は別途 7,500円）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 4,800円、小学生 3,000円、4歳〜就学前 2,000円"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "フィットネスクラブ内のプール（宿泊者 1日 3,300円、クラブフロアは無料。子どもは年齢・時間の制限あり）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 3,300円"
+   }
+  },
+  {
+   "id": "名古屋観光ホテルエスパシオ",
+   "name_ja": "名古屋観光ホテル・エスパシオ",
+   "name_en": "Nagoya Kanko Hotel ESPACIO",
+   "chain": "Hilton Honors",
+   "brand": "Hilton portfolio",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "official_url": "https://www.hilton.com/en/hotels/nkmnklx-nagoya-kanko-hotel-espacio/",
+   "checked_on": "2026-11-26",
+   "child": {
+    "text": "12歳以下は添い寝無料（追加ベッドなし）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "1室 1〜2名",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": "宿泊者専用ラウンジ（小学生以下は17:00まで、添い寝の6〜12歳は1泊 4,000円）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "1階ビュッフェ 小学生 2,300円、未就学児 無料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "プール（16歳以上）",
+    "available": true
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "acホテル東京銀座",
+   "name_ja": "ACホテル・バイ・マリオット東京銀座",
+   "name_en": "AC Hotel Tokyo Ginza",
+   "chain": "Marriott Bonvoy",
+   "brand": "AC Hotels",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "中央区",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyoar-ac-hotel-tokyo-ginza/overview/",
+   "checked_on": "2026-10-09",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食は有料（AC Kitchen）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "駐車場なし"
+   }
+  },
+  {
+   "id": "アロフト東京銀座",
+   "name_ja": "アロフト東京銀座",
+   "name_en": "Aloft by Marriott Tokyo Ginza",
+   "chain": "Marriott Bonvoy",
+   "brand": "Aloft",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "中央区",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyoal-aloft-tokyo-ginza/overview/",
+   "checked_on": "2026-10-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "敷地外の駐車場を案内（ノイパーキング銀座7丁目）"
+   }
+  },
+  {
+   "id": "ウェスティンホテル東京",
+   "name_ja": "ウェスティンホテル東京",
+   "name_en": "The Westin Tokyo",
+   "chain": "Marriott Bonvoy",
+   "brand": "Westin",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "目黒区",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyowi-the-westin-tokyo/overview/",
+   "checked_on": "2026-10-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "ウェスティンクラブあり（12歳以下はカクテルタイム利用不可）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": null
+   }
+  },
+  {
+   "id": "ウォルドーフアストリア東京日本橋",
+   "name_ja": "ウォルドーフ・アストリア東京日本橋",
+   "name_en": "Waldorf Astoria Tokyo Nihonbashi",
+   "chain": "Hilton Honors",
+   "brand": "Waldorf Astoria",
+   "status": "planned",
+   "opening_note": "2027年秋開業予定",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "中央区",
+   "official_url": "https://stories.hilton.com/releases/new-hilton-openings-in-2027",
+   "checked_on": "2026-12-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（開業時に設置予定）",
+    "available": true
+   },
+   "parking": {
+    "text": null
+   }
+  },
+  {
+   "id": "コンラッド東京",
+   "name_ja": "コンラッド東京",
+   "name_en": "Conrad Tokyo",
+   "chain": "Hilton Honors",
+   "brand": "Conrad",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "港区",
+   "official_url": "https://www.hilton.com/en/hotels/tyocici-conrad-tokyo/",
+   "checked_on": "2026-12-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "1室 3名（2ベッドルーム・ロイヤルスイートは4名）",
+    "max_guests": 3
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ（エグゼクティブフロア宿泊者対象）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（25m）",
+    "available": true
+   },
+   "parking": {
+    "text": null
+   }
+  },
+  {
+   "id": "コートヤードバイマリオット東京ステーション",
+   "name_ja": "コートヤード・バイ・マリオット東京ステーション",
+   "name_en": "Courtyard by Marriott Tokyo Station",
+   "chain": "Marriott Bonvoy",
+   "brand": "Courtyard",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "中央区",
+   "official_url": "https://www.marriott.com/ja/hotels/tyogz-courtyard-tokyo-station/overview/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1時間 800円・1日 2,000円"
+   }
+  },
+  {
+   "id": "コートヤードマリオット銀座東武ホテル",
+   "name_ja": "コートヤード・マリオット銀座東武ホテル",
+   "name_en": "Courtyard by Marriott Tokyo Ginza Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Courtyard",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "中央区",
+   "official_url": "https://www.marriott.com/ja/hotels/tyocy-courtyard-tokyo-ginza-hotel/overview/",
+   "checked_on": "2026-10-27",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1時間 900円"
+   }
+  },
+  {
+   "id": "ザプリンス-さくらタワー東京オートグラフ-コレクション",
+   "name_ja": "ザ・プリンス さくらタワー東京、オートグラフ コレクション",
+   "name_en": "The Prince Sakura Tower Tokyo, Autograph Collection",
+   "chain": "Marriott Bonvoy",
+   "brand": "Autograph Collection",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "港区",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyoak-the-prince-sakura-tower-tokyo-autograph-collection/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "1階に専用ラウンジあり（利用対象者は朝食・カクテル無料）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋外プール（夏季のみ）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 1,500円・1時間 1,200円"
+   }
+  },
+  {
+   "id": "ザプリンスギャラリー-東京紀尾井町ラグジュアリーコレクションホテル",
+   "name_ja": "ザ・プリンスギャラリー 東京紀尾井町，ラグジュアリーコレクションホテル",
+   "name_en": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Luxury Collection",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "千代田区",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyolc-the-prince-gallery-tokyo-kioicho-a-luxury-collection-hotel/overview/",
+   "checked_on": "2026-10-25",
+   "child": {
+    "text": "12歳以下は添い寝可（1室2名まで）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "1室2名まで（一部客室はエキストラベッドで3名）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（クラブフロア・スイートなど対象客室の宿泊者向け）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（宿泊者無料・13歳以上）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 3,000円（バレーは1泊 5,000円）"
+   }
+  },
+  {
+   "id": "ザリッツカールトン東京",
+   "name_ja": "ザ・リッツ・カールトン東京",
+   "name_en": "The Ritz-Carlton, Tokyo",
+   "chain": "Marriott Bonvoy",
+   "brand": "The Ritz-Carlton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "港区",
+   "official_url": "https://www.ritzcarlton.com/en/hotels/tyorz-the-ritz-carlton-tokyo/overview/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（クラブレベル予約者のみ・会員資格での無料利用なし）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（宿泊者無料・4〜15歳は大人の同伴が必要）",
+    "available": true
+   },
+   "parking": {
+    "text": "1時間 800円・1日 8,000円"
+   }
+  },
+  {
+   "id": "シェラトン都ホテル東京",
+   "name_ja": "シェラトン都ホテル東京",
+   "name_en": "Sheraton Miyako Hotel Tokyo",
+   "chain": "Marriott Bonvoy",
+   "brand": "Sheraton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "港区",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyomy-sheraton-miyako-hotel-tokyo/overview/",
+   "checked_on": "2026-10-20",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "1室1〜2名（コンフォート・プレミアムフロア）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": "シェラトンクラブラウンジあり（プレミアムフロア宿泊者・プラチナ以上の会員）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "1名 4,500円"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "プール 1回 3,000円（6歳以下は利用不可）",
+    "available": true
+   },
+   "parking": {
+    "text": "1時間 1,200円・1日 2,000円"
+   }
+  },
+  {
+   "id": "ダブルツリーbyヒルトン東京有明",
+   "name_ja": "ダブルツリーbyヒルトン東京有明",
+   "name_en": "DoubleTree by Hilton Tokyo Ariake",
+   "chain": "Hilton Honors",
+   "brand": "DoubleTree by Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "江東区",
+   "official_url": "https://www.hilton.com/en/hotels/tyoardi-doubletree-tokyo-ariake/",
+   "checked_on": "2026-12-20",
+   "child": {
+    "text": "12歳未満は添い寝無料（ベッド1台につき1名まで）",
+    "max_age": 11
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "5歳以下は無料、6〜11歳は有料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "ホテル内駐車場なし（提携駐車場 24時間 2,200円）"
+   }
+  },
+  {
+   "id": "ヒルトン東京",
+   "name_ja": "ヒルトン東京",
+   "name_en": "Hilton Tokyo",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "新宿区",
+   "official_url": "https://www.hilton.com/en/hotels/tyohitw-hilton-tokyo/",
+   "checked_on": "2026-12-24",
+   "child": {
+    "text": "6歳未満は添い寝無料",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 1,500円"
+   }
+  },
+  {
+   "id": "ヒルトン東京お台場",
+   "name_ja": "ヒルトン東京お台場",
+   "name_en": "Hilton Tokyo Odaiba",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "港区",
+   "official_url": "https://www.hilton.com/ja/hotels/tyotohi-hilton-tokyo-odaiba/",
+   "checked_on": "2026-10-21",
+   "child": {
+    "text": "5歳以下は無料（6歳以上は大人料金）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジ（エグゼクティブルーム・ファミリールーム・スイートの特典）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（屋内外ジェットバスあり）",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 2,000円"
+   }
+  },
+  {
+   "id": "ブルガリホテル東京",
+   "name_ja": "ブルガリ ホテル 東京",
+   "name_en": "Bvlgari Hotel Tokyo",
+   "chain": "Marriott Bonvoy",
+   "brand": "Bulgari Hotels & Resorts",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "中央区",
+   "official_url": "https://www.bulgarihotels.com/en-US/tokyo/location",
+   "checked_on": "2026-10-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "25mの室内プール（4歳以上は9〜17時に利用可）",
+    "available": true
+   },
+   "parking": {
+    "text": "1時間 600円（バレーは8,000円）"
+   }
+  },
+  {
+   "id": "メズム東京オートグラフ-コレクション",
+   "name_ja": "メズム東京、オートグラフ コレクション",
+   "name_en": "Mesm Tokyo, Autograph Collection",
+   "chain": "Marriott Bonvoy",
+   "brand": "Autograph Collection",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "港区",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyoam-mesm-tokyo-autograph-collection/overview/",
+   "checked_on": "2026-10-24",
+   "child": {
+    "text": "12歳以下は添い寝無料",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1泊 4,000円（バレーのみ）"
+   }
+  },
+  {
+   "id": "モクシー東京錦糸町",
+   "name_ja": "モクシー東京錦糸町",
+   "name_en": "Moxy Tokyo Kinshicho",
+   "chain": "Marriott Bonvoy",
+   "brand": "Moxy",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "墨田区",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyoox-moxy-tokyo-kinshicho/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "敷地内駐車場なし"
+   }
+  },
+  {
+   "id": "東京エディション虎ノ門",
+   "name_ja": "東京エディション虎ノ門",
+   "name_en": "The Tokyo EDITION, Toranomon",
+   "chain": "Marriott Bonvoy",
+   "brand": "The EDITION",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "港区",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyoet-the-tokyo-edition-toranomon/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（無料・4歳以上、15歳未満は保護者同伴、要予約）",
+    "available": true
+   },
+   "parking": {
+    "text": "1時間 1,000円・1日 4,000円（バレーは1日 7,000円）"
+   }
+  },
+  {
+   "id": "東京ステーションホテル",
+   "name_ja": "東京ステーションホテル",
+   "name_en": "The Tokyo Station Hotel",
+   "chain": "Hilton Honors",
+   "brand": "Hilton portfolio",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "千代田区",
+   "official_url": "https://www.hilton.com/en/hotels/hndtslx-the-tokyo-station-hotel/",
+   "checked_on": "2026-12-15",
+   "child": {
+    "text": "12歳以下は添い寝無料（ベッド1台につき1名まで）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "7〜12歳 3,200円、6歳以下 無料（大人 6,400円）"
+   },
+   "onsen": {
+    "text": "人工温泉・炭酸泉の温浴施設",
+    "available": false
+   },
+   "pool": {
+    "text": "プールなし",
+    "available": false
+   },
+   "parking": {
+    "text": "1時間 1,300円、以降30分 650円（宿泊者割引あり）"
+   }
+  },
+  {
+   "id": "東京マリオットホテル",
+   "name_ja": "東京マリオットホテル",
+   "name_en": "Tokyo Marriott Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "品川区",
+   "official_url": "https://www.marriott.com/ja/hotels/tyomc-tokyo-marriott-hotel/overview/",
+   "checked_on": "2026-10-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジあり（エグゼクティブレベル・スイート宿泊者）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1時間 1,000円・1日 2,000円"
+   }
+  },
+  {
+   "id": "ホテル雅叙園東京",
+   "name_ja": "雅叙園東京 LXRホテルズ&リゾーツ",
+   "name_en": "Gajoen Tokyo, LXR Hotels & Resorts",
+   "chain": "Hilton Honors",
+   "brand": "LXR Hotels & Resorts",
+   "status": "open",
+   "opening_note": "2026年12月3日 LXRホテルズ&リゾーツとして開業",
+   "region": "関東",
+   "prefecture": "東京都",
+   "city": "目黒区",
+   "official_url": "https://www.hilton.com/en/hotels/tyoolol-gajoen-tokyo/",
+   "checked_on": "2026-12-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "デラックスルーム 3名、プレミアムルーム 4名",
+    "max_guests": 3
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "2,000円"
+   }
+  },
+  {
+   "id": "ザリッツカールトン日光",
+   "name_ja": "ザ・リッツ・カールトン日光",
+   "name_en": "The Ritz-Carlton, Nikko",
+   "chain": "Marriott Bonvoy",
+   "brand": "The Ritz-Carlton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "栃木県",
+   "city": "日光市",
+   "official_url": "https://www.ritzcarlton.com/en/hotels/tyonz-the-ritz-carlton-nikko/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温泉あり（おむつが取れていない子どもは利用不可）",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 3,000円"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット栃木もてぎ",
+   "name_ja": "フェアフィールド・バイ・マリオット・栃木もてぎ",
+   "name_en": "Fairfield by Marriott Tochigi Motegi",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "栃木県",
+   "city": "茂木町",
+   "official_url": "https://www.marriott.com/en-us/hotels/ibrfi-fairfield-tochigi-motegi/overview/",
+   "checked_on": "2026-10-13",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "1室大人2名まで（エキストラベッドなし）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温浴施設なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料（宿泊者）"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット栃木宇都宮",
+   "name_ja": "フェアフィールド・バイ・マリオット・栃木宇都宮",
+   "name_en": "Fairfield by Marriott Tochigi Utsunomiya",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "栃木県",
+   "city": "宇都宮市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ibrft-fairfield-tochigi-utsunomiya/overview/",
+   "checked_on": "2026-10-16",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "1室大人2名まで（エキストラベッドなし）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温浴施設なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料（宿泊者）"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット栃木日光",
+   "name_ja": "フェアフィールド・バイ・マリオット・栃木日光",
+   "name_en": "Fairfield by Marriott Tochigi Nikko",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "栃木県",
+   "city": "日光市",
+   "official_url": "https://www.marriott.com/en-us/hotels/ibrfn-fairfield-tochigi-nikko/overview/",
+   "checked_on": "2026-10-21",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "1室大人2名まで（エキストラベッドなし）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温浴施設なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料（宿泊者）"
+   }
+  },
+  {
+   "id": "イラフ-sui-ラグジュアリーコレクションホテル沖縄宮古",
+   "name_ja": "イラフ SUI ラグジュアリーコレクションホテル 沖縄宮古",
+   "name_en": "IRAPH SUI, a Luxury Collection Hotel, Miyako Okinawa",
+   "chain": "Marriott Bonvoy",
+   "brand": "Luxury Collection",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "宮古島市",
+   "official_url": "https://www.marriott.com/en-us/hotels/okalc-iraph-sui-a-luxury-collection-hotel-miyako-okinawa/overview/",
+   "checked_on": "2026-10-27",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋外プール（3〜11月・無料、17時以降は13歳未満利用不可）",
+    "available": true
+   },
+   "parking": {
+    "text": "無料（バレーも無料）"
+   }
+  },
+  {
+   "id": "キャノピーbyヒルトン沖縄宮古島リゾート",
+   "name_ja": "キャノピーbyヒルトン沖縄宮古島リゾート",
+   "name_en": "Canopy by Hilton Okinawa Miyako Island Resort",
+   "chain": "Hilton Honors",
+   "brand": "Canopy by Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "宮古島市",
+   "official_url": "https://www.hilton.com/en/hotels/okapypy-canopy-okinawa-miyako-island-resort/",
+   "checked_on": "2026-12-23",
+   "child": {
+    "text": "6歳未満は添い寝無料",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": "1室 3名まで（4名以上は2室）",
+    "max_guests": 3
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋外プール（隣接ホテルの屋外・室内プールも利用可）",
+    "available": true
+   },
+   "parking": {
+    "text": "無料（バレーパーキング 1,000円）"
+   }
+  },
+  {
+   "id": "ザテラスクラブ-アット-ブセナ",
+   "name_ja": "ザ・テラスクラブ アット ブセナ",
+   "name_en": "The Terrace Club at Busena",
+   "chain": "Hilton Honors",
+   "brand": "Hilton portfolio",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "名護市",
+   "official_url": "https://clubatbusena.terrace.co.jp/en/pages/information",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": "13歳以上のみ宿泊可",
+    "max_age": null
+   },
+   "capacity": {
+    "text": "クラブデラックス 1〜2名",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": "宿泊者全員が利用できるオーシャンサイドラウンジ",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋外タラソプール（13歳以上、宿泊者無料）・屋外プール",
+    "available": true
+   },
+   "parking": {
+    "text": "駐車場 60台"
+   }
+  },
+  {
+   "id": "ザリッツカールトン沖縄",
+   "name_ja": "ザ・リッツ・カールトン沖縄",
+   "name_en": "The Ritz-Carlton, Okinawa",
+   "chain": "Marriott Bonvoy",
+   "brand": "The Ritz-Carlton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "名護市",
+   "official_url": "https://www.ritzcarlton.com/en/hotels/okarz-the-ritz-carlton-okinawa/overview/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋外・室内プール",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 3,000円（バレー無料）"
+   }
+  },
+  {
+   "id": "シェラトン沖縄サンマリーナリゾート",
+   "name_ja": "シェラトン沖縄サンマリーナリゾート",
+   "name_en": "Sheraton Okinawa Sunmarina Resort",
+   "chain": "Marriott Bonvoy",
+   "brand": "Sheraton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "恩納村",
+   "official_url": "https://www.marriott.com/ja/hotels/okasi-sheraton-okinawa-sunmarina-resort/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "客室により3〜4名（デラックスルームは4名まで）",
+    "max_guests": 4
+   },
+   "lounge": {
+    "text": "サウスタワー宿泊者専用ラウンジあり",
+    "available": true
+   },
+   "breakfast": {
+    "text": "6〜12歳 2,000円、13歳以上 4,200円（2027年4月から2,200円／4,400円）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（宿泊者無料）、屋外プール（期間限定）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 1,000円（最大 3,000円）"
+   }
+  },
+  {
+   "id": "ダブルツリーbyヒルトン沖縄北谷リゾート",
+   "name_ja": "ダブルツリーbyヒルトン沖縄北谷リゾート",
+   "name_en": "DoubleTree by Hilton Okinawa Chatan Resort",
+   "chain": "Hilton Honors",
+   "brand": "DoubleTree by Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "北谷町",
+   "official_url": "https://www.hilton.com/ja/hotels/okadidi-doubletree-okinawa-chatan-resort/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": "6歳未満は添い寝無料",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋外プール（4〜10月頃）、隣接ホテルのプールも無料で利用可",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 500円"
+   }
+  },
+  {
+   "id": "ダブルツリーbyヒルトン那覇",
+   "name_ja": "ダブルツリーbyヒルトン那覇",
+   "name_en": "DoubleTree by Hilton Naha",
+   "chain": "Hilton Honors",
+   "brand": "DoubleTree by Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "那覇市",
+   "official_url": "https://www.hilton.com/ja/hotels/okanadi-doubletree-naha/",
+   "checked_on": "2026-09-30",
+   "child": {
+    "text": "未就学児は添い寝無料（大人1名につき1名まで）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "朝食付きプランは5歳以下 無料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 2,000円"
+   }
+  },
+  {
+   "id": "ダブルツリーbyヒルトン那覇首里城",
+   "name_ja": "ダブルツリーbyヒルトン那覇首里城",
+   "name_en": "DoubleTree by Hilton Naha Shuri Castle",
+   "chain": "Hilton Honors",
+   "brand": "DoubleTree by Hilton",
+   "status": "open",
+   "opening_note": "「ダブルツリーbyヒルトン」としての営業は2026年12月31日の宿泊まで",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "那覇市",
+   "official_url": "https://www.hilton.com/ja/hotels/okanjdi-doubletree-naha-shuri-castle/",
+   "checked_on": "2026-10-16",
+   "child": {
+    "text": "6歳未満（未就学児）は添い寝無料",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": "ツインルームは4名まで（エキストラベッド使用）",
+    "max_guests": 4
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "大人 3,000円、6〜12歳 1,500円、5歳以下無料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋外ガーデンプール（季節営業・宿泊者無料、子どもは保護者同伴）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 1,500円"
+   }
+  },
+  {
+   "id": "ヒルトン沖縄北谷リゾート",
+   "name_ja": "ヒルトン沖縄北谷リゾート",
+   "name_en": "Hilton Okinawa Chatan Resort",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "北谷町",
+   "official_url": "https://www.hilton.com/ja/hotels/okaochi-hilton-okinawa-chatan-resort/",
+   "checked_on": "2026-09-28",
+   "child": {
+    "text": "6歳未満は添い寝無料（6歳以上は大人料金）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジあり（未成年は18歳以上の保護者同伴）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 3,600円、小学生（6〜12歳）2,100円"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋内・屋外プールあり（屋内は宿泊者とプール付きプランの方のみ、16歳未満は保護者同伴）",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 500円（4泊以上は最大 2,000円）"
+   }
+  },
+  {
+   "id": "ヒルトン沖縄宮古島リゾート",
+   "name_ja": "ヒルトン沖縄宮古島リゾート",
+   "name_en": "Hilton Okinawa Miyako Island Resort",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "宮古島市",
+   "official_url": "https://www.hilton.com/ja/hotels/okamihi-hilton-okinawa-miyako-island-resort/",
+   "checked_on": "2026-10-14",
+   "child": {
+    "text": "6歳未満は添い寝無料（6歳以上は大人料金）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジあり（未成年は18歳以上の保護者同伴）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 4,500円、6〜12歳 2,250円、5歳以下無料"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋内・屋外プールあり（16歳未満は保護者の見守りが必要）",
+    "available": true
+   },
+   "parking": {
+    "text": "セルフ駐車 無料、バレー 1,000円"
+   }
+  },
+  {
+   "id": "ヒルトン沖縄瀬底リゾート",
+   "name_ja": "ヒルトン沖縄瀬底リゾート",
+   "name_en": "Hilton Okinawa Sesoko Resort",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "本部町",
+   "official_url": "https://www.hilton.com/ja/hotels/okasehi-hilton-okinawa-sesoko-resort/",
+   "checked_on": "2026-10-08",
+   "child": {
+    "text": "5歳以下は添い寝無料（ベッド1台につき1名、朝食なしの場合）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジあり（対象客室の宿泊者・ダイヤモンド会員）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 4,000円、小学生 2,500円、未就学児無料（2027年1月から大人 4,400円、6〜11歳 2,800円）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋内（宿泊者無料、16歳未満は保護者の見守りが必要）・屋外プールあり",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 1,500円"
+   }
+  },
+  {
+   "id": "ルネッサンスオキナワリゾート",
+   "name_ja": "ルネッサンス リゾート オキナワ",
+   "name_en": "Renaissance Okinawa Resort",
+   "chain": "Marriott Bonvoy",
+   "brand": "Renaissance",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "沖縄県",
+   "city": "恩納村",
+   "official_url": "https://www.marriott.com/ja/hotels/okarn-renaissance-okinawa-resort/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": "1室4名まで（スーペリア・デラックスツイン）",
+    "max_guests": 4
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（クラブフロア宿泊者、20時以降は20歳以上）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "半露天の温泉風呂あり",
+    "available": true
+   },
+   "pool": {
+    "text": "室内・屋外プール（無料、子ども用プールあり）",
+    "available": true
+   },
+   "parking": {
+    "text": "無料（宿泊者）"
+   }
+  },
+  {
+   "id": "琵琶湖マリオットホテル",
+   "name_ja": "琵琶湖マリオットホテル",
+   "name_en": "Lake Biwa Marriott Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "近畿",
+   "prefecture": "滋賀県",
+   "city": "守山市",
+   "official_url": "https://www.marriott.com/ja/hotels/osalb-lake-biwa-marriott-hotel/overview/",
+   "checked_on": "2026-10-23",
+   "child": {
+    "text": "未就学児は添い寝無料",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "会員向けラウンジサービスは2026年3月末で終了",
+    "available": false
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "自家源泉の温泉あり",
+    "available": true
+   },
+   "pool": {
+    "text": "室内プール（有料）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 500円"
+   }
+  },
+  {
+   "id": "ウェスティンホテル横浜",
+   "name_ja": "ウェスティンホテル横浜",
+   "name_en": "The Westin Yokohama",
+   "chain": "Marriott Bonvoy",
+   "brand": "Westin",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "神奈川県",
+   "city": "横浜市",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyowy-the-westin-yokohama/overview/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "ウェスティンクラブラウンジあり（プラチナ以上の会員は同伴1名まで無料）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（12歳以上 3,300円、4〜11歳 1,650円、子どもは10〜19時）",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 3,000円（バレーは1日 4,000円）"
+   }
+  },
+  {
+   "id": "コンラッド横浜",
+   "name_ja": "コンラッド横浜",
+   "name_en": "Conrad Yokohama",
+   "chain": "Hilton Honors",
+   "brand": "Conrad",
+   "status": "planned",
+   "opening_note": "2027年開業予定",
+   "region": "関東",
+   "prefecture": "神奈川県",
+   "city": "横浜市",
+   "official_url": "https://stories.hilton.com/apac/releases/hilton-to-expand-luxury-portfolio-in-japan-with-conrad-yokohama",
+   "checked_on": "2026-12-23",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジを設置予定",
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プールを設置予定",
+    "available": null
+   },
+   "parking": {
+    "text": null
+   }
+  },
+  {
+   "id": "ヒルトン小田原リゾートスパ",
+   "name_ja": "ヒルトン小田原リゾート＆スパ",
+   "name_en": "Hilton Odawara Resort & Spa",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "神奈川県",
+   "city": "小田原市",
+   "official_url": "https://www.hilton.com/ja/hotels/tyoodhi-hilton-odawara-resort-and-spa/",
+   "checked_on": "2026-10-21",
+   "child": {
+    "text": "6歳未満（未就学児）は添い寝無料",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": "ヒルトンツインは2名、スーペリアツインは3名、和洋室は最大6名",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": "オーシャンラウンジあり（宿泊者専用、1人1日 6,252円）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 3,600円、小学生 1,800円"
+   },
+   "onsen": {
+    "text": "天然温泉大浴場あり（宿泊者無料）",
+    "available": true
+   },
+   "pool": {
+    "text": "屋内外のプール「バーデゾーン」（宿泊者無料、1歳から利用可、小学生以下は18歳以上の同伴が必要）",
+    "available": true
+   },
+   "parking": {
+    "text": "無料（326台）"
+   }
+  },
+  {
+   "id": "ヒルトン横浜",
+   "name_ja": "ヒルトン横浜",
+   "name_en": "Hilton Yokohama",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "神奈川県",
+   "city": "横浜市",
+   "official_url": "https://www.hilton.com/ja/hotels/hndhihi-hilton-yokohama/",
+   "checked_on": "2026-10-14",
+   "child": {
+    "text": "6歳未満は大人と一緒なら宿泊無料（6歳以上は大人料金）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジあり",
+    "available": true
+   },
+   "breakfast": {
+    "text": "有料（ビュッフェ）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 3,000円"
+   }
+  },
+  {
+   "id": "横浜ベイシェラトン-ホテルタワーズ",
+   "name_ja": "横浜ベイシェラトン ホテル&タワーズ",
+   "name_en": "Yokohama Bay Sheraton Hotel & Towers",
+   "chain": "Marriott Bonvoy",
+   "brand": "Sheraton",
+   "status": "open",
+   "opening_note": "",
+   "region": "関東",
+   "prefecture": "神奈川県",
+   "city": "横浜市",
+   "official_url": "https://www.marriott.com/en-us/hotels/tyoys-yokohama-bay-sheraton-hotel-and-towers/overview/",
+   "checked_on": "2026-10-12",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "シェラトンクラブラウンジあり（宿泊人数に含まない子どもは3歳以下無料、4〜12歳 1泊3,190円）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール",
+    "available": true
+   },
+   "parking": {
+    "text": "1時間 880円・1日 1,900円"
+   }
+  },
+  {
+   "id": "リッツカールトン福岡",
+   "name_ja": "ザ・リッツ・カールトン福岡",
+   "name_en": "The Ritz-Carlton, Fukuoka",
+   "chain": "Marriott Bonvoy",
+   "brand": "The Ritz-Carlton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "福岡県",
+   "city": "福岡市",
+   "official_url": "https://www.ritzcarlton.com/en/hotels/fukrz-the-ritz-carlton-fukuoka/overview/",
+   "checked_on": "2026-10-26",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（クラブレベル予約者、20歳未満は6:30〜18:30）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "室内プール（大人専用・有料）",
+    "available": true
+   },
+   "parking": {
+    "text": "1日 3,000円"
+   }
+  },
+  {
+   "id": "ヒルトン福岡シーホーク",
+   "name_ja": "ヒルトン福岡シーホーク",
+   "name_en": "Hilton Fukuoka Sea Hawk",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "福岡県",
+   "city": "福岡市",
+   "official_url": "https://www.hilton.com/ja/hotels/fukhihi-hilton-fukuoka-sea-hawk/",
+   "checked_on": "2026-10-05",
+   "child": {
+    "text": "5歳以下は添い寝無料（6歳以上は大人料金）",
+    "max_age": 5
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジあり（対象客室の宿泊者・ダイヤモンド会員）",
+    "available": true
+   },
+   "breakfast": {
+    "text": "大人 3,600円、6〜12歳 1,800円"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": "屋内プールと夏季の屋外プール（宿泊者 2,200円、3〜17歳 1,100円、3歳未満無料。7〜9月は 2,750円・1,650円。おむつの子どもは不可）",
+    "available": true
+   },
+   "parking": {
+    "text": "1泊 2,000円"
+   }
+  },
+  {
+   "id": "ヒルトン長崎",
+   "name_ja": "ヒルトン長崎",
+   "name_en": "Hilton Nagasaki",
+   "chain": "Hilton Honors",
+   "brand": "Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "長崎県",
+   "city": "長崎市",
+   "official_url": "https://www.hilton.com/ja/hotels/ngsjphi-hilton-nagasaki/",
+   "checked_on": "2026-10-17",
+   "child": {
+    "text": "13歳未満は添い寝無料",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "エグゼクティブラウンジあり",
+    "available": true
+   },
+   "breakfast": {
+    "text": "有料（ビュッフェ）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1日 2,000円"
+   }
+  },
+  {
+   "id": "nagasaki-marriott-hotel",
+   "name_ja": "長崎マリオットホテル",
+   "name_en": "Nagasaki Marriott Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "長崎県",
+   "city": "長崎市",
+   "official_url": "https://www.marriott.com/ja/hotels/ngsmc-nagasaki-marriott-hotel/overview/",
+   "checked_on": "2026-10-27",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "Mクラブラウンジあり（プラチナ以上の会員は無料、その他 9,500円）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "敷地外（近隣のアミュプラザ駐車場を利用）"
+   }
+  },
+  {
+   "id": "コートヤードバイマリオット白馬",
+   "name_ja": "コートヤード・バイ・マリオット白馬",
+   "name_en": "Courtyard by Marriott Hakuba",
+   "chain": "Marriott Bonvoy",
+   "brand": "Courtyard",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "長野県",
+   "city": "白馬村",
+   "official_url": "https://www.marriott.com/en-us/hotels/mmjch-courtyard-hakuba/overview/",
+   "checked_on": "2026-10-24",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温泉あり（白馬姫川温泉）",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料（宿泊者）"
+   }
+  },
+  {
+   "id": "旧軽井沢kikyoキュリオコレクションbyヒルトン",
+   "name_ja": "旧軽井沢KIKYO キュリオ・コレクションbyヒルトン",
+   "name_en": "Kyukaruizawa KIKYO, Curio Collection by Hilton",
+   "chain": "Hilton Honors",
+   "brand": "Curio Collection by Hilton",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "長野県",
+   "city": "軽井沢町",
+   "official_url": "https://www.hilton.com/ja/hotels/mmjkzqq-kyukaruizawa-kikyo/",
+   "checked_on": "2026-10-07",
+   "child": {
+    "text": "12歳以下は大人と同室で宿泊無料（13歳以上は大人扱い）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": "有料（ビュッフェ）"
+   },
+   "onsen": {
+    "text": null,
+    "available": null
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料"
+   }
+  },
+  {
+   "id": "軽井沢マリオットホテル",
+   "name_ja": "軽井沢マリオットホテル",
+   "name_en": "Karuizawa Marriott Hotel",
+   "chain": "Marriott Bonvoy",
+   "brand": "Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "長野県",
+   "city": "軽井沢町",
+   "official_url": "https://www.marriott.com/ja/hotels/mmjkh-karuizawa-marriott-hotel/",
+   "checked_on": "2026-12-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温泉あり（コテージや一部客室に温泉風呂）",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料（宿泊者）"
+   }
+  },
+  {
+   "id": "伊豆マリオットホテル修善寺",
+   "name_ja": "伊豆マリオットホテル修善寺",
+   "name_en": "Izu Marriott Hotel Shuzenji",
+   "chain": "Marriott Bonvoy",
+   "brand": "Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "中部",
+   "prefecture": "静岡県",
+   "city": "伊豆市",
+   "official_url": "https://www.marriott.com/en-us/hotels/fsziz-izu-marriott-hotel-shuzenji/overview/",
+   "checked_on": "2026-10-27",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温泉大浴場あり",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料（宿泊者）"
+   }
+  },
+  {
+   "id": "シェラトン鹿児島",
+   "name_ja": "シェラトン鹿児島",
+   "name_en": "Sheraton Kagoshima",
+   "chain": "Marriott Bonvoy",
+   "brand": "Sheraton",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "鹿児島県",
+   "city": "鹿児島市",
+   "official_url": "https://www.marriott.com/ja/hotels/kojsi-sheraton-kagoshima/overview/",
+   "checked_on": "2026-10-25",
+   "child": {
+    "text": null,
+    "max_age": null
+   },
+   "capacity": {
+    "text": null,
+    "max_guests": null
+   },
+   "lounge": {
+    "text": "クラブラウンジあり（クラブルーム宿泊者・プラチナ以上の会員）",
+    "available": true
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温泉あり（宿泊者・スパ利用者限定）",
+    "available": true
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "1時間 300円・1日 1,500円"
+   }
+  },
+  {
+   "id": "フェアフィールドバイマリオット鹿児島垂水",
+   "name_ja": "フェアフィールド・バイ・マリオット・鹿児島たるみず桜島",
+   "name_en": "Fairfield by Marriott Kagoshima Sakurajima",
+   "chain": "Marriott Bonvoy",
+   "brand": "Fairfield by Marriott",
+   "status": "open",
+   "opening_note": "",
+   "region": "九州・沖縄",
+   "prefecture": "鹿児島県",
+   "city": "垂水市",
+   "official_url": "https://www.marriott.com/en-us/hotels/kojfi-fairfield-kagoshima-sakurajima/overview/",
+   "checked_on": "2026-10-16",
+   "child": {
+    "text": "12歳以下は添い寝無料（大人1名につき子ども1名）",
+    "max_age": 12
+   },
+   "capacity": {
+    "text": "1室大人2名まで（エキストラベッドなし）",
+    "max_guests": 2
+   },
+   "lounge": {
+    "text": null,
+    "available": null
+   },
+   "breakfast": {
+    "text": null
+   },
+   "onsen": {
+    "text": "温浴施設なし",
+    "available": false
+   },
+   "pool": {
+    "text": null,
+    "available": null
+   },
+   "parking": {
+    "text": "無料（宿泊者）"
+   }
+  }
+ ]
+}
