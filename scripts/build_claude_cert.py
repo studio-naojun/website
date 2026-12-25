@@ -213,10 +213,16 @@ def hub():
 def practice(c):
     m=META[c];n=bank(c);code=e(m['code']);sets=len(m['sets'])
     scored=f'本番は{m["items"]}問のうち{m["scored"]}問だけが採点対象です。どれが採点外かは受験者には分かりません。' if m['scored'] else '本番で採点外の問題があるかどうかは、公式ガイドに書かれていません。'
-    if m['draw']:shape=f'{m["cases"]}つのシナリオに{m["perCase"]}問ずつ、合計{n}問あります。練習では全問を解けます。模試では本番と同じように{m["draw"]}つを無作為に選び、{exam_items(c)}問・{m["minutes"]}分で解きます。'
+    if m['draw']:
+        total=m['cases']*m['perCase']
+        lead=f'1回分は{m["cases"]}つのシナリオに{m["perCase"]}問ずつ、合計{total}問です。{sets}回分・{n}問あります。' if sets>1 else f'{m["cases"]}つのシナリオに{m["perCase"]}問ずつ、合計{n}問あります。'
+        shape=lead+f'練習では全問を解けます。模試では本番と同じように{"選んだ回の" if sets>1 else ""}{m["draw"]}つを無作為に選び、{exam_items(c)}問・{m["minutes"]}分で解きます。'
     elif sets>1:shape=f'{sets}回分・{n}問あります。第1〜{sets-1}回を練習モードで解き、第{sets}回は模試モードで仕上げるのがおすすめです。'
     else:shape=f'本番と同じ{n}問が1回分です。まず練習モードで解いて間違いを見直し、日を空けて模試モードで解くのがおすすめです。'
-    multi=f'シナリオごとに「2つ選択」が{m["multi"]//m["cases"]}問' if m['draw'] else f'{"各回に" if sets>1 else ""}「2つ選択」が{m["multi"]}問'
+    if not m['multi']:multi='すべて4択の単一選択です。'
+    else:
+        head=f'シナリオごとに「2つ選択」が{m["multi"]//m["cases"]}問' if m['draw'] else f'{"各回に" if sets>1 else ""}「2つ選択」が{m["multi"]}問'
+        multi=head+'あります。本番でも選ぶ数は問題文に示されますが、複数選択の割合は公表されていません。'
     counts=f'{m["items"]}問・{m["minutes"]}分・{m["pass"]}点で合格（本番と同じ）'
     body=f'''<main id="main" class="wrap" tabindex="-1" data-code="{c}">
 <div class="top"><h1>{code} 練習問題<small lang="en">{e(m["name"])}</small></h1>
@@ -224,7 +230,7 @@ def practice(c):
 <details class="about"><summary>この問題集について・使い方</summary><ul>
 <li>{shape}</li>
 <li>公式ガイドv{e(m["version"])}（{when(m)}から）の分野と比重に合わせています。<a href="{e(m["guideUrl"])}" target="_blank" rel="noopener noreferrer">公式ガイド（英語PDF）↗</a>　<a href="{e(m["certUrl"])}" target="_blank" rel="noopener noreferrer">公式の認定ページ ↗</a></li>
-<li>{multi}あります。本番でも選ぶ数は問題文に示されますが、複数選択の割合は公表されていません。</li>
+<li>{multi}</li>
 <li>{scored}</li>
 <li>模試で安定して80%以上が、この問題集での目安です。</li>
 <li>非公式の教材です。実際の試験問題ではありません。問題と解説はAIで作り、別のAIが解き直して確認しています。人の専門家の監修は受けていません。</li></ul></details></div>
