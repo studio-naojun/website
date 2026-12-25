@@ -200,9 +200,30 @@ def breadcrumb_list(url: str, title: str) -> dict[str, object] | None:
     }
 
 
+OG_IMAGES: list[tuple[str, str, str]] = [
+    ("/stay/", "/assets/og/stay.png", "NaoJun Stay Atlas｜ヒルトン・マリオットの子連れホテル検索"),
+    ("/works/ametsuta/", "/assets/og/ametsuta.png", "アメツタ｜無料ブラウザゲーム｜NAOJUN STUDIOS"),
+    ("/tools/", "/assets/og/tools.png", "NAOJUN STUDIOSの無料ブラウザツール"),
+    ("/ai-shiritori/", "/assets/og/tools.png", "AIしりとり｜無料ブラウザゲーム｜NAOJUN STUDIOS"),
+    ("/admissions/", "/assets/og/admissions.png", "K.A.N.A.D.E. 中学受験レポート｜NAOJUN STUDIOS"),
+    ("/investment/", "/assets/og/investment.png", "投資レポート｜NaoJun Investment Observatory"),
+    ("/ai-dev/", "/assets/og/ai-dev.png", "AI開発・セキュリティ日報｜NAOJUN STUDIOS"),
+    ("/futurecast/", "/assets/og/futurecast.png", "FUTURECAST 未来予想台帳｜NAOJUN STUDIOS"),
+]
+DEFAULT_OG_IMAGE = ("/assets/og/studio.png", "NAOJUN STUDIOS｜日々に、小さな発明を。")
+
+
+def og_image_for(path: str) -> tuple[str, str]:
+    for prefix, img_path, alt in OG_IMAGES:
+        if path.startswith(prefix):
+            return SITE_URL + img_path, alt
+    return SITE_URL + DEFAULT_OG_IMAGE[0], DEFAULT_OG_IMAGE[1]
+
+
 def discovery_block(url: str, title: str, description: str, article: dict[str, str] | None) -> str:
     page_type = "article" if article else "website"
     path = url.removeprefix(SITE_URL)
+    og_image_url, og_image_alt = og_image_for(path)
     structured: dict[str, object]
     organization = {
         "@type": "Organization",
@@ -217,6 +238,7 @@ def discovery_block(url: str, title: str, description: str, article: dict[str, s
             "@type": "Article",
             "headline": article["title"] or title,
             "description": article["summary"] or description,
+            "image": og_image_url,
             "datePublished": article["first_published_at"] or article["published_at"],
             "mainEntityOfPage": url,
             "publisher": organization,
@@ -273,6 +295,8 @@ def discovery_block(url: str, title: str, description: str, article: dict[str, s
     esc_title = html.escape(title, quote=True)
     esc_description = html.escape(description, quote=True)
     esc_url = html.escape(url, quote=True)
+    esc_og_img = html.escape(og_image_url, quote=True)
+    esc_og_alt = html.escape(og_image_alt, quote=True)
     return "\n".join(
         [
             MARKER_START,
@@ -283,7 +307,11 @@ def discovery_block(url: str, title: str, description: str, article: dict[str, s
             f'  <meta property="og:title" content="{esc_title}">',
             f'  <meta property="og:description" content="{esc_description}">',
             f'  <meta property="og:url" content="{esc_url}">',
-            '  <meta name="twitter:card" content="summary">',
+            f'  <meta property="og:image" content="{esc_og_img}">',
+            '  <meta property="og:image:width" content="1200">',
+            '  <meta property="og:image:height" content="630">',
+            f'  <meta property="og:image:alt" content="{esc_og_alt}">',
+            '  <meta name="twitter:card" content="summary_large_image">',
             f'  <script type="application/ld+json">{json_ld}</script>',
             MARKER_END,
         ]
