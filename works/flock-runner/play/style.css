@@ -1,3 +1,7 @@
+@font-face{font-family:"FR Display";src:url("./fonts/kaisei-decol-japanese.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+2000-FFFF}
+@font-face{font-family:"FR Display";src:url("./fonts/kaisei-decol-latin.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"FR Text";src:url("./fonts/zen-kaku-gothic-new-japanese.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+2000-FFFF}
+@font-face{font-family:"FR Text";src:url("./fonts/zen-kaku-gothic-new-latin.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0000-00FF}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#141832}
 body{position:fixed;inset:0}

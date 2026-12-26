@@ -1,6 +1,7 @@
 // 切り絵ふうの絵をその場で描き、一度だけ小さな画像に焼いて使い回す。外部の素材は使わない。
 export const INK = '#2b3050', CREAM = '#fff8ea', PAPER = '#fffaf0', GOLD = '#f6b93b', VERMILION = '#e2502f', HOT = '#ff1f4f';
-export const FONT = '"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif';
+/** 見出しと数字は Kaisei Decol、小さな文字は Zen Kaku Gothic New。どちらも同じ場所に置いた部分フォント(OFL)。 */
+export const DISPLAY = '"FR Display","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif', TEXT = '"FR Text","Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif';
 const TAU = Math.PI * 2, W = 1280, H = 720;
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -19,6 +20,10 @@ export function bake(w, h, k, draw) {
 export function put(g, s, x, y) { g.drawImage(s.c, x, y, s.w, s.h); }
 export function putCentered(g, s, x = 0, y = 0, scale = 1) { g.drawImage(s.c, x - s.w * scale / 2, y - s.h * scale / 2, s.w * scale, s.h * scale); }
 
+let scarf = [VERMILION, '#b8392a'];
+/** えりまきの色。変えたら先頭の鳥だけ描き直す。 */
+export function setScarf(colors) { if (colors[0] === scarf[0] && colors.length === scarf.length) return; scarf = colors; for (const k of [...memo.keys()]) if (/^(bird:hero|white:hero|phase:)/.test(k)) memo.delete(k); }
+export const scarfColors = () => scarf;
 const memo = new Map();
 function once(key, make) { let v = memo.get(key); if (!v) { v = make(); memo.set(key, v); } return v; }
 
@@ -115,7 +120,7 @@ function birdParts(g, type, up, alert) {
   }
   if (type === 'hero') {
     // えりまき
-    g.save(); bodyPath(g, type); g.clip(); g.fillStyle = VERMILION; g.beginPath(); g.moveTo(-14, -9); g.bezierCurveTo(-5, 3, 8, 7, 21, 1.5); g.lineTo(20, 7.6); g.bezierCurveTo(8, 13.5, -8, 8, -18, -3); g.closePath(); g.fill();
+    g.save(); bodyPath(g, type); g.clip(); g.fillStyle = scarf[0]; g.beginPath(); g.moveTo(-14, -9); g.bezierCurveTo(-5, 3, 8, 7, 21, 1.5); g.lineTo(20, 7.6); g.bezierCurveTo(8, 13.5, -8, 8, -18, -3); g.closePath(); g.fill();
     g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.moveTo(-14, -9); g.bezierCurveTo(-5, 3, 8, 7, 21, 1.5); g.lineTo(21, 3.4); g.bezierCurveTo(8, 9, -6, 5, -15.5, -7); g.closePath(); g.fill(); g.restore();
     // 小さな金の冠
     g.save(); g.translate(3.6, -16.6); g.rotate(-.1); g.fillStyle = '#f5b52e'; g.beginPath(); g.moveTo(-7, 2); g.lineTo(-8.4, -7.5); g.lineTo(-3.7, -3.6); g.lineTo(0, -10); g.lineTo(3.7, -3.6); g.lineTo(8.4, -7.5); g.lineTo(7, 2); g.quadraticCurveTo(0, 4.4, -7, 2); g.closePath(); g.fill();

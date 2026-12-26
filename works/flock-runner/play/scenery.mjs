@@ -1,5 +1,5 @@
 // 五つの空と、昼と夜の空。奥から手前へ重ねた切り絵の層を、速さを変えて流す。
-import { seeded, bake, star } from './art.mjs';
+import { seeded, bake, star } from './art.mjs?v=20261226b';
 const TAU = Math.PI * 2, W = 1280, H = 720, TILE = 1600;
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 function lin(g, x0, y0, x1, y1, stops) { const l = g.createLinearGradient(x0, y0, x1, y1); stops.forEach(([t, c]) => l.addColorStop(t, c)); return l; }
