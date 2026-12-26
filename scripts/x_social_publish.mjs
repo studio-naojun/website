@@ -100,11 +100,12 @@ async function sealBilling(root,billing,receiptId,xId,log=()=>{}){
     return null;
   }
 }
-const cleanUrl=v=>{
+export const cleanUrl=v=>{
   try{
     const x=new URL(v);
     if(x.protocol!=='https:'||x.hostname!=='naojun.jp'||x.username||x.password||x.hash)return null;
-    if(!/^\/(?:investment|admissions|ai-dev|tools|works)\/[a-zA-Z0-9/_-]{1,170}\/$/.test(x.pathname))return null;
+    if(!/^\/(?:investment|admissions|ai-dev|tools|works)\/[a-zA-Z0-9/_-]{1,170}\/$/.test(x.pathname)&&
+      !/^\/claude-cert\/(?:[a-z0-9-]{1,40}\/)?$/.test(x.pathname))return null;
     return x;
   }catch{return null;}
 };
@@ -130,7 +131,7 @@ export function verifyApproval(document,now=new Date()){
   if(!c.text.includes(utm.href))return null;
   return {...c,postUrl:utm.href,handle:ACCOUNTS[c.account]};
 }
-const asUrl=(row,source,campaign)=>{
+export const asUrl=(row,source,campaign)=>{
   const wanted=source.replace(/[?#].*$/,'').replace(/\/$/,'');
   const expanded=(row?.entities?.urls||[]).flatMap(u=>[u.expanded_url,u.unwound_url]);
   return expanded.some(v=>{
