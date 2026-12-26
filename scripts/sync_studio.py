@@ -271,6 +271,17 @@ def with_shared_assets(source):
     else:source=source.replace('<title>','<meta name="theme-color" content="#ffffff">\n  <title>',1)
     return source
 
+# Home-screen (app icon) tags. site.webmanifest has no start_url on purpose: each page opens itself.
+APP_HEAD=('  <!-- studio:app:start -->\n'
+          '  <link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
+          '  <link rel="manifest" href="/site.webmanifest">\n'
+          '  <meta name="apple-mobile-web-app-title" content="NAOJUN">\n'
+          '  <!-- studio:app:end -->')
+
+def with_app_head(source):
+    source=re.sub(r'\n[ \t]*<!-- studio:app:start -->.*?<!-- studio:app:end -->','',source,flags=re.S)
+    return re.sub(r'<meta name="theme-color" content="[^"]*">',lambda m:m[0]+'\n'+APP_HEAD,source,count=1)
+
 def with_body_class(source,required):
     def body(match):
         tag=match[0];classes=re.search(r'\bclass=(["\'])(.*?)\1',tag)
@@ -391,6 +402,8 @@ def sync_page(root,path,source):
     source=source.replace('class="skip-link"','class="ns-skip"')
     if 'class="ns-skip"' not in source:source=re.sub(r'(<body[^>]*>)',r'\1\n<a class="ns-skip" href="#main">本文へスキップ</a>',source,count=1)
     source=with_shared_assets(source)
+    # FUTURECAST pages are rebuilt byte-for-byte by tools/futurecast; they use the root icon fallback.
+    if not rel.startswith('futurecast/'):source=with_app_head(source)
     # Pages that promise to run without any script keep that promise.
     if not re.search(r'<body\b[^>]*\bns-static\b',source):source=with_scripts(source)
     if '_templates' in Path(rel).parts:return source
