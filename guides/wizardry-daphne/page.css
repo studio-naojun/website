@@ -1,5 +1,5 @@
 /* ウィズダフネ研究ノートだけの部品。色は --ns- 変数のみ。 */
-.wzd-article section{scroll-margin-top:var(--ns-5)}
+.wzd-article section,.wzd-article h3[id]{scroll-margin-top:var(--ns-5)}
 :where(.wzd-article section)>*+*{margin-top:1.5em}
 .wzd-article .ns-facts{font-size:var(--ns-fs-small)}
 .wzd-warn{border-left:4px solid var(--ns-alert)}
@@ -14,6 +14,9 @@
 #roles>:not(.ns-scroll),#twelve>:not(.ns-scroll),#appendix>:not(.ns-scroll):not(.wzd-filter){max-width:var(--ns-measure)}
 .wzd-article .ns-scroll>table{min-width:36rem}
 .wzd-article .ns-scroll>.wzd-appendix{min-width:82rem}
+.wzd-article .ns-scroll>.wzd-narrow{min-width:0}
+.wzd-jump{display:flex;flex-wrap:wrap;gap:0 var(--ns-4)}
+.wzd-jump a{display:inline-block;padding-block:8px}
 #twelve .wzd-table{min-width:60rem}
 #roles .wzd-table{min-width:52rem}
 .wzd-appendix th[scope=row]{position:sticky;left:0;min-width:9em;max-width:11em;white-space:normal;background:var(--ns-paper)}
