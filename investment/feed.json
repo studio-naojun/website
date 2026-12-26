@@ -1,7 +1,17 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-21T10:06:37+09:00",
+  "updated_at": "2026-12-26T18:18:20+09:00",
   "entries": [
+    {
+      "id": "weekly-2026-12-26",
+      "type": "weekly",
+      "published_at": "2026-12-26",
+      "title": "株価反発でも長期金利は5%台――米中休戦と粘着PCEを検証する",
+      "summary": "基準日：2026-12-26 JST。対象期間12/19〜25。米株は12/24短縮取引が最終、12/25休場。中心認識：需要の回復と高い資本コスト、政策リスクの選別。確信度中。",
+      "path": "weekly/2026-12-26/",
+      "source_cycle": "investment-weekly-2026-12-26",
+      "web_only": true
+    },
     {
       "id": "weekly-2026-11-21",
       "type": "weekly",
