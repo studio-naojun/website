@@ -1,5 +1,16 @@
 {
   "schemaVersion": 1,
-  "published": [],
+  "published": [
+    {
+      "id": "claude_cert_x_overview_202612",
+      "textSha256": "b21912a9eef80e7b66d75d8c55b73c73bfa4c28cec1cdbc837976e9a9c00621e",
+      "canonicalUrl": "https://naojun.jp/claude-cert/",
+      "campaignId": "claude_cert_x_overview_202612",
+      "xId": "2136675770420388167",
+      "xUrl": "https://x.com/naojun_security/status/2136675770420388167",
+      "publishedAt": "2026-12-26T04:09:35.386Z",
+      "status": "posted"
+    }
+  ],
   "uncertain": []
 }
