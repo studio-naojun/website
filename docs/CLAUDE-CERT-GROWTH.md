@@ -161,8 +161,8 @@ CCDV-F や CCAR-F の準備では、Claude Platform Docs・Claude Code Docs・MC
 
 | 優先 | 施策 | 効果の見込み | 手間 | 確信度 | 状態 / 承認メモ |
 |---|---|---|---|---|---|
-| **P0** | **Google Search Console で `/claude-cert/` と5試験URLのインデックス登録を申請**（＋サイトマップ再送信） | 高（現在Google未登録0件→検索露出の前提条件） | 小（5〜10分） | 高 | **未実行・Jun承認必須**（検索登録申請） |
-| **P0** | **X・Bluesky の紹介文（1,850問・UTM付き）を承認後に公開**（案1→数日空けて案2、同文連投なし） | 中〜高（即時到達＋初期クロール促進・12/31目標への最短経路） | 小（10分） | 中〜高 | **案作成済み・Jun承認必須**（外部投稿）。※`ops-portal` の `social-growth.js` URL許可正規表現は `/claude-cert/` 未対応 |
+| **P0** | **Google Search Console で `/claude-cert/` と5試験URLのインデックス登録を申請**（＋サイトマップ再送信） | 高（現在Google未登録0件→検索露出の前提条件） | 小（5〜10分） | 高 | **今回は見送り**（Jun指示によりSearch Console作業は対象外） |
+| **P0** | **X・Bluesky の紹介文（1,850問・UTM付き）を承認後に公開**（案1→数日空けて案2、同文連投なし） | 中〜高（即時到達＋初期クロール促進・12/31目標への最短経路） | 小（10分） | 中〜高 | **投稿前確認待ち（未投稿）**：Bluesky は `content/social.json` 追加後に既存 `discovery-pulse.yml`（手動 `workflow_dispatch` あり）で配信可能。X は既存 Actions に `/claude-cert/` 手動投稿経路なし（`x_social_publish.mjs` 拡張または手動投稿が必要） |
 | **P1** | **技術ブログ（Zenn / Qiita 等）へ比較記事・学習メモ記事を1〜2本公開**（1,850問・UTM付き） | 高（受験検討層の検索クエリ「Claude認定試験 対策 / CCAO-F / CCAR-F」でドメイン権威を借りて上位獲得・継続流入） | 中（1〜2時間/本） | 高 | **構成と導入案作成済み・Jun承認必須**（外部投稿） |
 | **P1** | **各試験ページSEO強化（静的出題分野と比重・`title`/`description`・試験別`FAQPage`・相互リンク）＋内部リンク強化（`ai-dev/`, `tools/3lines/` 3記事）** | 中（個別試験・分野クエリでの検索適合度向上＋開発者読者の回遊経路強化） | 小（済） | 高 | **本ブランチで実装・検証済み**（`claude-cert/data/` 未変更・`main`反映はJun承認後） |
 | **P2** | **Bing Webmaster Tools 確認と IndexNow 送信確認** | 低〜中（サイト30日流入でBing 23・Yahoo 17と実績大。`discovery-pulse.yml` 経由で `main` push時に自動通知されるが登録状態は未確認） | 小（10分） | 中 | **未確認・申請操作はJun承認後** |
