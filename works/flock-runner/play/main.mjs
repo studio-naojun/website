@@ -14,12 +14,17 @@ const UI = Object.freeze({
   mute: rect(1206, 8, 62, 54),
   flock: rect(150, 392, 470, 270), phase: rect(660, 392, 470, 270),
   normal: rect(200, 300, 420, 250), easy: rect(660, 300, 420, 250),
-  back: rect(36, 30, 160, 62),
+  back: rect(36, 30, 160, 62), leave: rect(22, 668, 184, 44),
   retry: rect(440, 584, 400, 88), share: rect(890, 594, 250, 68), home: rect(140, 594, 250, 68)
 });
 const inRect = (p, r) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
 
 bindMusic(music);
+
+// 家族版（BUNKER:N / Yaneura）だけが入れる窓口。公開版には無く、記録は端末内だけになる。
+const family = globalThis.__FLOCK_FAMILY || null;
+const boardKey = (mode, easy) => (mode === 'phase' ? 'phase' : easy ? 'easy' : 'normal');
+const BOARD_NAMES = { normal: '群れで渡る NORMAL', easy: '群れで渡る EASY', phase: '昼と夜' };
 
 /* ---- 保存（使えなくても遊べる） ---- */
 const KEYS = { flock: 'flock-runner.web.flock.v1', phase: 'flock-runner.web.phase.v1', muted: 'flock-runner.web.muted' };
@@ -76,6 +81,13 @@ function finish() {
   const mode = state.modeKey, score = modes[mode].score(state), entry = { score, easy: !!state.modeData.easy };
   const board = [...loadBoard(mode), entry].sort((a, b) => b.score - a.score).slice(0, 3);
   state.score = score; state.board = board; state.rank = board.indexOf(entry); state.saved = write(KEYS[mode], JSON.stringify(board));
+  if (family) {
+    state.key = boardKey(mode, entry.easy);
+    const before = family.boards()[state.key];
+    state.myBest = before.find((e) => e.profile === family.player?.profile)?.score || 0;
+    state.topBefore = before[0]?.score || 0;
+    family.record(state.key, score);
+  }
   state.notice = ''; music.stop(); go(SCREEN.RESULT);
 }
 function toTitle() { music.stop(); resetWorld(1); go(SCREEN.TITLE); }
@@ -111,6 +123,7 @@ function onDown(event) {
   const p = logicalPoint(event);
   if (inRect(p, UI.mute)) { toggleMute(); return; }
   if (state.screen === SCREEN.TITLE) {
+    if (family?.backUrl && inRect(p, UI.leave)) { location.assign(family.backUrl); return; }
     if (inRect(p, UI.flock)) go(SCREEN.DIFFICULTY);
     else if (inRect(p, UI.phase)) start('phase');
   } else if (state.screen === SCREEN.DIFFICULTY) {
@@ -213,7 +226,10 @@ function drawTitle(dt, time) {
   ctx.save(); ctx.translate(-46, -188); drawFlock(ctx, demo, dt, time, true); ctx.restore();
   text(ctx, 'FLOCK RUNNER', 720, 176, 96, { align: 'center', color: CREAM, stroke: '#2b2450', width: 18, max: 860 });
   text(ctx, 'ことりの渡り', 720, 250, 46, { align: 'center', color: '#ffe9a0', stroke: '#2b2450', width: 12 });
-  text(ctx, 'ちいさな群れで、どこまでも', 720, 304, 24, { align: 'center', color: '#fff', stroke: '#2b2450', width: 7 });
+  const top = family?.boards().normal[0];
+  const line = top ? `家族の1位は ${top.principal}　${top.score.toLocaleString('en-US')}点（群れ NORMAL）` : family ? '家族ランキングに記録を残そう' : 'ちいさな群れで、どこまでも';
+  text(ctx, line, 720, 304, 24, { align: 'center', color: '#fff', stroke: '#2b2450', width: 7, max: 760 });
+  if (family?.backUrl) button(UI.leave, '← もどる', 22);
   card(UI.flock, focused(0));
   ctx.save(); ctx.translate(385, 470); ctx.translate(-70, 8); drawBird(ctx, 'leaf', .5 + .4 * Math.sin(time * 9), { scale: 1.1 }); ctx.translate(140, 0); drawBird(ctx, 'spark', .5 + .4 * Math.sin(time * 9 + 2), { scale: 1.1 }); ctx.translate(-70, -12); drawBird(ctx, 'hero', .5 + .4 * Math.sin(time * 8), { scale: 1.3 }); ctx.restore();
   text(ctx, '群れで渡る', 385, 566, 46, { align: 'center' });
@@ -251,6 +267,39 @@ function drawCount(dt, time) {
   const lines = phase ? ['昼の鳥は昼の幕を、夜の鳥は夜の幕をぬける', 'タップで切りかえ。霧は近くでタップ'] : ['長押しで上へ、離すと下へ', 'すばやく2回タップで ほしかぜ（手に入れると使える）'];
   lines.forEach((l, i) => text(ctx, l, 640, 540 + i * 46, 28, { align: 'center', color: '#fff', stroke: '#2b2450', width: 8 }));
 }
+function badge(label) { plate(ctx, 790, 62, 216, 48, 24, GOLD); text(ctx, label, 898, 95, 26, { align: 'center', max: 196 }); }
+function medal(i, y) { ctx.fillStyle = [GOLD, '#b7bccf', '#d99a6c', '#c9ccdc'][i]; star(ctx, 432, y - 11, 17, 7.6, 5); ctx.fill(); text(ctx, String(i + 1), 476, y, 28, { align: 'center' }); }
+function mark(y) { ctx.fillStyle = 'rgba(246,185,59,.3)'; ctx.beginPath(); ctx.roundRect(390, y - 36, 500, 46, 23); ctx.fill(); }
+function drawDeviceBoard() {
+  if (state.rank === 0) badge('自己ベスト！');
+  ctx.fillStyle = 'rgba(43,48,80,.12)'; ctx.fillRect(330, 278, 620, 2);
+  text(ctx, 'この端末の TOP 3', 640, 322, 22, { align: 'center', color: '#5d6284' });
+  for (let i = 0; i < 3; i += 1) {
+    const e = state.board[i], y = 374 + i * 52, mine = i === state.rank;
+    if (mine) mark(y);
+    medal(i, y);
+    text(ctx, e ? e.score.toLocaleString('en-US') : '—', 850, y, 32, { align: 'right', color: e ? INK : '#b0b3c4' });
+    if (e?.easy) text(ctx, 'EASY', 540, y - 2, 18, { color: '#2f7d75' });
+  }
+  if (family?.error) text(ctx, '家族ランキングを読み込めませんでした', 640, 536, 18, { align: 'center', color: VERMILION });
+}
+function drawFamilyBoard() {
+  if (state.score > 0 && state.score > state.topBefore) badge('家族で1位！');
+  else if (state.score > 0 && state.score > state.myBest) badge('自己ベスト！');
+  ctx.fillStyle = 'rgba(43,48,80,.12)'; ctx.fillRect(330, 278, 620, 2);
+  text(ctx, `家族ランキング（${BOARD_NAMES[state.key]}）`, 640, 318, 22, { align: 'center', color: '#5d6284' });
+  const list = family.boards()[state.key].slice(0, 4);
+  list.forEach((e, i) => {
+    const y = 368 + i * 48;
+    if (e.profile === family.player?.profile) mark(y);
+    medal(i, y);
+    text(ctx, e.principal, 528, y, 28, { max: 160 });
+    text(ctx, e.score.toLocaleString('en-US'), 850, y, 32, { align: 'right' });
+  });
+  if (!list.length) text(ctx, 'まだ記録がありません', 640, 400, 24, { align: 'center', color: '#b0b3c4' });
+  const note = family.status?.();
+  if (note) text(ctx, note, 640, 544, 17, { align: 'center', color: VERMILION });
+}
 function drawResult(dt, time) {
   const phase = state.modeKey === 'phase', data = state.modeData;
   drawSky(ctx, phase ? 5 : data.stage, time * 50, time, dt);
@@ -259,17 +308,7 @@ function drawResult(dt, time) {
   text(ctx, phase ? '昼と夜' : `群れで渡る${data.easy ? '（EASY）' : ''}`, 640, 96, 26, { align: 'center', color: '#5d6284' });
   text(ctx, state.score.toLocaleString('en-US'), 640, 202, 104, { align: 'center', max: 620 });
   text(ctx, phase ? `いちばん長い れんぞく ${data.maxCombo}` : `ステージ${data.stage}「${stageTheme(data.stage).name}」まで渡った`, 640, 250, 25, { align: 'center', color: '#5d6284' });
-  if (state.rank === 0) { plate(ctx, 790, 62, 216, 48, 24, GOLD); text(ctx, '自己ベスト！', 898, 95, 26, { align: 'center' }); }
-  ctx.fillStyle = 'rgba(43,48,80,.12)'; ctx.fillRect(330, 278, 620, 2);
-  text(ctx, 'この端末の TOP 3', 640, 322, 22, { align: 'center', color: '#5d6284' });
-  for (let i = 0; i < 3; i += 1) {
-    const e = state.board[i], y = 374 + i * 52, mine = i === state.rank;
-    if (mine) { ctx.fillStyle = 'rgba(246,185,59,.3)'; ctx.beginPath(); ctx.roundRect(390, y - 36, 500, 48, 24); ctx.fill(); }
-    ctx.fillStyle = [GOLD, '#b7bccf', '#d99a6c'][i]; star(ctx, 432, y - 11, 17, 7.6, 5); ctx.fill();
-    text(ctx, String(i + 1), 476, y, 28, { align: 'center' });
-    text(ctx, e ? e.score.toLocaleString('en-US') : '—', 850, y, 32, { align: 'right', color: e ? INK : '#b0b3c4' });
-    if (e?.easy) text(ctx, 'EASY', 540, y - 2, 18, { color: '#2f7d75' });
-  }
+  if (family && !family.error) drawFamilyBoard(); else drawDeviceBoard();
   if (!state.saved) text(ctx, 'この端末には記録を保存できません', 640, 534, 18, { align: 'center', color: VERMILION });
   button(UI.retry, 'もう一度', 36, { fill: VERMILION, color: '#fff', focused: focused(0) });
   button(UI.share, '結果を共有', 24, { focused: focused(1) });
