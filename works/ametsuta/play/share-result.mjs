@@ -1,8 +1,7 @@
 // A deliberate, user-triggered share. No automatic posting or personal identifiers.
 import {ZONES, zoneIndex, paintZone, paper} from './world.mjs?v=20261226-shino-d';
-import {poseKoharu, drawKoharu, createTerumaru, drawTerumaru} from './chara.mjs?v=20261226-shino-d';
-import {drawLogo, serif} from './stage.mjs?v=20261226-shino-d';
-import {STAMPS, drawStamp} from './goshuin.mjs?v=20261226-shino-d';
+import {poseTeruko, drawTeruko} from './teruko.mjs?v=20261226-teruko-a';
+import {drawPlatform, serif} from './stage.mjs?v=20261226-shino-d';
 
 export const SHARE_URL = 'https://naojun.jp/works/ametsuta/?utm_source=share&utm_medium=earned&utm_campaign=ametsuta-record-share-202612';
 export const CARD_W = 1080, CARD_H = 1350;
@@ -27,29 +26,15 @@ export function shareCopy(height, best, record = false) {
     : `アメツタで${meters(height)} m登った（自己ベスト ${meters(best)} m）。雨のやまない山を登る、指一本の無料ゲーム。`;
 }
 
-/** The picture friends receive: height, zone and characters only. No names, no other records. */
-export function drawShareCard(canvas, {height, record}) {
-  canvas.width = CARD_W; canvas.height = CARD_H;
-  const g = canvas.getContext('2d'), W = CARD_W, H = CARD_H, z = zoneIndex(height), zone = ZONES[z];
-  paintZone(g, z, W, H); paper(g, W, H, .5);
-  const light = g.createRadialGradient(W * .66, H * .5, 0, W * .66, H * .5, W * .62); light.addColorStop(0, 'rgba(255,246,222,.6)'); light.addColorStop(1, 'rgba(255,244,214,0)'); g.fillStyle = light; g.fillRect(0, 0, W, H);
-  // Petals behind
-  for (let i = 0; i < 14; i++) { const q = n => { const v = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); }; g.save(); g.translate(q(1) * W, q(2) * H * .92); g.rotate(q(3) * 6); g.scale(5 + q(4) * 5, 4 + q(5) * 4); g.fillStyle = ['#FFC2D4', '#FFFFFF', '#FF9FB9', '#D8F29C'][i % 4]; g.beginPath(); g.moveTo(0, -4); g.bezierCurveTo(3.6, -3, 3.4, 2.4, .7, 4); g.lineTo(0, 3); g.lineTo(-.7, 4); g.bezierCurveTo(-3.4, 2.4, -3.6, -3, 0, -4); g.fill(); g.restore(); }
-  drawLogo(g, 300, 128, 430);
-  // Zone name, set vertically like a shrine banner
-  g.save(); g.translate(W - 112, 60); const chars = [...zone.name], bh = 74 + chars.length * 66; g.fillStyle = 'rgba(28,22,58,.28)'; g.fillRect(-46, 8, 104, bh); g.fillStyle = '#D93E2F'; g.fillRect(-52, 0, 104, bh); g.strokeStyle = '#FFE3A8'; g.lineWidth = 3; g.strokeRect(-43, 9, 86, bh - 18); g.fillStyle = '#FFF8EA'; g.font = `800 58px ${serif}`; g.textAlign = 'center'; g.textBaseline = 'middle'; chars.forEach((c, i) => g.fillText(c, 0, 70 + i * 66)); g.restore();
-  const mate = createTerumaru(); mate.t = .9; mate.mood = 'quiet';
-  drawKoharu(g, poseKoharu(record ? 'warm' : 'heart'), {x: 716, y: 1742, H: 1300, bust: true});
-  drawTerumaru(g, mate, {x: 200, y: 800, H: 180, look: .7});
-  // Height
-  g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.lineJoin = 'round'; const num = meters(height), f = num.length > 4 ? 158 : 190;
-  g.save(); g.translate(56, 332); g.rotate(-.035); g.fillStyle = record ? '#D93E2F' : '#2B2650'; const tag = record ? '自己ベスト更新' : '今回の記録'; g.font = `800 46px ${serif}`; const tw = g.measureText(tag).width; g.beginPath(); g.roundRect(-8, -50, tw + 48, 70, 10); g.fill(); g.fillStyle = '#FFF8EA'; g.fillText(tag, 16, 1); g.restore();
-  g.font = `800 ${f}px ${serif}`; const nw = g.measureText(num).width; g.strokeStyle = '#2B2650'; g.lineWidth = 34; g.strokeText(num, 48, 514); g.save(); g.font = `800 80px ${serif}`; g.lineWidth = 26; g.strokeText('m', 60 + nw, 514); g.restore();
-  const gold = g.createLinearGradient(0, 370, 0, 530); gold.addColorStop(0, '#FFFFFF'); gold.addColorStop(.6, '#FFF6D8'); gold.addColorStop(1, '#FFD069'); g.fillStyle = gold; g.fillText(num, 48, 514); g.font = `800 80px ${serif}`; g.fillText('m', 60 + nw, 514);
-  // Washi footer
-  g.fillStyle = 'rgba(28,22,58,.22)'; g.fillRect(0, 1196, W, 8); g.fillStyle = '#FFF9EC'; g.fillRect(0, 1204, W, 146); g.fillStyle = '#D93E2F'; g.fillRect(0, 1204, W, 7);
-  g.fillStyle = '#2B2650'; g.font = `800 42px ${serif}`; g.fillText(endingFor(Math.max(0, Number(height) || 0) / 10).title, 48, 1272); g.fillStyle = '#B93227'; g.font = '700 36px system-ui,-apple-system,sans-serif'; g.fillText('naojun.jp/works/ametsuta', 48, 1324); g.fillStyle = '#6B6385'; g.font = '700 28px system-ui,-apple-system,sans-serif'; g.fillText('無料・登録なし', 560, 1322);
-  const best = STAMPS.filter(s => s.test({height, chain: 0})).at(-1) || STAMPS[0]; drawStamp(g, best, W - 128, 1226, 98, true, .12);
+/** The picture friends receive: height, zone and てるこ. No names, no other records. */
+export function drawShareCard(canvas, {height, record, hood}) {
+  canvas.width = CARD_W; canvas.height = CARD_H; const g = canvas.getContext('2d'), W = CARD_W, H = CARD_H, z = zoneIndex(height), ink = '#3B3354';
+  paintZone(g, z, W, H); paper(g, W, H, .5); const light = g.createRadialGradient(W / 2, H * .62, 0, W / 2, H * .62, W * .6); light.addColorStop(0, 'rgba(255,246,222,.7)'); light.addColorStop(1, 'rgba(255,244,214,0)'); g.fillStyle = light; g.fillRect(0, 0, W, H);
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(43,36,80,.6)'; g.fillStyle = '#FFFDF6';
+  const put = (text, y, font, lw) => { g.font = font; g.lineWidth = lw; g.strokeText(text, W / 2, y); g.fillText(text, W / 2, y); };
+  put('アメツタ', 138, `600 62px ${serif}`, 10); put(meters(height) + ' m', 372, `600 208px ${serif}`, 20); put(record ? '自己ベスト' : ZONES[z].name, 456, `600 48px ${serif}`, 10);
+  drawPlatform(g, {x: W / 2, y: 1096, half: 210, depth: 74}, {kind: 'leaf', id: 0}); drawTeruko(g, poseTeruko('quiet'), {x: W / 2, y: 1096, H: 540, hood, shadow: 1});
+  g.fillStyle = '#FFFBF0'; g.fillRect(0, 1206, W, 144); g.fillStyle = ink; g.font = `600 42px ${serif}`; g.fillText(endingFor(Math.max(0, Number(height) || 0) / 10).title, W / 2, 1268); g.fillStyle = '#B93227'; g.font = '600 32px system-ui,-apple-system,sans-serif'; g.fillText('naojun.jp/works/ametsuta', W / 2, 1320);
   return canvas;
 }
 /** PNG file for the share sheet. canvas.toBlob keeps us inside a strict CSP. */

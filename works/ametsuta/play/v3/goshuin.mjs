@@ -1,5 +1,5 @@
 /** 朱印帳: eight vermilion seals kept on this device only. */
-import {serif} from './stage.mjs?v=20261226-shino-d';
+import {serif} from '../stage.mjs?v=20261226-shino-d';
 const TAU = Math.PI * 2;
 export const STAMPS = [
   {id: 'hatsu', seal: '初登', name: '初のぼり', how: 'はじめて着地', test: r => r.height > 0, shape: 'round', icon: 'sprout'},
