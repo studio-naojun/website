@@ -1,5 +1,5 @@
 /* ウィズダフネ研究ノートだけの部品。色は --ns- 変数のみ。 */
-.wzd-article section,.wzd-article h3[id]{scroll-margin-top:var(--ns-5)}
+.wzd-article section,.wzd-article h3[id],.wzd-sources li{scroll-margin-top:var(--ns-5)}
 :where(.wzd-article section)>*+*{margin-top:1.5em}
 .wzd-article .ns-facts{font-size:var(--ns-fs-small)}
 .wzd-warn{border-left:4px solid var(--ns-alert)}
@@ -10,15 +10,13 @@
 .wzd-filter__grid{display:grid;gap:0 var(--ns-4);align-items:end}
 .wzd-filter__grid>button{margin-bottom:var(--ns-5)}
 @media (min-width:640px){.wzd-filter__grid{grid-template-columns:repeat(3,minmax(0,1fr)) auto}.wzd-search{grid-column:1/-1}}
-.ns-reading .ns-prose>#appendix,.ns-reading .ns-prose>#roles,.ns-reading .ns-prose>#twelve{max-width:none}
-#roles>:not(.ns-scroll),#twelve>:not(.ns-scroll),#appendix>:not(.ns-scroll):not(.wzd-filter){max-width:var(--ns-measure)}
+.ns-reading .ns-prose>#appendix,.ns-reading .ns-prose>#mechanics{max-width:none}
+#mechanics>:not(.ns-scroll),#appendix>:not(.ns-scroll):not(.wzd-filter){max-width:var(--ns-measure)}
 .wzd-article .ns-scroll>table{min-width:36rem}
 .wzd-article .ns-scroll>.wzd-appendix{min-width:82rem}
 .wzd-article .ns-scroll>.wzd-narrow{min-width:0}
 .wzd-jump{display:flex;flex-wrap:wrap;gap:0 var(--ns-4)}
 .wzd-jump a{display:inline-block;padding-block:8px}
-#twelve .wzd-table{min-width:60rem}
-#roles .wzd-table{min-width:52rem}
 .wzd-appendix th[scope=row]{position:sticky;left:0;min-width:9em;max-width:11em;white-space:normal;background:var(--ns-paper)}
 .wzd-appendix thead th:first-child{position:sticky;left:0;background:var(--ns-paper)}
 .wzd-appendix td:nth-child(2),.wzd-appendix td:nth-child(3){white-space:nowrap}
@@ -26,5 +24,9 @@
 .wzd-appendix small{display:block;min-width:18em}
 .wzd-appendix td.memo{min-width:16em}
 .wzd-sources li{overflow-wrap:anywhere}
+:where(.wzd-profile)>*+*{margin-top:1em}
+.wzd-profile{margin-top:var(--ns-8);border-top:1px solid var(--ns-rule);padding-top:var(--ns-5)}
+.wzd-profile h4{margin-bottom:0;font-size:var(--ns-fs-body)}
+.wzd-cite{font-size:var(--ns-fs-note)}
 .wzd-tools{display:flex;flex-wrap:wrap;gap:var(--ns-3);align-items:center}
 @media print{.wzd-filter,.wzd-tools,.ns-actions{display:none!important}.wzd-article .ns-scroll{overflow:visible}.wzd-article .ns-scroll>table{min-width:0!important;font-size:8pt}.wzd-appendix th,.wzd-appendix small,.wzd-appendix td.memo{position:static!important;min-width:0}.wzd-appendix td:nth-child(2),.wzd-appendix td:nth-child(3){white-space:normal}}
