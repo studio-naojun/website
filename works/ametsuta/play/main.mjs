@@ -17,9 +17,15 @@ const endingTitleEl = $('#ending-title'), endingCopyEl = $('#ending-copy'), retr
 const shareButton = $('#share-button'), shareStatusEl = $('#share-status'), shareFallback = $('#share-fallback');
 const pickerEl = $('#picker'), pickerGrid = $('#picker-grid'), pickerNote = $('#picker-note'), pickerClose = $('#picker-close');
 
-const PB_KEY = 'ametsuta-v4-pb'; // its rules differ, so 四代 keeps its own best and leaves the older record alone
+const PB_KEY = 'ametsuta-v3-pb'; // one best for every version, so switching never splits the high score
 const seed = Number(new URLSearchParams(location.search).get('seed') ?? crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0;
-let pb = 0; try { const v = Number(localStorage.getItem(PB_KEY)); if (Number.isFinite(v)) pb = Math.max(0, v); } catch { saveEl.hidden = false; }
+let pb = 0;
+try {
+  const read = key => { const v = Number(localStorage.getItem(key)); return Number.isFinite(v) ? Math.max(0, v) : 0; };
+  // A preview build kept 四代 under its own key: fold it into the shared best, keeping the higher one.
+  const shared = read(PB_KEY); pb = Math.max(shared, read('ametsuta-v4-pb'));
+  if (pb > shared) localStorage.setItem(PB_KEY, String(pb));
+} catch { saveEl.hidden = false; }
 const game = new Game4(seed, pb), closet = createCloset(), sound = createSound(), world = createWorld(), fx = createFx(), reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const teruko = createTeruko(), ghost = createTeruko(); setMood(ghost, 'quiet', 1);
 let w = 0, h = 0, scale = 1, dpr = 1, pointer = null, keyboard = false, lastFrame = performance.now(), lastSaved = pb, rendered = {};

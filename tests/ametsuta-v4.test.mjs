@@ -79,9 +79,9 @@ test('hoods are earned by playing, kept on the device, and worn only when earned
   const broken = createCloset({getItem() { throw Error('no'); }, setItem() { throw Error('no'); }}); assert.equal(broken.worn.id, HOODS[0].id); broken.finish({height: 120, chain: 0, perfects: 0, birds: 0});
 });
 
-test('四代 keeps its own best and never touches the older record', () => {
+test('四代 shares one best with every older version', () => {
   const src = ['main.mjs', 'hoods.mjs', 'core4.mjs', 'teruko.mjs', 'share-result.mjs'].map(read).join('\n');
-  assert.match(src, /ametsuta-v4-pb/); assert.doesNotMatch(src, /ametsuta-v3-pb|__BUNKER_AMETSUTA_RECORD/);
+  assert.match(src, /PB_KEY = 'ametsuta-v3-pb'/); assert.match(src, /Math\.max\(shared, read\('ametsuta-v4-pb'\)\)/); assert.doesNotMatch(src, /__BUNKER_AMETSUTA_RECORD/);
 });
 
 test('every older generation is still there, out of search, with the shared menu', () => {
