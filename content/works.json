@@ -182,6 +182,27 @@
           "alt": "公式YouTubeサムネイル。夜空と月、ホワイトノイズ・黒画面2時間の文字。",
           "focus": "50% 50%"
         }
+      },
+      {
+        "youtube_id": "QTjfTE11_d4",
+        "visibility": "public",
+        "published_at": "2026-12-27T07:00:12+09:00",
+        "duration_seconds": 3600,
+        "visual_format": "音楽なし",
+        "uses": [
+          "朝の支度の時間に。",
+          "読書の時間に。",
+          "ヨガのBGMとして。"
+        ],
+        "title": "早朝の山と小鳥のさえずり 1時間",
+        "summary": "早朝の山と小鳥のさえずりを1時間。音楽なしで、朝の支度・読書・ヨガのBGMに。",
+        "specimen": {
+          "src": "/works/ambient-sounds/assets/mountain-birdsong-1h.jpg",
+          "width": 1280,
+          "height": 720,
+          "alt": "公式YouTubeサムネイル。朝焼けの山並みと木の枝にとまる小鳥、早朝の山と小鳥・60 MINの文字。",
+          "focus": "50% 50%"
+        }
       }
     ]
   }
