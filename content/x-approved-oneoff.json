@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "status": "approved",
+  "post": {
+    "id": "claude_cert_x_overview_202612",
+    "account": "naojun_security",
+    "campaignId": "claude_cert_x_overview_202612",
+    "canonicalUrl": "https://naojun.jp/claude-cert/",
+    "approvedBy": "Jun",
+    "approvedAt": "2026-12-26T13:01:15+09:00",
+    "expiresAt": "2027-01-08T23:59:00+09:00",
+    "text": "Claude認定試験5種（CCAO-F/CCDV-F・P/CCAR-F・P）の対策サイトを無料・登録不要で公開中。\n各5回・計1,850問の日本語練習問題と120分模試、全選択肢解説、出題範囲比較表つき。\n公式ガイドの新版に沿って独自に作成。\nhttps://naojun.jp/claude-cert/?utm_source=x&utm_medium=organic_social&utm_campaign=claude_cert_x_overview_202612",
+    "textSha256": "b21912a9eef80e7b66d75d8c55b73c73bfa4c28cec1cdbc837976e9a9c00621e"
+  }
+}

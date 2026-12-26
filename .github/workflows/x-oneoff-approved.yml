@@ -1,0 +1,70 @@
+name: X Approved One-off Announcement
+
+# Manual only. Posts the single post in content/x-approved-oneoff.json to @naojun_security.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        required: true
+        default: dry-run
+        options:
+          - dry-run
+          - publish-one
+
+permissions:
+  contents: read
+
+concurrency:
+  group: naojun-x-oneoff-publisher
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    if: inputs.mode == 'dry-run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/x_oneoff_publish.test.mjs
+      - name: Preview without any X request or secret
+        run: node scripts/x_oneoff_publish.mjs
+
+  publish:
+    if: inputs.mode == 'publish-one' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/x_oneoff_publish.test.mjs scripts/x_account_runtime.test.mjs
+      - name: Publish the approved post once
+        env:
+          X_ONEOFF_MODE: publish-one
+          NAOJUN_X_API_KEY: ${{ secrets.NAOJUN_X_API_KEY }}
+          NAOJUN_X_API_SECRET: ${{ secrets.NAOJUN_X_API_SECRET }}
+        run: node scripts/x_oneoff_publish.mjs
+      - name: Persist receipt, including uncertain outcomes
+        if: always()
+        shell: bash
+        run: |
+          if git diff --quiet -- content/x-oneoff-state.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add content/x-oneoff-state.json
+          git commit -m 'chore(x): record one-off announcement receipt'
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*2))
+          done
+          exit 1
