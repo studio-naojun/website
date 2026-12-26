@@ -1,369 +1,248 @@
-import {Game, clamp, CONTACT_MS, PLATFORM_WIDTH_SCALE} from './core.mjs?v=20261226-shino-d';
+/** アメツタ 四代「てるこ」: the calm of the first version on the scenery of the later ones. */
+import {clamp, CONTACT_MS, PLATFORM_WIDTH_SCALE} from './core.mjs?v=20261226-shino-d';
+import {Game4, birdAt} from './core4.mjs?v=20261226-teruko-a';
 import {createWorld, resizeWorld, drawWorld, zoneIndex, ZONES} from './world.mjs?v=20261226-shino-d';
-import {createKoharu, stepKoharu, drawKoharu, setMood, kick, createTerumaru, stepTerumaru, drawTerumaru} from './chara.mjs?v=20261226-shino-d';
-import {kindOf, drawPlatform, drawDew, drawVine, drawTipLeaf, createFx, burst, confetti, pop, drawFx, drawBestRope, drawLogo, serif} from './stage.mjs?v=20261226-shino-d';
-import {createBook, STAMPS, drawStamp} from './goshuin.mjs?v=20261226-shino-d';
+import {kindOf, drawPlatform, drawDew, drawVine, drawTipLeaf, createFx, burst, drawFx} from './stage.mjs?v=20261226-shino-d';
 import {createSound} from './sound.mjs?v=20261226-shino-d';
-import {shareGameResult, drawShareCard, cardFile, endingFor} from './share-result.mjs?v=20261226-shino-d';
+import {createTeruko, stepTeruko, drawTeruko, poseTeruko, setMood, kick, drawBird} from './teruko.mjs?v=20261226-teruko-a';
+import {HOODS, createCloset} from './hoods.mjs?v=20261226-teruko-a';
+import {shareGameResult, drawShareCard, cardFile, endingFor} from './share-result.mjs?v=20261226-teruko-a';
 
 const $ = s => document.querySelector(s);
-const canvas = $('canvas'), ctx = canvas.getContext('2d');
-const mainEl = $('main'), hud = $('header'), heightEl = $('#height'), pbEl = $('#pb'), saveEl = $('#save'), titleEl = $('#title'), coachEl = $('#coach');
-const zoneEl = $('#zone'), zoneNameEl = $('#zone-name'), zoneNoteEl = $('#zone-note'), soundButton = $('#sound-button');
-const gameoverEl = $('#gameover'), causeEl = $('#gameover-cause'), runResultEl = $('#run-result'), statusEl = $('#record-status'), gapEl = $('#record-gap');
-const endingTitleEl = $('#ending-title'), endingCopyEl = $('#ending-copy'), stampNewsEl = $('#stamp-news'), retryButton = $('#retry-button');
-const shareButton = $('#share-button'), shareLabel = $('#share-label'), shareStatusEl = $('#share-status'), shareFallback = $('#share-fallback');
-const bookButton = $('#book-button'), bookCountEl = $('#book-count'), bookEl = $('#book'), bookGrid = $('#book-grid'), bookClose = $('#book-close');
-const cardButton = $('#card-button'), cardThumb = $('#card-thumb'), cardEl = $('#card'), cardImage = $('#card-image'), cardSave = $('#card-save'), cardShare = $('#card-share'), cardClose = $('#card-close');
-// Present only on the private family page; every use below is optional.
-const resultSelfBestEl = $('#result-self-best'), resultFamilyLabelEl = $('#result-family-label'), resultFamilyBestEl = $('#result-family-best'), familyChallengeEl = $('#family-challenge');
+const canvas = $('canvas'), ctx = canvas.getContext('2d'), mainEl = $('main');
+const heightEl = $('#height'), pbEl = $('#pb'), saveEl = $('#save'), titleEl = $('#title'), titleBestEl = $('#title-best'), coachEl = $('#coach'), zoneEl = $('#zone');
+const soundButton = $('#sound-button'), hoodButton = $('#hood-button'), hoodIcon = $('#hood-icon'), hoodCount = $('#hood-count');
+const gameoverEl = $('#gameover'), runResultEl = $('#run-result'), statusEl = $('#record-status'), gapEl = $('#record-gap'), meterEl = $('#meter-fill'), goalEl = $('#next-goal');
+const endingTitleEl = $('#ending-title'), endingCopyEl = $('#ending-copy'), retryButton = $('#retry-button'), wearButton = $('#wear-button');
+const shareButton = $('#share-button'), shareStatusEl = $('#share-status'), shareFallback = $('#share-fallback');
+const pickerEl = $('#picker'), pickerGrid = $('#picker-grid'), pickerNote = $('#picker-note'), pickerClose = $('#picker-close');
 
-const params = new URLSearchParams(location.search);
-const seed = Number(params.get('seed') ?? crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0;
-let pb = Number(globalThis.__BUNKER_AMETSUTA_INITIAL_PB);
-pb = Number.isFinite(pb) ? Math.max(0, pb) : 0;
-const bunkerPlayer = globalThis.__BUNKER_AMETSUTA_PLAYER || {};
-const familySeed = globalThis.__BUNKER_AMETSUTA_FAMILY_BEST || {loaded: false, best: null};
-let familyBestLoaded = familySeed.loaded === true;
-let familyBestStartRaw = familyBestLoaded && Number.isFinite(Number(familySeed.best?.bestRaw)) ? Math.max(0, Number(familySeed.best.bestRaw)) : 0;
-let familyBestStartProfile = typeof familySeed.best?.profile === 'string' ? familySeed.best.profile : '';
-let familyBestStartPrincipal = typeof familySeed.best?.principal === 'string' ? familySeed.best.principal : '';
-const refreshFamilyBest = typeof globalThis.__BUNKER_AMETSUTA_REFRESH_FAMILY_BEST === 'function' ? globalThis.__BUNKER_AMETSUTA_REFRESH_FAMILY_BEST : null;
-const playerProfile = typeof bunkerPlayer.profile === 'string' ? bunkerPlayer.profile : '';
-const playerPrincipal = typeof bunkerPlayer.principal === 'string' && bunkerPlayer.principal ? bunkerPlayer.principal : '自分';
+const PB_KEY = 'ametsuta-v3-pb'; // one best for every version, so switching never splits the high score
+const seed = Number(new URLSearchParams(location.search).get('seed') ?? crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0;
+let pb = 0;
 try {
-  const saved = Number(localStorage.getItem('ametsuta-v3-pb'));
-  if (Number.isFinite(saved)) pb = Math.max(pb, saved, 0);
+  const read = key => { const v = Number(localStorage.getItem(key)); return Number.isFinite(v) ? Math.max(0, v) : 0; };
+  // A preview build kept 四代 under its own key: fold it into the shared best, keeping the higher one.
+  const shared = read(PB_KEY); pb = Math.max(shared, read('ametsuta-v4-pb'));
+  if (pb > shared) localStorage.setItem(PB_KEY, String(pb));
 } catch { saveEl.hidden = false; }
-
-const game = new Game(seed, pb), reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const book = createBook(playerProfile), sound = createSound(), world = createWorld(), fx = createFx();
-book.award({height: pb, chain: 0}); // heights reached before the book existed still count
-let w = 0, h = 0, scale = 1, dpr = 1, pointer = null, keyboard = false;
-let lastFrame = performance.now(), stalls = [], lastSaved = pb;
-const koharu = createKoharu(), teru = createTerumaru(), hero = createKoharu(), heroMate = createTerumaru();
-const RESULT_REVEAL_MS = 780, INTRO_MS = 620;
-const CLIMB_H = 56, MATE_H = 22; // CSS px on every screen: half as tall again as the first version
-const ui = {state: 'title', introAt: 0, panelTop: 0, shownAt: 0, record: false, idleFrom: 0, bestRopeY: 0};
-const run = {index: game.runIndex, pbStart: game.pb, familyLoaded: familyBestLoaded, familyRaw: familyBestStartRaw, chain: 0, maxChain: 0, zone: 0, passedBest: false, fresh: [], missCue: null};
-const preview = {valid: false, run: -1, index: -1, release: null, width: 0};
-const contact = {active: false, at: null, reward: false, x: 0, y: 0, index: -1, delta: 0, quality: 'normal', leafX: 0, leafY: 0, width: 0, r: 0};
-const support = {x: game.pivot.x, y: game.pivot.y, width: game.width, id: 0, kind: 'leaf'};
-const trail = {vines: [], leaves: []};
-const active = {}, following = {}, supportView = {}, scratch = {}, tip = {x: 0, y: 0}, bounce = {x: 0, v: 0};
-const fidelity = {dpr: 2, slow: 0, seen: 0}; // older phones trade pixels for smoothness
-const sx = x => w / 2 + x * scale, sy = y => h * .64 - (y - game.camera) * scale;
-const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-const lerp = (a, b, t) => a + (b - a) * t;
-
-/** Her face behind the ending. Always the same gentle smile with sorrow in it; only the gesture changes: prayer low down, a hand on her heart midway or near the best, folded hands high up, both hands on her heart for a new best. */
-const faceFor = (meters, record, best) => record ? 'warm' : meters >= 5 && meters >= best * .7 ? 'heart' : meters < 15 ? 'pray' : meters < 50 ? 'heart' : 'idle';
+const game = new Game4(seed, pb), closet = createCloset(), sound = createSound(), world = createWorld(), fx = createFx(), reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const teruko = createTeruko(), ghost = createTeruko(); setMood(ghost, 'quiet', 1);
+let w = 0, h = 0, scale = 1, dpr = 1, pointer = null, keyboard = false, lastFrame = performance.now(), lastSaved = pb, rendered = {};
+const INTRO_MS = 460, REVEAL_MS = 520, RETRY_GUARD_MS = 260, SIZE = 50;
+const ui = {state: 'title', introAt: 0, shownAt: 0, panelTop: 0, idleFrom: 0, record: false};
+const run = {index: 0, pbStart: game.pb, zone: 0, passedBest: false, missCue: null};
+const contact = {at: -1e9, quality: 'normal'}, support = {x: game.pivot.x, y: game.pivot.y, width: game.width, id: 0, kind: 'leaf'}, trail = {leaves: [], vines: []};
+const active = {}, next = {}, under = {}, scratch = {}, tip = {x: 0, y: 0}, bounce = {x: 0, v: 0}, word = {text: '', sub: '', at: -1e9, x: 0, y: 0, gold: false};
+const friend = {on: false, x: null, y: 0, from: 0, away: -1e9}, spell = {at: -1e9}, sight = {x: null, y: 0};
+const fidelity = {dpr: 2, slow: 0, seen: 0};
+const sx = x => w / 2 + x * scale, sy = y => h * .66 - (y - game.camera) * scale;
+const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t, metres = u => (u / 10).toFixed(1);
+const mincho = '"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif';
 
 function resize() {
-  const rect = canvas.getBoundingClientRect(); if (!rect.width || !rect.height) return;
-  w = rect.width; h = rect.height; dpr = Math.min(devicePixelRatio || 1, fidelity.dpr);
-  const bw = Math.round(w * dpr), bh = Math.round(h * dpr);
-  if (canvas.width !== bw) canvas.width = bw; if (canvas.height !== bh) canvas.height = bh;
-  scale = Math.max(.1, Math.min(w / 120, (h - 190) / 155));
-  resizeWorld(world, w, h, scale, Math.min(devicePixelRatio || 1, 2)); measurePanel();
+  const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return;
+  w = r.width; h = r.height; dpr = Math.min(devicePixelRatio || 1, fidelity.dpr);
+  const bw = Math.round(w * dpr), bh = Math.round(h * dpr); if (canvas.width !== bw) canvas.width = bw; if (canvas.height !== bh) canvas.height = bh;
+  scale = Math.max(.1, Math.min(w / 120, (h - 150) / 150)); resizeWorld(world, w, h, scale, Math.min(devicePixelRatio || 1, 2)); measure();
 }
-// offsetTop ignores the entrance animation, so she lands on the panel's final edge.
-function measurePanel() { if (!gameoverEl.hidden) ui.panelTop = gameoverEl.offsetTop; }
-new ResizeObserver(resize).observe(canvas); new ResizeObserver(measurePanel).observe(gameoverEl); resize();
+function measure() { if (!gameoverEl.hidden) ui.panelTop = gameoverEl.offsetTop; }
+new ResizeObserver(resize).observe(canvas); new ResizeObserver(measure).observe(gameoverEl); resize();
 
-function project(out, target, width, r = 0) {
-  out.x = sx(target.x); out.y = sy(target.y); out.half = width * scale / 2;
-  out.depth = clamp(.34 * width * scale, 9, 21); out.r = r * scale; out.t = r ? clamp(1.9 * out.r, 10, 17) : 0;
+function project(out, leaf, width, r = 0) { out.x = sx(leaf.x); out.y = sy(leaf.y); out.half = width * scale / 2; out.depth = clamp(.34 * width * scale, 9, 21); out.r = r * scale; out.t = r ? clamp(1.9 * out.r, 10, 17) : 0; }
+function classify(p, width) { if (p.droplet) return 'perfect'; const e = Math.abs(p.offset) / Math.max(width / 2, 1e-9); return e >= .78 ? 'edge' : e <= .42 ? 'clean' : 'normal'; }
+function say(text, sub, x, y, at, gold = false) { Object.assign(word, {text, sub, x, y, at, gold}); }
+
+// ---------------------------------------------------------------- small pieces of the stage
+/** Perfects light the sun behind her, a ray at a time; the fifth opens a clear spell. */
+function drawSun(at, x, y, H) {
+  const chain = game.chain; if (!chain) return; const since = at - contact.at, grow = reduced.matches ? 1 : smooth(since / 260), n = (chain - 1) % 5 + 1, big = Math.min(chain, 12);
+  const cy = y - H * .62, R = H * (.62 + .022 * (big - 1 + grow)); ctx.save(); ctx.lineCap = 'round';
+  const g = ctx.createRadialGradient(x, cy, H * .2, x, cy, R * 1.75); g.addColorStop(0, `rgba(255,226,140,${.5 + .03 * big})`); g.addColorStop(.52, `rgba(255,226,140,${.22 + .02 * big})`); g.addColorStop(1, 'rgba(255,232,170,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, cy, R * 1.75, 0, Math.PI * 2); ctx.fill();
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + (i - 2) * .56, lit = i < n, u = i === n - 1 ? grow : 1, r0 = R * 1.06, r1 = r0 + H * (lit ? .15 * u : .02);
+    ctx.strokeStyle = lit ? '#FFF3B8' : 'rgba(255,253,240,.55)'; ctx.lineWidth = Math.max(2, H * .05); ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(x + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke();
+  }
+  ctx.restore();
 }
-function classifyLanding(offset, width, centred) {
-  if (centred) return 'perfect';
-  const e = clamp(Math.abs(offset) / Math.max(width / 2, 1e-9), 0, 1);
-  return e >= .78 ? 'edge' : e <= .42 ? 'clean' : 'normal';
+function drawRainbow(at) {
+  const u = (at - spell.at) / 2200; if (u < 0 || u >= 1) return; const a = Math.min(1, u * 5, (1 - u) * 2.4) * .5, R = Math.min(w * .62, h * .5), y = h * .52; ctx.save(); ctx.lineWidth = R * .035;
+  ['#F2978A', '#F8CB79', '#F4EC9E', '#A9D49A', '#8FC6E2'].forEach((c, i) => { ctx.strokeStyle = c; ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(w / 2, y, R * (1 - i * .037), Math.PI, Math.PI * (1 + (reduced.matches ? 1 : smooth(u * 4)))); ctx.stroke(); }); ctx.restore();
 }
-function diagonalGrowTurn() {
-  if (game.index < 3) return {active: false, angle: 0};
-  const block = Math.floor(game.index / 10), mixed = (game.seed ^ Math.imul(block + 1, 0x9E3779B9)) >>> 0, on = game.index === block * 10 + 4 + (mixed % 6);
-  return {active: on, angle: on ? (Math.sign(game.target.x - game.pivot.x) || 1) * .14 : 0};
+function drawBest(y, fade) { // where the best climb ended: one quiet line
+  ctx.save(); ctx.globalAlpha = fade * (run.passedBest ? .35 : .85); ctx.strokeStyle = '#FFFDF6'; ctx.lineWidth = 1.6; ctx.setLineDash([2, 7]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(w - 12, y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.font = `600 12px ${mincho}`; ctx.textAlign = 'left'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(36,31,74,.55)'; ctx.lineJoin = 'round'; const t = 'ベスト ' + metres(run.pbStart); ctx.strokeText(t, 14, y - 7); ctx.fillStyle = '#FFFDF6'; ctx.fillText(t, 14, y - 7); ctx.restore();
+}
+/** The centre of the next leaf, always marked; exactly as wide as a perfect landing. */
+function drawCentre(l, alpha) { ctx.save(); ctx.globalAlpha *= alpha; ctx.lineCap = 'round'; ctx.strokeStyle = '#E8A23A'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(l.x - Math.max(1, l.r - 1.5), l.y + .9); ctx.lineTo(l.x + Math.max(1, l.r - 1.5), l.y + .9); ctx.stroke(); ctx.restore(); }
+/** A swaying leaf hangs in moving air: two short strokes on the side it is drifting from. */
+function drawAir(l, leaf, at) {
+  if (reduced.matches || !leaf.sway || leaf.still) return; const v = sight.x === null ? 0 : clamp((l.x - sight.x) * 2.2, -1, 1); sight.x = lerp(sight.x ?? l.x, l.x, .3); if (Math.abs(v) < .06) return;
+  const s = -Math.sign(v); ctx.save(); ctx.globalAlpha *= Math.min(.8, Math.abs(v)); ctx.strokeStyle = '#FFFDF6'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; for (const [y, len] of [[7, 9], [13, 6]]) { ctx.beginPath(); ctx.moveTo(l.x + s * (l.half + 6), l.y + y); ctx.quadraticCurveTo(l.x + s * (l.half + 6 + len / 2), l.y + y - 2, l.x + s * (l.half + 6 + len), l.y + y); ctx.stroke(); } ctx.restore();
+}
+function drawWord(at, k) {
+  const u = (at - word.at) / 900; if (!word.text || u < 0 || u >= 1) return; const size = Math.round((word.gold ? 21 : 18) * k), e = reduced.matches ? 1 : smooth(u / .14);
+  ctx.save(); ctx.globalAlpha = 1 - smooth((u - .6) / .4); ctx.font = `700 ${size}px ${mincho}`; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; const text = word.text + (word.sub ? ' ' + word.sub : ''), half = ctx.measureText(text).width / 2 + 10;
+  const x = clamp(sx(word.x), half, w - half), y = Math.max(150, sy(word.y) - SIZE * 1.55 - 10 * e - (reduced.matches ? 0 : 8 * u)); ctx.strokeStyle = 'rgba(52,42,84,.72)'; ctx.lineWidth = 4; ctx.strokeText(text, x, y); ctx.fillStyle = word.gold ? '#FFE9A0' : '#FFFDF6'; ctx.fillText(text, x, y); ctx.restore();
+}
+function drawFriend(at, px, py, H, dir, falling) { // the bird on its leaf, in the air, or riding on her hood
+  const leaf = game.leaves[game.index], s = clamp(H / 50, .9, 1.25) * 1.12;
+  if (friend.on) { if (falling) { const t = at - friend.away; if (friend.away < 0) friend.away = at; const u = Math.max(0, t) / 900; if (u < 1) drawBird(ctx, px - dir * 60 * u, py - H * .98 - 130 * u, s, {dir: -dir, flap: 1, t: at}); return; } drawBird(ctx, px - dir * H * .1, py - H * 1.0, s, {dir, t: reduced.matches ? 0 : at}); return; }
+  if (!leaf.bird || ui.state === 'title') return; const b = game.phase === 'TOPPLE' ? birdAt(leaf, game.releaseAge) : game.bird; if (b.near <= 0) return;
+  const side = Math.sign(active.x - sx(game.pivot.x)) || 1, bx = active.x + side * active.half * .62, e = 1 - smooth(b.near), glide = reduced.matches ? 0 : e;
+  ctx.save(); ctx.globalAlpha = clamp(b.near * 2.5, 0, 1); drawBird(ctx, bx + side * glide * w * .34, active.y - 1 - glide * 90, s, {dir: b.leaving ? side : -side, flap: b.there || reduced.matches ? 0 : 1, t: at, glow: b.there ? 1 : 0}); ctx.restore();
 }
 
-// ---------------------------------------------------------------- result panel
-function renderFamilyRace() {
-  if (!familyChallengeEl) return;
-  const selfRaw = Math.max(0, Number(game.pb) || 0), selfMeters = selfRaw / 10;
-  resultSelfBestEl.textContent = selfMeters.toFixed(1) + ' m';
-  familyChallengeEl.classList.remove('neutral', 'family-best');
-  const say = (text, cls) => { familyChallengeEl.textContent = text; if (cls) familyChallengeEl.classList.add(cls); };
-  if (!familyBestLoaded) { resultFamilyLabelEl.textContent = '家族BEST'; resultFamilyBestEl.textContent = '—'; say('家族の記録はまだ読み込めていません', 'neutral'); return; }
-  const familyBaselineRaw = run.familyLoaded ? run.familyRaw : familyBestStartRaw;
-  const selfAhead = selfRaw > familyBaselineRaw + 1e-9, familyRaw = Math.max(familyBestStartRaw, selfRaw);
-  if (familyRaw <= 0) { resultFamilyLabelEl.textContent = '家族BEST'; resultFamilyBestEl.textContent = '未記録'; say('まだ家族の記録はありません', 'neutral'); return; }
-  const leaderPrincipal = selfAhead ? playerPrincipal : (familyBestStartPrincipal || '家族'), leaderProfile = selfAhead ? playerProfile : familyBestStartProfile;
-  resultFamilyLabelEl.textContent = '家族BEST · ' + leaderPrincipal; resultFamilyBestEl.textContent = (familyRaw / 10).toFixed(1) + ' m';
-  if (selfAhead) say('家族の記録を更新。今のトップはあなた', 'family-best');
-  else if (selfRaw > 0 && Math.abs(selfRaw - familyBestStartRaw) < 1e-9) say(leaderProfile === playerProfile ? '今は自分が家族トップ' : leaderPrincipal + 'と並んで家族トップ', 'family-best');
-  else say('あと ' + Math.max(0, (familyBestStartRaw - selfRaw) / 10).toFixed(1) + ' mで家族トップ');
-}
-function applyFamilyBestState(state) {
-  if (state?.loaded !== true) return false;
-  familyBestLoaded = true; familyBestStartRaw = Number.isFinite(Number(state.best?.bestRaw)) ? Math.max(0, Number(state.best.bestRaw)) : 0;
-  familyBestStartProfile = typeof state.best?.profile === 'string' ? state.best.profile : ''; familyBestStartPrincipal = typeof state.best?.principal === 'string' ? state.best.principal : '';
-  return true;
-}
-async function refreshFamilyRace({index: runIndex}) {
-  if (!refreshFamilyBest || !familyChallengeEl) return;
-  try { const state = await refreshFamilyBest(); if (game.runIndex !== runIndex || gameoverEl.hidden || !applyFamilyBestState(state)) return; renderFamilyRace(); } catch {}
-}
+// ---------------------------------------------------------------- result
 const card = {canvas: document.createElement('canvas'), run: -1, file: null, pending: null};
 function prepareCard() {
-  if (card.run === game.runIndex) return card.pending;
-  card.run = game.runIndex; card.file = null; const mine = game.runIndex;
-  drawShareCard(card.canvas, {height: game.height, record: ui.record});
-  cardThumb.getContext('2d').drawImage(card.canvas, 0, 0, cardThumb.width, cardThumb.height);
-  return card.pending = cardFile(card.canvas).then(file => { if (card.run === mine) card.file = file; return file; });
+  if (card.run === game.runIndex) return card.pending; card.run = game.runIndex; card.file = null; const mine = game.runIndex;
+  drawShareCard(card.canvas, {height: game.height, record: ui.record, hood: closet.worn}); return card.pending = cardFile(card.canvas).then(f => { if (card.run === mine) card.file = f; return f; });
 }
 function showResult(at) {
-  const meters = game.height / 10, pbMeters = game.pb / 10, record = game.height > run.pbStart + 1e-9, tied = !record && game.pb > 0 && Math.abs(game.height - game.pb) < 1e-9, ending = endingFor(meters);
-  ui.record = record; ui.tied = tied; ui.shownAt = at;
-  causeEl.textContent = game.pending?.reason === '短い' ? '少し短かった' : '少し長かった';
-  runResultEl.textContent = meters.toFixed(1);
-  statusEl.hidden = !record && !tied; statusEl.textContent = record ? '自己ベスト更新' : '自己ベストに並んだ';
-  gapEl.hidden = record || tied || pbMeters <= 0; gapEl.textContent = 'あと ' + Math.max(0, pbMeters - meters).toFixed(1) + ' m で自己ベスト';
-  endingTitleEl.textContent = ending.title; endingCopyEl.textContent = ending.copy;
-  stampNewsEl.hidden = !run.fresh.length; stampNewsEl.textContent = run.fresh.length ? '新しい朱印：' + run.fresh.slice(0, 2).map(s => s.name).join('・') + (run.fresh.length > 2 ? ' ほか' + (run.fresh.length - 2) + 'つ' : '') : '';
-  bookCountEl.textContent = book.count + '/' + STAMPS.length; bookButton.classList.toggle('fresh', run.fresh.length > 0);
-  gameoverEl.classList.toggle('record', record); cardButton.hidden = !record;
-  shareLabel.textContent = record ? '友達に知らせる' : '友達に見せる'; shareStatusEl.hidden = shareFallback.hidden = true;
-  renderFamilyRace(); gameoverEl.hidden = false; gameoverEl.scrollTop = 0; measurePanel(); void refreshFamilyRace(run);
-  setMood(hero, faceFor(meters, record, pbMeters)); heroMate.mood = 'quiet';
-  if (record) sound.cue('record');
-  if (run.fresh.length) setTimeout(() => sound.cue('stamp'), 420);
-  const mine = game.runIndex; setTimeout(() => { if (game.runIndex === mine && !gameoverEl.hidden) prepareCard(); }, record ? 120 : 700);
+  const m = game.height / 10, best = game.pb / 10, record = game.height > run.pbStart + 1e-9, fresh = closet.finish({height: game.height, chain: game.maxChain, perfects: game.perfects, birds: game.birds}), ending = endingFor(m), goal = closet.next;
+  ui.record = record; ui.shownAt = at; runResultEl.textContent = m.toFixed(1); gameoverEl.classList.toggle('record', record);
+  statusEl.hidden = false; statusEl.textContent = record ? '自己ベスト' : game.pending?.reason === '短い' ? '少し短かった' : '少し長かった'; const gap = Math.max(0, best - m); gapEl.hidden = record || best <= 0; gapEl.textContent = gap < .05 ? 'ベストに ならんだ' : `ベスト ${best.toFixed(1)} m まで あと ${gap.toFixed(1)} m`;
+  meterEl.style.width = (best > 0 ? clamp(m / best, 0, 1) * 100 : 0) + '%';
+  wearButton.hidden = !fresh.length; wearButton.textContent = fresh.length ? `ずきん「${fresh.at(-1).name}」をもらった。かぶる` : ''; wearButton.dataset.id = fresh.at(-1)?.id || '';
+  goalEl.hidden = fresh.length > 0 || !goal; goalEl.textContent = goal ? goal.of === 'chain' ? `ずきん「${goal.name}」は ${goal.how}で` : `ずきん「${goal.name}」まで ${closet.left(goal)}` : '';
+  endingTitleEl.textContent = ending.title; endingCopyEl.textContent = ending.copy; shareStatusEl.hidden = shareFallback.hidden = true;
+  ghost.px = null; gameoverEl.hidden = false; gameoverEl.scrollTop = 0; measure(); paintHood();
+  if (fresh.length) sound.cue('stamp'); else if (record) sound.cue('record');
+  const mine = game.runIndex; setTimeout(() => { if (game.runIndex === mine && !gameoverEl.hidden) prepareCard(); }, 900);
   if (keyboard) retryButton.focus({preventScroll: true});
 }
-function announceZone(i, start = false) {
-  zoneNameEl.textContent = ZONES[i].name; zoneNoteEl.textContent = start ? 'はじまり' : (ZONES[i].at / 10) + ' m';
-  zoneEl.classList.remove('show'); void zoneEl.offsetWidth; zoneEl.classList.add('show');
+/** After the fall she stands in the last light, eyes closed. Nothing else moves. */
+function drawGhost(at, dt) {
+  const avail = ui.panelTop - 60; if (avail < 70) return; const u = reduced.matches ? 1 : smooth((at - ui.shownAt) / 700), H = clamp(avail * .62, 64, 210), x = w / 2, y = ui.panelTop - Math.max(16, (avail - H) * .36);
+  stepTeruko(ghost, dt * .6, {x, y, H, reduced: reduced.matches}); const g = ctx.createRadialGradient(x, y - H * .5, 0, x, y - H * .5, H * 1.05); g.addColorStop(0, `rgba(255,246,220,${.55 * u})`); g.addColorStop(1, 'rgba(255,246,220,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.save(); ctx.globalAlpha = u; drawTeruko(ctx, ghost, {x, y, H, hood: closet.worn, shadow: .8}); ctx.restore();
 }
 
 // ---------------------------------------------------------------- one frame
-let rendered = {};
-/** Remembrance: she fades in behind the panel, waist up, and barely moves. Her clock runs at half speed. */
-function drawResultHero(at, dt) {
-  const t = at - ui.shownAt, avail = ui.panelTop - 34; if (avail < 60) return;
-  const H = clamp(avail / .49, 130, w * 1.72), u = reduced.matches ? 1 : smooth(t / 1500);
-  const x = w * .49, y = ui.panelTop + H * .52 + (1 - u) * H * .02, cy = y - H * .74, warm = ui.record;
-  stepKoharu(hero, dt * .5, {x, y, H, reduced: reduced.matches, still: true});
-  heroMate.x = heroMate.y = null; stepTerumaru(heroMate, dt * .4, Math.min(w - H * .07, x + H * .4), y - H * .68, true);
-  const g = ctx.createRadialGradient(x, cy, 0, x, cy, H * .62); g.addColorStop(0, warm ? `rgba(255,238,196,${.62 * u})` : `rgba(226,232,246,${.34 * u})`); g.addColorStop(1, 'rgba(236,236,240,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  ctx.save(); ctx.globalAlpha = u; drawTerumaru(ctx, heroMate, {H: H * .15, look: -.5}); drawKoharu(ctx, hero, {x, y, H, bust: true}); ctx.restore();
+function begin() {
+  Object.assign(run, {index: game.runIndex, pbStart: game.pb, zone: 0, passedBest: false, missCue: null}); contact.at = spell.at = word.at = -1e9; trail.leaves.length = trail.vines.length = fx.list.length = fx.rings.length = 0;
+  Object.assign(support, {x: game.pivot.x, y: game.pivot.y, width: game.width, id: 0, kind: 'leaf'}); Object.assign(friend, {on: false, away: -1e9}); teruko.px = sight.x = null; bounce.x = bounce.v = 0; ui.idleFrom = performance.now();
 }
-
 function draw(at, dt) {
-  if (run.index !== game.runIndex) {
-    Object.assign(run, {index: game.runIndex, pbStart: game.pb, familyLoaded: familyBestLoaded, familyRaw: familyBestStartRaw, chain: 0, maxChain: 0, zone: 0, passedBest: false, fresh: [], missCue: null});
-    preview.valid = false; contact.active = false; trail.vines.length = trail.leaves.length = 0; fx.list.length = fx.rings.length = fx.pops.length = 0;
-    Object.assign(support, {x: game.pivot.x, y: game.pivot.y, width: game.width, id: 0, kind: 'leaf'}); koharu.px = null; teru.x = null; ui.idleFrom = at; bounce.x = bounce.v = 0;
-  }
-  if (game.phase === 'GROW') { contact.active = false; ui.idleFrom = at; }
+  if (run.index !== game.runIndex) begin();
   game.advance(at); sound.frame(game.phase === 'GROW', game.length, world.info);
-  const intro = ui.state === 'title' ? 1 : ui.state === 'intro' ? 1 - smooth((at - ui.introAt) / INTRO_MS) : 0;
-  if (ui.state === 'intro' && at - ui.introAt >= INTRO_MS) { ui.state = 'play'; ui.idleFrom = at; }
-  const phase = game.phase, index = game.index, runIndex = game.runIndex, oldPB = game.pb, g = game.geom;
-  const toppling = phase === 'TOPPLE', elapsed = toppling ? at - game.releaseAt : 0;
-  const terminal = toppling && elapsed >= CONTACT_MS && game.pending.success;
-  const miss = toppling && !game.pending.success && (game.length < g.h || elapsed >= CONTACT_MS);
-  const fallAge = miss && game.missVisibleAt !== null ? Math.max(0, at - game.missVisibleAt) : 0;
-  const resultReady = miss && game.missVisibleAt !== null && fallAge >= (reduced.matches ? 420 : RESULT_REVEAL_MS);
-  const dewUseful = game.width < game.target.base * PLATFORM_WIDTH_SCALE * .995;
-  const quality = terminal ? classifyLanding(game.pending.offset, game.width, game.pending.droplet) : null;
-  const landing = terminal ? {fromX: game.pivot.x, fromY: game.pivot.y, leafX: game.target.x, leafY: game.target.y, width: game.width, x: game.pending.x, y: game.pending.y, r: g.r} : null;
-  if (toppling) { const next = game.leaves[index + 1]; Object.assign(preview, {valid: true, run: runIndex, index, release: game.releaseAt, width: next.base * (game.width / game.target.base)}); project(following, next, preview.width); }
-  project(active, game.target, game.width, g.r); project(supportView, support, support.width);
-  // Vine pose
-  tip.x = game.pivot.x; tip.y = game.pivot.y; let angle = 0; const slant = diagonalGrowTurn(), lean0 = slant.active ? slant.angle * smooth(clamp(game.length / 16, 0, 1)) : 0;
-  if (phase === 'GROW') angle = lean0;
-  if (toppling) {
-    const dir = Math.sign(game.target.x - game.pivot.x), target = dir * (game.length >= g.h ? Math.acos(g.h / game.length) : .7);
-    angle = lean0 + (target - lean0) * clamp(elapsed / CONTACT_MS, 0, 1) ** 2.2;
-    if (elapsed > CONTACT_MS && !game.pending.success) angle += dir * clamp((elapsed - CONTACT_MS) / 500, 0, 1) * .9;
-  }
+  const intro = ui.state === 'title' ? 1 : ui.state === 'intro' ? 1 - smooth((at - ui.introAt) / INTRO_MS) : 0; if (ui.state === 'intro' && at - ui.introAt >= INTRO_MS) { ui.state = 'play'; ui.idleFrom = at; }
+  const {phase, index, runIndex} = game, g = game.geom, target = game.target, toppling = phase === 'TOPPLE', elapsed = toppling ? at - game.releaseAt : 0;
+  const terminal = toppling && elapsed >= CONTACT_MS && game.pending.success, miss = toppling && !game.pending.success && (game.length < g.h || elapsed >= CONTACT_MS), falling = miss && game.missVisibleAt !== null, fallAge = falling ? Math.max(0, at - game.missVisibleAt) : 0;
+  const over = falling && fallAge >= (reduced.matches ? 260 : REVEAL_MS), quality = terminal ? classify(game.pending, game.width) : null, landing = terminal ? {fromX: game.pivot.x, fromY: game.pivot.y, leafX: target.x, leafY: target.y, width: game.width, x: game.pending.x, y: game.pending.y} : null;
+  const dir = Math.sign(target.x - game.pivot.x) || 1, k = scale / 3.25;
+  let angle = 0; tip.x = game.pivot.x; tip.y = game.pivot.y;
+  if (toppling) { const end = dir * (game.length >= g.h ? Math.acos(g.h / game.length) : .7); angle = end * clamp(elapsed / CONTACT_MS, 0, 1) ** 2.2; if (elapsed > CONTACT_MS && !game.pending.success) angle += dir * clamp((elapsed - CONTACT_MS) / 500, 0, 1) * .9; }
   if (phase !== 'WAIT') { tip.x += Math.sin(angle) * game.length; tip.y += Math.cos(angle) * game.length; }
-  for (let i = 0; i < 2; i++) { const s = Math.min(dt, 40) / 2000; bounce.v += (-bounce.x * 520 - bounce.v * 20) * s; bounce.x += bounce.v * s; }
-  const dip = reduced.matches ? 0 : bounce.x * scale, k = scale / 3.25;
+  for (let i = 0; i < 2; i++) { const s = Math.min(dt, 40) / 2000; bounce.v += (-bounce.x * 520 - bounce.v * 20) * s; bounce.x += bounce.v * s; } const dip = reduced.matches ? 0 : bounce.x * scale;
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
-  const scenery = drawWorld(ctx, world, {at, camera: game.camera, seed: game.seed, reduced: reduced.matches, bright: Math.min(1, run.chain / 5)});
-  if (run.pbStart > 0 && intro < 1) { const y = sy(run.pbStart); if (y > -60 && y < h + 40) { ctx.save(); ctx.globalAlpha = 1 - intro; drawBestRope(ctx, w, y, (run.pbStart / 10).toFixed(1) + ' m', clamp(k, .8, 1.15), run.passedBest); ctx.restore(); } }
-  // What she has already climbed stays below her, quieter.
-  for (const p of trail.leaves) { const fade = 1 - smooth((game.pivot.y - p.y) / 260); project(scratch, p, p.width); if (fade > 0 && scratch.y < h + 40) drawPlatform(ctx, scratch, {kind: p.kind, id: p.id, alpha: .78 * fade, past: 1}); }
-  for (const v of trail.vines) { const fade = 1 - smooth((game.pivot.y - v.fromY) / 270); if (fade > 0) drawVine(ctx, sx(v.fromX), sy(v.fromY), sx(v.x), sy(v.y), {seed: v.id, scale, alpha: .9 * fade, simple: true}); }
-
-  // Title and game share one stage: the hero shrinks into her place on the first leaf.
-  const dir = Math.sign(game.target.x - game.pivot.x) || 1, H0 = CLIMB_H, heroH = Math.min(h * .665, w * 1.5, 640), heroX = w * .475, heroY = h * .735;
-  const H = lerp(H0, heroH, intro), px = lerp(sx(tip.x), heroX, intro), py = lerp(sy(tip.y), heroY, intro) + (phase === 'WAIT' || phase === 'GROW' ? dip : 0);
-  if (intro) { supportView.x = lerp(supportView.x, heroX, intro); supportView.y = lerp(supportView.y, heroY, intro); supportView.half = lerp(supportView.half, heroH * .3, intro); supportView.depth = lerp(supportView.depth, heroH * .1, intro); }
-  supportView.y += dip;
-  // てるまる keeps to the side away from the next foothold, behind the platforms.
-  const falling = miss && game.missVisibleAt !== null, teruH = lerp(MATE_H, H * .17, intro), tx = intro === 1 ? Math.min(w - teruH * .5, px + H * .29) : clamp(px - dir * H * .66, teruH * .6, w - teruH * .6), cramped = !intro && Math.abs(tx - px) < H * .5, ty = intro === 1 ? py - H * .56 : py - H * (cramped ? 1.4 : .84) + (falling ? Math.min(h, .0007 * fallAge * fallAge) : 0);
-  teru.mood = falling || contact.active && contact.quality === 'edge' ? 'panic' : run.chain > 1 || intro || contact.active && contact.quality === 'perfect' ? 'happy' : koharu.mood === 'sleep' ? 'sleep' : 'idle';
-  stepTerumaru(teru, dt, tx, ty, reduced.matches); if (!resultReady) drawTerumaru(ctx, teru, {H: teruH, look: intro ? -.6 : dir * .7});
-
-  drawPlatform(ctx, supportView, {kind: support.kind, id: support.id});
-  if (phase !== 'WAIT') drawVine(ctx, supportViewX(), sy(game.pivot.y) + (phase === 'GROW' ? dip : 0), sx(tip.x), sy(tip.y), {seed: index + 1, scale, live: true, t: reduced.matches ? 0 : at});
-  if (toppling) drawPlatform(ctx, following, {kind: kindOf(index + 2, game.leaves[index + 1].y), id: index + 2, alpha: .92});
-  if (intro < 1) { drawPlatform(ctx, active, {kind: kindOf(index + 1, game.target.y), id: index + 1, alpha: 1 - intro}); if (dewUseful) drawDew(ctx, active, reduced.matches ? 0 : at, 1 - intro); }
-  if (contact.active && contact.reward && at - contact.at < 520) { const u = (at - contact.at) / 520; ctx.strokeStyle = `rgba(255,236,150,${1 - u})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(active.x - active.half, active.y); ctx.lineTo(active.x + active.half, active.y); ctx.stroke(); }
+  const scenery = drawWorld(ctx, world, {at, camera: game.camera, seed: game.seed, reduced: reduced.matches, bright: Math.min(1, game.chain / 5)});
+  drawRainbow(at); if (run.pbStart > 0 && intro < 1) { const y = sy(run.pbStart); if (y > 160 && y < h) drawBest(y, 1 - intro); }
+  for (const p of trail.leaves) { const fade = 1 - smooth((game.pivot.y - p.y) / 200); project(scratch, p, p.width); if (fade > 0 && scratch.y < h + 40) drawPlatform(ctx, scratch, {kind: p.kind, id: p.id, alpha: .7 * fade, past: 1}); }
+  for (const v of trail.vines) { const fade = 1 - smooth((game.pivot.y - v.fromY) / 210); if (fade > 0) drawVine(ctx, sx(v.fromX), sy(v.fromY), sx(v.x), sy(v.y), {seed: v.id, scale, alpha: .8 * fade, simple: true}); }
+  project(active, target, game.width, g.r); project(under, support, support.width);
+  const heroH = clamp(h * .25, 120, 210), heroY = h * .66, H = lerp(SIZE, heroH, intro), px = lerp(sx(tip.x), w / 2, intro), py = lerp(sy(tip.y), heroY, intro) + (phase === 'WAIT' || phase === 'GROW' ? dip : 0);
+  if (intro) { under.x = lerp(under.x, w / 2, intro); under.y = lerp(under.y, heroY, intro); under.half = lerp(under.half, heroH * .42, intro); under.depth = lerp(under.depth, heroH * .15, intro); } under.y += dip;
+  drawPlatform(ctx, under, {kind: support.kind, id: support.id});
+  if (phase !== 'WAIT') drawVine(ctx, sx(game.pivot.x), sy(game.pivot.y) + (phase === 'GROW' ? dip : 0), sx(tip.x), sy(tip.y), {seed: index + 1, scale, live: true, t: reduced.matches ? 0 : at});
+  if (toppling) { const n = game.leaves[index + 1]; project(next, {x: n.x0, y: n.y}, n.base * game.width / game.leaves[index].base); drawPlatform(ctx, next, {kind: kindOf(index + 2, n.y), id: index + 2, alpha: .92}); }
+  const dewUseful = game.width < game.leaves[index].base * PLATFORM_WIDTH_SCALE * .995;
+  if (intro < 1) { drawAir(active, game.leaves[index], at); drawPlatform(ctx, active, {kind: kindOf(index + 1, target.y), id: index + 1, alpha: 1 - intro}); drawCentre(active, 1 - intro); if (dewUseful) drawDew(ctx, active, reduced.matches ? 0 : at, .92 * (1 - intro)); }
   drawFx(ctx, fx, at, sx, sy, k, 'back');
 
-  // こはる
-  const since = contact.active ? at - contact.at : 1e9;
-  let mood = 'idle';
-  if (ui.state === 'title') mood = 'title'; else if (ui.state === 'intro') mood = 'cheer';
-  else if (falling) mood = 'fall'; else if (toppling) mood = 'swing'; else if (phase === 'GROW') mood = 'focus';
-  else if (since < 900) mood = contact.quality === 'perfect' ? (run.chain > 1 ? 'cheer' : 'clean') : contact.quality === 'edge' ? 'edge' : contact.quality === 'clean' ? 'clean' : 'land';
-  else if (at - ui.idleFrom > 9000) mood = 'sleep';
-  if (mood === 'focus' && koharu.mood !== 'focus' && !reduced.matches) kick(koharu, 3);
-  setMood(koharu, mood, dir);
-  let cx = px, cy = py, bodyLean = phase === 'WAIT' ? 0 : angle * .34;
-  if (falling) { cx += Math.sin(fallAge / 150) * Math.min(6, fallAge * .0105) - dir * fallAge * .012; cy += reduced.matches ? 0 : .00105 * fallAge * fallAge - .17 * fallAge; bodyLean = reduced.matches ? 0 : Math.sin(fallAge / 120) * .22 + dir * fallAge * .0005; }
-  else if (toppling && !reduced.matches) cy -= Math.sin(Math.PI * clamp(elapsed / CONTACT_MS, 0, 1)) * H * .04;
-  stepKoharu(koharu, dt, {x: cx, y: cy, H, reduced: reduced.matches, still: intro > 0});
+  const since = at - contact.at; let mood = 'idle';
+  if (ui.state === 'title') mood = 'title'; else if (falling) mood = 'fall'; else if (toppling) mood = 'swing'; else if (phase === 'GROW') mood = 'grow';
+  else if (since < 620) mood = contact.quality === 'perfect' ? 'perfect' : contact.quality === 'edge' ? 'edge' : 'land'; else if (at - ui.idleFrom > 12000) mood = 'sleep';
+  if (mood === 'grow' && teruko.mood !== 'grow' && !reduced.matches) kick(teruko, 2.4); setMood(teruko, mood, dir);
+  let cx = px, cy = py, lean = phase === 'WAIT' ? 0 : angle * .42;
+  if (falling) { cx += reduced.matches ? 0 : Math.sin(fallAge / 170) * Math.min(9, fallAge * .02); cy += reduced.matches ? 0 : .0011 * fallAge * fallAge; lean = reduced.matches ? 0 : Math.sin(fallAge / 170 + .6) * .2; } // she drifts down like cloth, she does not tumble
+  stepTeruko(teruko, dt, {x: cx, y: cy, H, reduced: reduced.matches});
   if (phase === 'GROW' || toppling && !falling) drawTipLeaf(ctx, sx(tip.x), sy(tip.y) + (phase === 'GROW' ? dip : 0), k * .5, angle);
-  if (cy < h + H * 1.2 && !resultReady) drawKoharu(ctx, koharu, {x: cx, y: cy, H, lean: bodyLean, ground: falling || intro > 0 ? 0 : 1});
-  drawFx(ctx, fx, at, sx, sy, k, 'front');
-  if (intro > 0) { ctx.save(); ctx.globalAlpha = smooth(intro * 1.6 - .5); drawLogo(ctx, w / 2 - w * .015, h * .625 + (1 - intro) * 40, Math.min(w * .8, h * .5, 400), reduced.matches ? 0 : at); ctx.restore(); }
+  if (!over && cy < h + H * 1.3) { if (!falling && intro < 1) drawSun(at, cx, cy, H); drawFriend(at, cx, cy, H, dir, falling); drawTeruko(ctx, teruko, {x: cx, y: cy, H, lean, hood: closet.worn, shadow: falling || phase !== 'WAIT' ? 0 : 1}); }
+  drawFx(ctx, fx, at, sx, sy, k, 'front'); drawWord(at, clamp(k, .85, 1.2));
 
-  // Result
-  if (falling && run.missCue !== game.releaseAt) { run.missCue = game.releaseAt; run.chain = 0; sound.cue('miss'); }
-  if (resultReady && gameoverEl.hidden) showResult(at);
-  if (resultReady) { const u = clamp((at - ui.shownAt) / 900, 0, 1); ctx.fillStyle = `rgba(26,24,58,${.44 * u})`; ctx.fillRect(0, 0, w, h); drawResultHero(at, dt); }
-  mainEl.dataset.state = resultReady ? 'result' : ui.state === 'title' ? 'title' : 'play';
-  coachEl.hidden = !(ui.state === 'play' && run.pbStart <= 0 && index === 0 && !toppling);
-  const hText = (game.height / 10).toFixed(1); if (heightEl.textContent !== hText) heightEl.textContent = hText;
-  const pText = 'ベスト ' + (game.pb / 10).toFixed(1) + ' m'; if (pbEl.textContent !== pText) pbEl.textContent = pText;
-  pbEl.classList.toggle('pb-emphasis', run.passedBest);
+  if (falling && run.missCue !== game.releaseAt) { run.missCue = game.releaseAt; game.chain = 0; sound.cue('miss'); }
+  if (over && gameoverEl.hidden) showResult(at);
+  if (over) { const u = clamp((at - ui.shownAt) / 500, 0, 1); ctx.fillStyle = `rgba(30,30,62,${.4 * u})`; ctx.fillRect(0, 0, w, h); drawGhost(at, dt); }
+  mainEl.dataset.state = over ? 'result' : ui.state === 'title' ? 'title' : 'play'; coachEl.hidden = !(ui.state === 'play' && run.pbStart <= 0 && index === 0 && !toppling);
+  const ht = metres(game.height); if (heightEl.textContent !== ht) heightEl.textContent = ht; const pt = run.passedBest ? '自己ベスト' : run.pbStart > 0 ? 'ベスト ' + metres(run.pbStart) : ''; if (pbEl.textContent !== pt) pbEl.textContent = pt; pbEl.classList.toggle('new', run.passedBest);
+  rendered = {at, state: ui.state, phase, index, visibleMiss: miss, resultVisible: over, landingQuality: contact.quality, chain: game.chain, mood: teruko.mood, zone: scenery.zone, birdRiding: friend.on, sway: Boolean(game.leaves[index].sway), bird: game.leaves[index].bird, viewport: {width: w, height: h, scale}, hood: closet.worn.id, reducedMotion: reduced.matches};
+  game.painted(at); if (game.runIndex === runIndex && game.index !== index) landed(at, index, landing, quality);
+  if (game.pb !== lastSaved) { lastSaved = game.pb; try { localStorage.setItem(PB_KEY, String(game.pb)); } catch { saveEl.hidden = false; } }
+}
+function landed(at, index, landing, quality) {
+  const {bird, clear} = game.landed, chain = game.chain; Object.assign(contact, {at, quality}); trail.leaves.push({...support}); trail.vines.push({fromX: landing.fromX, fromY: landing.fromY, x: landing.x, y: landing.y, id: index + 1}); if (trail.leaves.length > 7) { trail.leaves.shift(); trail.vines.shift(); }
+  Object.assign(support, {x: landing.leafX, y: landing.leafY, width: landing.width, id: index + 1, kind: kindOf(index + 1, landing.leafY)}); ui.idleFrom = at; sight.x = null; const zone = zoneIndex(game.height);
+  if (!reduced.matches) { bounce.v = quality === 'edge' ? 32 : 24; kick(teruko, quality === 'perfect' ? 4.2 : 3); if (quality === 'perfect') burst(fx, {x: landing.x, y: landing.y, quality, chain: Math.min(chain, 3) - 2, zone, at, scale}); }
+  if (quality === 'perfect') { say('ぴたり', chain > 1 ? '×' + chain : '', landing.x, landing.y, at, chain > 1); sound.cue('perfect', chain); } else { if (quality === 'edge') say('あやうい', '', landing.x, landing.y, at); sound.cue(quality === 'edge' ? 'edge' : quality === 'clean' ? 'clean' : 'land'); }
+  if (clear) { spell.at = at; say('はれ間', '×' + chain, landing.x, landing.y, at, true); sound.cue('dew'); }
+  if (bird) { friend.on = true; friend.away = -1e9; if (!clear) say('ことりと いっしょ', '', landing.x, landing.y, at, true); sound.cue('dew'); }
+  if (zone > run.zone) { run.zone = zone; zoneEl.textContent = ZONES[zone].name; zoneEl.classList.remove('show'); void zoneEl.offsetWidth; zoneEl.classList.add('show'); }
+  if (!run.passedBest && run.pbStart > 0 && game.height > run.pbStart + 1e-9) { run.passedBest = true; sound.cue('best'); }
+}
 
-  rendered = {at, state: ui.state, phase, index, runIndex, tip: {...tip}, visibleMiss: miss, resultVisible: resultReady, camera: game.camera, viewport: {width: w, height: h, scale}, landingQuality: quality ?? (contact.active ? contact.quality : null), chain: run.chain, mood: koharu.mood,
-    catchSurface: {left: active.x - active.half, right: active.x + active.half, y: active.y}, dewVisible: dewUseful, scenery: {zone: scenery.zone, rain: scenery.rain, bright: scenery.bright}, stamps: book.count, reducedMotion: reduced.matches};
-  game.painted(at);
-  if (game.runIndex === runIndex && game.index !== index) landed(at, index, landing, quality, oldPB);
-  if (game.pb !== lastSaved) {
-    lastSaved = game.pb;
-    try { localStorage.setItem('ametsuta-v3-pb', String(game.pb)); } catch { saveEl.hidden = false; }
-    try { globalThis.__BUNKER_AMETSUTA_RECORD?.(game.pb); } catch {}
-  }
+// ---------------------------------------------------------------- hoods
+function paintHood() {
+  const g = hoodIcon.getContext('2d'); g.clearRect(0, 0, 120, 120); drawTeruko(g, poseTeruko('idle'), {x: 60, y: 172, H: 158, hood: closet.worn}); hoodCount.textContent = closet.count + '/' + HOODS.length;
+  const best = game.pb; titleBestEl.hidden = best <= 0; titleBestEl.textContent = 'ベスト ' + metres(best) + ' m';
 }
-const supportViewX = () => sx(game.pivot.x);
-function landed(at, index, landing, quality, oldPB) {
-  const matched = preview.valid && preview.run === game.runIndex && preview.index === index, delta = matched ? game.width - preview.width : 0, reward = game.impactDroplet && delta > .001;
-  run.chain = quality === 'perfect' ? run.chain + 1 : 0; run.maxChain = Math.max(run.maxChain, run.chain);
-  Object.assign(contact, {active: true, at, reward, x: game.pivot.x, y: game.pivot.y, index: game.index, delta, quality, leafX: landing.leafX, leafY: landing.leafY, width: landing.width, r: landing.r});
-  trail.leaves.push({...support}); trail.vines.push({fromX: landing.fromX, fromY: landing.fromY, x: landing.x, y: landing.y, id: index + 1});
-  if (trail.leaves.length > 9) { trail.leaves.shift(); trail.vines.shift(); }
-  Object.assign(support, {x: landing.leafX, y: landing.leafY, width: landing.width, id: index + 1, kind: kindOf(index + 1, landing.leafY)}); ui.idleFrom = at;
-  const zone = zoneIndex(game.height);
-  if (!reduced.matches) { bounce.v = quality === 'edge' ? 34 : 26; kick(koharu, quality === 'edge' ? 4.6 : 3.6, quality === 'edge' ? 5 : 1.6); burst(fx, {x: landing.x, y: landing.y, quality, chain: run.chain, zone, at, scale}); }
-  if (quality === 'perfect') { pop(fx, 'ぴたり', run.chain > 1 ? '×' + run.chain : '', landing.x, landing.y, at, run.chain > 1); sound.cue('perfect', run.chain); if (reward) sound.cue('dew'); }
-  else { if (quality === 'edge') pop(fx, 'あやうい', '', landing.x, landing.y, at, false); sound.cue(quality === 'edge' ? 'edge' : quality === 'clean' ? 'clean' : 'land'); }
-  if (zone > run.zone) { run.zone = zone; announceZone(zone); }
-  if (!run.passedBest && run.pbStart > 0 && game.height > run.pbStart + 1e-9) { run.passedBest = true; sound.cue('best'); pop(fx, '自己ベスト', '', landing.x, landing.y, at, true); if (!reduced.matches) confetti(fx, {x: landing.x, y: landing.y + 22, at, scale: scale * 1.8, n: 14}); }
-  run.fresh.push(...book.award({height: game.height, chain: run.maxChain})); preview.valid = false;
-  if (contact.active && game.phase === 'GROW') contact.active = false;
+function openPicker() {
+  pickerGrid.replaceChildren(); HOODS.forEach(o => {
+    const li = document.createElement('li'), b = document.createElement('button'), c = document.createElement('canvas'), n = document.createElement('b'), s = document.createElement('small'), got = closet.has(o.id);
+    c.width = c.height = 168; const g = c.getContext('2d'); drawTeruko(g, poseTeruko('idle'), {x: 84, y: 160, H: 148, hood: o}); if (!got) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(214,206,196,.86)'; g.fillRect(0, 0, 168, 168); }
+    b.type = 'button'; n.textContent = o.name; s.textContent = got ? '' : o.how; b.className = got ? 'got' : ''; b.setAttribute('aria-pressed', String(closet.worn.id === o.id)); b.setAttribute('aria-label', `ずきん ${o.name}${got ? '' : `。${o.how}で もらえる。${closet.left(o)}`}`);
+    b.addEventListener('click', () => { if (closet.wear(o.id)) { sound.cue('tap'); for (const x of pickerGrid.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b)); pickerNote.textContent = `「${o.name}」をかぶりました。`; paintHood(); } else pickerNote.textContent = `「${o.name}」は「${o.how}」で もらえます。${closet.left(o)}`; });
+    b.append(c, n, s); li.append(b); pickerGrid.append(li);
+  });
+  pickerNote.textContent = `${closet.count}/${HOODS.length} まい。のぼると ふえます。`; pickerEl.hidden = false; titleEl.inert = true; pickerClose.focus({preventScroll: true}); sound.unlock(); sound.cue('tap');
 }
+function closePicker() { pickerEl.hidden = true; titleEl.inert = false; hoodButton.focus({preventScroll: true}); }
+hoodButton.addEventListener('click', openPicker); pickerClose.addEventListener('click', closePicker); paintHood();
+wearButton.addEventListener('click', () => { if (closet.wear(wearButton.dataset.id)) { wearButton.textContent = `ずきん「${closet.worn.name}」をかぶった`; sound.cue('tap'); card.run = -1; paintHood(); } });
 
 // ---------------------------------------------------------------- input
-function stamp(e) { return e.timeStamp > 1e12 ? e.timeStamp - performance.timeOrigin : e.timeStamp; }
-function resultVisible() { return game.missVisibleAt !== null && !gameoverEl.hidden; }
-const dialogOpen = () => !bookEl.hidden || !cardEl.hidden;
-function blockResultBackgroundInput(e) {
-  if (!resultVisible() || [gameoverEl, bookEl, cardEl, soundButton].some(el => el.contains(e.target))) return;
-  e.preventDefault(); e.stopImmediatePropagation();
+const stamp = e => e.timeStamp > 1e12 ? e.timeStamp - performance.timeOrigin : e.timeStamp, resultVisible = () => game.missVisibleAt !== null && !gameoverEl.hidden;
+function startGame() { if (ui.state !== 'title') return false; ui.state = reduced.matches ? 'play' : 'intro'; ui.introAt = ui.idleFrom = performance.now(); sound.cue('start'); return true; }
+function retry(at) {
+  if (!resultVisible() || performance.now() - ui.shownAt < RETRY_GUARD_MS) return false; // a finger already on its way down must not skip the result
+  pointer = null; if (!game.retry(at, 'result-button')) return false; gameoverEl.hidden = true; shareStatusEl.hidden = shareFallback.hidden = true; sound.unlock(); sound.cue('start'); canvas.focus({preventScroll: true}); return true;
 }
-for (const type of ['pointerdown', 'pointerup', 'click']) document.addEventListener(type, blockResultBackgroundInput, true);
-/** The first tap only opens the stage; from then on every press grows the vine. */
-function startGame() {
-  if (ui.state !== 'title') return false;
-  ui.state = reduced.matches ? 'play' : 'intro'; ui.introAt = performance.now(); ui.idleFrom = ui.introAt; titleEl.classList.add('leaving'); sound.cue('start'); announceZone(0, true); return true;
-}
-function press(at) { if (ui.state === 'intro') { if (at - ui.introAt < 180) return false; ui.state = 'play'; } game.down(at); return true; }
-function releaseInput(at, cancel = false) {
-  const releasingGrowth = game.phase === 'GROW' && !cancel; game.up(at, cancel); if (releasingGrowth) sound.cue('release');
-}
+function press(at) { if (ui.state === 'intro') { if (at - ui.introAt < 150) return false; ui.state = 'play'; } game.down(at); return true; }
+function release(at, cancel = false) { const growing = game.phase === 'GROW' && !cancel; game.up(at, cancel); if (growing) sound.cue('release'); }
 canvas.addEventListener('pointerdown', e => {
-  if (pointer !== null || e.button !== 0) return;
-  e.preventDefault(); keyboard = false; if (game.missVisibleAt !== null) return;
-  sound.unlock(); if (startGame()) return;
-  if (press(stamp(e))) { pointer = e.pointerId; canvas.setPointerCapture(pointer); }
+  if (pointer !== null || e.button !== 0) return; e.preventDefault(); keyboard = false; if (!pickerEl.hidden) return; if (resultVisible()) { retry(stamp(e)); return; } if (game.missVisibleAt !== null) return;
+  sound.unlock(); if (startGame()) return; if (press(stamp(e))) { pointer = e.pointerId; canvas.setPointerCapture(pointer); }
 });
-function up(e, cancel = false) { if (e.pointerId !== pointer) return; e.preventDefault(); pointer = null; releaseInput(stamp(e), cancel); }
-canvas.addEventListener('pointerup', e => up(e));
-canvas.addEventListener('pointercancel', e => up(e, true));
-canvas.addEventListener('lostpointercapture', e => { if (e.pointerId === pointer) { pointer = null; releaseInput(stamp(e), true); } });
-retryButton.addEventListener('click', e => {
-  e.preventDefault(); e.stopPropagation(); if (!resultVisible()) return;
-  pointer = null;
-  if (game.retry(stamp(e), 'result-button')) { gameoverEl.hidden = true; shareStatusEl.hidden = shareFallback.hidden = true; sound.unlock(); sound.cue('start'); canvas.focus({preventScroll: true}); }
-});
-async function share(button) {
-  if (!resultVisible() || button.disabled) return;
-  button.disabled = true; shareStatusEl.hidden = shareFallback.hidden = true;
+function up(e, cancel = false) { if (e.pointerId !== pointer) return; e.preventDefault(); pointer = null; release(stamp(e), cancel); }
+canvas.addEventListener('pointerup', e => up(e)); canvas.addEventListener('pointercancel', e => up(e, true)); canvas.addEventListener('lostpointercapture', e => up(e, true)); canvas.addEventListener('contextmenu', e => e.preventDefault());
+retryButton.addEventListener('click', e => { e.preventDefault(); retry(stamp(e)); });
+gameoverEl.addEventListener('click', e => { if (!e.target.closest('button,a')) retry(stamp(e)); }); // the whole card is the retry button
+shareButton.addEventListener('click', async e => {
+  e.preventDefault(); if (!resultVisible() || shareButton.disabled) return; shareButton.disabled = true; shareStatusEl.hidden = shareFallback.hidden = true;
   try {
-    const file = card.run === game.runIndex && card.file ? card.file : await prepareCard();
-    const outcome = await shareGameResult({height: game.height, best: game.pb, record: ui.record, file, platform: navigator});
-    if (outcome === 'cancelled') return;
-    if (!cardEl.hidden) closeDialog(cardEl, cardButton.hidden ? shareButton : cardButton);
-    shareStatusEl.textContent = outcome === 'shared' ? '共有しました' : outcome === 'copied' ? '文とURLをコピーしました。貼りつけて送れます。' : '共有が使えません。下のリンクからゲームを開けます。';
-    shareStatusEl.hidden = false; shareFallback.hidden = outcome !== 'unavailable';
-  } finally { button.disabled = false; }
-}
-shareButton.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); void share(shareButton); });
-cardShare.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); void share(cardShare); });
-let returnFocus = null;
-function openDialog(el, from, focus) { returnFocus = from; el.hidden = false; gameoverEl.inert = true; focus.focus({preventScroll: true}); sound.cue('tap'); }
-function closeDialog(el, to = returnFocus) { el.hidden = true; gameoverEl.inert = false; to?.focus({preventScroll: true}); }
-bookButton.addEventListener('click', () => {
-  if (!resultVisible()) return; bookGrid.replaceChildren();
-  STAMPS.forEach((s, i) => {
-    const li = document.createElement('li'), c = document.createElement('canvas'), b = document.createElement('b'), small = document.createElement('small'), got = book.has(s.id);
-    c.width = c.height = 200; const g = c.getContext('2d'); g.scale(2, 2); drawStamp(g, s, 50, 50, 41, got, (i % 3 - 1) * .07); c.setAttribute('role', 'img'); c.setAttribute('aria-label', got ? s.name + '（受印ずみ）' : 'まだ');
-    b.textContent = got ? s.name : '？？？'; small.textContent = s.how; li.className = got ? 'got' : ''; if (run.fresh.includes(s)) li.classList.add('fresh'); li.append(c, b, small); bookGrid.append(li);
-  });
-  openDialog(bookEl, bookButton, bookClose);
+    const file = card.run === game.runIndex && card.file ? card.file : await prepareCard(), outcome = await shareGameResult({height: game.height, best: game.pb, record: ui.record, file, platform: navigator}); if (outcome === 'cancelled') return;
+    shareStatusEl.textContent = outcome === 'shared' ? '共有しました' : outcome === 'copied' ? '文とURLをコピーしました' : '共有が使えません。下のリンクから開けます'; shareStatusEl.hidden = false; shareFallback.hidden = outcome !== 'unavailable';
+  } finally { shareButton.disabled = false; }
 });
-bookClose.addEventListener('click', () => closeDialog(bookEl));
-cardButton.addEventListener('click', () => { if (!resultVisible()) return; prepareCard(); cardImage.src = card.canvas.toDataURL('image/png'); openDialog(cardEl, cardButton, cardShare); });
-cardClose.addEventListener('click', () => closeDialog(cardEl));
-cardSave.addEventListener('click', async () => {
-  const file = card.file || await prepareCard(), a = document.createElement('a'); a.download = 'ametsuta-record.png';
-  const url = file ? URL.createObjectURL(file) : card.canvas.toDataURL('image/png'); a.href = url; a.hidden = true; cardEl.append(a); // inside the dialog: clicks elsewhere are blocked while a result is up
-  a.click(); a.remove(); if (file) setTimeout(() => URL.revokeObjectURL(url), 20000);
-});
-function paintSoundButton() { soundButton.setAttribute('aria-pressed', String(!sound.muted)); soundButton.setAttribute('aria-label', sound.muted ? '音を出す' : '音を消す'); }
-soundButton.addEventListener('click', e => { e.preventDefault(); sound.setMuted(!sound.muted); sound.unlock(); paintSoundButton(); sound.cue('tap'); }); paintSoundButton();
-
+function paintSound() { soundButton.setAttribute('aria-pressed', String(!sound.muted)); soundButton.setAttribute('aria-label', sound.muted ? '音を出す' : '音を消す'); }
+soundButton.addEventListener('click', () => { sound.setMuted(!sound.muted); sound.unlock(); paintSound(); sound.cue('tap'); }); paintSound();
 const isControl = t => t instanceof Element && t.closest('button,a');
 window.addEventListener('keydown', e => {
-  keyboard = true;
-  if (e.code === 'Escape' && dialogOpen()) { e.preventDefault(); closeDialog(bookEl.hidden ? cardEl : bookEl); return; }
-  if (e.code === 'Tab' || (isControl(e.target) && (e.code === 'Space' || e.code === 'Enter'))) return;
-  if (resultVisible()) { if (e.code === 'Space') e.preventDefault(); return; }
-  if (e.code === 'Space') { e.preventDefault(); if (e.repeat) return; sound.unlock(); if (!startGame()) press(stamp(e)); }
+  keyboard = true; if (e.code === 'Escape' && !pickerEl.hidden) { e.preventDefault(); closePicker(); return; }
+  if (e.code === 'Tab' || isControl(e.target) && (e.code === 'Space' || e.code === 'Enter')) return;
+  if (e.code === 'Space') { e.preventDefault(); if (e.repeat || !pickerEl.hidden) return; if (resultVisible()) { retry(stamp(e)); return; } sound.unlock(); if (!startGame()) press(stamp(e)); }
 });
-window.addEventListener('keyup', e => {
-  if (e.code === 'Tab' || resultVisible() || isControl(e.target)) return;
-  if (e.code === 'Space') { e.preventDefault(); releaseInput(stamp(e)); }
-});
-window.addEventListener('blur', () => { pointer = null; releaseInput(performance.now(), true); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { pointer = null; releaseInput(performance.now(), true); sound.suspend(); } else sound.resume(); });
+window.addEventListener('keyup', e => { if (e.code !== 'Space' || resultVisible() || isControl(e.target)) return; e.preventDefault(); release(stamp(e)); });
+window.addEventListener('blur', () => { pointer = null; release(performance.now(), true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pointer = null; release(performance.now(), true); sound.suspend(); } else sound.resume(); });
 window.addEventListener('pagehide', () => sound.suspend());
-canvas.addEventListener('contextmenu', e => e.preventDefault());
 
 function frame(at) {
-  const gap = at - lastFrame; if (gap > 50) { stalls.push({at, gap}); if (stalls.length > 200) stalls.shift(); }
+  const gap = at - lastFrame; // older phones trade pixels for smoothness
   if (gap > 4 && gap < 120 && fidelity.dpr > 1.2) { fidelity.seen++; if (gap > 27) fidelity.slow++; if (fidelity.seen >= 150) { if (fidelity.slow > 90) { fidelity.dpr = fidelity.dpr > 1.5 ? 1.5 : 1.2; resize(); } fidelity.seen = fidelity.slow = 0; } }
   lastFrame = at; if (w) draw(at, Math.max(0, gap)); requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-Object.defineProperty(window, 'ametsutaV3', {value: Object.freeze({read: () => ({...game.read(), rendered: structuredClone(rendered), stalls: structuredClone(stalls),
-  audio: {supported: sound.supported, unlocked: sound.unlocked, muted: sound.muted, lastCue: sound.lastCue, cueCount: sound.cueCount, contextState: sound.state, musicPlaying: sound.playing, ambienceReady: sound.ambienceReady, growSoundReady: sound.growReady, growPitchHz: sound.growPitchHz, growFilterHz: sound.growFilterHz},
-  build: 'V3 R7 shino'})})});
+Object.defineProperty(window, 'ametsutaV4', {value: Object.freeze({read: () => ({...game.read(), leaf: structuredClone(game.leaves[game.index]), targetAt: game.targetAt, chain: game.chain, birds: game.birds, rendered: structuredClone(rendered), closet: closet.stats, lastCue: sound.lastCue, build: 'V4 teruko'})})});
