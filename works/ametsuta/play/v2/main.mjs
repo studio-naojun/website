@@ -286,7 +286,7 @@ function landed(at, index, landing, quality, oldPB) {
 }
 
 // ---------------------------------------------------------------- input
-/** The best is shared by every version and tab: a page left open, or brought back by Back, must not save over a higher one. */
+/** The best is shared by 初代〜三代 and every tab: a page left open, or brought back by Back, must not save over a higher one. */
 function syncBest() {
   try {
     const saved = Number(localStorage.getItem('ametsuta-v3-pb'));

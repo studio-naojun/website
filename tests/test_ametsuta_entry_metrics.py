@@ -16,7 +16,7 @@ class AmetsutaEntryMetricsContract(unittest.TestCase):
     def test_direct_game_entry_loads_existing_collector_once(self):
         html = GAME.read_text(encoding="utf-8-sig")
         self.assertEqual(html.count('src="/assets/js/main.js?v=20261120-game-entry"'), 1)
-        self.assertEqual(html.count('src="./main.mjs?v=20261227-best-a"'), 1)
+        self.assertEqual(html.count('src="./main.mjs?v=20261227-split-a"'), 1)
 
     def test_iframe_cannot_double_count_parent_page(self):
         script = COLLECTOR.read_text(encoding="utf-8")

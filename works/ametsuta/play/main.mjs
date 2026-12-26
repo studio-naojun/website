@@ -17,14 +17,11 @@ const endingTitleEl = $('#ending-title'), endingCopyEl = $('#ending-copy'), retr
 const shareButton = $('#share-button'), shareStatusEl = $('#share-status'), shareFallback = $('#share-fallback');
 const pickerEl = $('#picker'), pickerGrid = $('#picker-grid'), pickerNote = $('#picker-note'), pickerClose = $('#picker-close');
 
-const PB_KEY = 'ametsuta-v3-pb'; // one best for every version, so switching never splits the high score
+const PB_KEY = 'ametsuta-v4-pb'; // 四代 keeps its own best; 初代〜三代 share 'ametsuta-v3-pb'
 const seed = Number(new URLSearchParams(location.search).get('seed') ?? crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0;
 let pb = 0;
 try {
-  const read = key => { const v = Number(localStorage.getItem(key)); return Number.isFinite(v) ? Math.max(0, v) : 0; };
-  // A preview build kept 四代 under its own key: fold it into the shared best, keeping the higher one.
-  const shared = read(PB_KEY); pb = Math.max(shared, read('ametsuta-v4-pb'));
-  if (pb > shared) localStorage.setItem(PB_KEY, String(pb));
+  const saved = Number(localStorage.getItem(PB_KEY)); pb = Number.isFinite(saved) ? Math.max(0, saved) : 0;
 } catch { saveEl.hidden = false; }
 const game = new Game4(seed, pb), closet = createCloset(), sound = createSound(), world = createWorld(), fx = createFx(), reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const teruko = createTeruko(), ghost = createTeruko(); setMood(ghost, 'quiet', 1);
@@ -204,7 +201,7 @@ hoodButton.addEventListener('click', openPicker); pickerClose.addEventListener('
 wearButton.addEventListener('click', () => { if (closet.wear(wearButton.dataset.id)) { wearButton.textContent = `ずきん「${closet.worn.name}」をかぶった`; sound.cue('tap'); card.run = -1; paintHood(); } });
 
 // ---------------------------------------------------------------- input
-/** The best is shared by every version and tab: a page left open, or brought back by Back, must not save over a higher one. */
+/** The best is shared by every open tab: a page left open, or brought back by Back, must not save over a higher one. */
 function syncBest() {
   try {
     const saved = Number(localStorage.getItem(PB_KEY));
