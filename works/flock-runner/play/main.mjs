@@ -70,7 +70,7 @@ function logicalPoint(event) {
 }
 
 /* ---- 進行 ---- */
-function go(screen) { state.screen = screen; state.screenT = 0; focus = 0; }
+function go(screen) { state.screen = screen; state.screenT = 0; focus = 0; document.querySelector('main').dataset.state = screen; } // 版の名札は遊んでいる間だけ隠れる
 function start(mode, easy = false) {
   lastTap = -Infinity;
   state.modeKey = mode; modes[mode].reset(state, easy); state.board = loadBoard(mode);
