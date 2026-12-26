@@ -93,3 +93,13 @@ test('every older generation is still there, out of search, with the shared menu
   const html = read('index.html'), menu = read('versions.js'); assert.ok(html.indexOf('versions.js') < html.indexOf('</head>') && /data-version="4"/.test(html)); assert.match(menu, /ametsuta-version/); assert.match(menu, /TAPS = 5/);
   for (const n of ['雨の森', 'まんまるこはる', '篠こはる', 'てるこ']) assert.ok(menu.includes(n));
 });
+
+test('every version takes the higher saved best before it saves its own', async () => {
+  const {readFile} = await import('node:fs/promises');
+  for (const dir of ['', 'v1/', 'v2/', 'v3/']) {
+    const source = await readFile(new URL(`../works/ametsuta/play/${dir}main.mjs`, import.meta.url), 'utf8');
+    assert.match(source, /if \(game\.pb !== lastSaved\) syncBest\(\);\s+if \(game\.pb !== lastSaved\) \{/, dir);
+    assert.match(source, /'pageshow', e => \{ if \(e\.persisted\) syncBest\(\); \}/, dir);
+    assert.match(source, /\['pointerup', 'touchend'\]/, dir);
+  }
+});

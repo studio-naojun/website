@@ -170,6 +170,7 @@ function draw(at, dt) {
   const ht = metres(game.height); if (heightEl.textContent !== ht) heightEl.textContent = ht; const pt = run.passedBest ? '自己ベスト' : run.pbStart > 0 ? 'ベスト ' + metres(run.pbStart) : ''; if (pbEl.textContent !== pt) pbEl.textContent = pt; pbEl.classList.toggle('new', run.passedBest);
   rendered = {at, state: ui.state, phase, index, visibleMiss: miss, resultVisible: over, landingQuality: contact.quality, chain: game.chain, mood: teruko.mood, zone: scenery.zone, birdRiding: friend.on, sway: Boolean(game.leaves[index].sway), bird: game.leaves[index].bird, viewport: {width: w, height: h, scale}, hood: closet.worn.id, reducedMotion: reduced.matches};
   game.painted(at); if (game.runIndex === runIndex && game.index !== index) landed(at, index, landing, quality);
+  if (game.pb !== lastSaved) syncBest();
   if (game.pb !== lastSaved) { lastSaved = game.pb; try { localStorage.setItem(PB_KEY, String(game.pb)); } catch { saveEl.hidden = false; } }
 }
 function landed(at, index, landing, quality) {
@@ -203,6 +204,15 @@ hoodButton.addEventListener('click', openPicker); pickerClose.addEventListener('
 wearButton.addEventListener('click', () => { if (closet.wear(wearButton.dataset.id)) { wearButton.textContent = `ずきん「${closet.worn.name}」をかぶった`; sound.cue('tap'); card.run = -1; paintHood(); } });
 
 // ---------------------------------------------------------------- input
+/** The best is shared by every version and tab: a page left open, or brought back by Back, must not save over a higher one. */
+function syncBest() {
+  try {
+    const saved = Number(localStorage.getItem(PB_KEY));
+    if (Number.isFinite(saved) && saved > game.pb) { game.pb = lastSaved = saved; run.pbStart = Math.max(run.pbStart, saved); run.passedBest = false; paintHood(); }
+  } catch {}
+}
+window.addEventListener('pageshow', e => { if (e.persisted) syncBest(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncBest(); });
 const stamp = e => e.timeStamp > 1e12 ? e.timeStamp - performance.timeOrigin : e.timeStamp, resultVisible = () => game.missVisibleAt !== null && !gameoverEl.hidden;
 function startGame() { if (ui.state !== 'title') return false; ui.state = reduced.matches ? 'play' : 'intro'; ui.introAt = ui.idleFrom = performance.now(); sound.cue('start'); return true; }
 function retry(at) {
@@ -216,6 +226,8 @@ canvas.addEventListener('pointerdown', e => {
   sound.unlock(); if (startGame()) return; if (press(stamp(e))) { pointer = e.pointerId; canvas.setPointerCapture(pointer); }
 });
 function up(e, cancel = false) { if (e.pointerId !== pointer) return; e.preventDefault(); pointer = null; release(stamp(e), cancel); }
+// On a touch screen only the lifted finger counts as a gesture, so sound that pointerdown could not start begins here.
+for (const type of ['pointerup', 'touchend']) canvas.addEventListener(type, () => sound.unlock());
 canvas.addEventListener('pointerup', e => up(e)); canvas.addEventListener('pointercancel', e => up(e, true)); canvas.addEventListener('lostpointercapture', e => up(e, true)); canvas.addEventListener('contextmenu', e => e.preventDefault());
 retryButton.addEventListener('click', e => { e.preventDefault(); retry(stamp(e)); });
 gameoverEl.addEventListener('click', e => { if (!e.target.closest('button,a')) retry(stamp(e)); }); // the whole card is the retry button

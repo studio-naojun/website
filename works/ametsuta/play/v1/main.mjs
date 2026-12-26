@@ -948,6 +948,7 @@ function draw(at) {
     }
   }
   visual.phase = game.phase;
+  if (game.pb !== lastSaved) syncBest();
   if (game.pb !== lastSaved) {
     lastSaved = game.pb;
     try { localStorage.setItem('ametsuta-v3-pb', String(game.pb)); }
@@ -955,6 +956,15 @@ function draw(at) {
   }
 }
 
+/** The best is shared by every version and tab: a page left open, or brought back by Back, must not save over a higher one. */
+function syncBest() {
+  try {
+    const saved = Number(localStorage.getItem('ametsuta-v3-pb'));
+    if (Number.isFinite(saved) && saved > game.pb) { game.pb = lastSaved = saved; visual.runPbStart = Math.max(visual.runPbStart, saved); visual.bestAt = visual.pbAt = null; }
+  } catch {}
+}
+window.addEventListener('pageshow', e => { if (e.persisted) syncBest(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncBest(); });
 function stamp(e) { return e.timeStamp > 1e12 ? e.timeStamp - performance.timeOrigin : e.timeStamp; }
 function resultVisible() {
   return game.missVisibleAt !== null && !gameoverEl.hidden;
@@ -983,6 +993,8 @@ function up(e, cancel = false) {
   if (e.pointerId !== pointer) return;
   e.preventDefault(); pointer = null; releaseInput(stamp(e), cancel);
 }
+// On a touch screen only the lifted finger counts as a gesture, so sound that pointerdown could not start begins here.
+for (const type of ['pointerup', 'touchend']) canvas.addEventListener(type, () => unlockAudio());
 canvas.addEventListener('pointerup', e => up(e));
 canvas.addEventListener('pointercancel', e => up(e, true));
 canvas.addEventListener('lostpointercapture', e => {
