@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-21",
+  "updated_at": "2026-12-26",
   "items": [
+    {
+      "id": "claude_cert_bsky_overview_202612",
+      "topic": "tool",
+      "priority": 120,
+      "url": "https://naojun.jp/claude-cert/",
+      "title": "Claude認定試験 対策室｜全5試験1,850問の無料・非公式練習問題",
+      "text": "Claude認定試験（CCAO-F、CCDV-F/P、CCAR-F/P）向けの非公式・無料の対策サイトを公開しています。全5試験・各5回の計1,850問、全選択肢の解説、120分模試を登録不要で使えます。\n問題は公式ガイドの比重をもとにAI作成・別AI点検したもので、人の専門家の監修はなく、実際の試験問題ではありません。",
+      "not_before": "2026-12-26T12:00:00+09:00"
+    },
     {
       "id": "three-lines-travel-booking-20261121",
       "topic": "tool",
