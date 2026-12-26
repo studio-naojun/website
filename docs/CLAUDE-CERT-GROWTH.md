@@ -54,19 +54,18 @@
 
 ---
 
-## 3. 紹介文の案（1,850問版・UTM付き・すべて未投稿／Jun承認待ち）
+## 3. 紹介文の案（1,850問版・UTM付き・すべて未投稿）
 
-> 共通確認済み: 問題数は全5試験・計1,850問（各5回）を使用／非公式明記／Anthropic・Pearson VUE公認表現なし／合格保証・実際の試験問題表現なし／AI作成・別AI点検・人専門家未監修の明記／架空実績なし／UTMは `assets/js/main.js` の `/^[a-z0-9_-]+$/` 規約に適合。
+> 運用方針（2026-12-26 Jun 決定）: 非公式・AI作成/別AI点検・人の専門家未監修である点はリンク先ページ（`/claude-cert/` および全5試験ページ）に明記済みのため、SNS の呼び込み文ではあえて前景化せず、Anthropic・Pearson VUE 公認／合格保証／実際の試験問題と誤認させる表現を避けて簡潔に伝える。UTM は `assets/js/main.js` の `/^[a-z0-9_-]+$/` 規約に適合。
 
-### X 向け（2案）
+### X 向け（2案・投稿先 `@naojun_security`）
 
-#### X 案1：全5試験・1,850問の全体入口
+#### X 案1：全5試験・1,850問の全体入口（Jun 確定文面）
 - URL: `https://naojun.jp/claude-cert/?utm_source=x&utm_medium=organic_social&utm_campaign=claude_cert_x_overview_202612`
 - 本文案:
 ```text
-Claude認定試験5種（CCAO-F/CCDV-F・P/CCAR-F・P）の非公式対策サイトを無料・登録不要で公開中。
+Claude認定試験5種（CCAO-F/CCDV-F・P/CCAR-F・P）の対策サイトを無料・登録不要で公開中。
 各5回・計1,850問の日本語練習問題と120分模試、全選択肢解説、出題範囲比較表つき。
-※AI作成・別AI点検（人専門家未監修／実問題なし）
 https://naojun.jp/claude-cert/?utm_source=x&utm_medium=organic_social&utm_campaign=claude_cert_x_overview_202612
 ```
 
@@ -75,18 +74,18 @@ https://naojun.jp/claude-cert/?utm_source=x&utm_medium=organic_social&utm_campai
 - 本文案:
 ```text
 CCDV-F/P（各350問）やCCAR-F（450問）・P（350問）で問われるエージェント設計・MCP・Claude Codeの比重を比較表で整理。
-全5試験・計1,850問の模試と解説を無料・登録不要で利用可（非公式／AI作成・別AI点検、人専門家未監修）。
+全5試験・計1,850問の模試と解説を無料・登録不要で利用できます。
 https://naojun.jp/claude-cert/?utm_source=x&utm_medium=organic_social&utm_campaign=claude_cert_x_dev_202612
 ```
 
-### Bluesky 向け（2案）
+### Bluesky 向け（2案・投稿先 `@naojun.jp`）
 
-#### Bluesky 案1：全5試験・1,850問と全選択肢解説の案内
+#### Bluesky 案1：全5試験・1,850問と全選択肢解説の案内（別ブランチ `content/social.json` 反映済み）
 - URL: `https://naojun.jp/claude-cert/?utm_source=bluesky&utm_medium=organic_social&utm_campaign=claude_cert_bsky_overview_202612`
 - 本文案:
 ```text
-Claude認定試験（CCAO-F、CCDV-F/P、CCAR-F/P）向けの非公式・無料の対策サイトを公開しています。全5試験・各5回の計1,850問、全選択肢の解説、120分模試を登録不要で使えます。
-問題は公式ガイドの比重をもとにAI作成・別AI点検したもので、人の専門家の監修はなく、実際の試験問題ではありません。
+Claude認定試験5種（CCAO-F/CCDV-F・P/CCAR-F・P）の対策サイトを無料・登録不要で公開中。
+各5回・計1,850問の日本語練習問題と120分模試、全選択肢解説、出題範囲比較表つき。
 https://naojun.jp/claude-cert/?utm_source=bluesky&utm_medium=organic_social&utm_campaign=claude_cert_bsky_overview_202612
 ```
 
@@ -95,7 +94,7 @@ https://naojun.jp/claude-cert/?utm_source=bluesky&utm_medium=organic_social&utm_
 - 本文案:
 ```text
 Claude認定試験の5区分（Associate / Developer / Architect）は、評価・監視が厚いCCDV-Pや、エージェント設計とClaude Code比重が大きいCCAR-Fなど出題傾向が異なります。
-10話題の比較表と計1,850問の非公式日本語問題集を無料で使えます（AI作成・別AI点検、人専門家未監修）。
+10話題の比較表と計1,850問の日本語問題集を無料・登録不要で使えます。
 https://naojun.jp/claude-cert/?utm_source=bluesky&utm_medium=organic_social&utm_campaign=claude_cert_bsky_compare_202612
 ```
 

@@ -119,7 +119,7 @@ class ClaudeCertGrowthTest(unittest.TestCase):
         for forbidden in ("score", "answer", "email", "name"):
             self.assertNotIn(f"payload.set('{forbidden}'", main_js)
 
-    def test_social_drafts_fit_platform_limits_and_include_disclaimers(self):
+    def test_social_drafts_fit_platform_limits_and_avoid_prohibited_claims(self):
         doc = (ROOT / "docs/CLAUDE-CERT-GROWTH.md").read_text(encoding="utf-8")
         blocks = re.findall(
             r"#### (X 案\d|Bluesky 案\d)[^\n]*\n.*?\`\`\`text\n(.*?)\n\`\`\`",
@@ -129,14 +129,8 @@ class ClaudeCertGrowthTest(unittest.TestCase):
         self.assertEqual(len(blocks), 4, "Expected 2 X drafts and 2 Bluesky drafts")
         for label, body in blocks:
             self.assertIn("1,850問", body, f"{label} must mention 1,850問")
-            self.assertIn("非公式", body, f"{label} must state 非公式")
-            self.assertIn("AI作成", body, f"{label} must state AI作成")
-            self.assertTrue(
-                "未監修" in body or "専門家の監修は" in body,
-                f"{label} must state human expert non-review",
-            )
-            self.assertNotIn("合格保証", body, label)
-            self.assertNotIn("公認", body, label)
+            for forbidden in ("合格保証", "公認", "公式問題", "実際の試験問題"):
+                self.assertNotIn(forbidden, body, f"{label} must not contain {forbidden}")
             if label.startswith("X "):
                 normalized = re.sub(r"https?://\S+", "X" * 23, body)
                 weight = sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1 for c in normalized)
