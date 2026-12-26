@@ -5,7 +5,16 @@
   <link rel="self" href="https://naojun.jp/feed.xml"/>
   <link rel="alternate" href="https://naojun.jp/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
-  <updated>2026-12-21T09:09:02+09:00</updated>
+  <updated>2026-12-26T18:18:20+09:00</updated>
+  <entry>
+    <title>株価反発でも長期金利は5%台――米中休戦と粘着PCEを検証する</title>
+    <id>https://naojun.jp/investment/weekly/2026-12-26/</id>
+    <link href="https://naojun.jp/investment/weekly/2026-12-26/"/>
+    <updated>2026-12-26T00:00:00+09:00</updated>
+    <published>2026-12-26T00:00:00+09:00</published>
+    <category term="investment"/>
+    <summary>基準日：2026-12-26 JST。対象期間12/19〜25。米株は12/24短縮取引が最終、12/25休場。中心認識：需要の回復と高い資本コスト、政策リスクの選別。確信度中。</summary>
+  </entry>
   <entry>
     <title>公立一貫の一次結果・出願と12月帰国生入試――分母の動きと段階差を読む</title>
     <id>https://naojun.jp/admissions/weekly/2026-12-21/</id>
@@ -446,14 +455,5 @@
     <published>2026-09-12T00:00:00+09:00</published>
     <category term="investment"/>
     <summary>原油100ドル、PPI・CPI上振れ、米短期金利急上昇、ECB利上げが重なった週を整理。信用ストレスはなお限定的で、FOMCとBOJを次の分岐点として検証する。</summary>
-  </entry>
-  <entry>
-    <title>9月の募集要項は「公開」より差分を見る――開智横浜国際の初年度設計と慶應中等部のWeb手続化</title>
-    <id>https://naojun.jp/admissions/weekly/2026-09-07/</id>
-    <link href="https://naojun.jp/admissions/weekly/2026-09-07/"/>
-    <updated>2026-09-07T00:00:00+09:00</updated>
-    <published>2026-09-07T00:00:00+09:00</published>
-    <category term="admissions"/>
-    <summary>2027年度要項の公開ラッシュを、単なる年次更新と実質変更に分けて読む。開智横浜国際の系列校同時判定、慶應中等部のWeb手続化、学習指導要領素案と市場データの限界を整理する。</summary>
   </entry>
 </feed>
