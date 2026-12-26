@@ -26,7 +26,7 @@ export function label(g, str, x, y, size, { face = 'd', color = LIGHT, align = '
 }
 /** 幅におさまるように折りかえす。句読点と小さい字は行のはじめに置かない。 */
 export function wrap(g, str, size, width, face = 't') {
-  g.font = font(size, face); const words = str.split(/(?<=[。、 ])/), lines = ['']; const fits = (t) => g.measureText(t.trimEnd()).width <= width;
+  g.font = font(size, face); const words = str.match(/[^。、 ]+[。、 ]?/g) || [], lines = ['']; const fits = (t) => g.measureText(t.trimEnd()).width <= width;
   for (const w of words) { if (fits(lines.at(-1) + w)) { lines[lines.length - 1] += w; continue; } if (fits(w)) { lines.push(w); continue; } for (const ch of w) { if (fits(lines.at(-1) + ch) || /[。、ゃゅょっー]/.test(ch)) lines[lines.length - 1] += ch; else lines.push(ch); } }
   return lines.map((l) => l.trim()).filter(Boolean);
 }

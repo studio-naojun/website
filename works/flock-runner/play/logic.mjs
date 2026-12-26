@@ -234,7 +234,7 @@ export const CARDS = Object.freeze({
   keen: { kind: 'gift', max: 2, name: '見切りの目', text: '「すれすれ」が 取りやすくなる' },
   thread: { kind: 'gift', max: 1, name: 'つなぎの糸', text: 'ぶつかっても つながりが 半分のこる' },
   stars: { kind: 'gift', max: 2, name: '星あつめ', text: '星の点と ほしかぜのたまりが 2倍' },
-  jar: { kind: 'gift', max: 2, name: '風の壺', text: 'ほしかぜを ひとつ多く持てる。いま1つもらう' },
+  jar: { kind: 'gift', max: 2, name: '風の壺', text: 'ほしかぜを 1つもらい、1つ多く持てる' },
   call: { kind: 'gift', max: 1, name: '帰り道', text: 'はぐれた鳥が ゆっくり もどってくる' },
   tail: { kind: 'dare', max: 3, name: '追い風', text: '速さ 8%増し。得点は ずっと1.3倍' },
   vow: { kind: 'dare', max: 2, name: '身軽のちかい', text: 'なかま2羽と別れる。得点は ずっと1.4倍' },

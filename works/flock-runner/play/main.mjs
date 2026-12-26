@@ -51,7 +51,7 @@ function topScore(board) { return loadBoard(board, today())[0]?.score || 0; }
 function finish() {
   const d = state.modeData, score = modes[state.modeKey].score(state), entry = { score, stage: d.stage, ...(state.board === 'daily' ? { day: d.seed } : {}) }, result = saveScore(state.board, entry);
   Object.assign(state, { score, list: result.board, rank: result.rank, saved: result.saved, notice: '' }); const got = settle(meta, { mode: state.modeKey, board: state.board, stage: d.stage, score, distance: d.distance, stats: d.stats }); saveMeta(meta); state.fresh = got.fresh; state.scarves = got.scarves; state.next = nextMark(meta, state.modeKey);
-  const key = FAMILY_KEYS[state.board]; if (family && key) { const before = familyBoard(state.board) || []; state.familyBest = before.find((e) => e.profile === family.player?.profile)?.score || 0; state.familyTop = before[0]?.score || 0; try { family.record(key, score); } catch { /* 記録の窓口が無くても、端末の記録は残る */ } }
+  const key = FAMILY_KEYS[state.board]; if (family && key) { const before = familyBoard(state.board) || []; state.familyTop = before[0]?.score || 0; try { family.record(key, score); } catch { /* 記録の窓口が無くても、端末の記録は残る */ } }
   go(S.RESULT); music.mood(0); music.start('title'); if (got.fresh.length) music.sfx('mark'); else if (state.rank === 0) music.sfx('record');
 }
 function toTitle() { resetWorld(1); go(S.TITLE); music.start('title'); }
@@ -124,7 +124,7 @@ const TIPS = { gate: '離すのを 少し早めると、上の端に 当たり�
 function drawResult(dt, time) {
   const d = state.modeData, phase = state.modeKey === 'phase', e = Math.min(1, state.t / .7), roll = 1 - (1 - e) ** 3; drawSky(ctx, phase ? 5 : d.stage, time * 50, time, dt); ctx.fillStyle = 'rgba(16,18,46,.5)'; ctx.fillRect(0, 0, PAGE, H);
   const best = state.rank === 0, name = NAMES[state.board]; label(ctx, name, 60, 92, 28, { face: 't' }); const size = state.score >= 1e6 ? 100 : 122; label(ctx, comma(state.score * (quiet.matches ? 1 : roll)), 54, 226, size, { color: best ? AMBER : LIGHT });
-  const status = best ? (state.best ? `自己ベスト　前より ${comma(state.score - state.best)}点 のびた` : 'はじめての記録') : `自己ベストまで あと ${comma(state.best - state.score)}点`; label(ctx, status, 60, 284, 29, { face: 't', color: best ? AMBER : LIGHT });
+  const lead = family && FAMILY_KEYS[state.board] && state.score > (state.familyTop || 0), status = lead ? '家族の 1位に なった' : best ? (state.best ? `自己ベスト　前より ${comma(state.score - state.best)}点 のびた` : 'はじめての記録') : `自己ベストまで あと ${comma(state.best - state.score)}点`; label(ctx, status, 60, 284, 29, { face: 't', color: best || lead ? AMBER : LIGHT });
   if (phase) { label(ctx, `「${PHASE_NAMES[Math.min(PHASE_NAMES.length - 1, d.level)]}」まで`, 58, 366, 40); label(ctx, `つながり ${d.stats.maxChain}　　きわどい ${d.stats.just}`, 60, 416, 27, { face: 't' }); }
   else { label(ctx, stageName(d.stage), 58, 366, 40); label(ctx, `つながり ${d.stats.maxChain}　　すれすれ ${d.stats.graze}　　主 ${d.stats.lords}体`, 60, 416, 27, { face: 't' }); }
   if (state.fresh.length) { state.fresh.slice(0, 5).forEach((m, i) => { const u = clamp((state.t - .35 - i * .16) / .18, 0, 1); if (u <= 0) return; ctx.save(); ctx.globalAlpha = u; const k = quiet.matches ? 1 : 1.7 - .7 * u; stamp(ctx, GLYPH[m.id], 112 + i * 112, 494, 48 * k, true, -.1 + i * .06); ctx.restore(); }); const s = state.scarves.at(-1); label(ctx, state.fresh.length === 1 ? `しるし「${state.fresh[0].name}」` : `しるしを ${state.fresh.length}つ もらった`, 60, 590, 28, { face: 't' }); if (s) label(ctx, `えりまき「${s.name}」を しるし帳で えらべます`, 60, 632, 25, { face: 't', color: AMBER }); }
