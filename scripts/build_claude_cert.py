@@ -60,10 +60,12 @@ def shade(v,top):
 LOGO='<svg viewBox="0 0 34 22" aria-hidden="true"><g fill="none" stroke="#1c46b8" stroke-width="1.6"><ellipse cx="6" cy="11" rx="4.8" ry="8.6"/><ellipse cx="28" cy="11" rx="4.8" ry="8.6"/></g><ellipse cx="17" cy="11" rx="5.6" ry="9.4" fill="#1c46b8"/></svg>'
 ARROW='<svg viewBox="0 0 12 26" aria-hidden="true"><path d="M6 1v22M1.5 18.5 6 23.5l4.5-5" fill="none" stroke="#1c46b8" stroke-width="1.6"/></svg>'
 
-def page(path,title,desc,css,body,scripts,current=None,faq=None):
+def page(path,title,desc,css,body,scripts,current=None,faq=None,about=None):
     url=URL+(path+'/' if path else '')
     org={'@type':'Organization','@id':'https://naojun.jp/#organization','name':'NAOJUN STUDIOS','url':'https://naojun.jp/'}
     app={'@type':'WebApplication','name':title,'description':desc,'url':url,'applicationCategory':'EducationalApplication','operatingSystem':'Web','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'JPY'},'inLanguage':'ja','isPartOf':{'@type':'WebSite','name':NAME,'url':URL},'publisher':org}
+    if about:
+        app['about']=[{'@type':'Thing','name':x} for x in about]
     crumb_items=[{'@type':'ListItem','position':1,'name':'ホーム','item':'https://naojun.jp/'},{'@type':'ListItem','position':2,'name':'作品','item':'https://naojun.jp/works/'},{'@type':'ListItem','position':3,'name':NAME,'item':URL}]
     if current:
         crumb_items.append({'@type':'ListItem','position':4,'name':META[current]['code'],'item':url})
@@ -219,11 +221,11 @@ def hub():
 </main>'''
     faq=[
         ('Claude認定試験にはどのような試験がありますか？','AssociateのCCAO-F、DeveloperのCCDV-F・CCDV-P、ArchitectのCCAR-F・CCAR-Pの5試験があります。前提条件はなく、Professionalから受験することもできます。'),
-        ('Claude認定試験 対策室は無料で使えますか？',f'はい、全5試験・計{total:,}問の練習問題と模試モード、全選択肢の解説を無料・登録不要で利用できます。解答履歴はお使いのブラウザ内のみに保存されます。'),
+        ('Claude認定試験 対策室は無料で使えますか？',f'はい、全5試験・計{total:,}問の非公式練習問題と模試モード、全選択肢の解説を無料・登録不要で利用できます。問題と解説はAI作成・別AI点検で人の専門家の監修は受けておらず、解答履歴はお使いのブラウザ内のみに保存されます。'),
         ('受験対象と申し込み方法を教えてください。','Claude Partner Networkに参加する組織の人が受験対象で、Anthropic Partner Academyから申し込みます。試験会場またはOnVUEによるオンライン監督つきで受験できます。'),
         ('不合格だった場合の再受験ルールは？','1回目の不合格後は14日、2回目の後は30日、3回目の後は90日の待機期間があり、同じ試験は12か月で4回まで受験できます。'),
     ]
-    return page('',NAME+'｜CCAO・CCDV・CCARの練習問題と出題範囲','Claude認定試験（CCAO-F、CCDV-F、CCDV-P、CCAR-F、CCAR-P）の非公式対策サイト。公式ガイドの比重に合わせた日本語の練習問題と全選択肢の解説、5試験の違いを図で比較。無料。',['site.css','hub.css'],body,['hub.js'],faq=faq)
+    return page('',f'{NAME}｜CCAO・CCDV・CCARの無料練習問題{total:,}問',f'Claude認定試験（CCAO-F・CCDV-F/P・CCAR-F/P）の非公式対策サイト。全5試験・計{total:,}問の日本語練習問題と120分模試、全選択肢の解説、出題範囲比較表を無料・登録不要で公開。',['site.css','hub.css'],body,['hub.js'],faq=faq,about=['Claude認定試験',*(META[c]['code'] for c in CODES)])
 
 def practice(c):
     m=META[c];n=bank(c);code=e(m['code']);sets=len(m['sets'])
@@ -239,6 +241,9 @@ def practice(c):
         head=f'シナリオごとに「2つ選択」が{m["multi"]//m["cases"]}問' if m['draw'] else f'{"各回に" if sets>1 else ""}「2つ選択」が{m["multi"]}問'
         multi=head+'あります。本番でも選ぶ数は問題文に示されますが、複数選択の割合は公表されていません。'
     counts=f'{m["items"]}問・{m["minutes"]}分・{m["pass"]}点で合格（本番と同じ）'
+    domain_lis=''.join(f'<li>{e(d["name_ja"])}（<span lang="en">{e(d["name_en"])}</span>）：{d["weight"]}%</li>' for d in m['domains'])
+    other_links=' ／ '.join(f'<a href="/claude-cert/{oc}/">{e(META[oc]["code"])}（{bank(oc)}問）</a>' for oc in CODES if oc!=c)
+    top_domains='・'.join(d['name_ja'] for d in sorted(m['domains'],key=lambda d:-d['weight'])[:2])
     body=f'''<main id="main" class="wrap" tabindex="-1" data-code="{c}">
 <div class="top"><h1>{code} 練習問題<small lang="en">{e(m["name"])}</small></h1>
 <p class="top__facts">模試は{counts}。このページの問題は{n}問です。</p>
@@ -248,7 +253,10 @@ def practice(c):
 <li>{multi}</li>
 <li>{scored}</li>
 <li>模試で安定して80%以上が、この問題集での目安です。</li>
-<li>非公式の教材です。実際の試験問題ではありません。問題と解説はAIで作り、別のAIが解き直して確認しています。人の専門家の監修は受けていません。</li></ul></details></div>
+<li>非公式の教材です。実際の試験問題ではありません。問題と解説はAIで作り、別のAIが解き直して確認しています。人の専門家の監修は受けていません。</li></ul></details>
+<details class="about"><summary>{code}の出題分野と比重・他試験との比較</summary><ul>
+{domain_lis}
+<li>5試験の横断比較：<a href="/claude-cert/#coverage">出題範囲の違いを見る</a>　他試験：{other_links}</li></ul></details></div>
 <div class="sets hidden" id="setTabs" role="group" aria-label="回の切り替え"></div>
 <div class="tools hidden" id="tools"><div class="seg" role="group" aria-label="モード"><button type="button" class="tb" id="btnModePractice" aria-pressed="true">練習</button><button type="button" class="tb" id="btnModeExam" aria-pressed="false">模試（{m["minutes"]}分）</button></div>
 <button type="button" class="tb" id="btnReview">問題一覧</button><button type="button" class="tb" id="btnResults">成績</button><button type="button" class="tb" id="btnReset">リセット</button><span id="timerPill" class="timer" role="timer" aria-label="残り時間"></span></div>
@@ -275,7 +283,11 @@ def practice(c):
 <p class="note">換算スコア（100＋900×正答率）は練習用の参考値で、公式の採点式ではありません。{scored}</p></section>
 </main>
 <dialog class="dlg" id="modal" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><p id="modalMsg"></p><div class="bar"><button type="button" class="btn btn--main" id="modalOk">OK</button><button type="button" class="btn" id="modalCancel">キャンセル</button></div></dialog>'''
-    return page(c,f'{m["code"]} 練習問題と模試｜{NAME}',f'{m["name"]}（{m["code"]} v{m["version"]}）の非公式練習問題{n}問。全選択肢の解説と得点ポイント、{m["minutes"]}分の模試モードつき。無料。',['site.css','practice.css'],body,['practice.js'],c)
+    faq=[
+        (f'{m["code"]}の練習問題は何問ありますか？試験形式は？',f'{sets}回分・計{n}問あります。本番と同じ{m["items"]}問・{m["minutes"]}分・合格ライン{m["pass"]}点（100〜1000点）の模試モードと、1問ずつ全選択肢の解説を読める練習モードを無料・登録不要で使えます。'),
+        (f'{m["code"]}の問題は公式の試験問題ですか？',f'いいえ、NAOJUN STUDIOSによる非公式の対策教材です。Anthropic・Pearson VUEとは関係なく、実際の試験問題ではありません。公式ガイドv{m["version"]}の分野と比重に合わせてAIで作成し別のAIで点検していますが、人の専門家の監修は受けておらず合格を保証しません。'),
+    ]
+    return page(c,f'{m["code"]} 練習問題{n}問と模試（無料・非公式）｜{NAME}',f'{m["name"]}（{m["code"]} v{m["version"]}）の非公式・日本語練習問題{n}問（{sets}回分）。{top_domains}などの出題範囲に対応。全選択肢の解説と{m["minutes"]}分の模試モードつき、無料・登録不要。',['site.css','practice.css'],body,['practice.js'],c,faq=faq,about=[m['code'],m['name'],*(d['name_ja'] for d in m['domains'])])
 
 def redirect():
     to='/claude-cert/ccao-f/'
