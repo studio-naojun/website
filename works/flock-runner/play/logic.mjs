@@ -170,6 +170,7 @@ export const LIVE_DRAFT_RECTS = Object.freeze([
   Object.freeze({ x: 185, y: 566, w: 430, h: 118 }),
   Object.freeze({ x: 665, y: 566, w: 430, h: 118 })
 ]);
+const pointInRect = (point, rect) => point.x >= rect.x && point.x <= rect.x + rect.w && point.y >= rect.y && point.y <= rect.y + rect.h;
 export function draftChoiceAtPoint(point) { return LIVE_DRAFT_RECTS.findIndex((rect) => pointInRect(point, rect)); }
 export function prepareDraft(data) {
   const pairs = draftPairs();

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { CONFIG, modes } from '../works/flock-runner/play/logic.mjs';
+import { CONFIG, LIVE_DRAFT_RECTS, draftChoiceAtPoint, modes } from '../works/flock-runner/play/logic.mjs';
 import { shareCopy, shareResult } from '../works/flock-runner/play/share.mjs';
 
 const seeded = (s) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -34,4 +34,9 @@ test('sharing stays a player action with the public address', async () => {
 test('the public build has no debug hooks or family preset names', () => {
   const code = ['main', 'logic', 'scene'].map((n) => readFileSync(new URL(`../works/flock-runner/play/${n}.mjs`, import.meta.url), 'utf8')).join('\n');
   assert.doesNotMatch(code, /__flockTest|location\.search|パパ|ママ/);
+});
+
+test('tapping a support card picks it, and tapping elsewhere picks nothing', () => {
+  LIVE_DRAFT_RECTS.forEach((r, i) => assert.equal(draftChoiceAtPoint({ x: r.x + r.w / 2, y: r.y + r.h / 2 }), i));
+  assert.equal(draftChoiceAtPoint({ x: 150, y: 300 }), -1);
 });
