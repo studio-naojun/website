@@ -16,8 +16,12 @@
   <meta property="og:title" content="ヒルトン・マリオットの子連れホテル検索｜添い寝・朝食・プール | NaoJun Stay Atlas">
   <meta property="og:description" content="ヒルトン・マリオット系の日本の133ホテルを、添い寝の年齢・朝食・プール・温泉・ラウンジで比較できる子連れホテル検索。地図から地域で絞れて、各ホテルの公式サイトも確認できます。">
   <meta property="og:url" content="https://naojun.jp/stay/">
-  <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ヒルトン・マリオットの子連れホテル検索｜添い寝・朝食・プール | NaoJun Stay Atlas","description":"ヒルトン・マリオット系の日本の133ホテルを、添い寝の年齢・朝食・プール・温泉・ラウンジで比較できる子連れホテル検索。地図から地域で絞れて、各ホテルの公式サイトも確認できます。","url":"https://naojun.jp/stay/","isPartOf":{"@type":"WebSite","name":"NAOJUN STUDIOS","url":"https://naojun.jp/"},"publisher":{"@type":"Organization","@id":"https://naojun.jp/#organization","name":"NAOJUN STUDIOS","url":"https://naojun.jp/","sameAs":["https://www.youtube.com/@naojunjp","https://bsky.app/profile/naojun.jp","https://naojun-studios.stores.jp/"]},"inLanguage":"ja"}</script>
+  <meta property="og:image" content="https://naojun.jp/assets/og/stay.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NaoJun Stay Atlas｜ヒルトン・マリオットの子連れホテル検索">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","applicationCategory":"TravelApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"name":"ヒルトン・マリオットの子連れホテル検索｜添い寝・朝食・プール | NaoJun Stay Atlas","description":"ヒルトン・マリオット系の日本の133ホテルを、添い寝の年齢・朝食・プール・温泉・ラウンジで比較できる子連れホテル検索。地図から地域で絞れて、各ホテルの公式サイトも確認できます。","url":"https://naojun.jp/stay/","publisher":{"@type":"Organization","@id":"https://naojun.jp/#organization","name":"NAOJUN STUDIOS","url":"https://naojun.jp/","sameAs":["https://www.youtube.com/@naojunjp","https://bsky.app/profile/naojun.jp","https://naojun-studios.stores.jp/"]},"inLanguage":"ja"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://naojun.jp/"},{"@type":"ListItem","position":2,"name":"作品","item":"https://naojun.jp/works/"},{"@type":"ListItem","position":3,"name":"ヒルトン・マリオットの子連れホテル検索","item":"https://naojun.jp/stay/"}]}]}</script>
 <!-- naojun-discovery:end -->
   <script src="./atlas.js" defer></script>
   <noscript><style>#loading, .map-nav, .finder { display: none !important; }</style></noscript>
@@ -67,6 +71,7 @@
     <section class="results" id="results" aria-label="宿の一覧">
       <div class="bar">
         <p class="count" role="status"><strong id="resultCount">0</strong>軒<span id="conditions"></span></p>
+        <button type="button" id="shareFilter">条件URLをコピー</button>
         <button type="button" id="clear" hidden>すべて外す</button>
         <button type="button" id="edit">条件を変える</button>
       </div>
@@ -76,12 +81,12 @@
         <button type="button" class="ns-btn ns-btn--line" id="emptyClear">条件を外して見る</button>
       </div>
       <p class="loading" id="loading">宿の一覧を開いています。</p>
-      <noscript><p class="loading">宿の一覧はJavaScriptを有効にするとご覧いただけます。</p></noscript>
+      <noscript><p class="loading">宿の一覧はJavaScriptを有効にするとご覧いただけます。JavaScriptなしで見られる<a href="/stay/guide/">全133ホテルの一覧・子連れ条件ガイド</a>も用意しています。</p></noscript>
       <div id="list"></div>
     </section>
   <div class="stay-back">
     <p>料金や宿泊条件は変わります。予約の前に、宿の公式サイトでお確かめください。</p>
-    <a class="ns-link" href="/works/#tool">ツールの一覧へ戻る</a>
+    <p><a class="ns-link" href="/stay/guide/">全133ホテルの一覧・子連れ宿泊ガイドを見る</a>　<a class="ns-link" href="/works/#tool">ツールの一覧へ戻る</a></p>
   </div>
   </main>
 
@@ -102,5 +107,6 @@
     <button class="room-close" id="roomClose" type="button" aria-label="閉じる"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
     <div id="roomContent"></div>
   </dialog>
+  <script src="/assets/js/main.js?v=20261025a" defer></script>
 </body>
 </html>

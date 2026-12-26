@@ -358,6 +358,19 @@
   on("btnExplain",function(){$("explanationBox").scrollIntoView({block:"start"});});
   on("btnCommit",commit);on("btnSubmitExam",requestSubmit);
   on("btnBackFromReview",function(){switchView("workspace");});on("btnBackFromResults",function(){switchView("workspace");});
+  on("btnShareResult",function(){
+    if(!META)return;
+    var btn=$("btnShareResult"),score=$("scaledScoreVal").textContent||"—",raw=$("rawScoreVal").textContent||"";
+    var url="https://naojun.jp/claude-cert/"+CODE+"/?utm_source=share&utm_medium=earned&utm_campaign=claude-cert-share-202612";
+    var text=META.code+" 非公式練習問題（Claude認定試験 対策室）目安スコア "+score+(raw?"｜"+raw:"")+"\n"+url;
+    if(navigator.share){navigator.share({title:META.code+" 練習問題結果",text:text,url:url}).catch(function(){});return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        btn.textContent="結果をコピーしました";
+        setTimeout(function(){btn.textContent="結果をコピーして共有";},2400);
+      }).catch(function(){window.prompt("この結果を共有できます",text);});
+    }else{window.prompt("この結果を共有できます",text);}
+  });
   on("btnReviewWrong",function(){$("reviewDomainFilter").value="ALL";$("reviewStatusFilter").value="WRONG";switchView("review");});
   $("reviewDomainFilter").addEventListener("change",renderReview);
   $("reviewStatusFilter").addEventListener("change",renderReview);

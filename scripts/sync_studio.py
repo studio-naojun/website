@@ -205,13 +205,20 @@ def render_issues(root,section):
                      +'\n'.join(issue_row(section,item,'h4',href=item['path']) for item in items)+'\n</ul>' for month,items in months.items())
 
 def render_related(root,items,href):
-    """Up to two neighbours on the same shelf; a shelf of one falls back to featured works elsewhere."""
+    """Up to three neighbours on the same shelf (matching subpages by longest work prefix); falls back to featured works."""
     here=next((item for item in items if item['href']==href),None)
+    if not here:
+        local_matches=[item for item in items if item['href'].startswith('/') and href.startswith(item['href'])]
+        here=max(local_matches,key=lambda item:len(item['href']),default=None)
     if not here:raise ValueError('Related works need a registered work: '+href)
-    others=[item for item in items if item is not here and item['category']==here['category']]
-    if not others:others=sorted((item for item in items if item is not here and item['category']!='research'),key=lambda item:not item['featured'])
+    others=[item for item in items if item is not here and item['category']==here['category'] and item['href'].startswith('/')]
+    if not others:others=sorted((item for item in items if item is not here and item['category']!='research' and item['href'].startswith('/')),key=lambda item:not item['featured'])
+    else:
+        # Surface newest flagship local tools (stay / claude-cert) alongside sibling utilities.
+        priority={'stay':0,'claude-cert':1,'jan':2,'3lines':3}
+        others=sorted(others,key=lambda item:(priority.get(item['id'],10),not item['featured']))
     key=next(key for key,_,category,_ in SHELVES if category==here['category'])
-    rows='\n'.join(work_row(root,item) for item in others[:2])
+    rows='\n'.join(work_row(root,item) for item in others[:3])
     return (f'<div class="ns-wrap ns-section"><h2 class="ns-h2 ns-blockhead">ほかの作品</h2>\n<ul class="ns-rows">\n{rows}\n</ul>'
             f'<p class="ns-shelf__more"><a class="ns-link" href="/works/#{key}">作品一覧へ</a></p></div>')
 

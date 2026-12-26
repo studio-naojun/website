@@ -60,9 +60,17 @@ def shade(v,top):
 LOGO='<svg viewBox="0 0 34 22" aria-hidden="true"><g fill="none" stroke="#1c46b8" stroke-width="1.6"><ellipse cx="6" cy="11" rx="4.8" ry="8.6"/><ellipse cx="28" cy="11" rx="4.8" ry="8.6"/></g><ellipse cx="17" cy="11" rx="5.6" ry="9.4" fill="#1c46b8"/></svg>'
 ARROW='<svg viewBox="0 0 12 26" aria-hidden="true"><path d="M6 1v22M1.5 18.5 6 23.5l4.5-5" fill="none" stroke="#1c46b8" stroke-width="1.6"/></svg>'
 
-def page(path,title,desc,css,body,scripts,current=None):
+def page(path,title,desc,css,body,scripts,current=None,faq=None):
     url=URL+(path+'/' if path else '')
-    ld={'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':url,'inLanguage':'ja','isPartOf':{'@type':'WebSite','name':NAME,'url':URL},'publisher':{'@type':'Organization','@id':'https://naojun.jp/#organization','name':'NAOJUN STUDIOS','url':'https://naojun.jp/'}}
+    org={'@type':'Organization','@id':'https://naojun.jp/#organization','name':'NAOJUN STUDIOS','url':'https://naojun.jp/'}
+    app={'@type':'WebApplication','name':title,'description':desc,'url':url,'applicationCategory':'EducationalApplication','operatingSystem':'Web','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'JPY'},'inLanguage':'ja','isPartOf':{'@type':'WebSite','name':NAME,'url':URL},'publisher':org}
+    crumb_items=[{'@type':'ListItem','position':1,'name':'ホーム','item':'https://naojun.jp/'},{'@type':'ListItem','position':2,'name':'作品','item':'https://naojun.jp/works/'},{'@type':'ListItem','position':3,'name':NAME,'item':URL}]
+    if current:
+        crumb_items.append({'@type':'ListItem','position':4,'name':META[current]['code'],'item':url})
+    graph=[app,{'@type':'BreadcrumbList','itemListElement':crumb_items}]
+    if faq:
+        graph.append({'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faq]})
+    ld={'@context':'https://schema.org','@graph':graph}
     nav=''.join(f'<a href="/claude-cert/{c}/"'+(' aria-current="page"' if c==current else '')+f'>{e(META[c]["code"])}</a>' for c in CODES)
     links=''.join(f'<link rel="stylesheet" href="/claude-cert/assets/{n}?v={ver(n)}">\n' for n in css)
     js=''.join(f'<script src="/claude-cert/assets/{n}?v={ver(n)}" defer></script>\n' for n in scripts)
@@ -102,6 +110,7 @@ def page(path,title,desc,css,body,scripts,current=None):
 <nav aria-label="NAOJUN STUDIOS"><b>NAOJUN STUDIOS</b><ul><li><a href="/">スタジオのトップ</a></li><li><a href="/contact/">誤りの報告・お問い合わせ</a></li><li><a href="/privacy/">プライバシー</a></li></ul></nav>
 <p class="foot__end">© 2026 NAOJUN STUDIOS</p>
 </div></footer>
+<script src="/assets/js/main.js?v=20261025a" defer></script>
 </body>
 </html>
 '''
@@ -208,7 +217,13 @@ def hub():
 <li>解答の記録はお使いのブラウザの中だけに保存されます。</li></ul>
 <p class="note" style="margin-top:14px">誤りを見つけたら<a href="/contact/">お問い合わせ</a>から知らせてください。</p></section></div></div>
 </main>'''
-    return page('',NAME+'｜CCAO・CCDV・CCARの練習問題と出題範囲','Claude認定試験（CCAO-F、CCDV-F、CCDV-P、CCAR-F、CCAR-P）の非公式対策サイト。公式ガイドの比重に合わせた日本語の練習問題と全選択肢の解説、5試験の違いを図で比較。無料。',['site.css','hub.css'],body,['hub.js'])
+    faq=[
+        ('Claude認定試験にはどのような試験がありますか？','AssociateのCCAO-F、DeveloperのCCDV-F・CCDV-P、ArchitectのCCAR-F・CCAR-Pの5試験があります。前提条件はなく、Professionalから受験することもできます。'),
+        ('Claude認定試験 対策室は無料で使えますか？',f'はい、全5試験・計{total:,}問の練習問題と模試モード、全選択肢の解説を無料・登録不要で利用できます。解答履歴はお使いのブラウザ内のみに保存されます。'),
+        ('受験対象と申し込み方法を教えてください。','Claude Partner Networkに参加する組織の人が受験対象で、Anthropic Partner Academyから申し込みます。試験会場またはOnVUEによるオンライン監督つきで受験できます。'),
+        ('不合格だった場合の再受験ルールは？','1回目の不合格後は14日、2回目の後は30日、3回目の後は90日の待機期間があり、同じ試験は12か月で4回まで受験できます。'),
+    ]
+    return page('',NAME+'｜CCAO・CCDV・CCARの練習問題と出題範囲','Claude認定試験（CCAO-F、CCDV-F、CCDV-P、CCAR-F、CCAR-P）の非公式対策サイト。公式ガイドの比重に合わせた日本語の練習問題と全選択肢の解説、5試験の違いを図で比較。無料。',['site.css','hub.css'],body,['hub.js'],faq=faq)
 
 def practice(c):
     m=META[c];n=bank(c);code=e(m['code']);sets=len(m['sets'])
@@ -256,7 +271,7 @@ def practice(c):
 <section class="panel hidden" id="resultsView"><h2 id="resultsTitle">成績</h2>
 <div class="score"><span class="note">換算スコアの目安（100〜1000）</span><strong id="scaledScoreVal">—</strong><div class="gauge" aria-hidden="true"><i id="gaugeFill"></i><span id="gaugeLine"></span><small id="gaugeLabel"></small></div><p id="rawScoreVal"></p><p id="passBadge"></p><p class="note" id="drawnCases"></p></div>
 <div id="domainBreakdown"></div>
-<div class="bar"><button type="button" class="btn btn--main" id="btnReviewWrong">不正解の問題を見直す</button><button type="button" class="btn" id="btnRetake">模試をやり直す</button><button type="button" class="btn" id="btnBackFromResults">問題に戻る</button></div>
+<div class="bar"><button type="button" class="btn btn--main" id="btnReviewWrong">不正解の問題を見直す</button><button type="button" class="btn" id="btnShareResult">結果をコピーして共有</button><button type="button" class="btn" id="btnRetake">模試をやり直す</button><button type="button" class="btn" id="btnBackFromResults">問題に戻る</button></div>
 <p class="note">換算スコア（100＋900×正答率）は練習用の参考値で、公式の採点式ではありません。{scored}</p></section>
 </main>
 <dialog class="dlg" id="modal" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><p id="modalMsg"></p><div class="bar"><button type="button" class="btn btn--main" id="modalOk">OK</button><button type="button" class="btn" id="modalCancel">キャンセル</button></div></dialog>'''

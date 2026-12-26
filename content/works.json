@@ -113,12 +113,12 @@
     "featured": false
   },
   {
-    "id": "ccao-f",
-    "title": "CCAO-F v1.1 対策問題集",
-    "href": "/ccao-f/",
+    "id": "claude-cert",
+    "title": "Claude認定試験 対策室",
+    "href": "/claude-cert/",
     "category": "tool",
-    "status": "無料 / ブラウザ",
-    "summary": "5回分350問の非公式ケーススタディ。全選択肢の解説つきで、練習モードと120分の模試モードで学習できます。",
+    "status": "無料 / 5試験・1,250問",
+    "summary": "CCAO-F・CCDV-F/P・CCAR-F/Pの全5試験に対応した無料の非公式練習問題・模試サイト（全1,250問・全選択肢の解説つき）。",
     "featured": false
   }
 ]

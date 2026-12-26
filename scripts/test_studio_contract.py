@@ -28,8 +28,8 @@ class StudioContractTest(unittest.TestCase):
 
     def test_pickup_follows_the_registry(self):
         data=self.module.load_works(ROOT)
-        item=next(w for w in data if w['id']=='ccao-f')
-        block=self.module.render_pickup(data,{'pickup_id':'ccao-f'})
+        item=next(w for w in data if w['id']=='claude-cert')
+        block=self.module.render_pickup(data,{'pickup_id':'claude-cert'})
         self.assertIn(f'href="{item["href"]}"',block)
         self.assertIn(item['title'],block)
         self.assertEqual(self.module.render_pickup(data,{}),'')

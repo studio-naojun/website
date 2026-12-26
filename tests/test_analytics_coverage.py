@@ -1,0 +1,119 @@
+"""Contract for first-party metrics coverage under HUB-091 rev2.
+
+Rules enforced:
+- Compatible public landing pages (including stay/index.html and the 6 claude-cert pages)
+  load the shared first-party collector (/assets/js/main.js).
+- ai-shiritori/index.html promises zero network communication ("マイクも通信も使いません。")
+  and MUST remain free of any analytics beacon or main.js include (excluded, not 0 PV).
+- futurecast/* (10 pages) enforce strict meta CSP (default-src 'self' without connect-src)
+  and are kept isolated without weakening their existing CSP in HUB-091.
+- contact/index.html preserves its strict existing meta CSP without weakening.
+- Redirect stubs (e.g. ccao-f/index.html) and noindex pages are excluded from instrumentation.
+"""
+from __future__ import annotations
+
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EXCLUDED_PARTS = {
+    ".git",
+    ".github",
+    ".futurecast-private-local",
+    "_partials",
+    "_templates",
+    "feedback-gas",
+    "node_modules",
+    "tests",
+}
+
+NO_NETWORK_PROMISE_PAGES = {
+    "ai-shiritori/index.html",
+}
+
+STRICT_CSP_ISOLATED_PREFIXES = (
+    "futurecast/",
+)
+
+NEWLY_INSTRUMENTED_091_PAGES = [
+    "stay/index.html",
+    "claude-cert/index.html",
+    "claude-cert/ccao-f/index.html",
+    "claude-cert/ccdv-f/index.html",
+    "claude-cert/ccdv-p/index.html",
+    "claude-cert/ccar-f/index.html",
+    "claude-cert/ccar-p/index.html",
+]
+
+
+class AnalyticsCoverageTest(unittest.TestCase):
+    def test_compatible_public_pages_include_first_party_metrics(self):
+        missing = []
+
+        for path in sorted(ROOT.rglob("index.html")):
+            rel = path.relative_to(ROOT)
+            if any(part in EXCLUDED_PARTS for part in rel.parts):
+                continue
+            rel_posix = rel.as_posix()
+            html = path.read_text(encoding="utf-8")
+
+            if re.search(r'<meta\s+http-equiv=["\']refresh["\']', html, re.I):
+                continue
+            if re.search(r'<meta\s+name=["\']robots["\'][^>]*noindex', html, re.I):
+                continue
+            if rel_posix in NO_NETWORK_PROMISE_PAGES:
+                continue
+            if rel_posix.startswith(STRICT_CSP_ISOLATED_PREFIXES):
+                continue
+            if re.search(r'<body\b[^>]*\bns-static\b', html, re.I):
+                self.assertNotIn("<script", html.lower(), f"{rel_posix} is ns-static and must stay JS-free")
+                continue
+
+            if "/assets/js/main.js" not in html and "assets/js/main.js" not in html:
+                missing.append(rel_posix)
+
+        self.assertEqual(missing, [], f"Compatible public pages missing /assets/js/main.js: {missing}")
+
+    def test_091_newly_instrumented_seven_pages_have_main_js_and_no_conflicting_csp(self):
+        self.assertEqual(len(NEWLY_INSTRUMENTED_091_PAGES), 7)
+        for rel in NEWLY_INSTRUMENTED_091_PAGES:
+            html = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("/assets/js/main.js?v=20261025a", html, f"{rel} missing main.js")
+            self.assertNotIn("Content-Security-Policy", html, f"{rel} unexpected meta CSP")
+
+    def test_ai_shiritori_keeps_zero_network_promise(self):
+        html = (ROOT / "ai-shiritori/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("assets/js/main.js", html)
+        self.assertNotIn("naojun-metrics.pages.dev", html)
+        self.assertIn("マイクも通信も使いません", html)
+
+    def test_futurecast_and_contact_preserve_strict_meta_csp(self):
+        for path in sorted((ROOT / "futurecast").rglob("index.html")):
+            html = path.read_text(encoding="utf-8")
+            self.assertNotIn("assets/js/main.js", html, f"{path} must stay isolated from 091")
+            self.assertNotIn("naojun-metrics.pages.dev", html, f"{path} CSP must not be weakened in 091")
+            self.assertIn("default-src 'self'", html, f"{path} missing strict default-src 'self' CSP")
+
+        contact = (ROOT / "contact/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("naojun-metrics.pages.dev", contact, "contact CSP must not be weakened in 091")
+        self.assertIn("form-action https://formsubmit.co", contact)
+
+    def test_main_js_preserves_privacy_and_opt_out_guards(self):
+        script = (ROOT / "assets" / "js" / "main.js").read_text(encoding="utf-8")
+        for guard in (
+            "navigator.webdriver",
+            "navigator.doNotTrack",
+            "navigator.globalPrivacyControl",
+            "naojun-analytics-off",
+            "utm_source",
+            "qa",
+            "internal_test",
+            "https://naojun-metrics.pages.dev/v",
+            "https://naojun-metrics.pages.dev/e",
+        ):
+            self.assertIn(guard, script)
+
+
+if __name__ == "__main__":
+    unittest.main()

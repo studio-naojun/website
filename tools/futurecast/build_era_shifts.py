@@ -104,6 +104,11 @@ def render(data):
 <meta property="og:title" content="ERA SHIFTS｜まさかが歴史になる。NAOJUN FUTURECAST">
 <meta property="og:description" content="歴史的転換の8つの可能性。期限と判定条件を明示した未校正の予測候補。">
 <meta property="og:url" content="https://naojun.jp/futurecast/era-shifts/">
+<meta property="og:image" content="https://naojun.jp/assets/og/futurecast.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FUTURECAST 未来予想台帳｜NAOJUN STUDIOS">
+<meta name="twitter:card" content="summary_large_image">
 {chrome.styles()}
 <title>ERA SHIFTS｜歴史を変える8つの「まさか」｜NAOJUN STUDIOS</title></head><body class="ns-page fc-site ns-static">
 {chrome.header("/futurecast/era-shifts/")}
