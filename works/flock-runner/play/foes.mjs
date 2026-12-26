@@ -1,5 +1,5 @@
 // 門、敵、弾、拾いもの。門の絵の外周は当たり判定(幅92)とぴったり同じ。
-import { seeded, bake, putCentered, star, INK, CREAM, PAPER, GOLD, HOT } from './art.mjs';
+import { seeded, bake, putCentered, star, INK, CREAM, PAPER, GOLD, HOT } from './art.mjs?v=20261226b';
 const TAU = Math.PI * 2, GW = 92, GH = 600;
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const memo = new Map();
@@ -45,12 +45,13 @@ export function gateSprite(theme) {
   return once('gate' + theme, () => bake(GW, GH, 2, (g) => { GATES[theme](g); // 左右の紙の縁も幅92の内側に収める
     g.fillStyle = 'rgba(255,250,236,.78)'; g.fillRect(0, 0, 2.6, GH); g.fillStyle = 'rgba(22,24,56,.55)'; g.fillRect(GW - 2, 0, 2, GH); }));
 }
-export function drawGate(g, gate, theme) {
-  const s = gateSprite(theme), k = 2;
-  // 落ち影（判定の外にあるのは影だけ）
-  g.fillStyle = 'rgba(18,20,54,.12)'; g.fillRect(gate.x + gate.w, 0, 5, gate.top - 3); g.fillRect(gate.x + gate.w, gate.bottom + 4, 5, 720 - gate.bottom);
-  const bh = Math.min(GH, 720 - gate.bottom); g.drawImage(s.c, 0, 0, GW * k, bh * k, gate.x, gate.bottom, gate.w, bh);
-  const th = Math.min(GH, gate.top); g.save(); g.translate(gate.x, gate.top); g.scale(1, -1); g.drawImage(s.c, 0, 0, GW * k, th * k, 0, 0, gate.w, th); g.restore();
+/** 門。上の端、すきまのあいだの仕切り、下の端を、判定とぴったり同じ形で描く。 */
+export function drawGate(g, x, w, holes, theme) {
+  const s = gateSprite(theme), k = 2, list = holes.slice().sort((a, b) => a.top - b.top);
+  const down = (top, bottom) => { const h = Math.min(GH, bottom - top); if (h > 0) g.drawImage(s.c, 0, 0, GW * k, h * k, x, top, w, h); };
+  const up = (top, bottom) => { const h = Math.min(GH, bottom - top); if (h <= 0) return; g.save(); g.translate(x, bottom); g.scale(1, -1); g.drawImage(s.c, 0, 0, GW * k, h * k, 0, 0, w, h); g.restore(); };
+  g.fillStyle = 'rgba(18,20,54,.13)'; let from = 0; for (const h of [...list, { top: 720, bottom: 720 }]) { g.fillRect(x + w, from, 5, h.top - from); from = h.bottom; }
+  up(0, list[0].top); for (let i = 1; i < list.length; i += 1) { const a = list[i - 1].bottom, b = list[i].top, m = (a + b) / 2; down(a, m); up(m, b); } down(list.at(-1).bottom, 720);
 }
 
 /* ---- 敵 ---- */
@@ -68,7 +69,7 @@ function impSprite(flash, warn) {
   }));
 }
 export function drawCaster(g, e, hero, time) {
-  const warn = cl(1 - e.fire / .75, 0, 1);
+  const warn = e.warn;
   g.save(); g.translate(e.x, e.y); const p = 1 + Math.sin(e.phase * 3) * .04;
   // 雨つぶ
   g.strokeStyle = 'rgba(235,243,255,.85)'; g.lineWidth = 2.4; g.lineCap = 'round'; for (let i = 0; i < 4; i += 1) { const t = (time * 1.9 + i * .27) % 1; g.globalAlpha = 1 - t; g.beginPath(); g.moveTo(-13 + i * 9 + t * 5, 21 + t * 17); g.lineTo(-11.6 + i * 9 + t * 5, 26 + t * 17); g.stroke(); } g.globalAlpha = 1;
@@ -77,7 +78,7 @@ export function drawCaster(g, e, hero, time) {
   if (hero) { const dy = cl((hero.y - e.y) / 160, -1, 1); g.fillStyle = '#1f2145'; for (const x of [-10.8, 2.4]) disc(g, x, 2 + dy * 1.1, 1.9, '#1f2145'); }
   g.restore();
 }
-function crowSprite(up, flash) {
+export function crowSprite(up, flash) {
   return once(`crow:${up}:${flash}`, () => bake(132, 112, 2.6, (g) => {
     const shape = (h) => {
       h.beginPath(); h.moveTo(-38, 2); h.quadraticCurveTo(-28, -6, -22, -10); h.bezierCurveTo(-14, -21, 6, -21, 16, -11); h.quadraticCurveTo(30, -8, 47, -15); h.quadraticCurveTo(40, -6, 34, -3); h.quadraticCurveTo(42, -1, 50, 4); h.quadraticCurveTo(38, 5, 30, 6); h.quadraticCurveTo(34, 11, 36, 18); h.quadraticCurveTo(24, 13, 14, 14); h.bezierCurveTo(4, 20, -12, 19, -20, 10); h.quadraticCurveTo(-28, 8, -38, 2); h.closePath();
@@ -92,20 +93,20 @@ function crowSprite(up, flash) {
   }));
 }
 export function drawCharger(g, e, time) {
-  const rush = cl(Math.abs(e.vx) / 560, 0, 1);
+  const rush = e.state === 'go' ? 1 : 0;
   g.save(); g.translate(e.x, e.y); g.rotate(-.06 + Math.sin(e.phase * 6) * .06);
   if (rush > .4) { g.strokeStyle = CREAM; g.lineCap = 'round'; for (let i = 0; i < 4; i += 1) { const y = -18 + i * 12, l = 34 + (i * 37 + time * 300) % 40; g.globalAlpha = (rush - .3) * .8; g.lineWidth = 3 - i * .4; g.beginPath(); g.moveTo(40, y); g.quadraticCurveTo(40 + l * .5, y + 5, 40 + l, y - 3); g.stroke(); } g.globalAlpha = 1; }
   const f = Math.sin(time * (12 + rush * 8) + e.phase); putCentered(g, crowSprite(f > .35 ? 0 : f > -.35 ? 1 : 2, e.flash > 0 ? 1 : 0), 4, 0);
   g.restore();
 }
-export function drawFoeLife(g, e) {
+export function drawFoeLife(g, e) { // 傷ついた敵だけ、残りを短い線で
   if (e.hp >= e.maxHp) return; const w = 44, x = e.x - w / 2, y = e.y - e.r - 20;
   g.fillStyle = INK; g.beginPath(); g.roundRect(x - 2, y - 2, w + 4, 9, 4.5); g.fill(); g.fillStyle = '#ffd45e'; g.beginPath(); g.roundRect(x, y, Math.max(4, w * cl(e.hp / e.maxHp, 0, 1)), 5, 2.5); g.fill();
 }
 
 /* ---- 雷雲の主 ---- */
 const LORD = [[-46, 14, 26], [-52, -10, 20], [-30, -36, 26], [0, -48, 28], [32, -36, 26], [53, -8, 21], [46, 16, 26], [20, 36, 28], [-18, 38, 28], [0, 0, 46]];
-function lordSprite(state, flash) { // state 0:元気 1:ほころび 2:怒り
+export function lordSprite(state, flash) { // state 0:元気 1:ほころび 2:怒り
   return once(`lord:${state}:${flash}`, () => bake(224, 216, 2.4, (g) => {
     g.translate(112, 112); g.shadowColor = 'rgba(10,8,40,.6)'; g.shadowBlur = 24; cloudPath(g, 1.055, LORD); g.fillStyle = state === 2 ? '#ffd0c4' : CREAM; g.fill(); g.shadowColor = 'transparent';
     cloudPath(g, 1, LORD); const tones = [['#6f7fb6', '#2f3768'], ['#675f9f', '#2c2658'], ['#a6476a', '#3f1a45']][state]; g.fillStyle = flash ? '#ffffff' : lin(g, 0, -74, 0, 64, [[0, tones[0]], [1, tones[1]]]); g.fill();
@@ -125,23 +126,23 @@ function lordSprite(state, flash) { // state 0:元気 1:ほころび 2:怒り
     if (state === 2) { g.fillStyle = '#ff5a55'; g.beginPath(); g.ellipse(0, 41, 12, 5, 0, 0, TAU); g.fill(); }
   }));
 }
-function drumSprite(broken, hot) {
+export function drumSprite(broken, hot) {
   return once(`drum:${broken}:${hot}`, () => bake(52, 52, 2.4, (g) => { g.translate(26, 26); g.shadowColor = 'rgba(10,8,40,.5)'; g.shadowBlur = 8; disc(g, 0, 0, 20, broken ? '#59506e' : CREAM); g.shadowColor = 'transparent'; disc(g, 0, 0, 17.6, broken ? '#3a3350' : '#c23a34'); disc(g, 0, 0, 13, broken ? '#6b637e' : hot ? '#fff3b0' : '#fff4dc');
     g.fillStyle = broken ? '#3a3350' : hot ? '#e2502f' : '#3b3f78'; for (let i = 0; i < 3; i += 1) { g.save(); g.rotate(i * TAU / 3); g.beginPath(); g.arc(0, -5.4, 3.9, 0, TAU); g.fill(); g.beginPath(); g.moveTo(3.9, -5.6); g.quadraticCurveTo(5.8, 2, -.4, 6.2); g.quadraticCurveTo(2.2, 0, -1.4, -2.6); g.closePath(); g.fill(); g.restore(); }
     if (broken) { g.strokeStyle = '#17132f'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(-16, -8); g.lineTo(-4, -2); g.lineTo(-7, 6); g.lineTo(6, 15); g.moveTo(-4, -2); g.lineTo(8, -14); g.stroke(); }
     else for (let i = 0; i < 10; i += 1) disc(g, Math.cos(i / 10 * TAU) * 15.3, Math.sin(i / 10 * TAU) * 15.3, 1.2, '#ffd98a'); }));
 }
-export function drawBoss(g, boss, hero, time) {
-  const hp = cl(boss.hp / boss.maxHp, 0, 1), rage = 1 - hp, state = hp < .34 ? 2 : hp < .68 ? 1 : 0, warn = cl(1 - boss.fire / .48, 0, 1);
+export function drawThunder(g, boss, hero, time) {
+  const hp = cl(boss.hp / boss.maxHp, 0, 1), rage = 1 - hp, state = hp < .34 ? 2 : hp < .68 ? 1 : 0, warn = boss.warn;
   g.save(); g.translate(boss.x, boss.y);
   g.fillStyle = rad(g, 0, 0, 40, 165, [[0, state === 2 ? 'rgba(255,90,90,.42)' : 'rgba(255,226,130,.32)'], [1, 'rgba(255,200,120,0)']]); g.beginPath(); g.arc(0, 0, 165, 0, TAU); g.fill();
   // 背の太鼓：残りの体力だけ鳴る
-  const lit = Math.ceil(hp * 8); g.save(); g.rotate(Math.sin(boss.phase * .5) * .1); g.strokeStyle = '#d8a13a'; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 104, 0, TAU); g.stroke();
+  const lit = Math.ceil(hp * 8); g.save(); g.rotate(Math.sin(boss.t * .5) * .1); g.strokeStyle = '#d8a13a'; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 104, 0, TAU); g.stroke();
   for (let i = 0; i < 8; i += 1) { const a = -Math.PI / 2 + (i + .5) * TAU / 8; const on = i < lit; g.save(); g.translate(Math.cos(a) * 104, Math.sin(a) * 104); const s = on ? 1 + warn * .14 * (i % 2 ? 1 : .5) : .92; if (!on) g.rotate(.3 + i); putCentered(g, drumSprite(on ? 0 : 1, on && warn > .4 ? 1 : 0), 0, 0, s); g.restore(); } g.restore();
   // 稲妻
   if (warn > .25 || state === 2) { const n = state === 2 ? 4 : 2, r = seeded(Math.floor(time * 14)); g.lineCap = 'round'; g.lineJoin = 'round'; for (let i = 0; i < n; i += 1) { const a = r() * TAU; let x = Math.cos(a) * 60, y = Math.sin(a) * 60; const pts = [[x, y]]; for (let k = 1; k < 4; k += 1) pts.push([Math.cos(a + (r() - .5) * .5) * (60 + k * 17), Math.sin(a + (r() - .5) * .5) * (60 + k * 17)]); for (const [w, c] of [[6, 'rgba(255,214,90,.5)'], [2.4, '#fffbe0']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach(([px, py], q) => g[q ? 'lineTo' : 'moveTo'](px, py)); g.stroke(); } } }
-  const p = 1 + Math.sin(boss.phase * (3 + rage * 3)) * (.03 + rage * .02); g.rotate(Math.sin(boss.phase * .8) * (.03 + rage * .03)); g.scale(p * (1 + warn * .03), p * (1 - warn * .03));
-  putCentered(g, lordSprite(state, boss.flash > .1 ? 1 : 0), 0, -4);
+  const p = 1 + Math.sin(boss.t * (3 + rage * 3)) * (.03 + rage * .02); g.rotate(Math.sin(boss.t * .8) * (.03 + rage * .03)); g.scale(p * (1 + warn * .03), p * (1 - warn * .03));
+  putCentered(g, lordSprite(state, 0), 0, -4); if (boss.flash > .06) { g.globalAlpha = .38; putCentered(g, lordSprite(state, 1), 0, -4); g.globalAlpha = 1; }
   const gx = hero ? cl((hero.x - boss.x) / 520, -1, 1) : -.5, gy = hero ? cl((hero.y - boss.y) / 220, -1, 1) : 0; for (const x of [-25, 25]) disc(g, x + gx * 6, -9 + gy * 3.4, 4.6, '#2a0f2f');
   g.restore();
 }

@@ -6,7 +6,7 @@
 (() => {
   const KEY = 'flock-runner-version', TAPS = 5, TAP_GAP = 1500;
   const LIST = [
-    {id: '2', name: '二代「風のつながり」', note: '五つの空と五体の主。すれすれでつなぐ、手ごわい渡り', dir: ''},
+    {id: '2', name: '二代「風のつながり」', note: '五体の主と、すれすれのつながり。手ごわい渡り', dir: ''},
     {id: '1', name: '初代「ひとつめの空」', note: '最初に公開した版。記録は二代と別', dir: 'v1/'}
   ];
   const me = document.currentScript?.dataset.version || '2', params = new URLSearchParams(location.search);

@@ -37,12 +37,12 @@
     "href": "/works/flock-runner/",
     "category": "game",
     "status": "無料 / ブラウザ",
-    "summary": "長押しで小鳥の群れを導き、仲間をふやしながら空を渡る。昼と夜を切りかえるモードもある無料ゲーム。",
+    "summary": "長押しで小鳥の群れを導き、弾や門をすれすれでよけて得点を伸ばす。五つの空と五体の主に挑む無料ゲーム。",
     "specimen": {
-      "src": "/works/flock-runner/assets/flock-runner-play-2026-12.webp",
+      "src": "/works/flock-runner/assets/flock-runner-play-2026-12b.webp",
       "width": 960,
       "height": 540,
-      "alt": "FLOCK RUNNERの実際の画面。夕やけの空を小鳥の群れが飛んでいる。",
+      "alt": "FLOCK RUNNERの実際の画面。夕やけの空で、小鳥の群れが大ちょうちんの主に挑んでいる。",
       "focus": "30% 50%"
     },
     "featured": false
