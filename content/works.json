@@ -129,6 +129,15 @@
     "featured": false
   },
   {
+    "id": "game-guides",
+    "title": "ゲーム攻略ノート",
+    "href": "/guides/",
+    "category": "tool",
+    "status": "無料 / 非公式",
+    "summary": "遊んでいるゲームを調べてまとめた研究ノート。第1弾はウィズダフネの厳選研究と初期値検索。",
+    "featured": false
+  },
+  {
     "id": "claude-cert",
     "title": "Claude認定試験 対策室",
     "href": "/claude-cert/",
