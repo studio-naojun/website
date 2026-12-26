@@ -235,10 +235,15 @@ def og_image_for(path: str) -> tuple[str, str]:
     return SITE_URL + DEFAULT_OG_IMAGE[0], DEFAULT_OG_IMAGE[1]
 
 
-def discovery_block(url: str, title: str, description: str, article: dict[str, str] | None) -> str:
+def discovery_block(url: str, title: str, description: str, article: dict[str, str] | None, *, film_image: dict | None = None) -> str:
     page_type = "article" if article else "website"
     path = url.removeprefix(SITE_URL)
     og_image_url, og_image_alt = og_image_for(path)
+    og_width, og_height = 1200, 630
+    if film_image:
+        og_image_url = SITE_URL + film_image['src']
+        og_image_alt = film_image['alt']
+        og_width, og_height = film_image['width'], film_image['height']
     structured: dict[str, object]
     organization = {
         "@type": "Organization",
@@ -323,8 +328,8 @@ def discovery_block(url: str, title: str, description: str, article: dict[str, s
             f'  <meta property="og:description" content="{esc_description}">',
             f'  <meta property="og:url" content="{esc_url}">',
             f'  <meta property="og:image" content="{esc_og_img}">',
-            '  <meta property="og:image:width" content="1200">',
-            '  <meta property="og:image:height" content="630">',
+            f'  <meta property="og:image:width" content="{og_width}">',
+            f'  <meta property="og:image:height" content="{og_height}">',
             f'  <meta property="og:image:alt" content="{esc_og_alt}">',
             '  <meta name="twitter:card" content="summary_large_image">',
             f'  <script type="application/ld+json">{json_ld}</script>',
@@ -333,7 +338,7 @@ def discovery_block(url: str, title: str, description: str, article: dict[str, s
     )
 
 
-def with_discovery_metadata(source: str, url: str, article: dict[str, str] | None) -> str:
+def with_discovery_metadata(source: str, url: str, article: dict[str, str] | None, *, film_image: dict | None = None) -> str:
     if MANUAL_MARKER in source:
         if MARKER_START in source and MARKER_END in source:
             source = re.sub(
@@ -354,7 +359,7 @@ def with_discovery_metadata(source: str, url: str, article: dict[str, str] | Non
         title = article["title"] or title
         description = article["summary"] or description
 
-    block = discovery_block(url, title, description, article)
+    block = discovery_block(url, title, description, article, film_image=film_image)
     if MARKER_START in source and MARKER_END in source:
         source = re.sub(
             re.escape(MARKER_START) + r".*?" + re.escape(MARKER_END),
@@ -427,6 +432,9 @@ def desired_files() -> dict[Path, str]:
     article_by_url, entries, updated_at = load_article_entries()
     site_config = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
     site_updated_at = str(site_config.get("updated_at", ""))
+    works = json.loads((ROOT / "content" / "works.json").read_text(encoding="utf-8"))
+    film_images = {SITE_URL + item["href"]: item["specimen"] for item in works
+                   if item.get("category") == "film" and item.get("ambient_videos") and all(v.get("visibility") == "public" for v in item["ambient_videos"]) and item.get("specimen")}
     outputs: dict[Path, str] = {}
     sitemap_pages: list[tuple[str, dict[str, str] | None]] = []
 
@@ -434,7 +442,7 @@ def desired_files() -> dict[Path, str]:
         url = page_url(page)
         article = article_by_url.get(url)
         source = page.read_text(encoding="utf-8")
-        rendered = with_discovery_metadata(source, url, article)
+        rendered = with_discovery_metadata(source, url, article, film_image=film_images.get(url))
         outputs[page] = rendered
         sitemap_pages.append((url, article))
 
