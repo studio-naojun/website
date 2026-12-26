@@ -1,10 +1,10 @@
-import {Game, clamp, CONTACT_MS, PLATFORM_WIDTH_SCALE} from './core.mjs?v=20261225-koharu-a';
-import {createWorld, resizeWorld, drawWorld, zoneIndex, ZONES} from './world.mjs?v=20261225-koharu-a';
-import {createKoharu, stepKoharu, drawKoharu, setMood, kick, createTerumaru, stepTerumaru, drawTerumaru} from './chara.mjs?v=20261225-koharu-a';
-import {kindOf, drawPlatform, drawDew, drawVine, drawTipLeaf, createFx, burst, confetti, pop, drawFx, drawBestRope, drawLogo, serif} from './stage.mjs?v=20261225-koharu-a';
-import {createBook, STAMPS, drawStamp} from './goshuin.mjs?v=20261225-koharu-a';
-import {createSound} from './sound.mjs?v=20261225-koharu-a';
-import {shareGameResult, drawShareCard, cardFile} from './share-result.mjs?v=20261225-koharu-a';
+import {Game, clamp, CONTACT_MS, PLATFORM_WIDTH_SCALE} from './core.mjs?v=20261226-shino-d';
+import {createWorld, resizeWorld, drawWorld, zoneIndex, ZONES} from './world.mjs?v=20261226-shino-d';
+import {createKoharu, stepKoharu, drawKoharu, setMood, kick, createTerumaru, stepTerumaru, drawTerumaru} from './chara.mjs?v=20261226-shino-d';
+import {kindOf, drawPlatform, drawDew, drawVine, drawTipLeaf, createFx, burst, confetti, pop, drawFx, drawBestRope, drawLogo, serif} from './stage.mjs?v=20261226-shino-d';
+import {createBook, STAMPS, drawStamp} from './goshuin.mjs?v=20261226-shino-d';
+import {createSound} from './sound.mjs?v=20261226-shino-d';
+import {shareGameResult, drawShareCard, cardFile, endingFor} from './share-result.mjs?v=20261226-shino-d';
 
 const $ = s => document.querySelector(s);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
@@ -43,6 +43,7 @@ let w = 0, h = 0, scale = 1, dpr = 1, pointer = null, keyboard = false;
 let lastFrame = performance.now(), stalls = [], lastSaved = pb;
 const koharu = createKoharu(), teru = createTerumaru(), hero = createKoharu(), heroMate = createTerumaru();
 const RESULT_REVEAL_MS = 780, INTRO_MS = 620;
+const CLIMB_H = 56, MATE_H = 22; // CSS px on every screen: half as tall again as the first version
 const ui = {state: 'title', introAt: 0, panelTop: 0, shownAt: 0, record: false, idleFrom: 0, bestRopeY: 0};
 const run = {index: game.runIndex, pbStart: game.pb, familyLoaded: familyBestLoaded, familyRaw: familyBestStartRaw, chain: 0, maxChain: 0, zone: 0, passedBest: false, fresh: [], missCue: null};
 const preview = {valid: false, run: -1, index: -1, release: null, width: 0};
@@ -55,16 +56,8 @@ const sx = x => w / 2 + x * scale, sy = y => h * .64 - (y - game.camera) * scale
 const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-/** Every climb ends with her safe: caught by てるまる, a cloud, or a festival crowd. */
-function endingFor(meters) {
-  if (meters < 5) return {title: 'まだ、雨のにおい。', copy: 'てるまるが葉っぱの傘をひらいて、ふわり着地。袖をしぼって、もう一度空を見上げます。'};
-  if (meters < 15) return {title: '鳥居の上で、ひとやすみ。', copy: '濡れたリボンを結びなおして、こはるはにっこり。「さっきより、雨がやさしいね」'};
-  if (meters < 30) return {title: '雲に、すきまができた。', copy: '鈴の音に合わせて、里の子どもたちが手を振っています。雨つぶが少し、きらきらしました。'};
-  if (meters < 50) return {title: '東の空が、あかるい。', copy: '長かった雨がひとやすみ。軒先のてるてる坊主が、いっせいに揺れて喜びました。'};
-  if (meters < 75) return {title: '雨あがりの、いいにおい。', copy: '雲のじゅうたんに受けとめられて、こはるは朝日をひとりじめ。里にも光が届いています。'};
-  if (meters < 100) return {title: '空いっぱい、天晴れ。', copy: '虹をすべって「ただいま！」。今夜の里は、雨あがりのお祭りです。'};
-  return {title: '天つ宮に、灯がともる。', copy: '雨も晴れも、どちらも空の贈りもの。こはるの鈴は、どんな雨のあとにも聞こえてきます。'};
-}
+/** Her face behind the ending. Always the same gentle smile with sorrow in it; only the gesture changes: prayer low down, a hand on her heart midway or near the best, folded hands high up, both hands on her heart for a new best. */
+const faceFor = (meters, record, best) => record ? 'warm' : meters >= 5 && meters >= best * .7 ? 'heart' : meters < 15 ? 'pray' : meters < 50 ? 'heart' : 'idle';
 
 function resize() {
   const rect = canvas.getBoundingClientRect(); if (!rect.width || !rect.height) return;
@@ -100,14 +93,14 @@ function renderFamilyRace() {
   resultSelfBestEl.textContent = selfMeters.toFixed(1) + ' m';
   familyChallengeEl.classList.remove('neutral', 'family-best');
   const say = (text, cls) => { familyChallengeEl.textContent = text; if (cls) familyChallengeEl.classList.add(cls); };
-  if (!familyBestLoaded) { resultFamilyLabelEl.textContent = '家族BEST'; resultFamilyBestEl.textContent = '—'; say('家族の記録は、あとで確認できます', 'neutral'); return; }
+  if (!familyBestLoaded) { resultFamilyLabelEl.textContent = '家族BEST'; resultFamilyBestEl.textContent = '—'; say('家族の記録はまだ読み込めていません', 'neutral'); return; }
   const familyBaselineRaw = run.familyLoaded ? run.familyRaw : familyBestStartRaw;
   const selfAhead = selfRaw > familyBaselineRaw + 1e-9, familyRaw = Math.max(familyBestStartRaw, selfRaw);
-  if (familyRaw <= 0) { resultFamilyLabelEl.textContent = '家族BEST'; resultFamilyBestEl.textContent = '未記録'; say('最初の家族記録をつくろう', 'neutral'); return; }
+  if (familyRaw <= 0) { resultFamilyLabelEl.textContent = '家族BEST'; resultFamilyBestEl.textContent = '未記録'; say('まだ家族の記録はありません', 'neutral'); return; }
   const leaderPrincipal = selfAhead ? playerPrincipal : (familyBestStartPrincipal || '家族'), leaderProfile = selfAhead ? playerProfile : familyBestStartProfile;
   resultFamilyLabelEl.textContent = '家族BEST · ' + leaderPrincipal; resultFamilyBestEl.textContent = (familyRaw / 10).toFixed(1) + ' m';
-  if (selfAhead) say('家族記録更新！ 今のトップはあなた', 'family-best');
-  else if (selfRaw > 0 && Math.abs(selfRaw - familyBestStartRaw) < 1e-9) say(leaderProfile === playerProfile ? '家族トップ。次はこの記録を伸ばそう' : leaderPrincipal + 'と並んで家族トップ！', 'family-best');
+  if (selfAhead) say('家族の記録を更新。今のトップはあなた', 'family-best');
+  else if (selfRaw > 0 && Math.abs(selfRaw - familyBestStartRaw) < 1e-9) say(leaderProfile === playerProfile ? '今は自分が家族トップ' : leaderPrincipal + 'と並んで家族トップ', 'family-best');
   else say('あと ' + Math.max(0, (familyBestStartRaw - selfRaw) / 10).toFixed(1) + ' mで家族トップ');
 }
 function applyFamilyBestState(state) {
@@ -133,43 +126,36 @@ function showResult(at) {
   ui.record = record; ui.tied = tied; ui.shownAt = at;
   causeEl.textContent = game.pending?.reason === '短い' ? '少し短かった' : '少し長かった';
   runResultEl.textContent = meters.toFixed(1);
-  statusEl.hidden = !record && !tied; statusEl.textContent = record ? '自己ベスト更新！' : '自己ベストとならんだ！';
+  statusEl.hidden = !record && !tied; statusEl.textContent = record ? '自己ベスト更新' : '自己ベストに並んだ';
   gapEl.hidden = record || tied || pbMeters <= 0; gapEl.textContent = 'あと ' + Math.max(0, pbMeters - meters).toFixed(1) + ' m で自己ベスト';
   endingTitleEl.textContent = ending.title; endingCopyEl.textContent = ending.copy;
-  stampNewsEl.hidden = !run.fresh.length; stampNewsEl.textContent = run.fresh.length ? '朱印をいただきました：' + run.fresh.slice(0, 2).map(s => s.name).join('・') + (run.fresh.length > 2 ? ' ほか' + (run.fresh.length - 2) + 'つ' : '') : '';
+  stampNewsEl.hidden = !run.fresh.length; stampNewsEl.textContent = run.fresh.length ? '新しい朱印：' + run.fresh.slice(0, 2).map(s => s.name).join('・') + (run.fresh.length > 2 ? ' ほか' + (run.fresh.length - 2) + 'つ' : '') : '';
   bookCountEl.textContent = book.count + '/' + STAMPS.length; bookButton.classList.toggle('fresh', run.fresh.length > 0);
   gameoverEl.classList.toggle('record', record); cardButton.hidden = !record;
   shareLabel.textContent = record ? '友達に知らせる' : '友達に見せる'; shareStatusEl.hidden = shareFallback.hidden = true;
   renderFamilyRace(); gameoverEl.hidden = false; gameoverEl.scrollTop = 0; measurePanel(); void refreshFamilyRace(run);
-  setMood(hero, record ? 'record' : 'pout'); heroMate.mood = record ? 'happy' : 'idle';
-  if (record) { sound.cue('record'); if (!reduced.matches) for (let i = 0; i < 3; i++) confetti(fx, {x: (i - 1) * 30, y: game.camera + 45 + i * 6, at: at + i * 170, scale}); }
+  setMood(hero, faceFor(meters, record, pbMeters)); heroMate.mood = 'quiet';
+  if (record) sound.cue('record');
   if (run.fresh.length) setTimeout(() => sound.cue('stamp'), 420);
   const mine = game.runIndex; setTimeout(() => { if (game.runIndex === mine && !gameoverEl.hidden) prepareCard(); }, record ? 120 : 700);
   if (keyboard) retryButton.focus({preventScroll: true});
 }
 function announceZone(i, start = false) {
-  zoneNameEl.textContent = ZONES[i].name; zoneNoteEl.textContent = start ? 'ここから、空へ' : (ZONES[i].at / 10) + ' m';
+  zoneNameEl.textContent = ZONES[i].name; zoneNoteEl.textContent = start ? 'はじまり' : (ZONES[i].at / 10) + ' m';
   zoneEl.classList.remove('show'); void zoneEl.offsetWidth; zoneEl.classList.add('show');
 }
 
 // ---------------------------------------------------------------- one frame
 let rendered = {};
-function bubble(x, y, text, k, tail) {
-  ctx.save(); ctx.font = `800 ${Math.round(17 * k)}px ${serif}`; const tw = ctx.measureText(text).width, bw = tw + 26 * k, bh = 36 * k; ctx.translate(clamp(x, bw / 2 + 10, w - bw / 2 - 10), y); ctx.rotate(tail * -.035);
-  const p = new Path2D(); p.roundRect(-bw / 2, -bh / 2, bw, bh, bh / 2); const q = new Path2D(); q.moveTo(tail * bw * .1, bh * .34); q.lineTo(tail * bw * .02, bh * .92); q.lineTo(tail * bw * .28, bh * .4); q.closePath();
-  ctx.lineJoin = 'round'; ctx.strokeStyle = '#2B2650'; ctx.lineWidth = 4.4; ctx.stroke(p); ctx.stroke(q); ctx.fillStyle = '#FFFDF6'; ctx.fill(p); ctx.fill(q); ctx.fillStyle = '#C9352A'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 1); ctx.restore();
-}
+/** Remembrance: she fades in behind the panel, waist up, and barely moves. Her clock runs at half speed. */
 function drawResultHero(at, dt) {
-  const t = at - ui.shownAt, avail = ui.panelTop - 62, H = clamp(Math.min(avail / .66, w * .74), 90, 380), u = reduced.matches ? 1 : 1 - (1 - clamp(t / 460, 0, 1)) ** 3, rise = (1 - u) * H * .6, hop = ui.record && !reduced.matches ? Math.abs(Math.sin(t * .0052)) * H * .035 : 0;
-  if (avail < 70) return;
-  if (!ui.record && t > 2600) { setMood(hero, 'title'); heroMate.mood = 'happy'; }
-  const x = w * .46, y = ui.panelTop + H * .36 + rise - hop;
-  stepKoharu(hero, dt, {x, y, H, turn: ui.record ? 0 : -.2, reduced: reduced.matches, still: true});
-  heroMate.x = heroMate.y = null; stepTerumaru(heroMate, dt, x + H * .5, y - H * .74, true);
-  const g = ctx.createRadialGradient(x, y - H * .55, 0, x, y - H * .55, H * .95); g.addColorStop(0, ui.record ? 'rgba(255,240,190,.85)' : 'rgba(255,250,232,.5)'); g.addColorStop(1, 'rgba(255,244,214,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  if (ui.record && !reduced.matches) { ctx.save(); ctx.translate(x, y - H * .55); ctx.rotate(t * .00012); ctx.globalAlpha = .3; for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); ctx.fillStyle = '#FFF3C2'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-H * .16, -H * 1.3); ctx.lineTo(H * .16, -H * 1.3); ctx.fill(); } ctx.restore(); }
-  drawTerumaru(ctx, heroMate, {H: H * .36, look: -.5}); drawKoharu(ctx, hero, {x, y, H});
-  if (t > 300) bubble(x - H * .42, Math.max(84, y - H * .93), ui.record ? 'やったぁ！' : t > 2600 ? 'つぎは、もっと！' : ui.tied ? 'おしいっ！' : 'もう一回！', clamp(H / 230, .82, 1.15), 1);
+  const t = at - ui.shownAt, avail = ui.panelTop - 34; if (avail < 60) return;
+  const H = clamp(avail / .49, 130, w * 1.72), u = reduced.matches ? 1 : smooth(t / 1500);
+  const x = w * .49, y = ui.panelTop + H * .52 + (1 - u) * H * .02, cy = y - H * .74, warm = ui.record;
+  stepKoharu(hero, dt * .5, {x, y, H, reduced: reduced.matches, still: true});
+  heroMate.x = heroMate.y = null; stepTerumaru(heroMate, dt * .4, Math.min(w - H * .07, x + H * .4), y - H * .68, true);
+  const g = ctx.createRadialGradient(x, cy, 0, x, cy, H * .62); g.addColorStop(0, warm ? `rgba(255,238,196,${.62 * u})` : `rgba(226,232,246,${.34 * u})`); g.addColorStop(1, 'rgba(236,236,240,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.save(); ctx.globalAlpha = u; drawTerumaru(ctx, heroMate, {H: H * .15, look: -.5}); drawKoharu(ctx, hero, {x, y, H, bust: true}); ctx.restore();
 }
 
 function draw(at, dt) {
@@ -213,12 +199,12 @@ function draw(at, dt) {
   for (const v of trail.vines) { const fade = 1 - smooth((game.pivot.y - v.fromY) / 270); if (fade > 0) drawVine(ctx, sx(v.fromX), sy(v.fromY), sx(v.x), sy(v.y), {seed: v.id, scale, alpha: .9 * fade, simple: true}); }
 
   // Title and game share one stage: the hero shrinks into her place on the first leaf.
-  const dir = Math.sign(game.target.x - game.pivot.x) || 1, H0 = 30 * scale, heroH = Math.min(h * .42, w * .86, 400), heroX = w * .47, heroY = h * .72;
+  const dir = Math.sign(game.target.x - game.pivot.x) || 1, H0 = CLIMB_H, heroH = Math.min(h * .665, w * 1.5, 640), heroX = w * .475, heroY = h * .735;
   const H = lerp(H0, heroH, intro), px = lerp(sx(tip.x), heroX, intro), py = lerp(sy(tip.y), heroY, intro) + (phase === 'WAIT' || phase === 'GROW' ? dip : 0);
-  if (intro) { supportView.x = lerp(supportView.x, heroX, intro); supportView.y = lerp(supportView.y, heroY, intro); supportView.half = lerp(supportView.half, heroH * .43, intro); supportView.depth = lerp(supportView.depth, heroH * .17, intro); }
+  if (intro) { supportView.x = lerp(supportView.x, heroX, intro); supportView.y = lerp(supportView.y, heroY, intro); supportView.half = lerp(supportView.half, heroH * .3, intro); supportView.depth = lerp(supportView.depth, heroH * .1, intro); }
   supportView.y += dip;
   // てるまる keeps to the side away from the next foothold, behind the platforms.
-  const falling = miss && game.missVisibleAt !== null, teruH = H * .4, tx = intro === 1 ? px + H * .5 : clamp(px - dir * H * .62, teruH * .6, w - teruH * .6), cramped = !intro && Math.abs(tx - px) < H * .52, ty = intro === 1 ? py - H * .78 : py - H * (cramped ? 1.3 : .82) + (falling ? Math.min(h, .0007 * fallAge * fallAge) : 0);
+  const falling = miss && game.missVisibleAt !== null, teruH = lerp(MATE_H, H * .17, intro), tx = intro === 1 ? Math.min(w - teruH * .5, px + H * .29) : clamp(px - dir * H * .66, teruH * .6, w - teruH * .6), cramped = !intro && Math.abs(tx - px) < H * .5, ty = intro === 1 ? py - H * .56 : py - H * (cramped ? 1.4 : .84) + (falling ? Math.min(h, .0007 * fallAge * fallAge) : 0);
   teru.mood = falling || contact.active && contact.quality === 'edge' ? 'panic' : run.chain > 1 || intro || contact.active && contact.quality === 'perfect' ? 'happy' : koharu.mood === 'sleep' ? 'sleep' : 'idle';
   stepTerumaru(teru, dt, tx, ty, reduced.matches); if (!resultReady) drawTerumaru(ctx, teru, {H: teruH, look: intro ? -.6 : dir * .7});
 
@@ -236,20 +222,21 @@ function draw(at, dt) {
   else if (falling) mood = 'fall'; else if (toppling) mood = 'swing'; else if (phase === 'GROW') mood = 'focus';
   else if (since < 900) mood = contact.quality === 'perfect' ? (run.chain > 1 ? 'cheer' : 'clean') : contact.quality === 'edge' ? 'edge' : contact.quality === 'clean' ? 'clean' : 'land';
   else if (at - ui.idleFrom > 9000) mood = 'sleep';
-  setMood(koharu, mood);
+  if (mood === 'focus' && koharu.mood !== 'focus' && !reduced.matches) kick(koharu, 3);
+  setMood(koharu, mood, dir);
   let cx = px, cy = py, bodyLean = phase === 'WAIT' ? 0 : angle * .34;
-  if (falling) { cx += Math.sin(fallAge / 150) * Math.min(12, fallAge * .02) - dir * fallAge * .012; cy += reduced.matches ? 0 : .00105 * fallAge * fallAge - .17 * fallAge; bodyLean = reduced.matches ? 0 : Math.sin(fallAge / 120) * .22 + dir * fallAge * .0005; }
-  else if (toppling && !reduced.matches) cy -= Math.sin(Math.PI * clamp(elapsed / CONTACT_MS, 0, 1)) * H * .1;
-  stepKoharu(koharu, dt, {x: cx, y: cy, H, turn: intro ? -.12 : dir * .55, reduced: reduced.matches, still: intro > 0});
-  if (phase === 'GROW' || toppling && !falling) drawTipLeaf(ctx, sx(tip.x), sy(tip.y) + (phase === 'GROW' ? dip : 0), k, angle);
-  if (cy < h + H * 1.2 && !resultReady) drawKoharu(ctx, koharu, {x: cx, y: cy, H, lean: bodyLean});
+  if (falling) { cx += Math.sin(fallAge / 150) * Math.min(6, fallAge * .0105) - dir * fallAge * .012; cy += reduced.matches ? 0 : .00105 * fallAge * fallAge - .17 * fallAge; bodyLean = reduced.matches ? 0 : Math.sin(fallAge / 120) * .22 + dir * fallAge * .0005; }
+  else if (toppling && !reduced.matches) cy -= Math.sin(Math.PI * clamp(elapsed / CONTACT_MS, 0, 1)) * H * .04;
+  stepKoharu(koharu, dt, {x: cx, y: cy, H, reduced: reduced.matches, still: intro > 0});
+  if (phase === 'GROW' || toppling && !falling) drawTipLeaf(ctx, sx(tip.x), sy(tip.y) + (phase === 'GROW' ? dip : 0), k * .5, angle);
+  if (cy < h + H * 1.2 && !resultReady) drawKoharu(ctx, koharu, {x: cx, y: cy, H, lean: bodyLean, ground: falling || intro > 0 ? 0 : 1});
   drawFx(ctx, fx, at, sx, sy, k, 'front');
-  if (intro > 0) { ctx.save(); ctx.globalAlpha = smooth(intro * 1.6 - .5); drawLogo(ctx, w / 2 - w * .015, Math.max(118, h * .17) - (1 - intro) * 40, Math.min(w * .76, h * .5, 380), reduced.matches ? 0 : at); ctx.restore(); }
+  if (intro > 0) { ctx.save(); ctx.globalAlpha = smooth(intro * 1.6 - .5); drawLogo(ctx, w / 2 - w * .015, h * .625 + (1 - intro) * 40, Math.min(w * .8, h * .5, 400), reduced.matches ? 0 : at); ctx.restore(); }
 
   // Result
   if (falling && run.missCue !== game.releaseAt) { run.missCue = game.releaseAt; run.chain = 0; sound.cue('miss'); }
   if (resultReady && gameoverEl.hidden) showResult(at);
-  if (resultReady) { const u = clamp((at - ui.shownAt) / 300, 0, 1); ctx.fillStyle = `rgba(30,26,70,${.34 * u})`; ctx.fillRect(0, 0, w, h); drawResultHero(at, dt); drawFx(ctx, fx, at, sx, sy, k * 1.3, 'front'); }
+  if (resultReady) { const u = clamp((at - ui.shownAt) / 900, 0, 1); ctx.fillStyle = `rgba(26,24,58,${.44 * u})`; ctx.fillRect(0, 0, w, h); drawResultHero(at, dt); }
   mainEl.dataset.state = resultReady ? 'result' : ui.state === 'title' ? 'title' : 'play';
   coachEl.hidden = !(ui.state === 'play' && run.pbStart <= 0 && index === 0 && !toppling);
   const hText = (game.height / 10).toFixed(1); if (heightEl.textContent !== hText) heightEl.textContent = hText;
@@ -277,9 +264,9 @@ function landed(at, index, landing, quality, oldPB) {
   const zone = zoneIndex(game.height);
   if (!reduced.matches) { bounce.v = quality === 'edge' ? 34 : 26; kick(koharu, quality === 'edge' ? 4.6 : 3.6, quality === 'edge' ? 5 : 1.6); burst(fx, {x: landing.x, y: landing.y, quality, chain: run.chain, zone, at, scale}); }
   if (quality === 'perfect') { pop(fx, 'ぴたり', run.chain > 1 ? '×' + run.chain : '', landing.x, landing.y, at, run.chain > 1); sound.cue('perfect', run.chain); if (reward) sound.cue('dew'); }
-  else { if (quality === 'edge') pop(fx, 'ひやっ', '', landing.x, landing.y, at, false); sound.cue(quality === 'edge' ? 'edge' : quality === 'clean' ? 'clean' : 'land'); }
+  else { if (quality === 'edge') pop(fx, 'あやうい', '', landing.x, landing.y, at, false); sound.cue(quality === 'edge' ? 'edge' : quality === 'clean' ? 'clean' : 'land'); }
   if (zone > run.zone) { run.zone = zone; announceZone(zone); }
-  if (!run.passedBest && run.pbStart > 0 && game.height > run.pbStart + 1e-9) { run.passedBest = true; sound.cue('best'); pop(fx, '自己ベスト！', '', landing.x, landing.y, at, true); if (!reduced.matches) confetti(fx, {x: landing.x, y: landing.y + 18, at, scale}); }
+  if (!run.passedBest && run.pbStart > 0 && game.height > run.pbStart + 1e-9) { run.passedBest = true; sound.cue('best'); pop(fx, '自己ベスト', '', landing.x, landing.y, at, true); if (!reduced.matches) confetti(fx, {x: landing.x, y: landing.y + 22, at, scale: scale * 1.8, n: 14}); }
   run.fresh.push(...book.award({height: game.height, chain: run.maxChain})); preview.valid = false;
   if (contact.active && game.phase === 'GROW') contact.active = false;
 }
@@ -325,7 +312,7 @@ async function share(button) {
     const outcome = await shareGameResult({height: game.height, best: game.pb, record: ui.record, file, platform: navigator});
     if (outcome === 'cancelled') return;
     if (!cardEl.hidden) closeDialog(cardEl, cardButton.hidden ? shareButton : cardButton);
-    shareStatusEl.textContent = outcome === 'shared' ? '知らせました。ありがとう！' : outcome === 'copied' ? '文とURLをコピーしました。貼りつけて送れます。' : '共有が使えません。下のリンクからゲームを開けます。';
+    shareStatusEl.textContent = outcome === 'shared' ? '共有しました' : outcome === 'copied' ? '文とURLをコピーしました。貼りつけて送れます。' : '共有が使えません。下のリンクからゲームを開けます。';
     shareStatusEl.hidden = false; shareFallback.hidden = outcome !== 'unavailable';
   } finally { button.disabled = false; }
 }
@@ -379,4 +366,4 @@ function frame(at) {
 requestAnimationFrame(frame);
 Object.defineProperty(window, 'ametsutaV3', {value: Object.freeze({read: () => ({...game.read(), rendered: structuredClone(rendered), stalls: structuredClone(stalls),
   audio: {supported: sound.supported, unlocked: sound.unlocked, muted: sound.muted, lastCue: sound.lastCue, cueCount: sound.cueCount, contextState: sound.state, musicPlaying: sound.playing, ambienceReady: sound.ambienceReady, growSoundReady: sound.growReady, growPitchHz: sound.growPitchHz, growFilterHz: sound.growFilterHz},
-  build: 'V3 R4 koharu'})})});
+  build: 'V3 R7 shino'})})});
