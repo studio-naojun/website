@@ -133,6 +133,7 @@ CARDS = [
     ("studio.png", "NAOJUN STUDIOS", ["日々に、小さな発明を。"], "ゲーム・アプリ・無料ツールと、一次資料に基づく調査レポート。", ACCENT, None),
     ("stay.png", "TOOL / FAMILY TRAVEL ATLAS", ["ヒルトン・マリオットの", "子連れホテル検索"], "日本の133ホテルを添い寝年齢・朝食・プール・温泉で比較。", "#0f5e56", None),
     ("ametsuta.png", "FREE BROWSER GAME", ["アメツタ"], "押して伸ばし、離して倒す。葉から葉へ登るワンタッチゲーム。", "#1c6b4a", "works/ametsuta/assets/ametsuta-play-2026-12d.webp"),
+    ("flock-runner.png", "FREE BROWSER GAME", ["FLOCK RUNNER", "ことりの渡り"], "長押しで小鳥の群れを導いて、五つの空を渡る。", "#2f4a7a", "works/flock-runner/assets/flock-runner-play-2026-12.webp"),
     ("tools.png", "FREE BROWSER TOOLS", ["調べる、比べる、", "まとめる無料ツール"], "商品横断検索・究極の3行・AIしりとり。登録不要ですぐ使えます。", "#1d4e89", None),
     ("admissions.png", "K.A.N.A.D.E. RESEARCH", ["中学受験レポート"], "学校の発表、その先へ。入試と教育の変化を一次資料から読み解く。", "#2d5a4c", None),
     ("investment.png", "NAOJUN INVESTMENT OBSERVATORY", ["投資レポート"], "市場を観測し、前提を記し、見方を更新する継続的な投資リサーチ。", "#1f4a6e", None),

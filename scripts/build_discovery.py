@@ -133,6 +133,20 @@ APP_SCHEMAS: dict[str, dict[str, object]] = {
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
     },
+    "/works/flock-runner/": {
+        "@type": "WebApplication",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+    },
+    "/works/flock-runner/play/": {
+        "@type": "WebApplication",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+    },
     "/ai-shiritori/": {
         "@type": "WebApplication",
         "applicationCategory": "GameApplication",
@@ -203,6 +217,7 @@ def breadcrumb_list(url: str, title: str) -> dict[str, object] | None:
 OG_IMAGES: list[tuple[str, str, str]] = [
     ("/stay/", "/assets/og/stay.png", "NaoJun Stay Atlas｜ヒルトン・マリオットの子連れホテル検索"),
     ("/works/ametsuta/", "/assets/og/ametsuta.png", "アメツタ｜無料ブラウザゲーム｜NAOJUN STUDIOS"),
+    ("/works/flock-runner/", "/assets/og/flock-runner.png", "FLOCK RUNNER ことりの渡り｜無料ブラウザゲーム｜NAOJUN STUDIOS"),
     ("/tools/", "/assets/og/tools.png", "NAOJUN STUDIOSの無料ブラウザツール"),
     ("/ai-shiritori/", "/assets/og/tools.png", "AIしりとり｜無料ブラウザゲーム｜NAOJUN STUDIOS"),
     ("/admissions/", "/assets/og/admissions.png", "K.A.N.A.D.E. 中学受験レポート｜NAOJUN STUDIOS"),
