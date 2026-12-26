@@ -3,7 +3,7 @@
  * landing. The bright lip of a platform is always exactly the width the physics
  * uses; ornaments hang below it and never past its ends.
  */
-import {zoneIndex, shide, petal} from './world.mjs?v=20261225-koharu-a';
+import {zoneIndex, shide, petal} from './world.mjs?v=20261226-shino-d';
 const TAU = Math.PI * 2;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -110,10 +110,11 @@ function sprites() {
   });
   return leafSprites;
 }
+const SLIM = .65; // the whole vine, stem to flowers; the physics never sees it
 /** Leaf spacing is hashed, so the vine never becomes a ruler for the player. */
 export function drawVine(ctx, px, py, tx, ty, {seed = 0, scale = 3, alpha = 1, live = false, t = 0, simple = false}) {
   const len = Math.hypot(tx - px, ty - py); if (len < .5 || alpha <= 0) return;
-  const ux = (tx - px) / len, uy = (ty - py) / len, nx = -uy, ny = ux, k = scale / 3.25, amp = 2.1 * k, set = sprites();
+  const ux = (tx - px) / len, uy = (ty - py) / len, nx = -uy, ny = ux, k = scale / 3.25 * SLIM, amp = 2.1 * k, set = sprites();
   const pt = (s, ph, a) => { const e = Math.min(1, s / 14, (len - s) / 10 + .02), o = Math.sin(s * .085 / k + ph) * a * Math.max(0, e); return [px + ux * s + nx * o, py + uy * s + ny * o]; };
   const path = (ph, a) => { const p = new Path2D(); p.moveTo(px, py); for (let s = 5; s < len; s += 5) p.lineTo(...pt(s, ph, a)); p.lineTo(tx, ty); return p; };
   ctx.save(); ctx.globalAlpha *= alpha; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -129,14 +130,14 @@ export function drawVine(ctx, px, py, tx, ty, {seed = 0, scale = 3, alpha = 1, l
       ctx.save(); ctx.translate(x + nx * side * 1.6 * k, y + ny * side * 1.6 * k); ctx.rotate(Math.atan2(ny * side, nx * side) - side * (.5 + .5 * r) + Math.sin(t * .0022 + i) * .07); ctx.scale(size, size); ctx.drawImage(set[i % 3], -10, -48); ctx.restore();
       if (!simple && r > .72 && grown > .9) { const bx = x - nx * side * 5 * k, by = y - ny * side * 5 * k; ctx.fillStyle = r > .86 ? '#FF9CB9' : '#FFF6D8'; for (let j = 0; j < 5; j++) { ctx.beginPath(); ctx.arc(bx + Math.cos(j * 1.257) * 1.9 * k, by + Math.sin(j * 1.257) * 1.9 * k, 1.7 * k, 0, TAU); ctx.fill(); } ctx.fillStyle = '#F2A93B'; ctx.beginPath(); ctx.arc(bx, by, 1.1 * k, 0, TAU); ctx.fill(); }
     }
-    s += (8 + 11 * h1(seed * 77 + i * 5)) * k;
+    s += (10 + 13 * h1(seed * 77 + i * 5)) * k;
   }
   ctx.restore();
 }
 /** The fresh leaf she stands on at the growing tip. */
 export function drawTipLeaf(ctx, x, y, k, a) {
-  const set = sprites(); ctx.save(); ctx.translate(x, y + 1.2 * k); ctx.rotate(a * .4);
-  for (const s of [-1, 1]) { ctx.save(); ctx.scale(s, 1); ctx.rotate(.16); ctx.scale(.21 * k, .15 * k); ctx.drawImage(set[1], -10, -48); ctx.restore(); }
+  const set = sprites(); ctx.save(); ctx.translate(x, y); ctx.rotate(a * .4);
+  for (const s of [-1, 1]) { ctx.save(); ctx.scale(s, 1); ctx.rotate(.02); ctx.scale(.23 * k, .15 * k); ctx.drawImage(set[1], -10, -48); ctx.restore(); }
   ctx.restore();
 }
 
@@ -146,8 +147,8 @@ const PETALS = ['#FFC2D4', '#FFFFFF', '#FF8FAE', '#C9EE8E'];
 export function burst(fx, {x, y, quality, chain = 0, zone = 0, at, scale}) {
   const n = quality === 'perfect' ? 20 + Math.min(chain, 6) * 3 : quality === 'clean' ? 11 : 7;
   for (let i = 0; i < n; i++) {
-    const a = -Math.PI * (.08 + .84 * Math.random()), v = (quality === 'perfect' ? 95 : 62) * (.5 + Math.random()), wet = quality !== 'perfect' && (zone < 2 ? i % 2 === 0 : i % 4 === 0);
-    fx.list.push({x, y, vx: Math.cos(a) * v / scale, vy: -Math.sin(a) * v / scale, at, life: 620 + Math.random() * 620, kind: wet ? 'drop' : quality === 'perfect' && i % 3 === 0 ? 'spark' : 'petal', c: PETALS[(Math.random() * 4) | 0], a: Math.random() * 6, w: (Math.random() - .5) * 9, s: .7 + Math.random() * .7});
+    const a = -Math.PI * (.08 + .84 * Math.random()), v = (quality === 'perfect' ? 60 : 38) * (.5 + Math.random()), wet = quality !== 'perfect' && (zone < 2 ? i % 2 === 0 : i % 4 === 0);
+    fx.list.push({x, y, vx: Math.cos(a) * v / scale, vy: -Math.sin(a) * v / scale, at, life: 620 + Math.random() * 620, kind: wet ? 'drop' : quality === 'perfect' && i % 3 === 0 ? 'spark' : 'petal', c: PETALS[(Math.random() * 4) | 0], a: Math.random() * 6, w: (Math.random() - .5) * 9, s: .34 + Math.random() * .32});
   }
   fx.rings.push({x, y, at, big: quality === 'perfect' ? 1 : quality === 'clean' ? .55 : .35, gold: quality === 'perfect'});
   if (fx.list.length > 130) fx.list.splice(0, fx.list.length - 130);
@@ -160,8 +161,8 @@ export function drawFx(ctx, fx, at, sx, sy, k, layer) {
   if (layer === 'back') {
     for (let i = fx.rings.length - 1; i >= 0; i--) {
       const r = fx.rings[i], u = (at - r.at) / (r.gold ? 720 : 460); if (u >= 1) { fx.rings.splice(i, 1); continue; } if (u < 0) continue;
-      const x = sx(r.x), y = sy(r.y), e = 1 - (1 - u) ** 3, R = 74 * k * r.big * e + 6;
-      if (r.gold) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(x, y, 0, x, y, 120 * k); g.addColorStop(0, `rgba(255,232,160,${.5 * (1 - u)})`); g.addColorStop(1, 'rgba(255,220,150,0)'); ctx.fillStyle = g; ctx.fillRect(x - 120 * k, y - 120 * k, 240 * k, 240 * k); const l = ctx.createLinearGradient(0, y - 230 * k, 0, y); l.addColorStop(0, 'rgba(255,240,190,0)'); l.addColorStop(1, `rgba(255,240,190,${.45 * (1 - u)})`); ctx.fillStyle = l; ctx.fillRect(x - 24 * k * (1 - u * .6), y - 230 * k, 48 * k * (1 - u * .6), 230 * k); ctx.restore(); }
+      const x = sx(r.x), y = sy(r.y), e = 1 - (1 - u) ** 3, R = 34 * k * r.big * e + 5;
+      if (r.gold) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(x, y, 0, x, y, 62 * k); g.addColorStop(0, `rgba(255,232,160,${.5 * (1 - u)})`); g.addColorStop(1, 'rgba(255,220,150,0)'); ctx.fillStyle = g; ctx.fillRect(x - 62 * k, y - 62 * k, 124 * k, 124 * k); const l = ctx.createLinearGradient(0, y - 110 * k, 0, y); l.addColorStop(0, 'rgba(255,240,190,0)'); l.addColorStop(1, `rgba(255,240,190,${.45 * (1 - u)})`); ctx.fillStyle = l; ctx.fillRect(x - 13 * k * (1 - u * .6), y - 110 * k, 26 * k * (1 - u * .6), 110 * k); ctx.restore(); }
       for (const [q, w] of [[1, 2], [.66, 1.2]]) { ctx.strokeStyle = r.gold ? `rgba(255,236,170,${.95 * (1 - u)})` : `rgba(240,252,255,${.8 * (1 - u)})`; ctx.lineWidth = w; ctx.beginPath(); ctx.ellipse(x, y, R * q, R * q * .27, 0, 0, TAU); ctx.stroke(); }
     }
     return;
@@ -177,10 +178,10 @@ export function drawFx(ctx, fx, at, sx, sy, k, layer) {
   }
   for (let i = fx.pops.length - 1; i >= 0; i--) {
     const p = fx.pops[i], u = (at - p.at) / 980; if (u >= 1) { fx.pops.splice(i, 1); continue; } if (u < 0) continue;
-    const e = u < .16 ? smooth(u / .16) * 1.14 : 1.14 - .14 * smooth((u - .16) / .12), w = ctx.canvas.clientWidth || 390; ctx.save(); ctx.font = `800 ${Math.round(24 * k)}px ${serif}`; const half = ctx.measureText(p.text).width * .57 + 12, tail = p.sub ? 44 * k : 0; ctx.restore();
-    ctx.save(); ctx.globalAlpha = 1 - smooth((u - .62) / .38); ctx.translate(clamp(sx(p.x) - tail * .4, half, w - half - tail), Math.max(150, sy(p.y) - 124 * k - 16 * smooth(u))); ctx.rotate(-.05); ctx.scale(e, e); ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-    ctx.font = `800 ${Math.round(24 * k)}px ${serif}`; const wide = ctx.measureText(p.text).width; ctx.strokeStyle = p.gold ? '#7A1E33' : INK; ctx.lineWidth = 6.5 * k; ctx.strokeText(p.text, 0, 0); ctx.fillStyle = p.gold ? vgrad(ctx, -22 * k, 2, '#FFFDE8', '#FFD25E') : '#FFFDF6'; ctx.fillText(p.text, 0, 0);
-    if (p.sub) { ctx.font = `800 ${Math.round(19 * k)}px ${serif}`; ctx.textAlign = 'left'; ctx.lineWidth = 5.5 * k; ctx.strokeText(p.sub, wide / 2 + 5 * k, 0); ctx.fillStyle = '#FF9A72'; ctx.fillText(p.sub, wide / 2 + 5 * k, 0); }
+    const e = u < .16 ? smooth(u / .16) * 1.14 : 1.14 - .14 * smooth((u - .16) / .12), w = ctx.canvas.clientWidth || 390; ctx.save(); ctx.font = `800 ${Math.round(18 * k)}px ${serif}`; const half = ctx.measureText(p.text).width * .57 + 12, tail = p.sub ? 34 * k : 0; ctx.restore();
+    ctx.save(); ctx.globalAlpha = 1 - smooth((u - .62) / .38); ctx.translate(clamp(sx(p.x) - tail * .4, half, w - half - tail), Math.max(150, sy(p.y) - 80 - 12 * smooth(u))); ctx.rotate(-.05); ctx.scale(e, e); ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    ctx.font = `800 ${Math.round(18 * k)}px ${serif}`; const wide = ctx.measureText(p.text).width; ctx.strokeStyle = p.gold ? '#7A1E33' : INK; ctx.lineWidth = 5 * k; ctx.strokeText(p.text, 0, 0); ctx.fillStyle = p.gold ? vgrad(ctx, -16 * k, 2, '#FFFDE8', '#FFD25E') : '#FFFDF6'; ctx.fillText(p.text, 0, 0);
+    if (p.sub) { ctx.font = `800 ${Math.round(15 * k)}px ${serif}`; ctx.textAlign = 'left'; ctx.lineWidth = 4.5 * k; ctx.strokeText(p.sub, wide / 2 + 5 * k, 0); ctx.fillStyle = '#FF9A72'; ctx.fillText(p.sub, wide / 2 + 5 * k, 0); }
     ctx.restore();
   }
 }

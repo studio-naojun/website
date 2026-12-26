@@ -1,5 +1,5 @@
 /** 朱印帳: eight vermilion seals kept on this device only. */
-import {serif} from './stage.mjs?v=20261225-koharu-a';
+import {serif} from './stage.mjs?v=20261226-shino-d';
 const TAU = Math.PI * 2;
 export const STAMPS = [
   {id: 'hatsu', seal: '初登', name: '初のぼり', how: 'はじめて着地', test: r => r.height > 0, shape: 'round', icon: 'sprout'},
@@ -8,8 +8,8 @@ export const STAMPS = [
   {id: 'unkai', seal: '雲海', name: '雲海の朝', how: '45 m に到達', test: r => r.height >= 450, shape: 'fan', icon: 'cloud'},
   {id: 'hare', seal: '天晴', name: '天晴の空', how: '70 m に到達', test: r => r.height >= 700, shape: 'sun', icon: 'sun'},
   {id: 'miya', seal: '天宮', name: '天つ宮', how: '100 m に到達', test: r => r.height >= 1000, shape: 'octagon', icon: 'star'},
-  {id: 'pita3', seal: '三連', name: 'ぴたり三連', how: '中心へ3回つづけて着地', test: r => r.chain >= 3, shape: 'flower', icon: 'drops'},
-  {id: 'pita7', seal: '七連', name: 'ぴたり七連', how: '中心へ7回つづけて着地', test: r => r.chain >= 7, shape: 'bell', icon: 'bell'}
+  {id: 'pita3', seal: '三連', name: 'ぴたり三連', how: '真ん中に3連続', test: r => r.chain >= 3, shape: 'flower', icon: 'drops'},
+  {id: 'pita7', seal: '七連', name: 'ぴたり七連', how: '真ん中に7連続', test: r => r.chain >= 7, shape: 'bell', icon: 'bell'}
 ];
 export function createBook(profile = '') {
   const key = 'ametsuta-v3-goshuin' + (profile ? ':' + profile : ''); let got = new Set();

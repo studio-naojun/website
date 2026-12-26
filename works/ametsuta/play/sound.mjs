@@ -60,7 +60,7 @@ export function createSound() {
     else if (kind === 'dew') { tone(740, 1040, .16, .05, 'sine', .1); tone(1110, 1450, .2, .03, 'sine', .15); }
     else if (kind === 'best') [587.33, 659.25, 880, 1174.66].forEach((f, i) => chime(f, .05, .08 + i * .09));
     else if (kind === 'miss') { tone(520, 210, .34, .05, 'triangle'); air(.16, .018, 450); tone(145, 78, .22, .05, 'triangle', .05); }
-    else if (kind === 'record') [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => chime(f, .055, i * .1));
+    else if (kind === 'record') [293.66, 440, 587.33].forEach((f, i) => chime(f, .034, .25 + i * .55)); // three slow bells, not a fanfare
     else if (kind === 'stamp') { tone(130, 70, .13, .12, 'triangle'); air(.05, .03, 900); }
     else if (kind === 'tap') tone(620, 560, .06, .03, 'sine');
   };
