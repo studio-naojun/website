@@ -32,6 +32,10 @@ Version 3.0 / 2026-12-25。見た目と構成の正は [DESIGN-SYSTEM.md](DESIGN
 
 棚の先頭の大きな1件は、`specimen` を持つ `featured: true` の作品から自動で選ぶ。ホームは1棚の行数を制限し、超えた分は「すべて見る」に回る。
 
+### 環境音の公開映像を1件足す
+`film` の「環境音・作業用BGM」は、既存の正規紹介ページ `/works/ambient-sounds/` に集約する。公開を実測できたNAOJUN STUDIOS公式YouTube動画だけを `content/works.json` の同作品の `ambient_videos` に追記する。各動画は実測した `youtube_id`・`visibility: public`・`published_at`（実公開時刻、時差を含む）・`duration_seconds`・`visual_format`・`title`・`summary`・`uses`・公式サムネイル `specimen`（ローカル保存・実寸・alt）を記録する。先頭の動画の `specimen` が作品棚にも使われるよう、作品の `specimen` と揃える。
+`python scripts/build_ambient_films.py` → `python scripts/sync_studio.py` → `python scripts/build_discovery.py` を順に実行。リンク先で再生する（埋め込み・自動再生なし）。公開予約・限定公開・未確認動画は掲載しない。公式SNSの初回紹介は同じ正規URLを使い、既存配信上限・重複除外を守る。
+
 ### 記事を出す
 分野別の `PUBLISHER.md` に従う。テンプレートのプレースホルダーを埋め、`feed.json` を更新してから、上の2つのスクリプトを実行する。
 一覧・最新号・バックナンバー・目次は自動生成。生成された部分は直接編集しない。

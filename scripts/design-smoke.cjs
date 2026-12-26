@@ -80,7 +80,12 @@ const shots = {'':'home','works/':'works','reports/':'reports','about/':'about',
     await page.goto(base+'/',{waitUntil:'load'});
     await check('home keeps Koechara, the official channel and the finished hero line', async () => {
       assert.ok(await page.locator('main a[href="/koechara/"]').count()>0,'Koechara link');
-      assert.equal(await page.locator('main a').filter({hasText:'YouTubeチャンネルへ'}).getAttribute('href'),site.youtube_url);
+      if (works.some(w => w.category === 'film')) {
+        assert.ok(await page.locator('main [data-work][data-category="film"]').count() > 0, 'film shelf');
+        assert.equal(await page.locator('.footer-links a').filter({hasText:'YouTube'}).getAttribute('href'), site.youtube_url);
+      } else {
+        assert.equal(await page.locator('main a').filter({hasText:'YouTubeチャンネルへ'}).getAttribute('href'),site.youtube_url);
+      }
       assert.equal(await page.locator('.ns-hero__line path').evaluate(el=>getComputedStyle(el).strokeDashoffset),'0px','reduced motion shows the drawn line');
       assert.ok(!/ふたり|夫婦|Two minds/.test(await page.locator('body').innerText()),'retired wording');
     });

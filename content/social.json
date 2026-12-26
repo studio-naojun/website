@@ -3,6 +3,15 @@
   "updated_at": "2026-12-26",
   "items": [
     {
+      "id": "ambient-sounds-20261226",
+      "topic": "film",
+      "priority": 115,
+      "url": "https://naojun.jp/works/ambient-sounds/",
+      "title": "環境音・作業用BGM｜やわらかなホワイトノイズ 2時間",
+      "text": "眠る前や、読書・勉強に集中したいときに。高音を抑えたやわらかなホワイトノイズを、黒画面で2時間。画面を気にせず、必要なときに流せる環境音シリーズを始めました。🎧",
+      "not_before": "2026-12-26T19:30:15+09:00"
+    },
+    {
       "id": "claude_cert_bsky_overview_202612",
       "topic": "tool",
       "priority": 120,
