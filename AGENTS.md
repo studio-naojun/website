@@ -10,3 +10,4 @@
 - Blueskyの通常配信は既存の `scripts/social_publish.py` と `content/social.json` に集約。5分周期のMuseは会話の観測・自然な返信案の編集に使い、頻繁な自動返信、宣伝コメント、DM・自動フォローは行わない。詳細は `docs/SOCIAL-VOICE.md`。
 
 「日々に、小さな発明を。」を保ち、内部の自動化や開発規約より訪問者に役立つ内容を先に伝える。
+- 認定試験の練習問題サイト (`/cert/`、`/claude-cert/`) を足す・直すときは、先に `docs/CERT-GUIDE.md` を読む。問題の作り方と品質基準もそこにある。

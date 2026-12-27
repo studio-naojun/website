@@ -119,3 +119,18 @@
 .links a:hover{text-decoration:underline}
 .links small{display:block;font-weight:400;font-size:.8125rem;color:var(--ink-2)}
 .plain{padding-left:1.2em;margin-top:20px;display:grid;gap:10px;font-size:.9375rem}
+
+/* 全体の入口 (/cert/) */
+.map__nodes{display:grid;grid-template-columns:minmax(0,1fr)}
+.map__nodes .node+.node{border-top:1px solid var(--rule)}
+@media (min-width:860px){.map__nodes{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.map__nodes .node+.node{border-top:0;border-left:1px solid var(--rule)}}
+.doms li.doms--wide{grid-template-columns:minmax(0,1fr) auto}
+.picks{list-style:none;padding:0;margin-top:28px;border-top:2px solid var(--ink)}
+.picks li{border-bottom:1px solid var(--rule)}
+.picks a{display:grid;grid-template-columns:7em minmax(0,1fr);gap:2px 16px;align-items:baseline;padding:14px 4px;min-height:44px;text-decoration:none;color:var(--ink)}
+.picks a:hover{background:var(--tint);color:var(--ink)}
+.picks b{color:var(--blue);font-size:1.125rem}
+.picks small{grid-column:2;color:var(--ink-2);font-size:.8125rem}
+@media (min-width:860px){.picks a{grid-template-columns:8em minmax(0,1fr) 10em}.picks small{grid-column:auto;text-align:right}}
+.vendor__more{margin-top:18px}
+.sec[id]{scroll-margin-top:8px}

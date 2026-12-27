@@ -1,0 +1,193 @@
+{
+ "code": "AI-901",
+ "vendor": "microsoft",
+ "name": "Microsoft Azure AI Fundamentals",
+ "cert": "Microsoft Certified: Azure AI Fundamentals",
+ "level": "Fundamentals",
+ "items": 50,
+ "minutes": 45,
+ "pass": 700,
+ "floor": 0,
+ "scored": null,
+ "unscored": null,
+ "fee": null,
+ "version": "2026-04-15",
+ "effective": "2026-04-15",
+ "checked": "2026-12-27",
+ "certUrl": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-901/",
+ "guideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901",
+ "groups": [
+  {
+   "name": "AIの概念と機能",
+   "name_en": "Identify AI concepts and capabilities",
+   "weight": "40〜45%",
+   "ids": [
+    "D1",
+    "D2",
+    "D3"
+   ]
+  },
+  {
+   "name": "Microsoft Foundryでの実装",
+   "name_en": "Implement AI solutions by using Microsoft Foundry",
+   "weight": "55〜60%",
+   "ids": [
+    "D4",
+    "D5",
+    "D6",
+    "D7"
+   ]
+  }
+ ],
+ "mode": "fixed",
+ "draw": null,
+ "cases": 10,
+ "perCase": 5,
+ "multi": 6,
+ "sets": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "domains": [
+  {
+   "id": "D1",
+   "group": "AIの概念と機能",
+   "name_en": "Principles of responsible AI",
+   "name_ja": "責任あるAIの原則",
+   "count": 7,
+   "skills": [
+    "Fairness",
+    "Reliability and safety",
+    "Privacy and security",
+    "Inclusiveness",
+    "Transparency",
+    "Accountability"
+   ]
+  },
+  {
+   "id": "D2",
+   "group": "AIの概念と機能",
+   "name_en": "AI model components and configurations",
+   "name_ja": "AIモデルの構成と設定",
+   "count": 6,
+   "skills": [
+    "How generative AI models work",
+    "Model selection",
+    "Deployment options and configuration parameters"
+   ]
+  },
+  {
+   "id": "D3",
+   "group": "AIの概念と機能",
+   "name_en": "AI workloads",
+   "name_ja": "AIワークロード",
+   "count": 8,
+   "skills": [
+    "Common AI workload scenarios",
+    "Text analysis techniques",
+    "Speech recognition and synthesis",
+    "Computer vision and image generation",
+    "Information extraction techniques"
+   ]
+  },
+  {
+   "id": "D4",
+   "group": "Microsoft Foundryでの実装",
+   "name_en": "Generative AI apps and agents",
+   "name_ja": "生成AIアプリとエージェント",
+   "count": 11,
+   "skills": [
+    "System and user prompts",
+    "Model deployment in the Foundry portal",
+    "Chat client with the Foundry SDK",
+    "Single-agent solution in the Foundry portal",
+    "Client application for an agent"
+   ]
+  },
+  {
+   "id": "D5",
+   "group": "Microsoft Foundryでの実装",
+   "name_en": "Text and speech",
+   "name_ja": "テキストと音声",
+   "count": 6,
+   "skills": [
+    "Text analysis application",
+    "Spoken prompts with a multimodal model",
+    "Azure Speech in Foundry Tools"
+   ]
+  },
+  {
+   "id": "D6",
+   "group": "Microsoft Foundryでの実装",
+   "name_en": "Computer vision and image generation",
+   "name_ja": "画像認識と画像生成",
+   "count": 5,
+   "skills": [
+    "Visual input with a multimodal model",
+    "Image generation with generative models",
+    "Vision application"
+   ]
+  },
+  {
+   "id": "D7",
+   "group": "Microsoft Foundryでの実装",
+   "name_en": "Information extraction",
+   "name_ja": "情報抽出",
+   "count": 7,
+   "skills": [
+    "Documents and forms with Content Understanding",
+    "Images with Content Understanding",
+    "Audio and video with Content Understanding",
+    "Information extraction application"
+   ]
+  }
+ ],
+ "vendorName": "Microsoft",
+ "page": {
+  "who": "AIを使うアプリ作りの入り口に立つ人向け。AIの考え方と、Microsoft Foundryで小さなアプリを作る基礎が問われます。",
+  "point": "前提条件はありません。Pythonの書き方とAzureのresourceに慣れていることが想定されています。配点は実装（55〜60%）のほうが大きい試験です。",
+  "about": [
+   "本番は45分です（席にいる時間は65分）。問題数はAI-901個別には公表されていません。Microsoftの試験は多くが40〜60問のため、この模試は50問にしています。",
+   "合格点は700点（1〜1000点）です。本番の点数は正答率そのままではありません。",
+   "出題範囲は2026年4月15日版です。分野の中の問数の割り振りは、このサイトで決めたものです。",
+   "問題の形式は選択式（1つ、または2つ）だけです。本番にはドラッグ操作など別の形式が出ることがあります。",
+   "各回は、10の業務場面（ケース）に5問ずつです。本番の形式を再現したものではありません。"
+  ],
+  "rules": [
+   "申し込みはMicrosoft Learnの試験ページから行います。受験料は受験する国・地域で変わります。",
+   "日本語で受験できます。英語版の更新（2026年4月15日）から、各言語版の更新は約8週間後です。",
+   "不合格のとき、2回目は24時間後から。3回目以降は14日あけます。同じ試験は12か月で5回までです。"
+  ],
+  "links": [
+   [
+    "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901",
+    "AI-901 学習ガイド（出題範囲）",
+    "Microsoft Learn。版と出題範囲はここで確かめます"
+   ],
+   [
+    "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-901/",
+    "AI-901 試験ページ",
+    "申し込みと対応言語"
+   ],
+   [
+    "http://aka.ms/AI901-PA",
+    "公式のPractice Assessment",
+    "Microsoftが用意する無料の確認問題"
+   ],
+   [
+    "https://aka.ms/examdemo",
+    "Exam sandbox",
+    "本番の画面と操作を試せます"
+   ],
+   [
+    "https://learn.microsoft.com/en-us/azure/foundry/",
+    "Microsoft Foundry ドキュメント",
+    "実装の分野の一次資料"
+   ]
+  ]
+ },
+ "levelName": "初級"
+}

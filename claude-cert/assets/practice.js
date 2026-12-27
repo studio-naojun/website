@@ -1,11 +1,12 @@
-/* Claude認定試験 対策室 — 共通の演習engine。<main data-code="ccao-f"> と ../data/<code>/ だけで動く */
+/* 認定試験 対策室 — 全試験で共通の演習engine。<main data-code="ccao-f"> と ../data/<code>/ だけで動く。
+   /claude-cert/<code>/ と /cert/<code>/ の両方がこのfileを読む。meta.floor は換算スコアの下限（省略時100） */
 (function(){
   "use strict";
   var KEYS=["A","B","C","D","E"],ROOT=document.getElementById("main"),CODE=ROOT.dataset.code,BASE="../data/"+CODE+"/";
   // CCAO-Fは公開済みの学習履歴を引き継ぐため、最初のkey名を変えない
   var SET_KEY=CODE==="ccao-f"?"naojun_ccao_f_v1_1_set":"naojun_"+CODE.replace("-","_")+"_v1_set";
   var STATE_SUFFIX=CODE==="ccao-f"?"_v3":"_v1";
-  var META=null,SETS=[],DOMAINS={},DRAW=0,TOTAL=0,EXAM_ITEMS=0,UNIT="ケース";
+  var FLOOR=100,META=null,SETS=[],DOMAINS={},DRAW=0,TOTAL=0,EXAM_ITEMS=0,UNIT="ケース";
   var setNo=1,CASES=[],BANK=[],QS=[],state=null,cache={},timerId=null,lastTick=0,view="workspace",modalCallback=null;
   var trail=null; // 不正解だけを見直す間の {list:問の位置, domain:分野}。通常はnull
   var frozen=false;
@@ -130,7 +131,8 @@
     });
   }
 
-  function domainName(d){return d+" "+DOMAINS[d].name_ja+"（"+DOMAINS[d].weight+"%）";}
+  function domainName(d){var w=DOMAINS[d].weight;return d+" "+DOMAINS[d].name_ja+(w?"（"+w+"%）":"");}
+  function onGauge(score){return Math.max(0,(score-FLOOR)/(1000-FLOOR)*100);}
   function buildDomainFilter(){
     var sel=$("reviewDomainFilter"),before=sel.value;sel.textContent="";
     var all=el("option",null,"すべての分野（"+QS.length+"問）");all.value="ALL";sel.appendChild(all);
@@ -326,6 +328,10 @@
     head("正解の根拠");box.appendChild(el("p",null,q.why));
     q.answer.forEach(function(i){note(i,"正解");done.push(i);});
     var tip=el("div","tip");tip.appendChild(el("b",null,"得点ポイント"));tip.appendChild(document.createTextNode(q.tip));box.appendChild(tip);
+    if(typeof q.ref==="string"&&q.ref.indexOf("https://")===0){
+      var p=el("p","ref"),a=el("a",null,"公式ドキュメントで確かめる（英語）↗");
+      a.href=q.ref;a.target="_blank";a.rel="noopener noreferrer";p.appendChild(a);box.appendChild(p);
+    }
     head("ほかの選択肢");
     q.options.forEach(function(_,i){if(done.indexOf(i)<0)note(i);});
   }
@@ -353,7 +359,7 @@
     $("resultsTitle").textContent=(SETS.length>1?"第"+setNo+"回の":"")+(state.mode==="exam"?"模試の成績":"練習の成績");
     var denom=whole?QS.length:rev,badge=$("passBadge"),scaled=0;badge.className="";
     if(denom){
-      var ratio=ok/denom,pass;scaled=Math.round(100+900*ratio);pass=scaled>=META.pass;
+      var ratio=ok/denom,pass;scaled=Math.round(FLOOR+(1000-FLOOR)*ratio);pass=scaled>=META.pass;
       $("scaledScoreVal").textContent=scaled+" / 1000";
       $("rawScoreVal").textContent="正答 "+ok+" / "+denom+"問（"+Math.round(ratio*100)+"%）";
       badge.className=pass?"pass":"fail";
@@ -362,7 +368,7 @@
       $("scaledScoreVal").textContent="—";
       $("rawScoreVal").textContent=state.mode==="exam"?"模試は提出すると採点されます。":"まだ採点した問題がありません。";badge.textContent="";
     }
-    $("gaugeFill").style.width=(scaled?(scaled-100)/9:0)+"%";
+    $("gaugeFill").style.width=(denom?onGauge(scaled):0)+"%";
     show($("btnRetake"),whole);show($("btnReviewWrong"),rev>ok);
     var drawn=$("drawnCases"),names=DRAW&&state.mode==="exam"?CASES.filter(function(c){return state.draw.indexOf(c.id)>=0;}).map(function(c){return c.title;}):[];
     show(drawn,names.length>0);drawn.textContent="出題されたシナリオ："+names.join("／");
@@ -394,7 +400,9 @@
     if(!META)return;
     var btn=$("btnShareResult"),score=$("scaledScoreVal").textContent||"—",raw=$("rawScoreVal").textContent||"";
     var url="https://naojun.jp/claude-cert/"+CODE+"/?utm_source=share&utm_medium=earned&utm_campaign=claude-cert-share-202612";
-    var text=META.code+" 非公式練習問題（Claude認定試験 対策室）目安スコア "+score+(raw?"｜"+raw:"")+"\n"+url;
+    // /cert/ の試験は、頁の側で自分のURLと計測名を指定する
+    if(ROOT.dataset.shareUrl)url=ROOT.dataset.shareUrl+"?utm_source=share&utm_medium=earned&utm_campaign="+ROOT.dataset.campaign;
+    var text=META.code+" 非公式練習問題（"+(ROOT.dataset.shareName||"Claude認定試験 対策室")+"）目安スコア "+score+(raw?"｜"+raw:"")+"\n"+url;
     if(navigator.share){navigator.share({title:META.code+" 練習問題結果",text:text,url:url}).catch(function(){});return;}
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(function(){
@@ -428,7 +436,8 @@
     EXAM_ITEMS=DRAW?DRAW*meta.perCase:TOTAL;
     if(DRAW)UNIT="シナリオ";
     $("btnModeExam").textContent="模試（"+meta.minutes+"分）";
-    var line=(meta.pass-100)/9;$("gaugeLine").style.left=$("gaugeLabel").style.left=line+"%";
+    if(typeof meta.floor==="number")FLOOR=meta.floor;
+    var line=onGauge(meta.pass);$("gaugeLine").style.left=$("gaugeLabel").style.left=line+"%";
     $("gaugeLabel").textContent="合格ライン "+meta.pass;
     var last=+read(SET_KEY);
     openSet(SETS.indexOf(last)>=0?last:SETS[0]);

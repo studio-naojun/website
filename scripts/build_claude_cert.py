@@ -1,5 +1,8 @@
 """Claude認定試験 対策室 (/claude-cert/) のHTMLを meta.json から作る。
 
+全体の入口 (/cert/) とClaude以外の試験は build_cert.py が作る。build_cert.py を実行すればこのfileの分も作り直す。
+演習の部品 (assets/) と page() / practice_body() は両方で共有している。手順は docs/CERT-GUIDE.md。
+
 問題data (claude-cert/data/<code>/setN.json) の追加や差し替えだけなら実行は不要。
 公式の版・比重・受験料や、このfileの文章を変えたときに実行し、続けて build_discovery.py を実行する。
 """
@@ -41,8 +44,11 @@ TOPICS=[
 ]
 RAMP=[(0,(222,233,252)),(18/34,(98,144,232)),(20/34,(60,106,206)),(1,(14,40,112))]  # 単一色相（青）の濃淡。中間は数字が読めるコントラストで選んだ段
 
-# 引き継ぎURLを読むときに、記録の値を確かめる上限
-LIMITS={c:{'sets':m['sets'],'items':m['cases']*m['perCase'],'cases':m['cases'],'draw':m['draw'] or 0,'sec':m['minutes']*60} for c,m in META.items()}
+PORTAL='認定試験 対策室'
+# Claude以外の試験 (cert/data/<code>/meta.json)。置けば build_cert.py が頁を作る
+OTHER={p.parent.name:json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT/'cert'/'data').glob('*/meta.json'))}
+# 引き継ぎURLを読むときに、記録の値を確かめる上限。どの頁からでも全試験の記録を移せるように、全試験を入れる
+LIMITS={c:{'sets':m['sets'],'items':m['cases']*m['perCase'],'cases':m['cases'],'draw':m['draw'] or 0,'sec':m['minutes']*60} for c,m in {**META,**OTHER}.items()}
 
 def domains(c):return {d['id']:d for d in META[c]['domains']}
 def bank(c):return sum(d['count'] for d in META[c]['domains'])*len(META[c]['sets'])
@@ -63,23 +69,33 @@ def shade(v,top):
 LOGO='<svg viewBox="0 0 34 22" aria-hidden="true"><g fill="none" stroke="#1c46b8" stroke-width="1.6"><ellipse cx="6" cy="11" rx="4.8" ry="8.6"/><ellipse cx="28" cy="11" rx="4.8" ry="8.6"/></g><ellipse cx="17" cy="11" rx="5.6" ry="9.4" fill="#1c46b8"/></svg>'
 ARROW='<svg viewBox="0 0 12 26" aria-hidden="true"><path d="M6 1v22M1.5 18.5 6 23.5l4.5-5" fill="none" stroke="#1c46b8" stroke-width="1.6"/></svg>'
 
-def page(path,title,desc,css,body,scripts,current=None,faq=None,about=None):
-    url=URL+(path+'/' if path else '')
+def crumbs(*pairs):return [{'@type':'ListItem','position':n,'name':a,'item':b} for n,(a,b) in enumerate(pairs,1)]
+CLAUDE={
+ 'name':NAME,'url':URL,'home':'/claude-cert/','og_alt':f'{NAME}。非公式の練習問題と解説','og':URL+'assets/og.png',
+ 'nav':[(c,f'/claude-cert/{c}/',META[c]['code']) for c in CODES],
+ 'note':f'<b>{NAME}</b><p>NAOJUN STUDIOSが作る、非公式の学習サイトです。Anthropic・Pearson VUEとは関係ありません。「Claude」はAnthropicの商標です。</p>',
+ 'menu':[('/cert/','すべての試験'),('/claude-cert/#exams','5つの試験'),('/claude-cert/#coverage','出題範囲の違い'),('/claude-cert/#study','学習の進め方'),('/claude-cert/#made','問題の作り方')],
+ 'crumbs':[('ホーム','https://naojun.jp/'),('作品','https://naojun.jp/works/'),(PORTAL,'https://naojun.jp/cert/'),(NAME,URL)],
+}
+def page(path,title,desc,css,body,scripts,current=None,faq=None,about=None,site=CLAUDE):
+    url=site['url']+(path+'/' if path else '')
+    name=site['name']
     org={'@type':'Organization','@id':'https://naojun.jp/#organization','name':'NAOJUN STUDIOS','url':'https://naojun.jp/'}
-    app={'@type':'WebApplication','name':title,'description':desc,'url':url,'applicationCategory':'EducationalApplication','operatingSystem':'Web','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'JPY'},'inLanguage':'ja','isPartOf':{'@type':'WebSite','name':NAME,'url':URL},'publisher':org}
+    app={'@type':'WebApplication','name':title,'description':desc,'url':url,'applicationCategory':'EducationalApplication','operatingSystem':'Web','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'JPY'},'inLanguage':'ja','isPartOf':{'@type':'WebSite','name':name,'url':site['url']},'publisher':org}
     if about:
         app['about']=[{'@type':'Thing','name':x} for x in about]
-    crumb_items=[{'@type':'ListItem','position':1,'name':'ホーム','item':'https://naojun.jp/'},{'@type':'ListItem','position':2,'name':'作品','item':'https://naojun.jp/works/'},{'@type':'ListItem','position':3,'name':NAME,'item':URL}]
+    trail=list(site['crumbs'])
     if current:
-        crumb_items.append({'@type':'ListItem','position':4,'name':META[current]['code'],'item':url})
-    graph=[app,{'@type':'BreadcrumbList','itemListElement':crumb_items}]
+        trail.append((dict((k,l) for k,_,l in site['nav'])[current],url))
+    graph=[app,{'@type':'BreadcrumbList','itemListElement':crumbs(*trail)}]
     if faq:
         graph.append({'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faq]})
     ld={'@context':'https://schema.org','@graph':graph}
-    nav=''.join(f'<a href="/claude-cert/{c}/"'+(' aria-current="page"' if c==current else '')+f'>{e(META[c]["code"])}</a>' for c in CODES)
+    nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if k==current else '')+f'>{e(l)}</a>' for k,h,l in site['nav'])
     links=''.join(f'<link rel="stylesheet" href="/claude-cert/assets/{n}?v={ver(n)}">\n' for n in css)
     js=''.join(f'<script src="/claude-cert/assets/{n}?v={ver(n)}" defer></script>\n' for n in scripts)
     js+=f'<script src="/claude-cert/assets/transfer.js?v={ver("transfer.js")}" data-exams="{e(json.dumps(LIMITS,separators=(",",":")))}" defer></script>\n'
+    menu=''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in site['menu'])
     return f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -92,27 +108,27 @@ def page(path,title,desc,css,body,scripts,current=None,faq=None,about=None):
 <link rel="canonical" href="{url}">
 <link rel="icon" type="image/svg+xml" href="/claude-cert/assets/icon.svg">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{NAME}">
+<meta property="og:site_name" content="{name}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{URL}assets/og.png">
+<meta property="og:image" content="{site['og']}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{NAME}。非公式の練習問題と解説">
+<meta property="og:image:alt" content="{site['og_alt']}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(",",":"))}</script>
 {links}{js}</head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="head"><div class="wrap">
-<div class="head__top"><a class="brand" href="/claude-cert/">{LOGO}<span>{NAME}</span></a><a class="by" href="/">by NAOJUN STUDIOS</a></div>
-<nav class="codes" aria-label="試験を選ぶ">{nav}</nav>
+<div class="head__top"><a class="brand" href="{site['home']}">{LOGO}<span>{name}</span></a><a class="by" href="/">by NAOJUN STUDIOS</a></div>
+<nav class="codes" style="--n:{len(site['nav'])}" aria-label="試験を選ぶ">{nav}</nav>
 </div></header>
 {body}
 <footer class="foot"><div class="wrap">
-<div><b>{NAME}</b><p>NAOJUN STUDIOSが作る、非公式の学習サイトです。Anthropic・Pearson VUEとは関係ありません。「Claude」はAnthropicの商標です。</p></div>
-<nav aria-label="このサイト"><b>このサイト</b><ul><li><a href="/claude-cert/#exams">5つの試験</a></li><li><a href="/claude-cert/#coverage">出題範囲の違い</a></li><li><a href="/claude-cert/#study">学習の進め方</a></li><li><a href="/claude-cert/#made">問題の作り方</a></li><li><button type="button" data-transfer hidden>記録の引き継ぎ</button></li></ul></nav>
+<div>{site['note']}</div>
+<nav aria-label="このサイト"><b>このサイト</b><ul>{menu}<li><button type="button" data-transfer hidden>記録の引き継ぎ</button></li></ul></nav>
 <nav aria-label="NAOJUN STUDIOS"><b>NAOJUN STUDIOS</b><ul><li><a href="/">スタジオのトップ</a></li><li><a href="/contact/">誤りの報告・お問い合わせ</a></li><li><a href="/privacy/">プライバシー</a></li></ul></nav>
 <p class="foot__end">© 2026 NAOJUN STUDIOS</p>
 </div></footer>
@@ -198,7 +214,7 @@ def hub():
 <section class="hero"><div class="wrap">
 <div class="hero__text"><h1>Claude認定試験の対策を、<em>本番と同じ形式</em>で。</h1>
 <p>5つの認定試験それぞれに、公式ガイドの範囲と比重に合わせた日本語の練習問題を用意しました。すべての選択肢に「なぜ違うか」「どんな条件なら正しいか」の解説がつきます。無料、登録不要です。</p>
-<p class="hero__limit">非公式のサイトです。実際の試験問題は含みません。</p></div>
+<p class="hero__limit">非公式のサイトです。実際の試験問題は含みません。Claude以外の試験は<a href="/cert/">認定試験 対策室</a>にあります。</p></div>
 <div class="map"><div class="map__head"><h2>どの試験を受けますか</h2><p class="note">前提条件のある試験はありません。Professionalから受けることもできます。</p></div>
 {track("Associate","仕事でClaudeを使う人",["ccao-f"])}{track("Developer","Claudeで作る人",["ccdv-f","ccdv-p"])}{track("Architect","全体を設計する人",["ccar-f","ccar-p"])}</div>
 </div></section>
@@ -248,10 +264,8 @@ def practice(c):
     domain_lis=''.join(f'<li>{e(d["name_ja"])}（<span lang="en">{e(d["name_en"])}</span>）：{d["weight"]}%</li>' for d in m['domains'])
     other_links=' ／ '.join(f'<a href="/claude-cert/{oc}/">{e(META[oc]["code"])}（{bank(oc)}問）</a>' for oc in CODES if oc!=c)
     top_domains='・'.join(d['name_ja'] for d in sorted(m['domains'],key=lambda d:-d['weight'])[:2])
-    body=f'''<main id="main" class="wrap" tabindex="-1" data-code="{c}">
-<div class="top"><h1>{code} 練習問題<small lang="en">{e(m["name"])}</small></h1>
-<p class="top__facts">模試は{counts}。このページの問題は{n}問です。</p>
-<details class="about"><summary>この問題集について・使い方</summary><ul>
+    facts=f'模試は{counts}。このページの問題は{n}問です。'
+    details=f'''<details class="about"><summary>この問題集について・使い方</summary><ul>
 <li>{shape}</li>
 <li>公式ガイドv{e(m["version"])}（{when(m)}から）の分野と比重に合わせています。<a href="{e(m["guideUrl"])}" target="_blank" rel="noopener noreferrer">公式ガイド（英語PDF）↗</a>　<a href="{e(m["certUrl"])}" target="_blank" rel="noopener noreferrer">公式の認定ページ ↗</a></li>
 <li>{multi}</li>
@@ -261,14 +275,28 @@ def practice(c):
 <li>非公式の教材です。実際の試験問題ではありません。問題と解説はAIで作り、別のAIが解き直して確認しています。人の専門家の監修は受けていません。</li></ul></details>
 <details class="about"><summary>{code}の出題分野と比重・他試験との比較</summary><ul>
 {domain_lis}
-<li>5試験の横断比較：<a href="/claude-cert/#coverage">出題範囲の違いを見る</a>　他試験：{other_links}</li></ul></details></div>
+<li>5試験の横断比較：<a href="/claude-cert/#coverage">出題範囲の違いを見る</a>　他試験：{other_links}</li></ul></details>'''
+    body=practice_body(c,m,facts,details,score_label='換算スコアの目安（100〜1000）',score_note=f'換算スコア（100＋900×正答率）は練習用の参考値で、公式の採点式ではありません。{scored}',
+                       prep=f'<a class="btn btn--main" href="{e(m["guideUrl"])}" target="_blank" rel="noopener noreferrer">公式ガイド（英語PDF）↗</a><a class="btn" href="/claude-cert/#{c}">{code}の特徴を見る</a>')
+    faq=[
+        (f'{m["code"]}の練習問題は何問ありますか？試験形式は？',f'{sets}回分・計{n}問あります。本番と同じ{m["items"]}問・{m["minutes"]}分・合格ライン{m["pass"]}点（100〜1000点）の模試モードと、1問ずつ全選択肢の解説を読める練習モードを無料・登録不要で使えます。'),
+        (f'{m["code"]}の問題は公式の試験問題ですか？',f'いいえ、NAOJUN STUDIOSによる非公式の対策教材です。Anthropic・Pearson VUEとは関係なく、実際の試験問題ではありません。公式ガイドv{m["version"]}の分野と比重に合わせてAIで作成し別のAIで点検していますが、人の専門家の監修は受けておらず合格を保証しません。'),
+    ]
+    return page(c,f'{m["code"]} 練習問題{n}問と模試（無料・非公式）｜{NAME}',f'{m["name"]}（{m["code"]} v{m["version"]}）の非公式・日本語練習問題{n}問（{sets}回分）。{top_domains}などの出題範囲に対応。全選択肢の解説と{m["minutes"]}分の模試モードつき、無料・登録不要。',['site.css','practice.css'],body,['practice.js'],c,faq=faq,about=[m['code'],m['name'],*(d['name_ja'] for d in m['domains'])])
+
+def practice_body(c,m,facts,details,score_label,score_note,prep,attrs=''):
+    code=e(m['code'])
+    return f'''<main id="main" class="wrap" tabindex="-1" data-code="{c}"{attrs}>
+<div class="top"><h1>{code} 練習問題<small lang="en">{e(m["name"])}</small></h1>
+<p class="top__facts">{facts}</p>
+{details}</div>
 <div class="sets hidden" id="setTabs" role="group" aria-label="回の切り替え"></div>
 <div class="tools hidden" id="tools"><div class="seg" role="group" aria-label="モード"><button type="button" class="tb" id="btnModePractice" aria-pressed="true">練習</button><button type="button" class="tb" id="btnModeExam" aria-pressed="false">模試（{m["minutes"]}分）</button></div>
 <button type="button" class="tb" id="btnReview">問題一覧</button><button type="button" class="tb" id="btnResults">成績</button><button type="button" class="tb" id="btnReset">リセット</button><button type="button" class="tb" data-transfer hidden>引き継ぎ</button><span id="timerPill" class="timer" role="timer" aria-label="残り時間"></span></div>
 <p id="loadMsg" role="status">問題を読み込んでいます。</p>
 <noscript><p class="empty">問題の表示にはJavaScriptを有効にしてください。</p></noscript>
 <section class="empty hidden" id="preparing"><h2>{code}の問題は準備中です</h2><p>公開までは、公式ガイドの出題範囲と例題から始めてください。</p>
-<p><a class="btn btn--main" href="{e(m["guideUrl"])}" target="_blank" rel="noopener noreferrer">公式ガイド（英語PDF）↗</a><a class="btn" href="/claude-cert/#{c}">{code}の特徴を見る</a></p></section>
+<p>{prep}</p></section>
 <div class="work hidden" id="workspaceView">
 <aside class="case" id="caseBox" aria-label="設定文"><button type="button" class="case__bar" id="btnTogglePremise" aria-expanded="false" aria-controls="premiseBody"><span id="caseBadge"></span><span id="premiseToggleLabel"></span></button>
 <h2 id="caseTitle"></h2><div class="case__body" id="premiseBody"><p id="caseRole"></p><ul id="caseContextList"></ul><div class="pills" id="caseQPills"></div>
@@ -282,17 +310,12 @@ def practice(c):
 <p class="note" id="reviewCountLabel" role="status"></p><div class="palette" id="fullPalette"></div><p class="note">緑：正解　赤と×：不正解　青枠：選択済　★：ブックマーク</p>
 <div class="bar"><button type="button" class="btn" id="btnBackFromReview">問題に戻る</button></div></section>
 <section class="panel hidden" id="resultsView"><h2 id="resultsTitle">成績</h2>
-<div class="score"><span class="note">換算スコアの目安（100〜1000）</span><strong id="scaledScoreVal">—</strong><div class="gauge" aria-hidden="true"><i id="gaugeFill"></i><span id="gaugeLine"></span><small id="gaugeLabel"></small></div><p id="rawScoreVal"></p><p id="passBadge"></p><p class="note" id="drawnCases"></p></div>
+<div class="score"><span class="note">{score_label}</span><strong id="scaledScoreVal">—</strong><div class="gauge" aria-hidden="true"><i id="gaugeFill"></i><span id="gaugeLine"></span><small id="gaugeLabel"></small></div><p id="rawScoreVal"></p><p id="passBadge"></p><p class="note" id="drawnCases"></p></div>
 <div id="domainBreakdown"></div>
 <div class="bar"><button type="button" class="btn btn--main" id="btnReviewWrong">不正解の問題を見直す</button><button type="button" class="btn" id="btnShareResult">結果をコピーして共有</button><button type="button" class="btn" id="btnRetake">模試をやり直す</button><button type="button" class="btn" id="btnBackFromResults">問題に戻る</button></div>
-<p class="note">換算スコア（100＋900×正答率）は練習用の参考値で、公式の採点式ではありません。{scored}</p></section>
+<p class="note">{score_note}</p></section>
 </main>
 <dialog class="dlg" id="modal" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><p id="modalMsg"></p><div class="bar"><button type="button" class="btn btn--main" id="modalOk">OK</button><button type="button" class="btn" id="modalCancel">キャンセル</button></div></dialog>'''
-    faq=[
-        (f'{m["code"]}の練習問題は何問ありますか？試験形式は？',f'{sets}回分・計{n}問あります。本番と同じ{m["items"]}問・{m["minutes"]}分・合格ライン{m["pass"]}点（100〜1000点）の模試モードと、1問ずつ全選択肢の解説を読める練習モードを無料・登録不要で使えます。'),
-        (f'{m["code"]}の問題は公式の試験問題ですか？',f'いいえ、NAOJUN STUDIOSによる非公式の対策教材です。Anthropic・Pearson VUEとは関係なく、実際の試験問題ではありません。公式ガイドv{m["version"]}の分野と比重に合わせてAIで作成し別のAIで点検していますが、人の専門家の監修は受けておらず合格を保証しません。'),
-    ]
-    return page(c,f'{m["code"]} 練習問題{n}問と模試（無料・非公式）｜{NAME}',f'{m["name"]}（{m["code"]} v{m["version"]}）の非公式・日本語練習問題{n}問（{sets}回分）。{top_domains}などの出題範囲に対応。全選択肢の解説と{m["minutes"]}分の模試モードつき、無料・登録不要。',['site.css','practice.css'],body,['practice.js'],c,faq=faq,about=[m['code'],m['name'],*(d['name_ja'] for d in m['domains'])])
 
 def redirect():
     to='/claude-cert/ccao-f/'
