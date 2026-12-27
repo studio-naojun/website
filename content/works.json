@@ -212,6 +212,27 @@
           "alt": "公式YouTubeサムネイル。朝焼けの山並みと木の枝にとまる小鳥、早朝の山と小鳥・60 MINの文字。",
           "focus": "50% 50%"
         }
+      },
+      {
+        "youtube_id": "YprV0bx602U",
+        "visibility": "public",
+        "published_at": "2026-12-27T19:30:30+09:00",
+        "duration_seconds": 3600,
+        "visual_format": "夕暮れの湖",
+        "uses": [
+          "読書の時間に。",
+          "静かな作業のBGMとして。",
+          "夕方のひと息に。"
+        ],
+        "title": "静かなピアノの旋律 60分",
+        "summary": "夕暮れの湖と静かなピアノの旋律を60分。読書や作業の時間に。",
+        "specimen": {
+          "src": "/works/ambient-sounds/assets/quiet-piano-1h.jpg",
+          "width": 1280,
+          "height": 720,
+          "alt": "公式YouTubeサムネイル。夕暮れの湖が見える部屋のピアノと行灯、静かなピアノ・60 MINの文字。",
+          "focus": "50% 50%"
+        }
       }
     ]
   }
