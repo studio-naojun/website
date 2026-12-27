@@ -6,6 +6,7 @@ on:
       - 'tools/jan/**'
       - 'assets/js/jan-search.js'
       - 'assets/css/jan-search.css'
+      - 'assets/css/jan-search-v2.css'
       - 'tests/test_jan*.py'
       - 'index.html'
       - 'works/index.html'

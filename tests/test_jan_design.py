@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = (ROOT / 'tools/jan/index.html').read_text(encoding='utf-8')
 GUIDE = (ROOT / 'tools/jan/guide/index.html').read_text(encoding='utf-8')
-CSS = (ROOT / 'assets/css/jan-search.css').read_text(encoding='utf-8')
+CSS = (ROOT / 'assets/css/jan-search-v2.css').read_text(encoding='utf-8')
 JS = (ROOT / 'assets/js/jan-search.js').read_text(encoding='utf-8')
 
 
@@ -35,6 +35,13 @@ class JanDesignTests(unittest.TestCase):
         self.assertIn('価格や在庫を自動取得', INDEX)
         self.assertIn('/tools/jan/guide/', INDEX)
         self.assertIn('/tools/jan/compatible-parts/', INDEX)
+
+    def test_revisioned_stylesheet_is_loaded_by_both_pages(self):
+        # A new URL isolates the redesign from cached pre-redesign HTML/CSS.
+        for doc in (INDEX, GUIDE):
+            self.assertIn('/assets/css/jan-search-v2.css?', doc)
+            self.assertNotIn('/assets/css/jan-search.css?', doc)
+        self.assertTrue((ROOT / 'assets/css/jan-search.css').is_file())
 
     def test_brand_token_and_accessibility_contract(self):
         self.assertIn('var(--ns-accent)', CSS)
