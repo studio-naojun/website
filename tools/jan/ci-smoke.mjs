@@ -1,10 +1,15 @@
 import { chromium } from 'playwright';
 
 const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
 
 try {
-  await page.route('https://unpkg.com/**', (route) => route.abort());
+  // QA must neither add production visits nor open real retailer/camera requests.
+  await page.context().route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin === 'http://127.0.0.1:4173' && route.request().method() === 'GET') return route.continue();
+    return route.abort();
+  });
   await page.goto('http://127.0.0.1:4173/tools/jan/', { waitUntil: 'domcontentloaded' });
 
   // Real browser click on the new first-visit path, without contacting retailers.
@@ -25,6 +30,10 @@ try {
   await page.waitForFunction(() => !document.querySelector('#jan-error')?.hidden);
   const emptyError = await page.locator('#jan-error').textContent();
   if (!emptyError?.includes('検索キーワード')) throw new Error('Empty keyword validation did not run');
+  if ((await page.locator('#jan-code').getAttribute('aria-invalid')) !== 'true'
+      || (await page.locator('#jan-code').evaluate((el) => el === document.activeElement)) !== true) {
+    throw new Error('An empty search must identify and focus the input');
+  }
 
   const query = 'ポケモンカード 151';
   const encodedQuery = encodeURIComponent(query);
@@ -32,6 +41,10 @@ try {
   await page.locator('#jan-search-form').evaluate((form) => form.requestSubmit());
   await page.waitForFunction(() => !document.querySelector('#store-search')?.hidden);
 
+  if ((await page.locator('#jan-code').getAttribute('aria-invalid')) !== 'false'
+      || (await page.locator('#jan-results-title').evaluate((el) => el === document.activeElement)) !== true) {
+    throw new Error('A valid search must clear the error and focus the result heading');
+  }
   const currentQuery = await page.locator('#current-jan').textContent();
   if (currentQuery !== query) throw new Error(`Keyword was not preserved: ${currentQuery}`);
 
@@ -91,6 +104,34 @@ try {
     throw new Error(`Retailer tabs still require horizontal scrolling: ${tabLayout.scrollWidth}/${tabLayout.clientWidth}`);
   }
 
+  const firstTab = page.getByRole('tab', { name: 'ヨドバシ', exact: true });
+  await firstTab.focus();
+  await page.keyboard.press('ArrowRight');
+  const selectedTab = page.getByRole('tab', { name: 'ビックカメラ', exact: true });
+  if (!(await selectedTab.evaluate((el) => el === document.activeElement))
+      || (await selectedTab.getAttribute('aria-selected')) !== 'true'
+      || (await page.locator('#store-panel').getAttribute('aria-labelledby')) !== 'store-tab-biccamera') {
+    throw new Error('Keyboard navigation must change focus, selection and panel label together');
+  }
+  await page.keyboard.press('End');
+  if ((await page.locator('.jan-store-tab[aria-selected="true"]').textContent()) !== 'Yahoo!') {
+    throw new Error('End key must select the final retailer');
+  }
+  await page.keyboard.press('Home');
+  if (!(await firstTab.evaluate((el) => el === document.activeElement))) {
+    throw new Error('Home key must return focus to first retailer');
+  }
+  await firstTab.evaluate((element) => {
+    element.addEventListener('click', (event) => {
+      event.preventDefault();
+      element.dataset.keyboardActivated = 'true';
+    }, { once: true });
+  });
+  await page.keyboard.press('Space');
+  if ((await firstTab.getAttribute('data-keyboard-activated')) !== 'true') {
+    throw new Error('Space key must activate the direct retailer link');
+  }
+
   const joshinTab = page.getByRole('tab', { name: 'Joshin', exact: true });
   const joshinHref = await joshinTab.getAttribute('href');
   if (joshinHref?.includes('/dps/')) throw new Error(`Joshin URL still points to Disc Pier: ${joshinHref}`);
@@ -130,9 +171,19 @@ try {
   await page.locator('#scan-button').click();
   const dialogHidden = await page.locator('#scanner-dialog').getAttribute('hidden');
   if (dialogHidden !== null) throw new Error('Scanner dialog did not open');
-  await page.locator('#scanner-close').click();
+  const close = page.locator('#scanner-close');
+  if (!(await close.evaluate((el) => el === document.activeElement))) throw new Error('Scanner must focus its close button');
+  await page.keyboard.press('Tab');
+  if (!(await close.evaluate((el) => el === document.activeElement))) throw new Error('Scanner must contain keyboard focus');
+  await page.keyboard.press('Shift+Tab');
+  if (!(await close.evaluate((el) => el === document.activeElement))) throw new Error('Scanner must contain reverse keyboard focus');
+  await page.keyboard.press('Escape');
   const hiddenAfterClose = await page.locator('#scanner-dialog').getAttribute('hidden');
   if (hiddenAfterClose === null) throw new Error('Scanner dialog did not close');
+  if (!(await page.locator('#scan-button').evaluate((el) => el === document.activeElement))) throw new Error('Scanner close must return focus');
+  if (!(await page.locator('#scanner-status').textContent())?.includes('検索キーワード')) {
+    throw new Error('Unavailable scanner must explain the manual search fallback');
+  }
 
   const legacyJan = '4902370550733';
   await page.goto(`http://127.0.0.1:4173/tools/jan/?jan=${legacyJan}`, { waitUntil: 'domcontentloaded' });

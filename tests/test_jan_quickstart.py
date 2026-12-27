@@ -25,7 +25,7 @@ class JanQuickstartTests(unittest.TestCase):
 
     def test_prefill_is_handled_and_keyboard_focus_visible(self):
         js = (ROOT / "assets/js/jan-search.js").read_text(encoding="utf-8")
-        css = (ROOT / "assets/css/jan-search.css").read_text(encoding="utf-8")
+        css = (ROOT / "assets/css/jan-search-v2.css").read_text(encoding="utf-8")
         self.assertIn("params.get('q')", js)
         self.assertIn("submitQuery(initialValue, false)", js)
         self.assertIn(".jan-examples a:focus-visible", css)

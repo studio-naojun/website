@@ -1,0 +1,87 @@
+/* JAN: compact task-first layout using the current NAOJUN NS design tokens. */
+.jan-container { width: min(100% - 2 * var(--ns-margin), 920px); margin-inline: auto; min-width: 0; }
+.jan-container *, .jan-scanner * { box-sizing: border-box; }
+.jan-hero { padding-block: var(--ns-5) var(--ns-6); }
+.jan-crumbs { margin-bottom: var(--ns-3); }
+.jan-hero h1 { margin: 0; }
+.jan-lead { margin-top: var(--ns-3); max-width: 42em; }
+.jan-meta { margin-top: var(--ns-2); line-height: var(--ns-lh-ui); }
+.jan-search-form { margin-top: var(--ns-5); padding-block: var(--ns-4); border-top: 2px solid var(--ns-accent); }
+.jan-label { display: block; margin-bottom: var(--ns-2); font-size: var(--ns-fs-small); font-weight: var(--ns-w-strong); color: var(--ns-ink); }
+.jan-input-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--ns-2); }
+.jan-input { grid-column: 1 / -1; min-width: 0; font-size: 1.125rem; }
+.jan-submit-button, .jan-scan-button, .jan-copy-button, .jan-store-link, .jan-next-button, .jan-close-button {
+  min-width: 0; min-height: var(--ns-tap); padding-inline: var(--ns-3); overflow-wrap: anywhere; font-family: var(--ns-font);
+}
+.jan-help, .jan-error, .jan-scanner-status { margin: var(--ns-2) 0 0; font-size: var(--ns-fs-small); line-height: var(--ns-lh-ui); }
+.jan-help, .jan-scanner-status { color: var(--ns-ink-2); }
+.jan-help a, .jan-about-section a:not(.ns-btn), .jan-guide-summary a { color: var(--ns-accent); text-decoration: underline; text-underline-offset: .2em; }
+.jan-help a, .jan-about-section a:not(.ns-btn) { overflow-wrap: anywhere; }
+.jan-error { color: var(--ns-alert); font-weight: var(--ns-w-strong); }
+.jan-quickstart { margin-top: var(--ns-2); }
+.jan-example-title { margin: 0 0 var(--ns-2); font-size: var(--ns-fs-small); font-weight: var(--ns-w-strong); }
+.jan-examples { display: flex; flex-wrap: wrap; gap: var(--ns-2); margin: 0; padding: 0; list-style: none; }
+.jan-examples li { min-width: 0; max-width: 100%; }
+.jan-examples a { display: inline-flex; align-items: center; min-height: var(--ns-tap); max-width: 100%; padding: var(--ns-2) var(--ns-3); border: 1px solid var(--ns-edge); color: var(--ns-ink); font-size: var(--ns-fs-small); line-height: var(--ns-lh-ui); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.jan-examples a:hover { color: var(--ns-accent); border-color: var(--ns-accent); }
+.jan-examples a:focus-visible { outline: 3px solid var(--ns-accent); outline-offset: 3px; }
+.jan-results-section { padding-block: var(--ns-6); border-block: 1px solid var(--ns-rule); background: var(--ns-surface); scroll-margin-block-start: var(--ns-2); }
+.jan-status { margin: var(--ns-2) 0 0; color: var(--ns-ink-2); line-height: var(--ns-lh-ui); font-size: var(--ns-fs-small); }
+.jan-store-search[hidden], .jan-copy-button[hidden], .jan-error[hidden], .jan-scanner[hidden] { display: none; }
+.jan-code-summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ns-2) var(--ns-4); padding-block: var(--ns-3); margin-top: var(--ns-3); border-block: 1px solid var(--ns-rule); }
+.jan-code-summary > div { flex: 1 1 12em; min-width: 0; }
+.jan-code-summary span { display: block; color: var(--ns-ink-2); font-size: var(--ns-fs-note); line-height: var(--ns-lh-ui); }
+.jan-code-summary strong { display: block; margin-top: var(--ns-1); font-size: 1rem; line-height: var(--ns-lh-ui); font-weight: var(--ns-w-strong); overflow-wrap: anywhere; }
+.jan-copy-button { flex-shrink: 0; }
+.jan-store-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--ns-2); margin-top: var(--ns-3); padding: var(--ns-1); }
+.jan-store-tab { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--ns-1); width: 100%; min-width: 0; min-height: var(--ns-tap); padding: var(--ns-2) var(--ns-3); border: 1px solid var(--ns-edge); background: var(--ns-paper); color: var(--ns-ink); font-family: var(--ns-font); font-weight: var(--ns-w-strong); font-size: var(--ns-fs-small); line-height: var(--ns-lh-ui); text-decoration: none; overflow-wrap: anywhere; }
+.jan-store-tab::after { content: "↗" / ""; color: var(--ns-accent); font-weight: var(--ns-w-text); flex: none; }
+.jan-store-tab:hover { border-color: var(--ns-accent); text-decoration: underline; color: var(--ns-accent); }
+.jan-store-tab[aria-selected="true"] { border-color: var(--ns-accent); background: var(--ns-accent); color: var(--ns-paper); }
+.jan-store-tab[aria-selected="true"]::after { color: var(--ns-paper); }
+.jan-store-tab:focus-visible, .jan-store-panel:focus-visible { outline: 3px solid var(--ns-accent); outline-offset: 3px; }
+.jan-store-panel { display: grid; gap: var(--ns-3); min-width: 0; margin-top: var(--ns-4); padding: var(--ns-4); background: var(--ns-paper); border-top: 2px solid var(--ns-accent); }
+.jan-store-panel > div { min-width: 0; }
+.jan-store-panel p { margin: var(--ns-1) 0 0; font-size: var(--ns-fs-small); color: var(--ns-ink-2); line-height: var(--ns-lh-ui); overflow-wrap: anywhere; }
+.jan-store-panel p.jan-store-kicker { margin: 0 0 var(--ns-1); font-size: var(--ns-fs-note); color: var(--ns-accent); }
+.jan-store-panel h3 { margin: 0; }
+.jan-store-actions { display: flex; flex-wrap: wrap; gap: var(--ns-2); }
+.jan-store-actions > * { flex: 1 1 11em; }
+.jan-external-note { margin: var(--ns-3) 0 0; font-size: var(--ns-fs-note); color: var(--ns-ink-2); line-height: var(--ns-lh-ui); }
+.jan-about-section { padding-block: var(--ns-7); }
+.jan-about-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--ns-6); margin-top: var(--ns-4); }
+.jan-about-grid > div { min-width: 0; }
+.jan-about-copy p { margin-block: var(--ns-2) var(--ns-4); overflow-wrap: anywhere; }
+.jan-about-copy .ns-note { margin-block: var(--ns-4); padding: var(--ns-4); }
+.jan-about-copy .ns-note p { margin: 0; }
+.jan-facts { margin-top: var(--ns-3); }
+.jan-facts dd { overflow-wrap: anywhere; }
+.jan-about-section .ns-btn { max-width: 100%; overflow-wrap: anywhere; }
+.jan-guide-head { padding-block: var(--ns-5) var(--ns-6); }
+.jan-guide-head .ns-lede { margin-top: var(--ns-3); }
+.jan-guide-head .ns-actions { margin-top: var(--ns-4); }
+.jan-guide-summary ul { display: flex; flex-wrap: wrap; gap: var(--ns-2) var(--ns-4); padding-inline-start: var(--ns-4); margin: var(--ns-2) 0 0; }
+.jan-guide-summary a { display: inline-flex; align-items: center; min-height: var(--ns-tap); line-height: var(--ns-lh-ui); }
+.jan-guide-content .ns-prose { min-width: 0; }
+.jan-guide-content .ns-btn { color: var(--ns-ink); text-decoration: none; }
+.jan-guide-content .ns-btn:hover { color: var(--ns-accent); }
+.jan-scanner { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: var(--ns-3); background: color-mix(in srgb, var(--ns-ink) 70%, transparent); }
+.jan-scanner-panel { width: min(100%,640px); max-height: calc(100dvh - 2 * var(--ns-3)); overflow-y: auto; padding: var(--ns-4); border-top: 2px solid var(--ns-accent); background: var(--ns-paper); }
+.jan-scanner-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ns-2); margin-bottom: var(--ns-3); }
+.jan-scanner-head > div { min-width: 0; }
+.jan-scanner-head .ns-h2 { font-size: var(--ns-fs-h3); }
+.jan-video-wrap { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--ns-ink); }
+#scanner-video { width: 100%; height: 100%; object-fit: cover; }
+.jan-scan-guide { position: absolute; inset: 34% 8%; border: 2px solid var(--ns-paper); }
+@media (min-width:640px) {
+  .jan-hero { padding-block: var(--ns-6) var(--ns-7); }
+  .jan-input-row { grid-template-columns: minmax(0,1fr) auto auto; }
+  .jan-input { grid-column: auto; }
+  .jan-store-tabs { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .jan-guide-head { padding-block: var(--ns-6); }
+}
+@media (min-width:960px) {
+  .jan-store-tabs { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .jan-store-panel { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: var(--ns-5); }
+  .jan-about-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--ns-7); }
+}
