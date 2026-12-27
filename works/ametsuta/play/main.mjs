@@ -17,14 +17,11 @@ const endingTitleEl = $('#ending-title'), endingCopyEl = $('#ending-copy'), retr
 const shareButton = $('#share-button'), shareStatusEl = $('#share-status'), shareFallback = $('#share-fallback');
 const pickerEl = $('#picker'), pickerGrid = $('#picker-grid'), pickerNote = $('#picker-note'), pickerClose = $('#picker-close');
 
-const PB_KEY = 'ametsuta-v3-pb'; // one best for every version, so switching never splits the high score
+const PB_KEY = 'ametsuta-v4-pb'; // 四代 keeps its own best; 初代〜三代 share 'ametsuta-v3-pb'
 const seed = Number(new URLSearchParams(location.search).get('seed') ?? crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0;
 let pb = 0;
 try {
-  const read = key => { const v = Number(localStorage.getItem(key)); return Number.isFinite(v) ? Math.max(0, v) : 0; };
-  // A preview build kept 四代 under its own key: fold it into the shared best, keeping the higher one.
-  const shared = read(PB_KEY); pb = Math.max(shared, read('ametsuta-v4-pb'));
-  if (pb > shared) localStorage.setItem(PB_KEY, String(pb));
+  const saved = Number(localStorage.getItem(PB_KEY)); pb = Number.isFinite(saved) ? Math.max(0, saved) : 0;
 } catch { saveEl.hidden = false; }
 const game = new Game4(seed, pb), closet = createCloset(), sound = createSound(), world = createWorld(), fx = createFx(), reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const teruko = createTeruko(), ghost = createTeruko(); setMood(ghost, 'quiet', 1);
@@ -170,6 +167,7 @@ function draw(at, dt) {
   const ht = metres(game.height); if (heightEl.textContent !== ht) heightEl.textContent = ht; const pt = run.passedBest ? '自己ベスト' : run.pbStart > 0 ? 'ベスト ' + metres(run.pbStart) : ''; if (pbEl.textContent !== pt) pbEl.textContent = pt; pbEl.classList.toggle('new', run.passedBest);
   rendered = {at, state: ui.state, phase, index, visibleMiss: miss, resultVisible: over, landingQuality: contact.quality, chain: game.chain, mood: teruko.mood, zone: scenery.zone, birdRiding: friend.on, sway: Boolean(game.leaves[index].sway), bird: game.leaves[index].bird, viewport: {width: w, height: h, scale}, hood: closet.worn.id, reducedMotion: reduced.matches};
   game.painted(at); if (game.runIndex === runIndex && game.index !== index) landed(at, index, landing, quality);
+  if (game.pb !== lastSaved) syncBest();
   if (game.pb !== lastSaved) { lastSaved = game.pb; try { localStorage.setItem(PB_KEY, String(game.pb)); } catch { saveEl.hidden = false; } }
 }
 function landed(at, index, landing, quality) {
@@ -203,6 +201,15 @@ hoodButton.addEventListener('click', openPicker); pickerClose.addEventListener('
 wearButton.addEventListener('click', () => { if (closet.wear(wearButton.dataset.id)) { wearButton.textContent = `ずきん「${closet.worn.name}」をかぶった`; sound.cue('tap'); card.run = -1; paintHood(); } });
 
 // ---------------------------------------------------------------- input
+/** The best is shared by every open tab: a page left open, or brought back by Back, must not save over a higher one. */
+function syncBest() {
+  try {
+    const saved = Number(localStorage.getItem(PB_KEY));
+    if (Number.isFinite(saved) && saved > game.pb) { game.pb = lastSaved = saved; run.pbStart = Math.max(run.pbStart, saved); run.passedBest = false; paintHood(); }
+  } catch {}
+}
+window.addEventListener('pageshow', e => { if (e.persisted) syncBest(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncBest(); });
 const stamp = e => e.timeStamp > 1e12 ? e.timeStamp - performance.timeOrigin : e.timeStamp, resultVisible = () => game.missVisibleAt !== null && !gameoverEl.hidden;
 function startGame() { if (ui.state !== 'title') return false; ui.state = reduced.matches ? 'play' : 'intro'; ui.introAt = ui.idleFrom = performance.now(); sound.cue('start'); return true; }
 function retry(at) {
@@ -216,6 +223,8 @@ canvas.addEventListener('pointerdown', e => {
   sound.unlock(); if (startGame()) return; if (press(stamp(e))) { pointer = e.pointerId; canvas.setPointerCapture(pointer); }
 });
 function up(e, cancel = false) { if (e.pointerId !== pointer) return; e.preventDefault(); pointer = null; release(stamp(e), cancel); }
+// On a touch screen only the lifted finger counts as a gesture, so sound that pointerdown could not start begins here.
+for (const type of ['pointerup', 'touchend']) canvas.addEventListener(type, () => sound.unlock());
 canvas.addEventListener('pointerup', e => up(e)); canvas.addEventListener('pointercancel', e => up(e, true)); canvas.addEventListener('lostpointercapture', e => up(e, true)); canvas.addEventListener('contextmenu', e => e.preventDefault());
 retryButton.addEventListener('click', e => { e.preventDefault(); retry(stamp(e)); });
 gameoverEl.addEventListener('click', e => { if (!e.target.closest('button,a')) retry(stamp(e)); }); // the whole card is the retry button

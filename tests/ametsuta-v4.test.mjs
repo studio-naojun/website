@@ -79,17 +79,27 @@ test('hoods are earned by playing, kept on the device, and worn only when earned
   const broken = createCloset({getItem() { throw Error('no'); }, setItem() { throw Error('no'); }}); assert.equal(broken.worn.id, HOODS[0].id); broken.finish({height: 120, chain: 0, perfects: 0, birds: 0});
 });
 
-test('四代 shares one best with every older version', () => {
+test('四代 keeps its own best, apart from the older versions', () => {
   const src = ['main.mjs', 'hoods.mjs', 'core4.mjs', 'teruko.mjs', 'share-result.mjs'].map(read).join('\n');
-  assert.match(src, /PB_KEY = 'ametsuta-v3-pb'/); assert.match(src, /Math\.max\(shared, read\('ametsuta-v4-pb'\)\)/); assert.doesNotMatch(src, /__BUNKER_AMETSUTA_RECORD/);
+  assert.match(src, /PB_KEY = 'ametsuta-v4-pb'/); assert.doesNotMatch(src, /(getItem|setItem|read)\('ametsuta-v3-pb'/); assert.doesNotMatch(src, /__BUNKER_AMETSUTA_RECORD/);
 });
 
 test('every older generation is still there, out of search, with the shared menu', () => {
   for (const [v, name] of [['1', '雨の森'], ['2', 'まんまるこはる'], ['3', '篠こはる']]) {
     const html = read(`v${v}/index.html`), main = read(`v${v}/main.mjs`);
-    assert.match(html, /<meta name="robots" content="noindex">/); assert.ok(html.includes(name)); assert.ok(html.includes(`data-version="${v}"`)); assert.match(main, /ametsuta-v3-pb/);
+    assert.match(html, /<meta name="robots" content="noindex">/); assert.ok(html.includes(name)); assert.ok(html.includes(`data-version="${v}"`)); assert.match(main, /ametsuta-v3-pb/); assert.doesNotMatch(main, /ametsuta-v4-pb/);
     for (const m of main.matchAll(/from '([^'?]+)/g)) assert.ok(existsSync(new URL(m[1], new URL(`v${v}/`, PLAY))), m[1]);
   }
   const html = read('index.html'), menu = read('versions.js'); assert.ok(html.indexOf('versions.js') < html.indexOf('</head>') && /data-version="4"/.test(html)); assert.match(menu, /ametsuta-version/); assert.match(menu, /TAPS = 5/);
   for (const n of ['雨の森', 'まんまるこはる', '篠こはる', 'てるこ']) assert.ok(menu.includes(n));
+});
+
+test('every version takes the higher saved best before it saves its own', async () => {
+  const {readFile} = await import('node:fs/promises');
+  for (const dir of ['', 'v1/', 'v2/', 'v3/']) {
+    const source = await readFile(new URL(`../works/ametsuta/play/${dir}main.mjs`, import.meta.url), 'utf8');
+    assert.match(source, /if \(game\.pb !== lastSaved\) syncBest\(\);\s+if \(game\.pb !== lastSaved\) \{/, dir);
+    assert.match(source, /'pageshow', e => \{ if \(e\.persisted\) syncBest\(\); \}/, dir);
+    assert.match(source, /\['pointerup', 'touchend'\]/, dir);
+  }
 });

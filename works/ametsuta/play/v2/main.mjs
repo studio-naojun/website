@@ -260,6 +260,7 @@ function draw(at, dt) {
     catchSurface: {left: active.x - active.half, right: active.x + active.half, y: active.y}, dewVisible: dewUseful, scenery: {zone: scenery.zone, rain: scenery.rain, bright: scenery.bright}, stamps: book.count, reducedMotion: reduced.matches};
   game.painted(at);
   if (game.runIndex === runIndex && game.index !== index) landed(at, index, landing, quality, oldPB);
+  if (game.pb !== lastSaved) syncBest();
   if (game.pb !== lastSaved) {
     lastSaved = game.pb;
     try { localStorage.setItem('ametsuta-v3-pb', String(game.pb)); } catch { saveEl.hidden = false; }
@@ -285,6 +286,15 @@ function landed(at, index, landing, quality, oldPB) {
 }
 
 // ---------------------------------------------------------------- input
+/** The best is shared by 初代〜三代 and every tab: a page left open, or brought back by Back, must not save over a higher one. */
+function syncBest() {
+  try {
+    const saved = Number(localStorage.getItem('ametsuta-v3-pb'));
+    if (Number.isFinite(saved) && saved > game.pb) { game.pb = lastSaved = saved; run.pbStart = Math.max(run.pbStart, saved); run.passedBest = false; }
+  } catch {}
+}
+window.addEventListener('pageshow', e => { if (e.persisted) syncBest(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncBest(); });
 function stamp(e) { return e.timeStamp > 1e12 ? e.timeStamp - performance.timeOrigin : e.timeStamp; }
 function resultVisible() { return game.missVisibleAt !== null && !gameoverEl.hidden; }
 const dialogOpen = () => !bookEl.hidden || !cardEl.hidden;
@@ -309,6 +319,8 @@ canvas.addEventListener('pointerdown', e => {
   if (press(stamp(e))) { pointer = e.pointerId; canvas.setPointerCapture(pointer); }
 });
 function up(e, cancel = false) { if (e.pointerId !== pointer) return; e.preventDefault(); pointer = null; releaseInput(stamp(e), cancel); }
+// On a touch screen only the lifted finger counts as a gesture, so sound that pointerdown could not start begins here.
+for (const type of ['pointerup', 'touchend']) canvas.addEventListener(type, () => sound.unlock());
 canvas.addEventListener('pointerup', e => up(e));
 canvas.addEventListener('pointercancel', e => up(e, true));
 canvas.addEventListener('lostpointercapture', e => { if (e.pointerId === pointer) { pointer = null; releaseInput(stamp(e), true); } });

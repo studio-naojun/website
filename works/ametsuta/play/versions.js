@@ -6,7 +6,7 @@
 (() => {
   const KEY = 'ametsuta-version', TAPS = 5, TAP_GAP = 1500;
   const LIST = [
-    {id: '4', name: '四代「てるこ」', note: 'てるてる坊主の女の子。揺れる葉と小鳥。自己ベストは全版共通', dir: ''},
+    {id: '4', name: '四代「てるこ」', note: 'てるてる坊主の女の子。揺れる葉と小鳥', dir: ''},
     {id: '3', name: '三代「篠こはる」', note: '立体モデルの舞巫女。初代と同じ記録', dir: 'v3/'},
     {id: '2', name: '二代「まんまるこはる」', note: 'まるい絵の舞巫女。初代と同じ記録', dir: 'v2/'},
     {id: '1', name: '初代「雨の森」', note: '暗い森と小さな巫女', dir: 'v1/'}
@@ -34,7 +34,7 @@
   function open() {
     if (menu) return; known = true; taps = 0; paintTag(); back = document.activeElement;
     menu = el('div'); menu.id = 'version-menu'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', '開発メニュー');
-    const page = el('div', 'v-page'); page.append(el('h2', '', '開発メニュー'), el('p', '', '遊ぶアメツタを選べます。選んだ版は次からも開きます。'));
+    const page = el('div', 'v-page'); page.append(el('h2', '', '開発メニュー'), el('p', '', '遊ぶアメツタを選べます。選んだ版は次からも開きます。自己ベストは、四代と、初代〜三代で分けています。'));
     for (const v of LIST) { const b = el('button', v.id === me ? 'now' : ''); b.type = 'button'; b.dataset.id = v.id; if (v.id === me) b.setAttribute('aria-current', 'true'); b.append(el('b', '', v.name), el('small', '', v.note)); if (v.id === me) b.append(el('i', '', 'いま')); page.append(b); }
     const c = el('button', 'v-close', '閉じる'); c.type = 'button'; page.append(c); menu.append(page); document.querySelector('main').append(menu);
     menu.querySelector('.now').focus({preventScroll: true});
