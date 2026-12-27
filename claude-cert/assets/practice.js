@@ -133,6 +133,7 @@
 
   function domainName(d){var w=DOMAINS[d].weight;return d+" "+DOMAINS[d].name_ja+(w?"（"+w+"%）":"");}
   function onGauge(score){return Math.max(0,(score-FLOOR)/(1000-FLOOR)*100);}
+  // meta.pass が null の試験は換算せず、正答率を meta.target（%）と比べる
   function buildDomainFilter(){
     var sel=$("reviewDomainFilter"),before=sel.value;sel.textContent="";
     var all=el("option",null,"すべての分野（"+QS.length+"問）");all.value="ALL";sel.appendChild(all);
@@ -359,11 +360,12 @@
     $("resultsTitle").textContent=(SETS.length>1?"第"+setNo+"回の":"")+(state.mode==="exam"?"模試の成績":"練習の成績");
     var denom=whole?QS.length:rev,badge=$("passBadge"),scaled=0;badge.className="";
     if(denom){
-      var ratio=ok/denom,pass;scaled=Math.round(FLOOR+(1000-FLOOR)*ratio);pass=scaled>=META.pass;
-      $("scaledScoreVal").textContent=scaled+" / 1000";
+      var ratio=ok/denom,pass;scaled=Math.round(FLOOR+(1000-FLOOR)*ratio);
+      pass=META.pass?scaled>=META.pass:ratio*100>=META.target;
+      $("scaledScoreVal").textContent=META.pass?scaled+" / 1000":Math.round(ratio*100)+"%";
       $("rawScoreVal").textContent="正答 "+ok+" / "+denom+"問（"+Math.round(ratio*100)+"%）";
       badge.className=pass?"pass":"fail";
-      badge.textContent=(pass?"合格ラインの目安に届いています":"合格ラインの目安に届いていません")+(whole||denom===QS.length?"":"（採点した問題のみ）");
+      badge.textContent=(META.pass?(pass?"合格ラインの目安に届いています":"合格ラインの目安に届いていません"):(pass?"このサイトの目安に届いています":"このサイトの目安に届いていません"))+(whole||denom===QS.length?"":"（採点した問題のみ）");
     }else{
       $("scaledScoreVal").textContent="—";
       $("rawScoreVal").textContent=state.mode==="exam"?"模試は提出すると採点されます。":"まだ採点した問題がありません。";badge.textContent="";
@@ -437,8 +439,8 @@
     if(DRAW)UNIT="シナリオ";
     $("btnModeExam").textContent="模試（"+meta.minutes+"分）";
     if(typeof meta.floor==="number")FLOOR=meta.floor;
-    var line=onGauge(meta.pass);$("gaugeLine").style.left=$("gaugeLabel").style.left=line+"%";
-    $("gaugeLabel").textContent="合格ライン "+meta.pass;
+    var line=meta.pass?onGauge(meta.pass):meta.target;$("gaugeLine").style.left=$("gaugeLabel").style.left=line+"%";
+    $("gaugeLabel").textContent=meta.pass?"合格ライン "+meta.pass:"目安 "+meta.target+"%";
     var last=+read(SET_KEY);
     openSet(SETS.indexOf(last)>=0?last:SETS[0]);
   }).catch(function(e){

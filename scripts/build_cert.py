@@ -19,18 +19,23 @@ CAMPAIGN='cert-share-202612'
 
 def bank(m):return sum(d['count'] for d in m['domains'])*len(m['sets'])
 def when(m):y,mo,d=m['effective'].split('-');return f'{y}年{int(mo)}月{int(d)}日'
+# 合格点を公表しない提供元は meta.pass を null にし、このサイトの目安の正答率を meta.target に置く
+def mock_line(m):return f'{m["pass"]}点で合格' if m.get('pass') else f'正答率{m["target"]}%が目安'
 def checked(m):y,mo,d=m['checked'].split('-');return f'{y}年{int(mo)}月{int(d)}日'
 def out_link(url,text,extra=''):return f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer"{extra}>{text} ↗</a>'
 
 def trademarks():
     ms='「Microsoft」「Azure」はMicrosoftグループ各社の商標、' if any(m['vendor']=='microsoft' for m in EXAMS.values()) else ''
-    return f'{ms}「Claude」はAnthropicの商標です。その他の社名・製品名・試験名も各社の商標です。'
+    gg='「Google」「Google Cloud」「Gemini」はGoogle LLCの商標、' if any(m['vendor']=='google' for m in EXAMS.values()) else ''
+    return f'{ms}{gg}「Claude」はAnthropicの商標です。その他の社名・製品名・試験名も各社の商標です。'
+
+def owners():return sorted({m['vendorName'].split()[0] for m in EXAMS.values()})
 
 def site(nav):
     return {
      'name':NAME,'url':URL,'home':'/cert/','og_alt':f'{NAME}。非公式の練習問題と解説','og':URL+'assets/og.png',
      'nav':nav,
-     'note':f'<b>{NAME}</b><p>NAOJUN STUDIOSが作る、非公式の学習サイトです。Microsoft・Anthropic・Pearson VUEとは関係ありません。{trademarks()}</p>',
+     'note':f'<b>{NAME}</b><p>NAOJUN STUDIOSが作る、非公式の学習サイトです。{"・".join(owners())}・Anthropic・Pearson VUEとは関係ありません。{trademarks()}</p>',
      'menu':[('/cert/','すべての試験'),('/claude-cert/','Claude認定試験'),('/cert/#study','学習の進め方'),('/cert/#made','問題の作り方')],
      'crumbs':[('ホーム','https://naojun.jp/'),('作品','https://naojun.jp/works/'),(NAME,URL)],
     }
@@ -40,14 +45,15 @@ def nav_for(vendor):
 
 def practice(c):
     m=EXAMS[c];n=bank(m);code=e(m['code']);sets=len(m['sets']);floor=m.get('floor',100);p=m['page']
-    mock=f'{m["items"]}問・{m["minutes"]}分・{m["pass"]}点で合格'
-    facts=f'模試は{mock}（目安）。このページの問題は{n}問です。'
+    passing=m.get('pass')
+    mock=f'{m["items"]}問・{m["minutes"]}分・{mock_line(m)}'
+    facts=f'模試は{mock}'+('（目安）' if passing else '')+f'。このページの問題は{n}問です。'
     total=sum(d['count'] for d in m['domains'])
     lines=[f'{sets}回分・{n}問あります。第1〜{sets-1}回を練習モードで解き、第{sets}回は模試モードで仕上げるのがおすすめです。' if sets>1 else f'{n}問が1回分です。',
            *p['about'],
            f'「2つ選択」が{"各回に" if sets>1 else ""}{m["multi"]}問あります。' if m['multi'] else 'すべて4択の単一選択です。',
            '解説の下に、根拠にした公式ドキュメント（英語）へのリンクがあります。',
-           '模試で安定して80%以上が、この問題集での目安です。',
+           *(['模試で安定して80%以上が、この問題集での目安です。'] if passing else []),
            '記録はこのブラウザの中だけに保存されます。別のブラウザで続けるときは「引き継ぎ」でURLを作って開きます。',
            '非公式の教材です。実際の試験問題ではありません。問題と解説はAIで作り、別のAIが解き直して確認しています。人の専門家の監修は受けていません。']
     items=''.join(f'<li>{e(x)}</li>' for x in lines)
@@ -55,8 +61,9 @@ def practice(c):
     details=(f'<details class="about"><summary>この問題集について・使い方</summary><ul>{items}\n'
              f'<li>{out_link(m["guideUrl"],"公式の学習ガイド（英語）")}　{out_link(m["certUrl"],"公式の試験ページ")}</li></ul></details>\n'
              f'<details class="about"><summary>{code}の出題分野と配点・各回の問数（全{total}問）</summary><ul>{groups}</ul></details>')
-    score=f'換算スコアの目安（{floor}〜1000）'
+    score=f'換算スコアの目安（{floor}〜1000）' if passing else '正答率'
     note='換算スコア（1000×正答率）は練習用の参考値です。本番の点数は正答率そのままではありません。' if floor==0 else f'換算スコア（{floor}＋{1000-floor}×正答率）は練習用の参考値で、公式の採点式ではありません。'
+    if not passing:note=f'本番は合否だけが通知され、合格点は公表されていません。正答率{m["target"]}%は、このサイトで決めた目安です。'
     attrs=f' data-share-url="{URL}{c}/" data-share-name="{e(NAME)}" data-campaign="{CAMPAIGN}"'
     body=cc.practice_body(c,m,facts,details,score,note,prep=out_link(m['guideUrl'],'公式の学習ガイド',' class="btn btn--main"'),attrs=attrs)
     faq=[(f'{m["code"]}の練習問題は何問ありますか？',f'{sets}回分・計{n}問あります。{mock}を目安にした模試モードと、1問ずつ全選択肢の解説を読める練習モードを無料・登録不要で使えます。'),
@@ -77,8 +84,10 @@ def card(c,m,href,base,facts,doms,who,point,links):
 
 def own_card(c,m):
     n=bank(m);floor=m.get('floor',100)
-    facts=[('時間',f'{m["minutes"]}分',''),('合格点',str(m['pass']),f'{max(floor,1)}〜1000点'),('水準',e(m.get('levelName') or m['level']),''),
-           ('範囲の版',f'{m["effective"][:4]}年{int(m["effective"][5:7])}月',when(m)+'から'),('このサイト',f'{n}問',f'{len(m["sets"])}回分'),('日本語受験','対応','')]
+    passing=('合格点',str(m['pass']),f'{max(floor,1)}〜1000点') if m.get('pass') else ('合格点','非公表','合否のみ通知')
+    version=('範囲の版',f'{m["effective"][:4]}年{int(m["effective"][5:7])}月',when(m)+'から') if m.get('effective') else ('範囲の版','版の表示なし',checked(m)+'に確認')
+    facts=[('時間',f'{m["minutes"]}分',''),passing,('水準',e(m.get('levelName') or m['level']),''),
+           version,('このサイト',f'{n}問',f'{len(m["sets"])}回分'),('日本語受験','対応','')]
     # 公式の配点は大分類の範囲だけなので、棒は描かない
     doms=''
     for g in m['groups']:

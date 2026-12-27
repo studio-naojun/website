@@ -142,8 +142,8 @@
     "title": "認定試験 対策室",
     "href": "/cert/",
     "category": "tool",
-    "status": "無料 / Microsoft AI-901・Claude",
-    "summary": "AIの認定試験の非公式練習問題・模試サイト。Microsoft AI-901とClaudeの5試験、全2,100問・全選択肢の解説つき。",
+    "status": "無料 / Google・Microsoft・Claude",
+    "summary": "AIの認定試験の非公式練習問題・模試サイト。Google Cloud Generative AI Leader、Microsoft AI-901、Claudeの5試験、全2,375問・全選択肢の解説つき。",
     "featured": false
   },
   {

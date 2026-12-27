@@ -17,7 +17,13 @@ DIRS=[ROOT/'claude-cert'/'data',ROOT/'cert'/'data']
 MAX_LONGEST=0.40
 # ルールを定める前に公開した試験。長さの偏りは警告に留める（直すときにこの一覧から外す）
 LEGACY={'ccao-f','ccdv-f','ccdv-p','ccar-f','ccar-p'}
-REF_HOSTS=('https://learn.microsoft.com/',)
+# ref（根拠の公式docs）を必須にする提供元と、認めるhost
+REF_HOSTS={
+ 'microsoft':('https://learn.microsoft.com/',),
+ 'google':('https://docs.cloud.google.com/','https://cloud.google.com/','https://ai.google.dev/','https://support.google.com/',
+           'https://workspace.google.com/','https://knowledge.workspace.google.com/','https://saif.google/','https://ai.google/',
+           'https://developers.google.com/','https://deepmind.google/','https://blog.google/','https://gemini.google/'),
+}
 # 解説の長さの目安（字）。外れたら警告
 LENGTHS={'why':(90,220),'notes':(40,110),'tip':(45,120)}
 # 回をまたいで「問題文＋正解」がこれ以上似ていたら警告（同じ論点の繰り返し）
@@ -73,7 +79,8 @@ def check(code,path):
                 multi+=1
                 if len(a)!=2 or len(o)!=5:errors.append(f'{at}: 複数選択は5択で正解2つ')
                 if '2つ' not in q['q']:errors.append(f'{at}: 問題文に「2つ選択」が無い')
-            if strict and meta.get('vendor')=='microsoft' and not str(q.get('ref','')).startswith(REF_HOSTS):
+            hosts=REF_HOSTS.get(meta.get('vendor'))
+            if strict and hosts and not str(q.get('ref','')).startswith(hosts):
                 errors.append(f'{at}: ref（公式docsのURL）が必要')
             if strict:
                 for k,(low,high) in LENGTHS.items():
