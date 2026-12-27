@@ -1,0 +1,63 @@
+{
+ "code": "Gen AI Leader",
+ "vendor": "google",
+ "vendorName": "Google Cloud",
+ "name": "Google Cloud Generative AI Leader",
+ "cert": "Google Cloud Certified: Generative AI Leader",
+ "level": "Foundational",
+ "levelName": "初級",
+ "items": 55,
+ "minutes": 90,
+ "pass": null,
+ "target": 80,
+ "floor": 0,
+ "scored": null,
+ "unscored": null,
+ "fee": 99,
+ "version": "",
+ "effective": null,
+ "checked": "2026-12-27",
+ "certUrl": "https://cloud.google.com/learn/certification/generative-ai-leader",
+ "guideUrl": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+ "groups": [
+  {"name": "生成AIの基礎", "name_en": "Fundamentals of gen AI", "weight": "約30%", "ids": ["D1"]},
+  {"name": "Google Cloudの生成AI製品", "name_en": "Google Cloud's gen AI offerings", "weight": "約35%", "ids": ["D2"]},
+  {"name": "出力を良くする手法", "name_en": "Techniques to improve gen AI model output", "weight": "約20%", "ids": ["D3"]},
+  {"name": "導入の進め方と責任あるAI", "name_en": "Business strategies for a successful gen AI solution", "weight": "約15%", "ids": ["D4"]}
+ ],
+ "mode": "fixed",
+ "draw": null,
+ "cases": 11,
+ "perCase": 5,
+ "multi": 0,
+ "sets": [1, 2, 3, 4, 5],
+ "domains": [
+  {"id": "D1", "group": "生成AIの基礎", "name_en": "Fundamentals of gen AI", "name_ja": "生成AIの基礎", "count": 17, "skills": ["Core concepts and use cases", "Data types", "Landscape layers", "Google foundation models"]},
+  {"id": "D2", "group": "Google Cloudの生成AI製品", "name_en": "Google Cloud's gen AI offerings", "name_ja": "Google Cloudの生成AI製品", "count": 19, "skills": ["Google Cloud strengths", "Prebuilt offerings", "Customer experience", "Developer platform", "Agent tooling"]},
+  {"id": "D3", "group": "出力を良くする手法", "name_en": "Techniques to improve gen AI model output", "name_ja": "出力を良くする手法", "count": 11, "skills": ["Model limitations", "Prompt engineering", "Grounding and sampling"]},
+  {"id": "D4", "group": "導入の進め方と責任あるAI", "name_en": "Business strategies for a successful gen AI solution", "name_ja": "導入の進め方と責任あるAI", "count": 8, "skills": ["Implementation", "Secure AI", "Responsible AI"]}
+ ],
+ "page": {
+  "who": "生成AIを仕事でどう使うかを決める、または提案する人向け。技術職でなくても受けられます。",
+  "point": "前提条件はありません。用語とGoogle Cloudの製品の使い分け、導入の判断が中心で、コードは問われません。",
+  "about": [
+   "本番は90分、50〜60問の選択式です。この模試は55問にしています。",
+   "合格点は公表されていません。本番の結果は合否だけです。模試の80%は、このサイトで決めた目安です。",
+   "分野の中の問数の割り振りは、このサイトで決めたものです。",
+   "各回は、11の業務場面（ケース）に5問ずつです。本番の形式を再現したものではありません。",
+   "製品名は出題範囲の表記に合わせています。Google Cloudは名称の変更が多いため、公式ドキュメントでは別の名前になっていることがあります（例：旧Vertex AI）。"
+  ],
+  "rules": [
+   "申し込みはGoogle Cloudの認定の画面からPearson VUEに進みます。受験料は99米ドル（税は別）です。",
+   "日本語で受験できます。試験会場か、オンライン監督つきで受けられます。",
+   "不合格のときは14日あけて再受験します。Foundationalの試験は1年に10回まで受けられ、毎回受験料がかかります。",
+   "認定の有効期間は3年です。"
+  ],
+  "links": [
+   ["https://cloud.google.com/learn/certification/generative-ai-leader", "Generative AI Leader 試験ページ", "Google Cloud。時間、言語、受験料はここで確かめます"],
+   ["https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf", "出題範囲（英語PDF）", "4分野と比重"],
+   ["https://support.google.com/cloud-certification/answer/9749448?hl=en", "再受験の決まり", "Cloud Certification Help"],
+   ["https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes", "名称の変更一覧", "旧Vertex AIの新しい呼び方"]
+  ]
+ }
+}
