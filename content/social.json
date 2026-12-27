@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "items": [
+    {
+      "id": "cert_genai_leader_20261227",
+      "topic": "tool",
+      "priority": 121,
+      "url": "https://naojun.jp/cert/genai-leader/",
+      "title": "Google Cloud Generative AI Leader｜無料練習問題275問",
+      "text": "Google Cloud Generative AI Leaderは、生成AIの導入を考える人向け。日本語275問の練習問題と解説を公開しました。無料・登録不要の非公式AI生成教材です。",
+      "not_before": "2026-12-28T18:30:00+09:00"
+    },
     {
       "id": "ambient-sounds-20261226",
       "topic": "film",
