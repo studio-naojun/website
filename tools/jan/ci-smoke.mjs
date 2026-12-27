@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { verifyScannerLifecycle } from './scanner-lifecycle-smoke.mjs';
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
@@ -195,6 +196,7 @@ try {
     throw new Error(`Legacy JAN URL was not migrated to q: ${page.url()}`);
   }
 
+  await verifyScannerLifecycle(page, 'http://127.0.0.1:4173');
   console.log('Free keyword retailer search with JAN scanner compatibility smoke passed');
 } finally {
   await browser.close();

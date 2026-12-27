@@ -16,7 +16,7 @@
   const copyQueryButton = document.getElementById('copy-jan');
   const nextStoreButton = document.getElementById('next-store');
   const scannerDialog = document.getElementById('scanner-dialog');
-  const scannerVideo = document.getElementById('scanner-video');
+  let scannerVideo = document.getElementById('scanner-video');
   const scannerStatus = document.getElementById('scanner-status');
   const scanButton = document.getElementById('scan-button');
   const scannerClose = document.getElementById('scanner-close');
@@ -112,7 +112,7 @@
 
   let currentQuery = '';
   let activeStoreIndex = 0;
-  let scannerControls = null;
+  let scannerSession = null;
 
   const normalizeQuery = (value) => String(value || '').trim().replace(/\s+/g, ' ');
   const normalizeJan = (value) => String(value || '').replace(/\D/g, '');
@@ -254,25 +254,32 @@
     }
   });
 
-  const stopScanner = () => {
-    if (scannerControls) {
-      try { scannerControls.stop(); } catch (_) { /* no-op */ }
-      scannerControls = null;
+  const stopScanner = (session) => {
+    if (!session) return;
+    // Capture only this session's streams before ZXing clears its preview.
+    const streams = new Set([session.stream, session.video.srcObject].filter(Boolean));
+    const controls = session.controls;
+    session.controls = null;
+    session.stream = null;
+    if (controls) {
+      // ZXing's torch-capable controls may return a rejecting Promise.
+      try { Promise.resolve(controls.stop()).catch(() => {}); } catch (_) { /* release tracks below */ }
     }
-    if (scannerVideo.srcObject) {
-      scannerVideo.srcObject.getTracks().forEach((track) => track.stop());
-      scannerVideo.srcObject = null;
-    }
+    streams.forEach((stream) => stream.getTracks().forEach((track) => track.stop()));
+    session.video.srcObject = null;
   };
 
   const closeScanner = () => {
-    stopScanner();
+    const session = scannerSession;
+    scannerSession = null; // Invalidate before any pending acquisition or callback can return.
+    stopScanner(session);
     scannerDialog.hidden = true;
     document.body.style.overflow = '';
     scanButton.focus();
   };
 
   const openScanner = async () => {
+    if (!scannerDialog.hidden) return;
     showError('');
     scannerDialog.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -289,20 +296,35 @@
       return;
     }
 
+    // Use a separate preview element for each attempt: a delayed decoder must
+    // never attach to, or clear, a preview owned by the next scanner.
+    const video = scannerVideo.cloneNode(false);
+    scannerVideo.replaceWith(video);
+    scannerVideo = video;
+    const session = { video, stream: null, controls: null };
+    scannerSession = session;
+
     try {
       const reader = new window.ZXingBrowser.BrowserMultiFormatReader();
-      scannerControls = await reader.decodeFromConstraints(
-        {
-          audio: false,
-          video: {
-            facingMode: { ideal: 'environment' },
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
-          },
+      // Own the stream as soon as permission resolves, before ZXing's async
+      // decoder startup. Closing during either await can then release it.
+      session.stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {
+          facingMode: { ideal: 'environment' },
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
         },
-        scannerVideo,
+      });
+      if (scannerSession !== session) {
+        stopScanner(session);
+        return;
+      }
+      session.controls = await reader.decodeFromStream(
+        session.stream,
+        session.video,
         (result) => {
-          if (!result) return;
+          if (scannerSession !== session || !result) return;
           const jan = normalizeJan(result.getText());
           if (!isValidJan(jan)) {
             scannerStatus.textContent = 'JANコード以外のバーコードを検出しました。商品バーコードを枠内に合わせてください。';
@@ -314,8 +336,16 @@
           submitQuery(jan);
         },
       );
+      if (scannerSession !== session) {
+        stopScanner(session);
+        return;
+      }
       scannerStatus.textContent = '商品のJANコードを枠内に合わせてください。';
     } catch (scannerError) {
+      const active = scannerSession === session;
+      if (active) scannerSession = null;
+      stopScanner(session);
+      if (!active) return;
       console.error(scannerError);
       const denied = scannerError?.name === 'NotAllowedError';
       scannerStatus.textContent = denied
