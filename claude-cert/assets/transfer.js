@@ -1,7 +1,7 @@
-/* Claude認定試験 対策室 — 学習記録の引き継ぎURL。serverには送らず、圧縮した記録をURLの#以降に入れる */
+/* 認定試験 対策室（全試験共通） — 学習記録の引き継ぎURL。serverには送らず、圧縮した記録をURLの#以降に入れる */
 (function(){
   "use strict";
-  // 試験ごとの回・問題数などの上限。build_claude_cert.py が meta.json から書き込む
+  // 試験ごとの回・問題数などの上限。build script が全試験の meta.json から書き込む
   var EXAMS=JSON.parse(document.currentScript.dataset.exams);
   var ABC="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
   var HOURS=24,MAX_URL=20000,MAX_JSON=100000;
@@ -162,7 +162,7 @@
         if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){done(true);},byHand);
         else byHand();
       }),list=[copy];
-      if(navigator.share)list.push(button("共有",false,function(){navigator.share({title:"Claude認定試験 対策室の学習記録",url:url}).catch(function(){});}));
+      if(navigator.share)list.push(button("共有",false,function(){navigator.share({title:"認定試験 対策室の学習記録",url:url}).catch(function(){});}));
       list.push(button("閉じる",false,function(){d.close();}));
       d.finish([said].concat(list));
     }).catch(function(){notice("記録の引き継ぎ","URLを作れませんでした。ページを再読み込みして、もう一度試してください。");});

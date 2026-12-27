@@ -75,6 +75,7 @@
 .exp h3:first-child{margin-top:0;font-size:1.1875rem;color:var(--ok)}
 .exp.ng h3:first-child{color:var(--ng)}
 .exp p{margin-bottom:12px;line-height:1.95}
+.exp .ref{margin-top:14px}.exp .ref a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem}
 .tip{margin-top:22px;padding:16px 18px;border:1.5px solid var(--ink);line-height:1.95}
 .tip b{display:table;margin-bottom:6px;padding-inline:4px;background:linear-gradient(transparent 45%,var(--marker) 45%)}
 .qnav{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:nowrap;gap:8px;margin-top:24px;padding-block:10px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--rule)}

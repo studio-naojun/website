@@ -138,6 +138,15 @@
     "featured": false
   },
   {
+    "id": "cert",
+    "title": "認定試験 対策室",
+    "href": "/cert/",
+    "category": "tool",
+    "status": "無料 / Microsoft AI-901・Claude",
+    "summary": "AIの認定試験の非公式練習問題・模試サイト。Microsoft AI-901とClaudeの5試験、全2,100問・全選択肢の解説つき。",
+    "featured": false
+  },
+  {
     "id": "claude-cert",
     "title": "Claude認定試験 対策室",
     "href": "/claude-cert/",

@@ -6,11 +6,11 @@
   function status(code,text){all('[data-state="'+code+'"]',function(n){n.textContent=text;});}
 
   all(".exam[data-exam]",function(box){
-    var code=box.dataset.exam,base="data/"+code+"/";
+    var code=box.dataset.exam,base=(box.dataset.base||"data/")+code+"/";
     fetch(base+"meta.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw r;return r.json();}).then(function(m){
-      box.querySelector("[data-version]").textContent="v"+m.version;
+      var ver=box.querySelector("[data-version]");if(ver)ver.textContent="v"+m.version;
       var guide=box.querySelector("[data-guide]"),note=box.querySelector("[data-guide-note]");
-      if(guide.href!==m.guideUrl){guide.href=m.guideUrl;if(note)note.hidden=true;}
+      if(guide&&guide.href!==m.guideUrl){guide.href=m.guideUrl;if(note)note.hidden=true;}
       return Promise.all(m.sets.map(function(n){
         return fetch(base+"set"+n+".json",{method:"HEAD",cache:"no-cache"}).then(function(r){return r.ok;});
       })).then(function(ok){

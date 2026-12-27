@@ -1,0 +1,1373 @@
+{
+ "set": 1,
+ "cases": [
+  {
+   "id": 1,
+   "title": "Case 01: 食品スーパーの献立相談チャット",
+   "role": "あなたは食品スーパーのデジタル推進担当で、Microsoft Foundryを使った献立相談チャットを作っています。",
+   "context": [
+    "来店客がスマートフォンで食材や予算を伝えると、献立と買い物リストを返します。",
+    "modelはMicrosoft Foundryにdeployし、社内のweb担当がPythonでアプリを作ります。",
+    "アレルギーの相談には答えず、店舗のサービスカウンターを案内する方針です。"
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Case 02: 宅配会社の再配達 音声受付",
+   "role": "あなたは宅配会社の配送センターで、再配達の受付システムを担当しています。",
+   "context": [
+    "電話や専用アプリの音声で、受取人が再配達の希望日時を伝えます。",
+    "送り状番号や地名が多く、現在は聞き間違いによる再確認が目立ちます。",
+    "受付の結果は合成音声で読み上げて確認します。"
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Case 03: 地方銀行の住宅ローン相談支援",
+   "role": "あなたは地方銀行の融資企画部で、住宅ローンの事前審査を助けるAIの導入を担当しています。",
+   "context": [
+    "過去の審査記録を基にした判定支援と、行員向けの説明文作成を検討しています。",
+    "最終の判断は審査担当の行員が行います。",
+    "顧客の年収や勤務先など、慎重に扱う情報を含みます。"
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Case 04: 損害保険の自動車事故 写真受付",
+   "role": "あなたは損害保険会社の事故受付部門で、写真を使った受付の改善を担当しています。",
+   "context": [
+    "契約者がスマートフォンで撮った車両の写真を、Microsoft Foundryにdeployしたmultimodal modelに見せて状況を整理します。",
+    "修理費の決定は査定の担当者が行います。",
+    "夜間や雨の写真も多く、写り方はさまざまです。"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Case 05: アパレルECの商品画像と説明文",
+   "role": "あなたはアパレルECの制作担当で、商品ページの画像と説明文を効率よく作る方法を探しています。",
+   "context": [
+    "毎月およそ300点の新商品があり、特集の飾り画像と商品説明の下書きにAIを使います。",
+    "実物の色や形を伝える写真は撮影したものを使い、生成した画像は背景や飾りに限ります。"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Case 06: 倉庫会社の入出荷伝票の電子化",
+   "role": "あなたは倉庫会社の業務改革担当で、荷主から届く請求書と納品書の入力作業を減らそうとしています。",
+   "context": [
+    "書類はPDFやscan画像で届き、荷主ごとに書式が違います。",
+    "取り出した値は基幹systemに登録し、誤りがあれば翌月の請求に影響します。"
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Case 07: クレジットカード会社の通話分析",
+   "role": "あなたはクレジットカード会社の品質管理部で、コールセンターの通話録音の分析を担当しています。",
+   "context": [
+    "1日に約4,000件の録音がstorageに保存されます。",
+    "分析の結果は翌朝の会議で使います。",
+    "録音には会員の氏名や連絡先が含まれます。"
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Case 08: ドラッグストアの口コミと店頭の声",
+   "role": "あなたはドラッグストアのお客様相談室で、口コミと店頭で集めた声の活用を担当しています。",
+   "context": [
+    "口コミは文章で、店頭の声は短い音声memoで集まります。",
+    "毎週、商品部にまとめを送ります。",
+    "集まる文章には、投稿者の電話番号などが混ざることがあります。"
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Case 09: 生命保険の給付金請求の支援",
+   "role": "あなたは生命保険会社の給付金部門で、請求書類の受付と社内の照会対応を改善する担当です。",
+   "context": [
+    "請求には領収書や入院の証明書の画像が添えられます。",
+    "支払いの可否は査定の担当者が決めます。",
+    "社内のmodelはMicrosoft Foundryにdeployしています。"
+   ]
+  },
+  {
+   "id": 10,
+   "title": "Case 10: 国際貨物会社の規程照会agent",
+   "role": "あなたは国際貨物会社の業務支援室で、社内規程と出荷状況の問い合わせに答えるagentを作っています。",
+   "context": [
+    "規程はPDFとWordで約200件あり、月に数回改定されます。",
+    "専任の開発者はおらず、Foundry portalでprompt agentを作る予定です。",
+    "利用者は国内と欧州の社員です。"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": 1,
+   "case": 1,
+   "domain": "D4",
+   "skill": "System and user prompts",
+   "q": "献立相談チャットで、アレルギーの質問にmodelが自信ありげに答えてしまいます。どの利用者のどの会話でも、アレルギーの相談にはサービスカウンターを案内させたいと考えています。最初に行う変更として最も適切なものはどれですか。",
+   "options": [
+    "アプリの入力欄に、アレルギーの質問を控えるよう注意書きを出す",
+    "system messageに扱う範囲と、範囲外の相談への案内文を書く",
+    "max_output_tokensを小さくして、長い説明を返せないようにする",
+    "temperatureを下げて、毎回同じような答えを返すようにする"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "system messageは会話の先頭に置く上位の指示で、役割、扱う範囲、範囲外のときの返し方を決められます。全利用者の全会話に効かせたい方針なので、ここに書くのが最初の一手です。ただし必ず守られる保証は無いため、テストも行います。",
+   "notes": [
+    "注意書きは利用者への案内で、modelの答え方は変わりません。利用者の期待を整える補助策として併用するなら役立ちます。",
+    "会話全体に効く指示なので、扱う範囲と範囲外のときの返し方をここで決めるのが適切です。利用者ごとの入力に左右されにくくなります。",
+    "出力が途中で切れるだけで、短い誤答は残ります。応答の長さや費用に上限を設けたいときに使う設定です。",
+    "ばらつきは減りますが、答えてはいけない話題に答える点は変わりません。表現の揺れを抑えたいときに合う設定です。"
+   ],
+   "tip": "「どの利用者のどの会話でも」が手がかりです。会話全体の決まりはsystem message、その場の質問はuser messageと分けて覚えます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering"
+  },
+  {
+   "id": 2,
+   "case": 1,
+   "domain": "D4",
+   "skill": "Chat client with the Foundry SDK",
+   "q": "web担当が次のcodeを書きました。このcodeの説明として正しいものはどれですか。\n\nproject = AIProjectClient(\n    endpoint=PROJECT_ENDPOINT,\n    credential=DefaultAzureCredential(),\n)\nopenai = project.get_openai_client()\nresponse = openai.responses.create(\n    model=\"menu-chat\",\n    input=\"鶏むね肉で作れる夕食を3つ提案して\",\n)\nprint(response.output_text)",
+   "options": [
+    "Foundryにdeployしたmodelへpromptを送り、返答の文章を表示する",
+    "menu-chatという名前のagentを新しく作り、そのagentの返答を表示する",
+    "menu-chatというmodelをdeployし、完了を待ってから返答を表示する",
+    "質問文を学習dataとしてmodelに追加し、更新後の返答を表示する"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "AIProjectClientはprojectのendpointとMicrosoft Entra IDの資格情報で接続し、get_openai_client()がOpenAI互換のclientを返します。responses.createのmodelにはdeployment名を渡し、response.output_textで返答の文章を取り出します。",
+   "notes": [
+    "project clientからOpenAI互換のclientを得て、Responses APIで1回問い合わせています。output_textに返答の文章が入ります。",
+    "agentの作成にはproject.agents.create_versionを使います。modelに渡した値はdeploymentの名前で、agentは作られません。",
+    "responses.createは既にあるdeploymentを呼ぶだけです。deployはportalなどで先に済ませておく必要があります。",
+    "問い合わせてもmodelの重みは変わりません。modelを自社の例で調整したいなら、別にfine-tuningを行います。"
+   ],
+   "tip": "code問題は「どのclientか、どのmethodか、何を取り出すか」の順に読みます。responses.createは推論で、作成や学習ではありません。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code"
+  },
+  {
+   "id": 3,
+   "case": 1,
+   "domain": "D2",
+   "skill": "Deployment options and configuration parameters",
+   "q": "特売日の翌週、同じ食材を尋ねても返ってくる献立の表現や品目が毎回大きく変わり、店内掲示に使いにくいと言われました。使っているmodelはtemperatureに対応しています。答えのばらつきを抑えるために最初に試す設定はどれですか。",
+   "options": [
+    "temperatureとtop_pを両方とも高い値に変えて、出力を比べる",
+    "temperatureを今より低い値に変えて、同じ質問で出力を比べる",
+    "deploymentの種類をGlobal Batchに変えて、出力を比べる",
+    "max_output_tokensを大きな値に変えて、出力の長さを比べる"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "temperatureは次のtokenを選ぶときのばらつきを調整する値です。低くすると確率の高い候補に絞られ、似た質問に似た答えが返りやすくなります。temperatureとtop_pは同時に変えず、片方ずつ試すのが公式の勧め方です。",
+   "notes": [
+    "どちらも高くすると候補が広がり、ばらつきは増えます。発想を広げたい企画会議の案出しなら、片方を上げる使い方が合います。",
+    "低い値では確率の高いtokenが選ばれやすくなり、出力が安定します。変えた後に同じ質問で比べると効果を確かめられます。",
+    "Global Batchは大量の要求を非同期で安く処理する方式です。出力の揺れを抑える働きは無く、対話にも向きません。",
+    "長く書けるようになるだけで、選ばれる語の揺れは変わりません。文章が途中で切れるときに見直す設定です。"
+   ],
+   "tip": "「毎回変わる」はtemperatureかtop_p、「途中で切れる」はtokenの上限と結び付けます。推論modelでは使えない場合がある点にも注意します。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+  },
+  {
+   "id": 4,
+   "case": 1,
+   "domain": "D1",
+   "skill": "Transparency",
+   "q": "公開前の確認会で、来店客が献立チャットの答えを栄養士の監修付きだと誤解するおそれが指摘されました。Microsoftの責任あるAIの原則のうち、transparencyの観点から行う対応として最も適切なものはどれですか。",
+   "options": [
+    "会話の記録を暗号化し、閲覧できる社員を担当者だけに限る",
+    "音声入力と読み上げを加えて、文字が読みにくい人も使えるようにする",
+    "AIが作った回答であることと、間違える場合があることを画面に示す",
+    "問題が起きたときに判断する責任者と、報告の手順を決めておく"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "transparencyは、AIを使っていること、できること、限界を、利用者や関係者に分かるように伝える原則です。栄養士の監修があるという誤解は、AIの回答であり誤りもあると示すことで防げます。",
+   "notes": [
+    "会話に含まれる情報を守る対応で、privacy and securityに当たります。誤解を防ぐ説明にはなりませんが、別に必要な対策です。",
+    "使える人を広げる対応で、inclusivenessに当たります。監修付きだという誤解は残るため、この指摘への答えにはなりません。",
+    "AIの利用と限界を利用者に伝えることがtransparencyの中心です。利用者は答えをどこまで頼るかを自分で判断できます。",
+    "責任の所在を決める対応で、accountabilityに当たります。社内の体制は整いますが、来店客の誤解は画面を見ただけでは解けません。"
+   ],
+   "tip": "「誤解」「知らされていない」「限界を示す」はtransparencyの合図です。守るならprivacy、使える人を広げるならinclusivenessです。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/7-responsible-ai"
+  },
+  {
+   "id": 5,
+   "case": 1,
+   "domain": "D4",
+   "skill": "Chat client with the Foundry SDK",
+   "q": "献立チャットで「さっきの2番目の献立の材料は？」と続けて聞くと、modelは前の答えを知らない様子です。次のcodeの空欄に入れるものとして適切なものはどれですか。\n\nfirst = openai.responses.create(\n    model=\"menu-chat\", input=\"夕食を3つ提案して\")\nsecond = openai.responses.create(\n    model=\"menu-chat\",\n    ________,\n    input=\"2番目の献立の材料は？\")",
+   "options": [
+    "store=False",
+    "temperature=first.temperature",
+    "stream=True",
+    "previous_response_id=first.id"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "modelは要求と要求の間で会話を覚えていません。Responses APIではprevious_response_idに前のresponseのidを渡すと、前のやり取りを文脈として続けられます。長く続く会話では、conversationを作って渡す方法もあります。",
+   "notes": [
+    "responseをservice側に保存しない指定です。保存しない要求では前の応答をidでたどれなくなるため、続きの会話には逆効果になります。",
+    "ばらつきの設定をそろえても、前の会話の内容は渡りません。複数の呼び出しで出力の傾向をそろえたいときに考える値です。",
+    "返答を少しずつ受け取る指定で、表示の待ち時間を短く感じさせます。前の会話を引き継ぐ働きはありません。",
+    "直前のresponseのidを渡すと、その内容を文脈として続きの応答が作られます。短い会話をつなぐ簡単な方法です。"
+   ],
+   "tip": "「前の答えを知らない」は履歴を渡していない合図です。previous_response_idかconversationのどちらかでつなぐ、と覚えます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses"
+  },
+  {
+   "id": 6,
+   "case": 2,
+   "domain": "D5",
+   "skill": "Azure Speech in Foundry Tools",
+   "q": "受付アプリの試作で、次のcodeを実行しました。このcodeがすることはどれですか。\n\nspeech_config = speechsdk.SpeechConfig(\n    subscription=key, endpoint=endpoint)\nspeech_config.speech_recognition_language = \"ja-JP\"\naudio_config = speechsdk.audio.AudioConfig(\n    use_default_microphone=True)\nrecognizer = speechsdk.SpeechRecognizer(\n    speech_config=speech_config, audio_config=audio_config)\nresult = recognizer.recognize_once_async().get()\nprint(result.text)",
+   "options": [
+    "日本語の文章を合成音声に変え、既定のスピーカーで読み上げる",
+    "マイクの日本語の発話を1回分だけ認識し、文字にして表示する",
+    "マイクの日本語の発話を認識し続け、止めるまで文字を表示する",
+    "マイクの発話の言語を自動で判別し、日本語に翻訳して表示する"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "SpeechRecognizerは音声を文字に変えるclassで、AudioConfigのuse_default_microphoneがマイク入力を指定します。recognize_once_asyncは1つの発話を認識して終わるため、短い返答を聞き取る受付に向いています。",
+   "notes": [
+    "読み上げはSpeechSynthesizerの役割です。このcodeはSpeechRecognizerなので、音声から文字への向きになります。",
+    "recognize_once_asyncは1つの発話を、無音などで区切って認識します。結果のtextに文字起こしが入ります。",
+    "続けて認識するにはstart_continuous_recognitionとeventを使います。会議や長い通話を文字にする場面なら、その方法が合います。",
+    "ここでは認識する言語をja-JPに固定しています。言語の判別や翻訳には、別の設定と翻訳用のclassが要ります。"
+   ],
+   "tip": "RecognizerかSynthesizerかで向きを、onceかcontinuousかで長さを見分けます。class名とmethod名の2か所を見れば解けます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-speech-to-text"
+  },
+  {
+   "id": 7,
+   "case": 2,
+   "domain": "D5",
+   "skill": "Azure Speech in Foundry Tools",
+   "q": "試験運用で、配送センター独自の略称や珍しい町名だけが別の語に認識されます。対象は数十語で、来週の運用開始までにmodelを訓練せずに改善したいと考えています。最も適切な方法はどれですか。",
+   "options": [
+    "phrase listに略称と町名を登録し、認識時に参照させる",
+    "batch transcriptionに切り替え、録音をまとめて処理する",
+    "custom speechで通話録音を集め、専用のmodelを訓練する",
+    "SSMLで町名の読み方を指定し、発音を細かく調整する"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "phrase listは、認識の直前に語句の一覧を渡して、その語が選ばれやすくなるようにする機能です。modelの訓練が不要なので、数十語の固有名詞を短い期間で改善したいこの場面に合います。",
+   "notes": [
+    "実行時に語句を渡すだけで、その語が選ばれやすくなります。訓練が要らず、少数の固有名詞に向いた方法です。",
+    "大量の録音を後で文字にする方式で、固有名詞の精度を上げる方法ではありません。通話中に応答する受付にも使えません。",
+    "訓練用のdataと時間が要るため、来週までという条件に合いません。騒音や専門用語が多く、語句の登録では足りないときに向きます。",
+    "SSMLは合成音声の読み方や間を調整する記法です。確認の読み上げが不自然なときに使い、聞き取りには影響しません。"
+   ],
+   "tip": "「少数の語」「訓練せずに」ならphrase list、「騒音や専門用語が多く訓練dataがある」ならcustom speechです。",
+   "ref": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/improve-accuracy-phrase-list"
+  },
+  {
+   "id": 8,
+   "case": 2,
+   "domain": "D3",
+   "skill": "Speech recognition and synthesis",
+   "q": "再配達受付の仕組みを関係者に説明します。speech recognitionとspeech synthesisの役割の組み合わせとして正しいものはどれですか。",
+   "options": [
+    "受取人の感情を判定するのがrecognition、希望日を抜き出すのがsynthesis",
+    "受取人の希望を文字にするのがrecognition、確認を声で返すのがsynthesis",
+    "受取人の希望を文字にするのがsynthesis、確認を声で返すのがrecognition",
+    "受取人の声で本人かを確かめるのがrecognition、録音を保存するのがsynthesis"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "speech recognitionは話し言葉を文字に変え、speech synthesisは文字を音声に変えます。受付では、受取人の発話をrecognitionで文字にして処理し、確認の文章をsynthesisで読み上げる流れになります。",
+   "notes": [
+    "感情の判定や日付の抽出は、文字にした後のtext analysisの仕事です。recognitionの結果を渡せば組み合わせて使えます。",
+    "recognitionは音声から文字、synthesisは文字から音声への変換です。受付の流れでは、入口と出口にそれぞれ使われます。",
+    "2つの役割が逆です。synthesisは「合成」を意味し、文章から音声を作る側だと考えると取り違えを防げます。",
+    "声で本人を確かめるのは話者を識別する別の技術です。録音の保存もsynthesisの役割ではなく、storageの仕事です。"
+   ],
+   "tip": "recognitionは「聞く」、synthesisは「話す」と置き換えます。感情や日付の抽出は、文字にした後の処理と考えます。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/4-speech"
+  },
+  {
+   "id": 9,
+   "case": 2,
+   "domain": "D1",
+   "skill": "Inclusiveness",
+   "q": "音声受付への一本化を検討したところ、耳が聞こえにくい受取人や、発話が難しい受取人が使えなくなるという意見が出ました。inclusivenessの原則に沿う対応はどれですか。",
+   "options": [
+    "音声受付の認識率を月ごとに測り、社内の会議で報告する",
+    "受付の音声がAIによる合成であることを冒頭で伝える",
+    "文字の入力と画面表示でも同じ手続きができるようにする",
+    "通話の録音は受付が完了した時点で消す決まりにする"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "inclusivenessは、障害の有無や言語、技術の習熟度によらず、AIの利点を誰もが受けられるようにする原則です。音声だけの入口に文字の入口を加えれば、聞こえにくい人や話しにくい人も同じ手続きができます。",
+   "notes": [
+    "品質を見守る活動で、reliability and safetyに関わります。音声を使えない人が手続きできない状態は、測っても解消しません。",
+    "AIの利用を知らせるtransparencyの対応です。大切な対応ですが、聞こえない人や話せない人の使いにくさは残ります。",
+    "音声を使えない人にも同じ機能を届ける設計で、どの利用者も取り残さないというinclusivenessに合います。",
+    "個人の情報を守るprivacy and securityの対応です。保存の期間を考える場面では適切ですが、利用できる人は増えません。"
+   ],
+   "tip": "「使えない人が出る」という指摘はinclusivenessの合図です。別の入力や出力の手段を用意する選択肢を探します。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/7-responsible-ai"
+  },
+  {
+   "id": 10,
+   "case": 2,
+   "domain": "D4",
+   "skill": "Client application for an agent",
+   "q": "配送状況を答えるagent「delivery-help」を作成済みです。受付アプリから、このagentと複数回のやり取りをする次のcodeの説明として正しいものを選んでください。\n\nopenai = project.get_openai_client(\n    agent_name=\"delivery-help\")\nconversation = openai.conversations.create()\nr1 = openai.responses.create(\n    conversation=conversation.id, input=\"荷物の状況は？\")\nr2 = openai.responses.create(\n    conversation=conversation.id, input=\"明日の午前に変えて\")",
+   "options": [
+    "agentの新しいversionを2つ作り、質問ごとに使い分ける",
+    "agentを呼ぶたびに新しいconversationを作り、履歴を切り離す",
+    "agentを使わずにmodelを直接呼び、2つの質問を別々に処理する",
+    "agentに結び付いたclientを使い、同じconversationで履歴を保つ"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "get_openai_clientにagent_nameを渡すと、そのagentに結び付いたclientが得られ、modelを指定せずに呼べます。conversationは発話やtoolの結果をためる入れ物で、同じidを渡せば前のやり取りを踏まえた応答になります。",
+   "notes": [
+    "versionを作るのはproject.agents.create_versionです。responses.createはagentを実行するだけで、定義は変わりません。",
+    "conversationは最初に1回だけ作り、同じidを2回使っています。利用者ごとに履歴を分けたいなら、人ごとに作ります。",
+    "agent_nameを指定しているため、agentの指示とtoolが使われます。modelを直接呼ぶなら、agent_nameを付けずにmodelを指定します。",
+    "agent_nameを渡したclientはそのagentを呼びます。同じconversationのidを渡すので、2回目は1回目の内容を踏まえます。"
+   ],
+   "tip": "同じconversation.idが2回使われているかを確かめます。agentは設定、conversationは履歴、responseは1回の実行と整理します。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components"
+  },
+  {
+   "id": 11,
+   "case": 3,
+   "domain": "D1",
+   "skill": "Fairness",
+   "q": "試験運用で、同じ収入と返済履歴の申込者でも、特定の年代だけ承認の推奨が低くなる傾向が見つかりました。fairnessの観点で最初に取り組むこととして最も適切なものはどれですか。",
+   "options": [
+    "審査用のserverへの接続を、融資企画部の端末だけに限る",
+    "申込画面に、AIが審査の補助に使われていることを明記する",
+    "推奨の処理が止まったときに、手作業へ切り替える手順を作る",
+    "年代ごとに推奨の結果を比べ、学習に使った記録の偏りを調べる"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "fairnessは、似た状況の人に似た扱いをし、特定の群に不利な結果を出さないという原則です。偏りは過去の記録から学ばれることが多いので、まず群ごとの結果を比べ、学習dataの偏りを調べます。",
+   "notes": [
+    "情報を守るprivacy and securityの対応です。申込者の情報を扱う以上は必要ですが、推奨の偏りとは別の問題です。",
+    "利用を知らせるtransparencyの対応です。申込者には必要な説明ですが、年代による差の原因は分からないまま残ります。",
+    "停止に備えるreliability and safetyの対応です。運用には役立ちますが、動いている間の不公平は直りません。",
+    "似た条件の人が似た扱いを受けているかを群ごとに確かめ、原因になりやすいdataの偏りを調べる、fairnessの基本の手順です。"
+   ],
+   "tip": "「条件が同じなのに特定の群だけ結果が違う」はfairnessです。対応は、群ごとの比較とdataの偏りの確認が基本です。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/7-responsible-ai"
+  },
+  {
+   "id": 12,
+   "case": 3,
+   "domain": "D1",
+   "skill": "Accountability",
+   "q": "頭取から「AIの推奨で誤った否決が出たら、誰が責任を負うのか」と質問されました。accountabilityの原則に沿う答えを2つ選んでください。（2つ選択）",
+   "options": [
+    "AIの用途、承認者、見直しの手順を定めた統治の枠組みを設ける",
+    "modelを提供した会社に責任があると、契約書だけで整理する",
+    "推奨の理由は複雑なので、申込者には説明しない方針にする",
+    "否決の最終判断は行員が行い、推奨を覆せる権限を持たせる",
+    "精度が目標を超えた時点で、行員による確認の工程をなくす"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "why": "accountabilityは、AIを設計し運用する人と組織が、その働きに責任を持つという原則です。統治の枠組みで役割と手順を決めることと、人が最終判断と監督を担うことが、責任を果たす具体的な形になります。",
+   "notes": [
+    "開発と運用に関わる組織が責任を持てるよう、決まりと役割を先に定める対応です。原則を実務に落とす土台になります。",
+    "提供側にも責任はありますが、使い方を決める銀行の責任は契約で消えません。責任の分担を確かめる作業の一部なら意味があります。",
+    "説明を避けるとtransparencyに反し、誤りの訂正も難しくなります。機密に触れない範囲で、判断の仕組みを伝えるのが適切です。",
+    "人の生活に影響する決定をAIだけに委ねず、人が監督して責任を持つ形です。accountabilityの考え方に合います。",
+    "精度が高くても誤りは残るため、人の監督が消えると責任を持てません。影響の小さい作業の自動化なら検討の余地があります。"
+   ],
+   "tip": "責任を「誰かに移す」「AIに任せる」案は外します。「枠組みを決める」「人が監督する」がaccountabilityの柱です。",
+   "ref": "https://learn.microsoft.com/en-us/agents/design-guidelines/responsible-ai"
+  },
+  {
+   "id": 13,
+   "case": 3,
+   "domain": "D2",
+   "skill": "Model selection",
+   "q": "融資企画部は、50ページを超える規程と契約書を突き合わせ、条件の食い違いを段階的に検討する作業をmodelに任せたいと考えています。応答が数十秒かかっても構いません。最も適した種類のmodelはどれですか。",
+   "options": [
+    "文章から画像を作るimage generation model",
+    "端末でも動く小さなsmall language model",
+    "推論に時間をかけて答えるreasoning model",
+    "文章を数値の並びに変えるembedding model"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "reasoning modelは、答える前に考える処理へ多くのtokenを使い、契約書の比較のような複雑な課題で力を発揮します。時間と費用は増えますが、この作業は待ち時間を許せるため、特長を生かせます。",
+   "notes": [
+    "promptから新しい画像を作る種類です。広告の図案なら合いますが、契約書の条件を比べる作業はできません。",
+    "軽くて安い代わりに、複雑な推論は得意ではありません。範囲の狭い定型の応答や、通信の無い端末での利用に向きます。",
+    "複数の文書の比較や、段階的な検討が要る課題に強い種類です。待ち時間を許せるこの条件に合います。",
+    "意味の近い文書を探すための数値を作るmodelです。検索の下準備には使えますが、食い違いの検討を文章で返すことはできません。"
+   ],
+   "tip": "「複雑な比較」「段階的に検討」「時間は許せる」がそろえばreasoning modelです。急ぎの単純作業なら小さなmodelを選びます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning"
+  },
+  {
+   "id": 14,
+   "case": 3,
+   "domain": "D4",
+   "skill": "System and user prompts",
+   "q": "行員が「この審査メモを要約して」と頼むと、要約の形が人によってばらばらになります。社内の手本どおりに「結論、理由、確認事項」の3項目で書かせたいとき、prompt engineeringの工夫として最も効果が見込めるものはどれですか。",
+   "options": [
+    "同じ依頼文を大文字と記号で強調し、3回繰り返す",
+    "メモと望ましい要約の組を2〜3例、promptに含める",
+    "要約させるメモを短く切り、1文ずつ別々に送る",
+    "「正確に、分かりやすく、丁寧に要約する」と書き加える"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "few-shotは、入力と望ましい出力の例をpromptに入れて、期待する形を示す方法です。言葉だけでは伝わりにくい項目の並びや口調も、例があればまねできます。例はその要求にだけ効き、modelの学習は起きません。",
+   "notes": [
+    "強調しても、どんな形が望ましいかは伝わりません。重要な指示を末尾で繰り返す工夫は、指示が無視されるときに試します。",
+    "few-shotと呼ばれる方法で、例から形と口調を読み取らせます。項目の並びまでそろえたい場面に向いています。",
+    "文脈が失われ、結論と理由のつながりが読み取れなくなります。長すぎて一度に送れない文書を分ける場面で考える方法です。",
+    "形を示さないあいまいな指示なので、項目の並びは人によって変わったままです。具体的な項目名や例と組み合わせると効果が出ます。"
+   ],
+   "tip": "「手本どおり」「形をそろえる」ならfew-shotを考えます。形容詞を足すより、例を見せるほうが伝わると覚えます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+  },
+  {
+   "id": 15,
+   "case": 3,
+   "domain": "D7",
+   "skill": "Documents and forms with Content Understanding",
+   "q": "事前審査で提出される売買契約書から、物件の所在地、売買価格、契約日を取り出します。契約書の書式は不動産会社ごとに違い、labelを付けた学習用の見本もありません。Azure Content Understandingでの進め方として最も適切なものはどれですか。",
+   "options": [
+    "書式ごとに文字の座標を測り、決まった位置から値を切り出す",
+    "prebuilt-readで文字を読み取り、その結果をそのまま登録する",
+    "prebuilt-audioSearchを指定して、契約書のPDFを解析する",
+    "取り出す項目の名前と説明を書いたschemaで、custom analyzerを作る"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "custom analyzerでは、fieldSchemaに項目の名前、型、説明を書くと、生成AIがその説明を手がかりに値を取り出します。labelを付けたdataや訓練が無くても始められ、書式が会社ごとに違う契約書に合います。",
+   "notes": [
+    "書式が変わるたびに座標を作り直す必要があり、会社ごとに違う契約書には向きません。1種類の定型用紙だけなら成り立ちます。",
+    "文字の一覧は得られますが、どれが価格でどれが契約日かは分かりません。全文を検索できるようにする目的なら合います。",
+    "音声や動画の会話を文字にして要約するanalyzerなので、PDFの契約書には使えません。商談の録音を扱う場面で選びます。",
+    "項目を言葉で説明するだけで、書式の違う文書からも値を取り出せます。labelを付けた見本が無くても始められます。"
+   ],
+   "tip": "「書式がばらばら」「見本が無い」はschemaで説明するcustom analyzerの合図です。文字だけ欲しいときのprebuilt-readと区別します。",
+   "ref": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/choosing-right-ai-tool"
+  },
+  {
+   "id": 16,
+   "case": 4,
+   "domain": "D6",
+   "skill": "Visual input with a multimodal model",
+   "q": "受付アプリで、契約者の写真について質問する次のcodeの空欄に入る組み合わせはどれですか。\n\nresponse = client.responses.create(\n    model=\"claims-vision\",\n    input=[{\"role\": \"user\", \"content\": [\n        {\"type\": \"input_text\", \"text\": \"損傷の部位を挙げて\"},\n        {\"type\": \"____①____\", \"____②____\": photo_url},\n    ]}],\n)\nprint(response.output_text)",
+   "options": [
+    "①input_audio ②data",
+    "①input_image ②image_url",
+    "①input_file ②file_url",
+    "①output_image ②image_url"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "multimodal modelへの入力は、1つのuser messageのcontentに、文章の部品と画像の部品を並べて作ります。Responses APIでは文章がinput_text、画像がinput_imageで、画像の場所はimage_urlに指定します。",
+   "notes": [
+    "音声を渡すときの部品の名前です。事故の状況を話した録音を扱うmodelで使うもので、写真には使えません。",
+    "Responses APIでは、画像はinput_imageの部品として渡し、image_urlに公開URLかbase64のdata URLを入れます。",
+    "PDFなどの文書を渡すときの形です。見積書のPDFを読ませる場面なら合いますが、写真を画像として渡す形ではありません。",
+    "outputは返答の側に付く名前です。ここではuserから渡す入力なので、inputで始まる種類を選びます。"
+   ],
+   "tip": "入力ならinput、画像ならimageと、名前を部品ごとに読めば選べます。手元の写真はbase64のdata URLにして同じ場所に入れます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses"
+  },
+  {
+   "id": 17,
+   "case": 4,
+   "domain": "D6",
+   "skill": "Visual input with a multimodal model",
+   "q": "試験で、細かい擦り傷や小さな文字の注意書きを見落とす例が続きました。写真は十分に鮮明で、処理の時間と費用が少し増えることは認められています。次に試す変更として最も適切なものはどれですか。",
+   "options": [
+    "出力のtokenの上限を下げて、要点だけを答えさせる",
+    "画像を渡さず、契約者に傷の様子を文章で書いてもらう",
+    "画像のdetailをhighにして、細部まで読ませる",
+    "画像のdetailをlowにして、応答を速くする"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "detailは画像をどの細かさで処理するかを決める設定です。highでは全体に加えて細かい区画も見るため、小さな傷や文字の認識が良くなります。その分tokenと時間が増えるので、条件として認められていることが決め手です。",
+   "notes": [
+    "答えが短くなるだけで、画像の見方は変わりません。長すぎる説明を抑えたいときの設定で、見落としは減りません。",
+    "文章では傷の位置や程度が正確に伝わらず、写真の利点を失います。写真を撮れない場合の代わりの手段なら合います。",
+    "highは画像を細かく分けて見るため、小さな傷や文字に気付きやすくなります。tokenは増えますが、許容範囲という条件です。",
+    "縮小した画像で判断するため速くて安い反面、細部はさらに見落とします。車種の大まかな判別なら十分なことがあります。"
+   ],
+   "tip": "「小さい文字」「細かい傷」はdetailのhigh、「大まかに速く安く」はlowです。費用の条件を読み落とさないようにします。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
+  },
+  {
+   "id": 18,
+   "case": 4,
+   "domain": "D1",
+   "skill": "Reliability and safety",
+   "q": "夜間の写真で、modelが無傷の車を「大破」と答える例が見つかりました。この結果で自動的にレッカー車を手配する案があります。reliability and safetyの原則に最も沿う設計はどれですか。",
+   "options": [
+    "夜間の写真の受付をやめ、日中に撮り直した写真だけを受け付ける",
+    "解析に使った写真と結果を、分析のために全社員に公開する",
+    "写真の解析結果をそのまま契約者に送り、手配の要否を任せる",
+    "確信の低い結果では手配を止め、担当者が写真を確かめる流れにする"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "reliability and safetyは、想定外の条件でも安全に動き、誤りの害を抑える原則です。AIは確率で答えるので、結果が動作につながる場面では、確信が低いときに止めて人に確認を回す仕組みが要ります。",
+   "notes": [
+    "事故は夜にも起きるため、必要な人が使えなくなります。撮り方を案内して撮り直しを頼むことは、補助の手段として役立ちます。",
+    "個人の情報を広く見せることになり、privacy and securityに反します。誤りの分析は、権限のある担当者の範囲で行います。",
+    "誤った結果で契約者を混乱させるおそれがあり、会社の確認も抜けます。担当者の確認を経た内容を知らせる形なら成り立ちます。",
+    "AIは誤ることを前提に、危ない場面で動作を控えて人に回す設計です。誤りの影響を小さくできます。"
+   ],
+   "tip": "「誤った結果がそのまま動作になる」ときは、しきい値と人の確認を入れる案を選びます。利用者を締め出す案は行き過ぎです。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/7-responsible-ai"
+  },
+  {
+   "id": 19,
+   "case": 4,
+   "domain": "D7",
+   "skill": "Images with Content Understanding",
+   "q": "事故の写真を1枚ずつ「前方損傷、側面損傷、後方損傷、損傷なし」のどれかに分け、結果をJSONで受け取りたいと考えています。Azure Content Understandingで画像用のanalyzerを作るときの項目の定義として、最も適切なものはどれですか。",
+   "options": [
+    "methodをclassifyにし、4つの区分をenumに並べる",
+    "methodをgenerateにし、損傷の様子を自由に書かせる",
+    "enableSegmentを有効にし、写真を場面ごとに分けさせる",
+    "methodをextractにし、写真の中の文字を取り出させる"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Content Understandingの項目は、extract、generate、classifyの方法で値を作ります。classifyはenumに並べた区分から選ぶため、4つの区分のどれかをそろった語で受け取れます。画像用のcustom analyzerはprebuilt-imageを基にします。",
+   "notes": [
+    "決まった選択肢から1つを選ばせる定義です。結果の語がそろうので、集計や振り分けにそのまま使えます。",
+    "文章の説明が返るため、同じ損傷でも表現が揺れて集計しにくくなります。担当者が読む要約を作りたい項目なら合います。",
+    "長い動画や複数の書類が混ざったfileを区切る設定です。写真1枚の区分けには使わず、動画の場面分けで役立ちます。",
+    "extractは内容に書かれている値をそのまま取り出す方法です。書類の契約番号には合いますが、損傷の位置は文字で写っていません。"
+   ],
+   "tip": "「決まった区分のどれか」はclassifyとenum、「説明文」はgenerate、「書いてある値」はextractと対応させます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-reference"
+  },
+  {
+   "id": 20,
+   "case": 4,
+   "domain": "D3",
+   "skill": "Computer vision and image generation",
+   "q": "受付部門の勉強会で、写真の中のどこに傷があるかを四角い枠で示す機能を説明します。この機能に当たるcomputer visionの技術はどれですか。",
+   "options": [
+    "image generation（画像生成）",
+    "object detection（物体検出）",
+    "image classification（画像分類）",
+    "semantic segmentation（領域分割）"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "object detectionは、画像の中の物の種類と位置を見つけ、bounding boxと呼ぶ四角い枠で示します。画像全体に名前を付けるclassificationや、画素ごとに分けるsegmentationとは、答えの形が違います。",
+   "notes": [
+    "文章の指示から新しい画像を作る技術です。説明用の図を作る場面では使えますが、写真の中の傷は探せません。",
+    "写真の中の物を見つけ、位置を枠で示す技術です。傷の場所を枠で囲むという説明と一致します。",
+    "画像全体に1つのlabelを付ける技術です。「損傷あり」と「損傷なし」に写真を分けたいときに合い、場所は示しません。",
+    "物の形に沿って画素ごとに塗り分ける技術です。枠より細かく、傷の面積を測りたいような場面で役立ちます。"
+   ],
+   "tip": "「全体に1つの名前」は分類、「枠で囲む」は検出、「画素ごと」は領域分割です。答えの形で見分けます。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/3-computer-vision"
+  },
+  {
+   "id": 21,
+   "case": 5,
+   "domain": "D6",
+   "skill": "Image generation with generative models",
+   "q": "特集の飾り画像を作る次のcodeを実行しました。画像を保存するために空欄に書く処理として正しいものはどれですか。\n\nresult = client.images.generate(\n    model=\"season-image\",\n    prompt=\"淡い水彩の紅葉、文字なし、余白を広く\",\n    size=\"1536x1024\", quality=\"medium\", n=1)\nimage_bytes = ________\nwith open(\"banner.png\", \"wb\") as f:\n    f.write(image_bytes)",
+   "options": [
+    "result.output_text.encode(\"utf-8\")",
+    "base64.b64decode(result.data[0].b64_json)",
+    "base64.b64encode(result.data[0].b64_json)",
+    "requests.get(result.data[0].url).content"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "GPT-image系のmodelは、生成した画像をresult.dataの各要素のb64_jsonに、base64の文字列で入れて返します。画像fileとして保存するには、b64decodeでbytesに戻してから書き込みます。",
+   "notes": [
+    "output_textはResponses APIで文章の返答を取り出す属性です。商品説明の下書きを保存する場面なら使えます。",
+    "GPT-image系のmodelは画像をbase64の文字列で返します。decodeしてbytesに戻すと、fileに保存できます。",
+    "encodeは画像を文字列に変える向きの処理です。手元の写真をmodelに渡す準備で使うもので、保存ではdecodeが要ります。",
+    "GPT-image系のmodelは画像のURLを返さないため、取得できません。URLで画像を返す別のserviceを使う場合の書き方です。"
+   ],
+   "tip": "「返ってきた文字列を画像に戻す」のでdecodeです。渡すときはencode、受け取るときはdecodeと向きで覚えます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e"
+  },
+  {
+   "id": 22,
+   "case": 5,
+   "domain": "D6",
+   "skill": "Image generation with generative models",
+   "q": "特集画像の背景だけを秋から冬の景色に替え、中央の飾り枠はそのまま残したいと考えています。GPT-image系のmodelを使う方法として最も適切なものはどれですか。",
+   "options": [
+    "画像の生成機能に「冬の景色の特集画像」と書いて作り直す",
+    "元画像のsizeを変えて生成し、背景が入れ替わるまで繰り返す",
+    "元画像をvision対応のmodelに渡し、景色の説明を書かせる",
+    "画像の編集機能に元画像を渡し、背景の部分をmaskで指定する"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "画像の編集では、元画像とpromptに加えてmaskを渡せます。maskの透明な部分が編集の対象になるので、背景だけを変えて中央の飾り枠を残すという条件を、画像の中の範囲として正確に伝えられます。",
+   "notes": [
+    "元の画像を渡していないため、飾り枠も含めて別の画像になります。新しい案をいくつも出したい段階なら適しています。",
+    "sizeは出力の縦横を決めるだけで、書き換える場所は指定できません。掲載する場所に合わせて比率を選ぶための設定です。",
+    "返ってくるのは文章で、画像は変わりません。代替textの下書きや、商品画像の内容確認に使うなら合っています。",
+    "maskの透明な部分が書き換える範囲になります。残したい飾り枠を範囲の外に置けるので、目的に合います。"
+   ],
+   "tip": "「一部だけ変える」「他は残す」は編集とmaskの合図です。何も無い状態から作るときは生成を選びます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e"
+  },
+  {
+   "id": 23,
+   "case": 5,
+   "domain": "D2",
+   "skill": "How generative AI models work",
+   "q": "制作部の同僚が「生成AIは商品説明を社内のどこかから探してコピーしているのか」と尋ねました。language modelが文章を作る仕組みの説明として最も適切なものはどれですか。",
+   "options": [
+    "質問に一致する文章をdatabaseで検索し、上位の1件を返す",
+    "人が用意した返答の一覧から、条件に合うものを選んで返す",
+    "学習した文章を丸ごと記憶し、似た場面でそのまま貼り付ける",
+    "直前までの文脈から次に来るtokenを予測し、それを繰り返す"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "language modelは文章をtokenに分け、前後の関係を手がかりに次のtokenを予測します。選んだtokenを文脈に足してまた予測する、という繰り返しで文章を作るため、自然でも内容が誤っていることがあります。",
+   "notes": [
+    "検索の仕組みの説明です。RAGのように検索と組み合わせる構成はありますが、文章を作る部分は予測で動きます。",
+    "決まった規則で動くchatbotの説明です。答えを固定したい問い合わせ窓口では有効ですが、生成AIの仕組みとは異なります。",
+    "modelが持つのは語と語の関係を表す数値で、文章の複製を並べる仕組みではありません。検索systemの保存とは役割が違います。",
+    "文章をtokenに分け、続きとして確からしいものを1つずつ足していきます。これが文章生成の基本の動きです。"
+   ],
+   "tip": "「次のtokenを予測する」が中心です。検索して返す、一覧から選ぶ、という説明は別の仕組みだと切り分けます。",
+   "ref": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work"
+  },
+  {
+   "id": 24,
+   "case": 5,
+   "domain": "D3",
+   "skill": "Common AI workload scenarios",
+   "q": "制作部が挙げた4つの要望のうち、generative AIのworkloadに当たるものはどれですか。",
+   "options": [
+    "素材と特徴の箇条書きから、商品説明の下書きを作る",
+    "購入者の感想を、肯定、中立、否定の3つに分ける",
+    "商品写真から、写っている服の位置を枠で示す",
+    "仕入れの伝票から、品番と数量を取り出して表に入れる"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "generative AIは、promptを基に文章、画像、codeなどの新しい内容を作ります。箇条書きから商品説明を書く仕事がこれに当たります。検出、分類、抽出は、既にある内容を読み取る仕事です。",
+   "notes": [
+    "与えた情報を基に新しい文章を作る仕事で、生成AIの代表的な使い方です。人が確かめて仕上げる流れが前提です。",
+    "文章の感情を判定するtext analysisの仕事です。評判の変化を追う場面に向いていて、新しい内容を作るものではありません。",
+    "画像の中の物を見つけるcomputer visionの仕事です。写真の自動切り抜きの準備などで役に立ちます。",
+    "書類から決まった値を取り出すinformation extractionの仕事です。入力の手間を減らせますが、文章は作りません。"
+   ],
+   "tip": "「新しく作る」か「既にあるものを読み取る」かで分けます。作るなら生成、見つける・分ける・取り出すなら別のworkloadです。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/2-generative-ai"
+  },
+  {
+   "id": 25,
+   "case": 5,
+   "domain": "D4",
+   "skill": "Model deployment in the Foundry portal",
+   "q": "制作担当がFoundry portalで、文章生成用のmodelを初めて使います。portalでmodelをdeployして試すまでの流れとして正しいものはどれですか。",
+   "options": [
+    "model catalogで選び、名前を決めてdeployし、playgroundで試す",
+    "仮想machineを用意し、modelのfileを自分で置いてから呼ぶ",
+    "商品説明の例を集めて訓練を終え、その後でcatalogを開く",
+    "playgroundでpromptを保存し、agentを公開してからmodelを選ぶ"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Foundry portalでは、model catalogからmodelを選び、deployment名と種類を決めてdeployします。終わるとplaygroundで応答を試せ、Code tabでアプリに使うcodeも確かめられます。",
+   "notes": [
+    "catalogでmodelを選んでdeployすると、playgroundが開きます。codeを書かずにpromptへの応答を確かめられます。",
+    "Microsoftが管理するserverless APIのdeploymentなら、serverの用意は要りません。自分で環境を管理したい場合の進め方です。",
+    "catalogのmodelは、訓練しなくてもそのまま使えます。独自の書き方を安定させたいときに、fine-tuningを検討します。",
+    "modelのdeployが先に要るため、順序が逆です。agentの公開は、試して内容が固まった後の段階で行います。"
+   ],
+   "tip": "順序は「選ぶ、deployする、playgroundで試す、codeにする」です。訓練やserverの準備が先に来る選択肢は外します。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/deploy-foundry-models"
+  },
+  {
+   "id": 26,
+   "case": 6,
+   "domain": "D7",
+   "skill": "Documents and forms with Content Understanding",
+   "q": "荷主の請求書を解析する次のcodeを用意しました。analyzer_idに入れる値として最も適切なものはどれですか。目的は、請求先名、請求日、明細の数量をfieldとして受け取ることです。\n\npoller = client.begin_analyze(\n    analyzer_id=\"________\",\n    inputs=[AnalysisInput(url=invoice_url)],\n)\nresult = poller.result()\nfields = result.contents[0].fields\nprint(fields[\"CustomerName\"].value)",
+   "options": [
+    "prebuilt-receipt",
+    "prebuilt-documentSearch",
+    "prebuilt-layout",
+    "prebuilt-invoice"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "prebuilt-invoiceは、請求書によくある項目のschemaを持つ用途別のanalyzerです。CustomerNameやInvoiceDate、LineItemsなどがfieldsに入るため、自分で項目を定義しなくても値を取り出せます。",
+   "notes": [
+    "小売店や飲食店のreceipt向けに項目が定義されています。経費精算の領収書なら合いますが、請求書の項目とは異なります。",
+    "検索やRAGに使うMarkdownと要約を作るanalyzerです。過去の書類を検索できるようにする目的なら適しています。",
+    "文字に加えて表や段落の構造を読み取りますが、請求先名のような意味の付いた項目は返しません。書類の構造を残した文字化に合います。",
+    "請求書用に項目が定義済みのanalyzerです。請求先名、請求日、明細などをfieldとして返すため、準備なしで使い始められます。"
+   ],
+   "tip": "用途に合うprebuiltがあれば、まずそれを使います。readとlayoutは「文字と構造」、invoiceは「意味の付いた項目」です。",
+   "ref": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/quickstart/use-rest-api"
+  },
+  {
+   "id": 27,
+   "case": 6,
+   "domain": "D7",
+   "skill": "Documents and forms with Content Understanding",
+   "q": "取り出した値の確認を全件で行うと、入力の手間があまり減りません。誤登録を防ぎながら確認の量を減らすために、Azure Content Understandingの出力を使う方法を2つ選んでください。（2つ選択）",
+   "options": [
+    "取り出しの方法をgenerateに変え、読み取れない値も補わせる",
+    "confidenceが低い項目だけを、担当者の確認に回す",
+    "sourceの位置を画面に示し、元の書類とすぐ見比べられるようにする",
+    "同じanalyzerで2回解析し、2回目の結果だけを登録する",
+    "markdownの文字数が多い書類だけを、担当者の確認に回す"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "why": "Content Understandingは、項目ごとのconfidenceと、値の出どころを示すsourceを返せます。confidenceで確認する項目を絞り、sourceで見比べを速くすれば、誤登録を防ぎながら人の作業を減らせます。",
+   "notes": [
+    "生成で補うと、書類に無い値が登録されるおそれがあります。generateは、要約のように新しく文章を作る項目に向きます。",
+    "confidenceは値の確からしさを0から1で示します。高い値は自動で流し、低い値に人の時間を集められます。",
+    "sourceは値が書類のどこから来たかを示す情報です。該当の箇所へすぐ移れるので、確認1件あたりの時間が短くなります。",
+    "2回目が正しいとは限らず、費用も倍になります。別の情報との突き合わせで検算するなら、確認の方法として意味があります。",
+    "文字数は書類の長さを示すだけで、値の正しさとは結び付きません。処理時間や費用を見積もる目安としてなら使えます。"
+   ],
+   "tip": "「確認の量を減らす」はconfidence、「確認を速くする」はgrounding(source)です。2つは組で使うものとして覚えます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview"
+  },
+  {
+   "id": 28,
+   "case": 6,
+   "domain": "D7",
+   "skill": "Information extraction application",
+   "q": "納品書用のcustom analyzerを使う社内アプリを作っています。解析を始める要求を送った直後に結果を読もうとすると、まだ値がありません。Python SDKでの処理の組み立てとして正しいものはどれですか。",
+   "options": [
+    "get_analyzerで項目の定義を取り出し、定義の中の値を読む",
+    "begin_analyzeが返すpollerのresult()で、完了を待って読む",
+    "begin_analyzeを続けて何度も呼び、値が入るまで繰り返す",
+    "begin_create_analyzerを呼び直し、作り直したanalyzerで読む"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Content Understandingの解析は非同期の処理です。begin_analyzeは受付が済むとすぐpollerを返し、poller.result()が完了まで状態を確かめて結果を渡します。結果のcontentsから、markdownやfieldsを読みます。",
+   "notes": [
+    "返るのは項目の名前や説明などの定義で、書類の値は入っていません。どんな項目があるかを確かめる場面で使います。",
+    "解析は時間のかかる処理なので、開始と結果の取得が分かれています。result()が完了まで待ち、結果を返します。",
+    "呼ぶたびに新しい解析が始まり、費用だけが増えます。別の書類を続けて解析するときに、書類ごとに1回呼ぶのが基本です。",
+    "analyzerそのものを作るmethodです。項目の定義を新しく作るときに使うもので、解析の完了を待つ働きはありません。"
+   ],
+   "tip": "methodの名前が「begin_」で始まれば、時間のかかる処理です。「始める、result()で待つ、contentsを読む」の3段で覚えます。",
+   "ref": "https://learn.microsoft.com/en-us/python/api/overview/azure/ai-contentunderstanding-readme"
+  },
+  {
+   "id": 29,
+   "case": 6,
+   "domain": "D3",
+   "skill": "Information extraction techniques",
+   "q": "担当者から「OCRを入れれば、請求書の合計金額が自動で登録されるのでは」と聞かれました。OCRとfield extractionの関係の説明として正しいものはどれですか。",
+   "options": [
+    "OCRは文字と位置を読み取り、field extractionがその意味を項目に結び付ける",
+    "OCRが項目の意味を決め、field extractionが文字の位置を画像から読み取る",
+    "OCRは音声を文字に直し、field extractionは画像を文章で説明する",
+    "OCRは手書きの文字だけを扱い、field extractionは印刷の文字だけを扱う"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "OCRは画像の中の文字とその位置を読み取る技術です。field extractionは、その文字列や並びを手がかりに「合計金額」「請求日」などの項目へ対応付けます。基幹systemに登録するには両方が要ります。",
+   "notes": [
+    "OCRだけでは、数字が合計なのか伝票番号なのかは分かりません。次の段階で項目に対応させて、はじめて登録に使えます。",
+    "役割が逆です。画像から文字と位置を読むのが先で、その結果を使って、どの項目の値かを決めるという順序になります。",
+    "音声を文字に直すのはspeech recognitionです。録音から情報を取り出す場面では、OCRの代わりにこの技術を前段に置きます。",
+    "2つの違いは文字の種類ではありません。OCRは印刷と手書きの両方を読めるものが多く、抽出はその結果に意味を付けます。"
+   ],
+   "tip": "OCRは「何と書いてあるか」、field extractionは「それが何の値か」です。登録や精算の自動化には後者まで必要です。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/introduction-information-extraction/4-form-extraction"
+  },
+  {
+   "id": 30,
+   "case": 6,
+   "domain": "D2",
+   "skill": "Deployment options and configuration parameters",
+   "q": "毎晩、過去の納品書の要約を約20万件まとめて作ります。翌日の夜までに終わればよく、費用をできるだけ抑えたいと考えています。processingの場所に制約はありません。最も適したdeploymentの種類はどれですか。",
+   "options": [
+    "Global Provisioned",
+    "Data Zone Standard",
+    "Global Batch",
+    "Global Standard"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "Batchのdeploymentは、要求をまとめて受け付けて非同期に処理する代わりに、費用がおよそ半分になります。翌日の夜までという余裕があり、件数が多いこの作業では、即時の応答よりも費用の低さを優先できます。",
+   "notes": [
+    "処理能力を予約して、安定した速さを得る種類です。利用者が常に多い対話のアプリに向き、夜間だけの作業では割高になりがちです。",
+    "処理をEUや米国などの区域の中に留める種類です。処理の場所に決まりがある業務で選びますが、今回はその制約がありません。",
+    "大量の要求をfileでまとめて送り、24時間を目標に非同期で処理する種類です。Global Standardより安く、急がない作業に合います。",
+    "その場で応答を返す従量課金の種類です。対話のアプリには合いますが、急がない大量処理ではBatchより費用がかかります。"
+   ],
+   "tip": "「大量」「急がない」「安く」はBatch、「常に一定の速さ」はProvisioned、「区域の中で処理」はData Zoneです。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+  },
+  {
+   "id": 31,
+   "case": 7,
+   "domain": "D5",
+   "skill": "Azure Speech in Foundry Tools",
+   "q": "毎日の営業終了後、storageにたまった約4,000件の録音をまとめて文字にします。結果は翌朝までにそろえば十分です。Azure Speechの機能として最も適切なものはどれですか。",
+   "options": [
+    "real-time speech to text",
+    "batch transcription",
+    "pronunciation assessment",
+    "text to speech"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "batch transcriptionは、storage上の音声fileをまとめて指定し、非同期で文字にする機能です。状況を後から確かめて結果を受け取るので、件数が多く、翌朝までに終わればよいという条件に合います。",
+   "notes": [
+    "話している最中の音声を、その場で文字にする機能です。通話中の字幕や、応対者への助言を出す場面に適しています。",
+    "storageにある多数の録音を非同期で処理する機能です。すぐに結果が要らない大量の録音に向いています。",
+    "発音の正確さや流暢さを採点する機能です。語学の練習アプリに合うもので、通話の内容を文字にする目的とは異なります。",
+    "文章から音声を作る機能なので、録音を文字にする今回とは向きが逆です。自動応答の案内を読み上げる場面で使います。"
+   ],
+   "tip": "「録音がたまっている」「後でよい」はbatch、「話している最中」はreal-timeです。件数と急ぎ具合で選びます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/batch-transcription-create"
+  },
+  {
+   "id": 32,
+   "case": 7,
+   "domain": "D7",
+   "skill": "Audio and video with Content Understanding",
+   "q": "文字起こしに加え、応対者と会員の区別、通話の要約、感情、話題を、項目の定義を作らずに受け取りたいと考えています。Azure Content Understandingで最初に試すanalyzerはどれですか。",
+   "options": [
+    "prebuilt-videoSearch",
+    "prebuilt-audioSearch",
+    "prebuilt-audio",
+    "prebuilt-callCenter"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "prebuilt-callCenterは通話後の分析向けのanalyzerで、話者の役割の判別、要約、感情、話題、会社名や人名などをまとめて返します。項目の定義が不要という条件と、感情や役割も欲しいという条件の両方を満たします。",
+   "notes": [
+    "動画を場面に分け、文字起こしと説明を付けるanalyzerです。店頭の研修動画を検索できるようにする場面などに合います。",
+    "会話の文字起こしと要約を返すanalyzerです。録音の検索には十分ですが、応対者と会員の役割や感情までは返しません。",
+    "音声用のcustom analyzerを作るときの土台です。返す項目を自分で定義したい段階で、baseAnalyzerIdに指定して使います。",
+    "通話の分析用に作られたanalyzerです。応対者と顧客の役割を付けた文字起こしに加え、要約、感情、話題などを返します。"
+   ],
+   "tip": "「通話」「感情」「応対者と顧客の区別」がそろえばcallCenterです。文字起こしと要約だけでよければaudioSearchにします。",
+   "ref": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/audio/overview"
+  },
+  {
+   "id": 33,
+   "case": 7,
+   "domain": "D7",
+   "skill": "Audio and video with Content Understanding",
+   "q": "分析の結果に「手数料の説明をしたか（説明した、説明していない）」という自社独自の項目を加えます。この項目を音声用のcustom analyzerで定義する方法として、最も適切なものはどれですか。",
+   "options": [
+    "localesに項目名を足し、methodの代わりに言語の一覧を示す",
+    "enableSegmentを有効にし、説明の有無で録音のfileを分けさせる",
+    "fieldSchemaに項目を足し、methodをclassify、値をenumで2つ示す",
+    "returnDetailsを有効にし、詳しい結果から項目を自動で作らせる"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "custom analyzerではfieldSchemaに独自の項目を書けます。決まった値から選ばせたい項目はmethodをclassifyにし、enumに候補を並べます。descriptionは生成AIへの短い指示として働くので、判断の基準を書きます。",
+   "notes": [
+    "localesは文字起こしの言語を指定する設定です。会話の言語が決まっているときに書くもので、分析の項目は定義できません。",
+    "内容の切れ目でfileを区切る設定で、文書と動画で使います。長い動画を話題ごとに分けたい場面に合うものです。",
+    "音声の内容を理解して、決めた2つの値のどちらかを選ばせる定義です。descriptionに判断の基準を書くと、精度が上がります。",
+    "話者や時刻などの詳しい情報が結果に加わる設定です。文字起こしの細部を使うときに有効で、独自の項目は増えません。"
+   ],
+   "tip": "「自社独自の項目」はfieldSchema、「決まった値から選ぶ」はclassifyとenumです。localesやreturnDetailsは項目を増やしません。",
+   "ref": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-reference"
+  },
+  {
+   "id": 34,
+   "case": 7,
+   "domain": "D3",
+   "skill": "Text analysis techniques",
+   "q": "文字にした通話から「どの店舗、どの商品、いつの取引が話題になったか」を取り出し、種類ごとに集計したいと考えています。使うtext analysisの技術として最も適切なものはどれですか。",
+   "options": [
+    "entity detectionで、固有名や日付を種類付きで見つける",
+    "keyword extractionで、通話の主な語句を一覧にする",
+    "summarizationで、通話を短い文章にまとめる",
+    "sentiment analysisで、通話を肯定と否定に分ける"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "entity detectionは、文章に出てくる人、場所、組織、商品、日付などを見つけ、それぞれに種類を付けます。店舗、商品、日付という種類ごとに数えたいので、種類の付かないkeyword extractionより合っています。",
+   "notes": [
+    "場所、組織、商品、日付などを見つけ、種類の名前を付ける技術です。種類ごとに集計したい目的に一致します。",
+    "話の要点になる語句は並びますが、店舗か日付かという種類は付きません。何が話題かを大まかにつかむ目的なら合います。",
+    "読む量は減りますが、集計しやすい形にはなりません。引き継ぎのために通話の流れをつかみたいときに向いています。",
+    "話し手の感情の向きを判定する技術です。不満の多い通話を見つける場面で役立ちますが、店舗や日付は取り出せません。"
+   ],
+   "tip": "「種類ごとに集計」とあればentity detectionです。keywordは重要な語の一覧で、種類が付かない点が違います。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/5-natural-language-processing"
+  },
+  {
+   "id": 35,
+   "case": 7,
+   "domain": "D1",
+   "skill": "Privacy and security",
+   "q": "分析用の文字起こしを、外部の研修会社と共有する計画があります。privacy and securityの原則に沿う対応を2つ選んでください。（2つ選択）",
+   "options": [
+    "文字起こしはAIが作ったもので、誤りを含むと書き添える",
+    "会員の年代ごとに、認識の正しさに差が無いかを比べる",
+    "共有の前に、氏名や電話番号などのPIIを検出して伏せる",
+    "録音を期限なしで残し、将来の分析にも使えるようにする",
+    "文字起こしを見られる人を、業務で必要な担当者に限る"
+   ],
+   "answer": [
+    2,
+    4
+   ],
+   "why": "privacy and securityは、個人や組織の情報を守り、必要な人だけが必要な範囲で使えるようにする原則です。外部と共有する前にPIIを伏せ、閲覧の権限を絞ることで、情報が目的の外に広がるのを防げます。",
+   "notes": [
+    "AIの限界を伝えるtransparencyの対応です。受け取る側に役立つ注意ですが、個人の情報はそのまま渡ってしまいます。",
+    "群による差を調べるfairnessの確認です。分析の品質を上げる活動として意味がありますが、情報を守る対応ではありません。",
+    "研修に要らない個人の情報を取り除く対応です。情報が外に渡っても、会員を特定されるおそれを小さくできます。",
+    "目的が済んだ個人の情報を残すと、漏れたときの害が大きくなります。保存の期間を決め、必要な範囲で残すのが適切です。",
+    "役割に応じて閲覧の権限を絞る対応です。必要の無い人に見せないことは、情報を守る基本の手段になります。"
+   ],
+   "tip": "「伏せる」「権限を絞る」「期限で消す」がprivacy and securityの定番です。差の確認や注意書きは別の原則と見分けます。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/7-responsible-ai"
+  },
+  {
+   "id": 36,
+   "case": 8,
+   "domain": "D5",
+   "skill": "Text analysis application",
+   "q": "口コミを商品部へ送る前に、次のcodeを通します。商品部へ渡す値として、個人の情報を伏せた文章が入るものはどれですか。\n\ndocs = [\"担当の方へ。090-0000-0000に折り返しください\"]\nresults = client.recognize_pii_entities(docs, language=\"ja\")\nfor doc in results:\n    if not doc.is_error:\n        ________",
+   "options": [
+    "send(doc.entities[0].text)",
+    "send(doc.entities[0].category)",
+    "send(doc.redacted_text)",
+    "send(docs[0])"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "recognize_pii_entitiesは、文章の中の氏名や電話番号などを見つけます。結果のredacted_textは該当の部分を記号に置き換えた文章、entitiesは見つけた情報の一覧です。外へ渡すのは伏せた文章のほうです。",
+   "notes": [
+    "entitiesのtextには、見つけた個人の情報そのものが入ります。どこを伏せたかを、権限のある人が点検する場面で使います。",
+    "categoryはPhoneNumberのような種類の名前です。どんな情報が多いかの集計には使えますが、口コミの文章は渡せません。",
+    "redacted_textには、見つけた個人の情報を記号に置き換えた文章が入ります。そのまま商品部へ渡せる形です。",
+    "元の文章なので、電話番号が残ったまま渡ってしまいます。処理の前後を相談室の中で見比べるときに参照する値です。"
+   ],
+   "tip": "redactedは「伏せた」という意味です。entitiesには伏せる前の値が入るので、渡す相手を間違えないように注意します。",
+   "ref": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/quickstart"
+  },
+  {
+   "id": 37,
+   "case": 8,
+   "domain": "D5",
+   "skill": "Text analysis application",
+   "q": "Foundryにdeployした生成AIのmodelで、口コミを「肯定、中立、否定」に分け、結果をprogramで集計する小さなアプリを作ります。返答の形がそろわず集計に失敗しています。最も適切な改善はどれですか。",
+   "options": [
+    "system messageで、3つの区分だけをJSONの決まったkeyで返すよう指定する",
+    "temperatureに対応したmodelで、値を高くして表現の幅を広げる",
+    "user messageの末尾に、口コミの内容を分析して詳しく説明するよう書き足す",
+    "口コミを1回の要求に数百件まとめて入れ、全体の傾向だけを答えさせる"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "生成AIの返答は自由な文章になりやすいため、programで使うときは、選べる区分と出力の形をsystem messageに明記します。JSONのkeyを固定して小さく保つと、読み取りの失敗を減らせます。",
+   "notes": [
+    "区分と出力の形を先に決めると、programで読み取りやすくなります。分類の基準も一緒に書くと、結果が安定します。",
+    "語の選び方が広がり、返答の形はさらに揺れます。商品名の案をいくつも出したいような、発想を広げる場面に合います。",
+    "説明が長くなり、programでの読み取りはさらに難しくなります。担当者が読む報告を作らせたい場面なら合う指示です。",
+    "件ごとの区分が得られず、集計の材料になりません。全体の雰囲気を短い文章でつかみたいときに使う頼み方です。"
+   ],
+   "tip": "「programで集計する」は出力の形を固定する合図です。role、区分、JSONのkeyの3点をsystem messageに書く、と覚えます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering"
+  },
+  {
+   "id": 38,
+   "case": 8,
+   "domain": "D5",
+   "skill": "Spoken prompts with a multimodal model",
+   "q": "店頭で集めた音声memoを、gpt-audio系のmodelに直接渡して要点を文章で受け取ります。次のcodeの空欄に入るものはどれですか。\n\ndata = base64.b64encode(\n    open(\"voice.wav\", \"rb\").read()).decode(\"utf-8\")\nmessages = [{\"role\": \"user\", \"content\": [\n    {\"type\": \"text\", \"text\": \"要点を1文でまとめて\"},\n    {\"type\": \"________\",\n     \"________\": {\"data\": data, \"format\": \"wav\"}},\n]}]",
+   "options": [
+    "2か所ともimage_url",
+    "2か所ともaudio",
+    "2か所ともinput_audio",
+    "2か所ともtext"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "音声に対応したmultimodal modelでは、user messageのcontentに、文章の指示と音声の部品を並べて渡せます。音声はbase64の文字列にして、typeがinput_audioの部品に、dataとformatを入れます。",
+   "notes": [
+    "画像の場所を渡すときの名前です。商品の写真を見せて質問する場面で使うもので、音声のdataは入れられません。",
+    "audioは、返答の声や形式を指定する引数の名前です。声でも返答を受け取りたいときに、messagesとは別に指定します。",
+    "音声を渡す部品の種類名と、中身を入れるkeyの両方がinput_audioです。base64の文字列と形式を一緒に渡します。",
+    "文章を渡す部品の名前です。音声を先に文字へ直してから渡す構成なら使えますが、ここでは音声をそのまま渡しています。"
+   ],
+   "tip": "渡す側はinput_audio、返答の声の設定はaudioです。「入力か出力か」を先に決めると、似た名前で迷いません。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/audio-completions-quickstart"
+  },
+  {
+   "id": 39,
+   "case": 8,
+   "domain": "D3",
+   "skill": "Text analysis techniques",
+   "q": "商品部は口コミから2つのことを知りたいと言っています。1つは「好意的か、不満か」、もう1つは「長い投稿の内容を2行で読みたい」です。それぞれに合うtext analysisの技術を2つ選んでください。（2つ選択）",
+   "options": [
+    "language detection",
+    "sentiment analysis",
+    "keyword extraction",
+    "summarization",
+    "entity detection"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "why": "sentiment analysisは文章の感情の向きを判定し、summarizationは要点を残して短い文章にします。2つの要望は「気持ちを知る」と「短く読む」なので、この2つの技術がそれぞれに対応します。",
+   "notes": [
+    "文章が何語で書かれているかを判定する技術です。外国語の投稿を翻訳に回す前の振り分けなどで役に立ちます。",
+    "文章の気持ちの向きを肯定、中立、否定などで判定する技術です。好意的か不満かを知りたいという要望に合います。",
+    "文章の中心になる語句を抜き出す技術です。話題の一覧は作れますが、2行の読みやすい文章にはなりません。",
+    "要点を残して文章を短くする技術です。長い投稿を2行で読みたいという要望にそのまま応えられます。",
+    "人名、場所、商品名、日付などを見つける技術です。どの店舗の投稿かを取り出したいときに使います。"
+   ],
+   "tip": "要望を動詞に直します。「気持ちを判定」はsentiment、「短くまとめる」はsummarization、「語句を抜く」はkeywordです。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/5-natural-language-processing"
+  },
+  {
+   "id": 40,
+   "case": 8,
+   "domain": "D4",
+   "skill": "System and user prompts",
+   "q": "週次のまとめをmodelに書かせると、口コミに無い「返品が急増」という話が混ざることがありました。集めた口コミだけを根拠に書かせる工夫として、適切なものを2つ選んでください。（2つ選択）",
+   "options": [
+    "「うそを書かないでください」とだけ、promptの先頭に加える",
+    "口コミの件数だけを伝え、内容はmodelの知識で補わせる",
+    "まとめの長さを今の3倍に延ばし、細かい点まで書かせる",
+    "口コミの本文をpromptに入れ、その内容だけで書くよう指示する",
+    "口コミに書かれていない点は「記載なし」と書くよう指示する"
+   ],
+   "answer": [
+    3,
+    4
+   ],
+   "why": "modelは続きとして自然な文章を作るため、材料が無くてももっともらしく書きます。根拠の文章をpromptに入れて範囲を限ること、答えが無いときの返し方を示すことの2つで、根拠の無い記述を減らせます。",
+   "notes": [
+    "何が正しいかの材料が無いので、あいまいな禁止だけでは効果が限られます。根拠の文章や書き方の指定と組み合わせます。",
+    "中身を渡さないため、作り話が増えます。一般的な商品の知識を尋ねるだけの質問なら、材料なしでも答えられます。",
+    "材料が同じまま長く書かせると、足りない部分を想像で埋めやすくなります。材料が十分に多いときの調整です。",
+    "根拠になる文章を渡し、使ってよい範囲を限るgroundingの方法です。元の文章に近い作業ほど、作り話は減ります。",
+    "答えが無いときの逃げ道を示すと、無理に埋めようとしなくなります。根拠の無い内容を減らす定番の工夫です。"
+   ],
+   "tip": "「材料を渡す」と「無いときの言い方を決める」が組です。禁止の言葉だけの案は、効果が弱いものとして外します。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+  },
+  {
+   "id": 41,
+   "case": 9,
+   "domain": "D6",
+   "skill": "Vision application",
+   "q": "請求者がスマートフォンで撮った領収書の画像を、vision対応のmodelに渡す受付アプリを作ります。画像は端末の中にあり、公開のURLはありません。Pythonでの渡し方として正しいものはどれですか。",
+   "options": [
+    "画像をbase64にし、data:image/jpeg;base64,から始まる値で渡す",
+    "画像の文字をOCRで読み取り、その文章だけを渡す",
+    "画像を誰でも見られる場所に置き、そのURLを渡す",
+    "画像のfile名を、質問の文章の中に書いて渡す"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "vision対応のmodelには、公開URLか、base64で表したdata URLで画像を渡します。端末の中の画像はbase64の文字列に変え、画像の形式を示す接頭辞を付けて、image_urlの値として指定します。",
+   "notes": [
+    "data URLの形なら、公開の場所に置かずに画像を渡せます。個人の情報を含む書類を外に公開せずに済みます。",
+    "文字の内容は伝わりますが、印影や配置など画像の情報が失われ、画像の渡し方にもなりません。文字だけで足りる処理なら候補です。",
+    "技術的には渡せますが、請求者の情報が公開されてしまいます。広告の画像のように、既に公開されているものなら問題ありません。",
+    "modelは端末の中のfileを開けないため、名前だけでは画像を見られません。資料名を添えて説明する補足としてなら使えます。"
+   ],
+   "tip": "「手元の画像」「公開したくない」はbase64のdata URLの合図です。URLを渡す方法は、公開済みの画像に使います。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
+  },
+  {
+   "id": 42,
+   "case": 9,
+   "domain": "D3",
+   "skill": "Information extraction techniques",
+   "q": "給付金部門では、書類、写真、通話の録音、説明会の動画から情報を取り出したいと考えています。資料の種類と、情報を取り出す前段で使う技術の組み合わせとして正しいものはどれですか。",
+   "options": [
+    "通話の録音は、speech to textで文字にしてから内容を読み取る",
+    "入院証明書のscan画像は、speech to textで文字にしてから読み取る",
+    "説明会の動画は、文字の部分だけをOCRで読めば話の内容が分かる",
+    "領収書の写真は、text to speechで音声にしてから金額を取り出す"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "情報の取り出しは、資料の種類に合う前処理から始まります。録音はspeech to text、scan画像や写真の文字はOCR、動画はframeの解析と音声の文字起こしを使い、その結果から必要な項目を取り出します。",
+   "notes": [
+    "音声は文字にすると、要約や項目の抽出に進めます。録音から情報を取り出すときの基本の前処理です。",
+    "scan画像の文字を読むのはOCRの役割です。speech to textは音声を文字に変える技術なので、録音や動画の音声に使います。",
+    "画面の文字は読めますが、話した内容は取れません。動画では、画面のframeと音声の文字起こしを組み合わせて扱います。",
+    "text to speechは文章を声にする技術です。読み上げの案内には使えますが、写真の金額を取り出す役には立ちません。"
+   ],
+   "tip": "資料を「音か、絵か、両方か」で分けます。音はspeech to text、絵の文字はOCR、動画は両方と考えます。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/6-extract-insights"
+  },
+  {
+   "id": 43,
+   "case": 9,
+   "domain": "D1",
+   "skill": "Reliability and safety",
+   "q": "請求書類の読み取りを導入して半年後、病院の様式が変わり、読み取りの誤りが増えていたことに誰も気付いていませんでした。reliability and safetyの観点で、再発を防ぐ対応として最も適切なものはどれですか。",
+   "options": [
+    "様式が変わった病院の書類は、今後は受け付けないことにする",
+    "読み取りの結果を見られる人を増やし、部門の全員に公開する",
+    "運用中も誤りの割合を測り続け、悪化したら担当者に知らせる",
+    "導入の前に行った試験の結果を、請求者向けのpageに載せる"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "reliability and safetyは、設計したとおりに安定して動き続けることを求めます。入力の様式や利用の状況は変わるため、導入前の試験だけでは足りません。誤りの割合を測り続け、悪化を知らせる仕組みが必要です。",
+   "notes": [
+    "請求者に不利益を与える対応で、解決になりません。読み取れない様式は、直るまで人の入力に回すのが現実的です。",
+    "見る人が増えても、誰も測っていなければ悪化に気付けません。個人の情報を広く見せるという別の問題も起こります。",
+    "導入の後も条件は変わるので、続けて見守る仕組みが要ります。早く気付ければ、影響が広がる前に直せます。",
+    "性能を知らせるtransparencyの対応です。信頼を得る助けにはなりますが、導入後に増えた誤りには気付けません。"
+   ],
+   "tip": "「後から悪くなった」「誰も気付かなかった」は、運用中の監視が答えです。導入前の試験だけで終える案は外します。",
+   "ref": "https://learn.microsoft.com/en-us/agents/design-guidelines/responsible-ai"
+  },
+  {
+   "id": 44,
+   "case": 9,
+   "domain": "D2",
+   "skill": "How generative AI models work",
+   "q": "照会用のチャットに、300ページの約款の全文と長い会話の履歴を毎回渡したところ、上限を超えたというerrorが出ました。関係するmodelの性質の説明として正しいものはどれですか。",
+   "options": [
+    "一度渡した文書はmodelに記憶され、次からは上限に数えない",
+    "入力のtokenは上限に数えず、出力のtokenだけが数えられる",
+    "入力と出力のtokenの合計が、context windowに収まる必要がある",
+    "文書の長さは関係なく、1日に送る質問の回数だけで上限が決まる"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "modelは文章をtokenに分けて扱い、一度に扱える量の上限をcontext windowと呼びます。入力した文書、会話の履歴、これから作る出力の合計が収まる必要があるため、必要な部分だけを選んで渡す工夫が要ります。",
+   "notes": [
+    "modelは要求ごとに文脈を受け取るので、記憶には残りません。同じ文書を使うなら、必要な部分だけを探して渡します。",
+    "入力もcontext windowを使います。出力だけを抑える設定は別にあり、応答が長くなりすぎるのを防ぐときに使うものです。",
+    "modelが一度に扱えるtokenの量には上限があり、入力も出力も数に入ります。約款の全文と履歴がこの上限を超えています。",
+    "ここで問題なのは1回の要求の量です。一定の時間に使えるtokenの量を定めるquotaもありますが、それは別の制限です。"
+   ],
+   "tip": "「長い文書」「履歴がたまる」でerrorならcontext windowです。入力と出力の合計で数える点を押さえます。",
+   "ref": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens"
+  },
+  {
+   "id": 45,
+   "case": 9,
+   "domain": "D4",
+   "skill": "Model deployment in the Foundry portal",
+   "q": "照会チャットに使うmodelの候補が2つに絞れました。codeを書く前に、同じ質問への答え方と速さを並べて見比べたいと考えています。Foundry portalで行う操作として最も適切なものはどれですか。",
+   "options": [
+    "2つのmodelを別々のagentとして公開し、社員に試してもらう",
+    "Images playgroundを開き、2つのmodelに同じ図を描かせる",
+    "model catalogで2つのmodel cardを開き、説明文を読み比べる",
+    "model playgroundでCompare modelsを使い、同じpromptを送る"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "Foundryのmodel playgroundにはCompare modelsの機能があり、最大3つのmodelに同じpromptを送って、応答の内容や速さを並べて比べられます。codeを書く前に、自社の質問で候補を確かめる目的に合います。",
+   "notes": [
+    "公開は候補を決めて試験を終えた後の段階です。社員の評価を集める方法としては有効ですが、最初の見比べには重すぎます。",
+    "画像の生成を試すための場所です。文章で答える照会チャットの比較には使えず、広告の図案を試す場面で選びます。",
+    "特徴や提供元、対応する機能は分かりますが、自社の質問への答え方は見えません。候補を絞る前の段階で役立ちます。",
+    "複数のmodelを横に並べ、同じpromptへの応答を見比べられます。品質と待ち時間の違いを自分の質問で確かめられます。"
+   ],
+   "tip": "「codeを書く前に」「並べて」ならplaygroundの比較機能です。説明を読むならcatalog、数値の順位ならleaderboardです。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/concepts/concept-playgrounds"
+  },
+  {
+   "id": 46,
+   "case": 10,
+   "domain": "D4",
+   "skill": "Single-agent solution in the Foundry portal",
+   "q": "社員の質問に、社内規程のPDFを根拠にして答えるprompt agentを作ります。portalで行う設定として適切なものを2つ選んでください。（2つ選択）",
+   "options": [
+    "file searchのtoolを加え、規程のfileを検索できるようにする",
+    "web searchのtoolだけを加え、規程の名前で検索させる",
+    "instructionsに、規程を検索して答え、無ければ無いと伝えるよう書く",
+    "instructionsを空にし、規程の全文を社員に貼り付けてもらう",
+    "code interpreterを加え、規程の要点を計算させる"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "why": "prompt agentはmodel、instructions、toolsで作ります。社内の文書を根拠にするにはfile searchで規程を検索できるようにし、instructionsで検索してから答えることと、見つからないときの返し方を決めます。",
+   "notes": [
+    "fileを分割して索引を作り、質問に近い部分を探して答えに使わせるtoolです。社内だけの文書を根拠にできます。",
+    "公開されたwebの情報を探すtoolなので、社内の規程は見つかりません。最新の運賃の相場などを調べるときに合います。",
+    "toolをいつ使うか、見つからないときにどう返すかを示すと、答え方が安定します。agentの役割を決める部分です。",
+    "毎回の手間が大きく、版の古い規程が混ざるおそれもあります。1つの短い文書だけを読ませる試しなら成り立ちます。",
+    "codeを実行して計算やdataの分析をするtoolです。出荷数の集計には役立ちますが、規程の文章を探す目的には合いません。"
+   ],
+   "tip": "社内のfileはfile search、公開情報はweb search、計算はcode interpreterです。toolを足したら、使い方をinstructionsにも書きます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/file-search"
+  },
+  {
+   "id": 47,
+   "case": 10,
+   "domain": "D4",
+   "skill": "Single-agent solution in the Foundry portal",
+   "q": "agentの指示を書き換えたところ、前より答えが悪くなったという声が出ました。変更の前後を見比べ、必要なら元に戻したいと考えています。Foundryのagentの仕組みとして正しいものはどれですか。",
+   "options": [
+    "保存したversionは変わらずに残るので、比べて前の版に戻せる",
+    "保存すると前の設定は上書きされるので、手で書き戻すしかない",
+    "modelを別のものにdeployし直すと、前の指示が自動で戻る",
+    "新しい会話を始めると、前のversionの指示に自動で切り替わる"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Foundryのagentは、保存した内容がversionとして残り、後から書き換わりません。変更すると新しいversionができるため、設定や応答を見比べ、問題があれば前のversionを使うように戻せます。",
+   "notes": [
+    "保存ごとに新しいversionができ、古い版は書き換わりません。設定や同じ質問への答えを比べて、使う版を選べます。",
+    "versionが別に残るため、手で書き戻す必要はありません。保存していない下書きは、portalを離れると失われる点に注意します。",
+    "modelの入れ替えと、agentの指示の履歴は別のものです。応答の質や速さを変えたいときに、modelの変更を検討します。",
+    "会話を始め直しても、使われるagentの版は変わりません。前の話題の影響を消したいときに、新しい会話を始めます。"
+   ],
+   "tip": "「見比べる」「元に戻す」はversionの話です。保存前の下書きだけは残らない、という例外も一緒に覚えます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle"
+  },
+  {
+   "id": 48,
+   "case": 10,
+   "domain": "D4",
+   "skill": "Client application for an agent",
+   "q": "欧州拠点のweb pageから、作成済みのagentを呼びます。長い答えが全部できるまで画面が空白になるという不満があり、次のcodeに直しました。この変更の効果として正しいものはどれですか。\n\nstream = openai.responses.create(\n    input=\"危険物の申告手順は？\",\n    stream=True,\n)\nfor event in stream:\n    if hasattr(event, \"delta\") and event.delta:\n        print(event.delta, end=\"\", flush=True)",
+   "options": [
+    "agentの答えが短く要約され、画面に収まる長さで表示される",
+    "同じ質問の答えが保存され、2回目から検索せずに表示される",
+    "できた部分から順に文字が表示され、待つ間の空白が短くなる",
+    "質問が複数のagentに分けて送られ、早く届いた答えが表示される"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "streamingは、modelが作った文字を、完成を待たずに少しずつ受け取る方法です。agentの設定や答えの内容は変わらず、受け取り方だけが変わります。長い答えでも、最初の文字がすぐ出るので待ち時間が短く感じられます。",
+   "notes": [
+    "deltaは追加分の文字という意味で、内容は要約されません。短くしたいなら、instructionsで長さを指示します。",
+    "保存した答えを再利用する仕組みではありません。よくある質問を速く返したいなら、アプリの側で答えを保存する工夫をします。",
+    "stream=Trueにすると、応答が小さな断片で届きます。届いた分から表示するので、利用者は早く読み始められます。",
+    "1つのagentの応答を分割して受け取っているだけです。複数のagentに分担させる構成は、別に設計が要ります。"
+   ],
+   "tip": "streamは「届け方」、deltaは「追加された分」です。内容、長さ、agentの設定は変わらないと押さえます。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components"
+  },
+  {
+   "id": 49,
+   "case": 10,
+   "domain": "D2",
+   "skill": "Deployment options and configuration parameters",
+   "q": "欧州の社員の質問には個人の情報が含まれるため、推論の処理をEUの区域内に留める決まりがあります。利用は少なく日によって変わるので、使った分だけ払いたいと考えています。最も適したdeploymentの種類はどれですか。",
+   "options": [
+    "Global Standard",
+    "Data Zone Standard",
+    "Data Zone Provisioned",
+    "Global Batch"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "deploymentの種類は、処理する場所と払い方の組み合わせで選びます。Data ZoneはEUや米国などの区域の中で処理し、Standardは使ったtokenの分だけ払います。区域の決まりと変わりやすい利用量の両方を満たします。",
+   "notes": [
+    "使った分だけ払う点は合いますが、処理が世界のどのregionで行われるか決まりません。場所の制約が無い業務なら第一候補です。",
+    "EUなどの区域の中で処理し、使ったtokenの分だけ払う種類です。区域の決まりと、少なく変わりやすい利用量の両方に合います。",
+    "区域の中で処理しますが、処理能力を予約して払う種類です。利用が多く安定していて、一定の速さが要る業務に向いています。",
+    "まとめて非同期で処理する安い種類ですが、処理の区域が決まらず、質問にその場で答えられません。夜間の大量処理に合います。"
+   ],
+   "tip": "場所と払い方の2段で読みます。「区域内」はData Zone、「使った分だけ」はStandard、「予約」はProvisionedです。",
+   "ref": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+  },
+  {
+   "id": 50,
+   "case": 10,
+   "domain": "D3",
+   "skill": "Common AI workload scenarios",
+   "q": "業務支援室の要望のうち、質問に答えるだけの生成AIのchatではなく、agentic AIとして作るのが最も適切なものはどれですか。",
+   "options": [
+    "貨物の写真を見て、箱に破損があるか無いかを判定する",
+    "会議の録音を、文字に起こして記録として残す",
+    "貼り付けた規程の1章を、新入社員向けのやさしい文章に書き直す",
+    "遅延を調べて代わりの便を探し、担当者の承認を得て手配まで進める"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "agentic AIは、目的に向けて次の行動を考え、toolを使って情報を調べたり操作したりします。遅延の確認、代替便の検索、手配という複数の手順が続き、状況で進め方が変わる仕事に向いています。",
+   "notes": [
+    "画像を分類するcomputer visionの仕事です。検品の自動化に使えますが、行動を自分で決めて進める必要はありません。",
+    "音声を文字に変えるspeech recognitionの仕事です。記録を作る場面で役立ちますが、次の行動を選ぶ仕事ではありません。",
+    "渡した文章を1回で変換する仕事で、生成AIのchatで足ります。toolや複数の手順は要らず、agentにする利点は小さいです。",
+    "状況を見て次の行動を決め、toolを使って作業を進める仕事です。複数の手順と外部への働きかけがある点がagentに合います。"
+   ],
+   "tip": "「調べて、決めて、実行する」と動詞が続けばagentです。1回の変換や判定で終わる仕事は、別のworkloadと考えます。",
+   "ref": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/2-generative-ai"
+  }
+ ]
+}
