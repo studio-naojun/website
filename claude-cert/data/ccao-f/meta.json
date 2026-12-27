@@ -32,7 +32,11 @@
    "name_ja": "タスク定義とプロンプティング",
    "weight": 15,
    "count": 11,
-   "skills": []
+   "skills": [
+    "Prompt Construction",
+    "Prompt Diagnosis and Iteration",
+    "Task Decomposition and Sequencing"
+   ]
   },
   {
    "id": "D2",
@@ -40,23 +44,37 @@
    "name_ja": "出力評価と品質管理",
    "weight": 20,
    "count": 14,
-   "skills": []
+   "skills": [
+    "Hallucination Detection and Verification",
+    "Output Adaptation and Format Selection",
+    "Output Evaluation and Fitness for Purpose",
+    "Review Depth and Escalation"
+   ]
   },
   {
    "id": "D3",
    "name_en": "Capability, Model, and Context Selection",
    "name_ja": "機能・モデル・コンテキスト選択",
    "weight": 15,
-   "count": 11,
-   "skills": []
+   "count": 10,
+   "skills": [
+    "Capability Selection",
+    "Context and Memory Management",
+    "Model and Effort Selection"
+   ]
   },
   {
    "id": "D4",
    "name_en": "Workflow Design and Integration",
    "name_ja": "ワークフロー設計と統合",
    "weight": 18,
-   "count": 12,
-   "skills": []
+   "count": 13,
+   "skills": [
+    "Capability Communication",
+    "Delegation and Workflow Redesign",
+    "End-to-End Deliverable Workflows",
+    "Repeatable Workflow Design"
+   ]
   },
   {
    "id": "D5",
@@ -64,7 +82,12 @@
    "name_ja": "設定とナレッジ管理",
    "weight": 15,
    "count": 10,
-   "skills": []
+   "skills": [
+    "Configuration Lifecycle and Degradation",
+    "Connector and Knowledge Management",
+    "Persistent-Instruction Design",
+    "Project Configuration"
+   ]
   },
   {
    "id": "D6",
@@ -72,7 +95,11 @@
    "name_ja": "責任ある利用・データ保護・ガバナンス",
    "weight": 17,
    "count": 12,
-   "skills": []
+   "skills": [
+    "Data Protection in Practice",
+    "Policy, Ethics, and Diligence",
+    "Use-Case Appropriateness"
+   ]
   }
  ]
 }
