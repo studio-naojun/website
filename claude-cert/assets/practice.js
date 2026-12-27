@@ -7,13 +7,15 @@
   var STATE_SUFFIX=CODE==="ccao-f"?"_v3":"_v1";
   var META=null,SETS=[],DOMAINS={},DRAW=0,TOTAL=0,EXAM_ITEMS=0,UNIT="ケース";
   var setNo=1,CASES=[],BANK=[],QS=[],state=null,cache={},timerId=null,lastTick=0,view="workspace",modalCallback=null;
+  var trail=null; // 不正解だけを見直す間の {list:問の位置, domain:分野}。通常はnull
+  var frozen=false;
   var premiseOpen=window.innerWidth>=960;
 
   function $(id){return document.getElementById(id);}
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
   function show(node,on){node.classList.toggle("hidden",!on);}
   function read(key){try{return window.localStorage.getItem(key);}catch(e){return null;}}
-  function write(key,value){try{window.localStorage.setItem(key,value);}catch(e){}}
+  function write(key,value){if(frozen)return;try{window.localStorage.setItem(key,value);}catch(e){}}
   function storageKey(n){return SET_KEY+n+STATE_SUFFIX;}
   function setLabel(){return SETS.length>1?"第"+setNo+"回":"この問題集";}
 
@@ -23,6 +25,12 @@
     try{var saved=JSON.parse(read(storageKey(n)));if(saved&&typeof saved==="object")s=Object.assign(s,saved);}catch(e){}
     ["selections","committed","flags","strikes"].forEach(function(k){if(!s[k]||typeof s[k]!=="object")s[k]={};});
     return s;
+  }
+  /* 引き継ぎなどで、この問に無い選択肢が入っていたら落とす */
+  function fit(){
+    BANK.forEach(function(q){["selections","strikes"].forEach(function(k){
+      if(state[k][q.id])state[k][q.id]=[].concat(state[k][q.id]).filter(function(i){return i>=0&&i<q.options.length;});
+    });});
   }
   function persist(){write(storageKey(setNo),JSON.stringify(state));}
   function save(){persist();renderTabs();}
@@ -42,7 +50,7 @@
     if(typeof state.currentIndex!=="number"||state.currentIndex<0||state.currentIndex>=QS.length)state.currentIndex=0;
   }
   function start(mode,keepFlags){
-    stopTimer();var flags=state.flags;state=blank(mode);if(keepFlags)state.flags=flags;
+    stopTimer();trail=null;var flags=state.flags;state=blank(mode);if(keepFlags)state.flags=flags;
     activate();save();buildDomainFilter();switchView("workspace");renderAll();if(mode==="exam")startTimer();
   }
 
@@ -52,7 +60,11 @@
   function correct(q){var s=selected(q);return s.length===q.answer.length&&q.answer.every(function(i){return s.indexOf(i)>=0;});}
   function letters(list){return list.slice().sort().map(function(i){return KEYS[i];}).join("・");}
 
-  function openModal(title,msg,cb){$("modalTitle").textContent=title;$("modalMsg").textContent=msg;modalCallback=cb;$("modal").showModal();}
+  function openModal(title,msg,cb,risky){
+    $("modalTitle").textContent=title;$("modalMsg").textContent=msg;modalCallback=cb;$("modal").showModal();
+    // 記録が消える操作では、Enterの連打で進まないようキャンセルを先に選んでおく
+    if(risky)$("modalCancel").focus();
+  }
   function closeModal(){modalCallback=null;$("modal").close();}
 
   function stopTimer(){if(timerId!==null){clearInterval(timerId);timerId=null;}}
@@ -103,12 +115,12 @@
     });
   }
   function openSet(n){
-    stopTimer();setNo=n;state=null;write(SET_KEY,String(n));renderTabs();
+    stopTimer();setNo=n;state=null;trail=null;write(SET_KEY,String(n));renderTabs();
     message("問題を読み込んでいます。");show($("workspaceView"),false);show($("reviewView"),false);show($("resultsView"),false);show($("preparing"),false);show($("tools"),false);
     (cache[n]?Promise.resolve(cache[n]):getJSON("set"+n+".json")).then(function(data){
       cache[n]=data;
       if(n!==setNo)return;
-      CASES=data.cases;BANK=data.questions;state=loadState(n);activate();message("");show($("tools"),true);
+      CASES=data.cases;BANK=data.questions;state=loadState(n);fit();activate();message("");show($("tools"),true);
       buildDomainFilter();switchView("workspace");renderAll();
       if(state.mode==="exam"&&!state.examSubmitted)startTimer();
     }).catch(function(e){
@@ -145,14 +157,25 @@
     var target=changed&&window.innerWidth<960?$("caseBox"):$("questionCard");
     target.scrollIntoView({block:"start",behavior:"auto"});
   }
-  function move(step){var i=state.currentIndex+step;if(i>=0&&i<QS.length)goTo(i);}
+  /* 今の並び（通常は全問、見直し中は不正解だけ）での前後の問。無ければ-1 */
+  function neighbor(step){
+    if(!trail){var i=state.currentIndex+step;return i>=0&&i<QS.length?i:-1;}
+    var at=trail.list.indexOf(state.currentIndex)+step;
+    return at>=0&&at<trail.list.length?trail.list[at]:-1;
+  }
+  function move(step){var i=neighbor(step);if(i>=0)goTo(i);}
+  function next(){
+    if(neighbor(1)>=0)move(1);
+    else if(state.mode==="exam"&&!state.examSubmitted)requestSubmit();
+    else{switchView("results");window.scrollTo(0,0);}
+  }
 
   function setMode(mode){
     if(!state||state.mode===mode)return;
     var text=mode==="exam"
       ?setLabel()+"の解答をリセットして、模試（"+EXAM_ITEMS+"問・"+META.minutes+"分・一括採点）を始めます。"+(DRAW?"\n"+CASES.length+"つのシナリオから"+DRAW+"つを無作為に選びます。":"")
       :"練習モードに切り替えます。"+setLabel()+"の解答はリセットされます。";
-    openModal("モード切替",text,function(){start(mode,true);});
+    openModal("モード切替",text,function(){start(mode,true);},true);
   }
   function finishExam(){state.examSubmitted=true;stopTimer();save();renderAll();switchView("results");window.scrollTo(0,0);}
   function requestSubmit(){
@@ -162,7 +185,7 @@
   function requestReset(){
     if(!state)return;
     var redraw=DRAW&&state.mode==="exam";
-    openModal(redraw?"模試をやり直す":"リセット",setLabel()+"の解答・消去・ブックマーク・タイマーをリセットします。"+(redraw?"\nシナリオも選び直します。":""),function(){start(state.mode,false);});
+    openModal(redraw?"模試をやり直す":"リセット",setLabel()+"の解答・消去・ブックマーク・タイマーをリセットします。"+(redraw?"\nシナリオも選び直します。":""),function(){start(state.mode,false);},true);
   }
 
   function choose(q,idx){
@@ -202,7 +225,7 @@
     $("statFlagged").textContent=String(flags);
     $("statAcc").textContent=rev?Math.round(ok/rev*100)+"%":"—";
   }
-  function cell(q,index){
+  function cell(q,index,from){
     var b=el("button","cell",String(index+1));b.type="button";
     var status="未解答";
     if(index===state.currentIndex){b.classList.add("current");b.setAttribute("aria-current","true");}
@@ -210,7 +233,11 @@
     else if(selected(q).length){b.classList.add("answered");status="選択済";}
     if(state.flags[q.id])b.classList.add("flagged");
     b.setAttribute("aria-label","問題"+(index+1)+"、"+status+(state.flags[q.id]?"、ブックマーク":""));
-    b.addEventListener("click",function(){goTo(index);});
+    b.addEventListener("click",function(){
+      if(from!==undefined)trail=from;                             // 問題一覧から開いた
+      else if(trail&&trail.list.indexOf(index)<0)trail=null;      // 設定文の番号から、並びの外へ移った
+      goTo(index);
+    });
     return b;
   }
   function renderPremise(){
@@ -274,8 +301,10 @@
       }
       box.appendChild(row);
     });
-    $("btnPrev").disabled=state.currentIndex<=0;
-    $("btnNext").disabled=state.currentIndex>=QS.length-1;
+    $("btnPrev").disabled=neighbor(-1)<0;
+    $("btnNext").textContent=neighbor(1)<0?"成績 →":"次へ →";
+    show($("trailBar"),!!trail);
+    if(trail)$("trailLabel").textContent="不正解のみ "+(trail.list.indexOf(state.currentIndex)+1)+"/"+trail.list.length+(trail.domain?"（"+trail.domain+"）":"");
     show($("btnCommit"),multi&&!rev&&state.mode==="practice");
     $("btnCommit").disabled=!complete(q);
     show($("btnExplain"),rev);
@@ -302,14 +331,16 @@
   }
 
   function renderReview(){
-    var d=$("reviewDomainFilter").value,f=$("reviewStatusFilter").value,box=$("fullPalette"),shown=0;box.textContent="";
+    var d=$("reviewDomainFilter").value,f=$("reviewStatusFilter").value,box=$("fullPalette"),list=[];box.textContent="";
     QS.forEach(function(q,index){
       if(d!=="ALL"&&q.domain!==d)return;
       if(f==="FLAGGED"&&!state.flags[q.id])return;
       if(f==="UNANSWERED"&&complete(q))return;
       if(f==="WRONG"&&!(revealed(q)&&!correct(q)))return;
-      shown++;box.appendChild(cell(q,index));
+      list.push(index);
     });
+    var from=f==="WRONG"?{list:list,domain:d==="ALL"?"":d}:null,shown=list.length;
+    list.forEach(function(index){box.appendChild(cell(QS[index],index,from));});
     $("reviewCountLabel").textContent=(SETS.length>1?"第"+setNo+"回：":"")+"表示中 "+shown+" / "+QS.length+"問"+(shown?"":"。条件に合う問題はありません。");
   }
   function renderResults(){
@@ -354,7 +385,8 @@
   on("btnReset",requestReset);on("btnRetake",requestReset);
   on("btnTogglePremise",function(){premiseOpen=!premiseOpen;renderPremise();});
   on("btnFlag",toggleFlag);
-  on("btnPrev",function(){move(-1);});on("btnNext",function(){move(1);});
+  on("btnPrev",function(){move(-1);});on("btnNext",next);
+  on("btnTrailEnd",function(){trail=null;renderQuestion();$("btnNext").focus({preventScroll:true});});
   on("btnExplain",function(){$("explanationBox").scrollIntoView({block:"start"});});
   on("btnCommit",commit);on("btnSubmitExam",requestSubmit);
   on("btnBackFromReview",function(){switchView("workspace");});on("btnBackFromResults",function(){switchView("workspace");});
@@ -377,7 +409,7 @@
   on("modalCancel",closeModal);
   on("modalOk",function(){var cb=modalCallback;closeModal();if(cb)cb();});
   document.addEventListener("keydown",function(e){
-    if(!state||view!=="workspace"||$("modal").open||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!state||view!=="workspace"||document.querySelector("dialog[open]")||e.ctrlKey||e.metaKey||e.altKey)return;
     if(["SELECT","INPUT","TEXTAREA"].indexOf(e.target.tagName)>=0)return;
     var q=QS[state.currentIndex],k=e.key.toUpperCase();
     var map={"1":0,"2":1,"3":2,"4":3,"5":4,A:0,B:1,C:2,D:3,E:4};
@@ -386,6 +418,9 @@
     else if(e.key==="ArrowRight")move(1);
     else if(k==="F")toggleFlag();
   });
+
+  // 引き継いだ記録で読み直す直前。以後は何も保存しない
+  window.addEventListener("claude-cert-import",function(){stopTimer();frozen=true;});
 
   getJSON("meta.json").then(function(meta){
     META=meta;SETS=meta.sets||[1];DRAW=meta.mode==="scenario-draw"?meta.draw:0;

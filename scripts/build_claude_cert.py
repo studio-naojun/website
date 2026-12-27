@@ -41,6 +41,9 @@ TOPICS=[
 ]
 RAMP=[(0,(222,233,252)),(18/34,(98,144,232)),(20/34,(60,106,206)),(1,(14,40,112))]  # 単一色相（青）の濃淡。中間は数字が読めるコントラストで選んだ段
 
+# 引き継ぎURLを読むときに、記録の値を確かめる上限
+LIMITS={c:{'sets':m['sets'],'items':m['cases']*m['perCase'],'cases':m['cases'],'draw':m['draw'] or 0,'sec':m['minutes']*60} for c,m in META.items()}
+
 def domains(c):return {d['id']:d for d in META[c]['domains']}
 def bank(c):return sum(d['count'] for d in META[c]['domains'])*len(META[c]['sets'])
 def exam_items(c):m=META[c];return m['draw']*m['perCase'] if m['draw'] else sum(d['count'] for d in m['domains'])
@@ -76,6 +79,7 @@ def page(path,title,desc,css,body,scripts,current=None,faq=None,about=None):
     nav=''.join(f'<a href="/claude-cert/{c}/"'+(' aria-current="page"' if c==current else '')+f'>{e(META[c]["code"])}</a>' for c in CODES)
     links=''.join(f'<link rel="stylesheet" href="/claude-cert/assets/{n}?v={ver(n)}">\n' for n in css)
     js=''.join(f'<script src="/claude-cert/assets/{n}?v={ver(n)}" defer></script>\n' for n in scripts)
+    js+=f'<script src="/claude-cert/assets/transfer.js?v={ver("transfer.js")}" data-exams="{e(json.dumps(LIMITS,separators=(",",":")))}" defer></script>\n'
     return f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -108,7 +112,7 @@ def page(path,title,desc,css,body,scripts,current=None,faq=None,about=None):
 {body}
 <footer class="foot"><div class="wrap">
 <div><b>{NAME}</b><p>NAOJUN STUDIOSが作る、非公式の学習サイトです。Anthropic・Pearson VUEとは関係ありません。「Claude」はAnthropicの商標です。</p></div>
-<nav aria-label="このサイト"><b>このサイト</b><ul><li><a href="/claude-cert/#exams">5つの試験</a></li><li><a href="/claude-cert/#coverage">出題範囲の違い</a></li><li><a href="/claude-cert/#study">学習の進め方</a></li><li><a href="/claude-cert/#made">問題の作り方</a></li></ul></nav>
+<nav aria-label="このサイト"><b>このサイト</b><ul><li><a href="/claude-cert/#exams">5つの試験</a></li><li><a href="/claude-cert/#coverage">出題範囲の違い</a></li><li><a href="/claude-cert/#study">学習の進め方</a></li><li><a href="/claude-cert/#made">問題の作り方</a></li><li><button type="button" data-transfer hidden>記録の引き継ぎ</button></li></ul></nav>
 <nav aria-label="NAOJUN STUDIOS"><b>NAOJUN STUDIOS</b><ul><li><a href="/">スタジオのトップ</a></li><li><a href="/contact/">誤りの報告・お問い合わせ</a></li><li><a href="/privacy/">プライバシー</a></li></ul></nav>
 <p class="foot__end">© 2026 NAOJUN STUDIOS</p>
 </div></footer>
@@ -216,8 +220,8 @@ def hub():
 <li>公式ガイドの範囲・比重・公開例題の難しさに合わせて書き下ろしています。公式の例題や実際の試験問題は写していません。</li>
 <li>問題と解説はAIで作り、別のAIが答えを見ずに解き直して確認しています。人の専門家の監修は受けていません。</li>
 <li>換算スコアは練習用の目安です。公式の採点方法は公表されておらず、このサイトの点数は合格を保証しません。</li>
-<li>解答の記録はお使いのブラウザの中だけに保存されます。</li></ul>
-<p class="note" style="margin-top:14px">誤りを見つけたら<a href="/contact/">お問い合わせ</a>から知らせてください。</p></section></div></div>
+<li>解答の記録はお使いのブラウザの中だけに保存されます。別のブラウザへは、引き継ぎURLを作って移せます。</li></ul>
+<p class="note" style="margin-top:14px">誤りを見つけたら<a href="/contact/">お問い合わせ</a>から知らせてください。</p><p style="margin-top:14px"><button type="button" class="btn" data-transfer hidden>記録の引き継ぎ</button></p></section></div></div>
 </main>'''
     faq=[
         ('Claude認定試験にはどのような試験がありますか？','AssociateのCCAO-F、DeveloperのCCDV-F・CCDV-P、ArchitectのCCAR-F・CCAR-Pの5試験があります。前提条件はなく、Professionalから受験することもできます。'),
@@ -253,13 +257,14 @@ def practice(c):
 <li>{multi}</li>
 <li>{scored}</li>
 <li>模試で安定して80%以上が、この問題集での目安です。</li>
+<li>記録はこのブラウザの中だけに保存されます。別のブラウザで続けるときは「引き継ぎ」でURLを作って開きます。</li>
 <li>非公式の教材です。実際の試験問題ではありません。問題と解説はAIで作り、別のAIが解き直して確認しています。人の専門家の監修は受けていません。</li></ul></details>
 <details class="about"><summary>{code}の出題分野と比重・他試験との比較</summary><ul>
 {domain_lis}
 <li>5試験の横断比較：<a href="/claude-cert/#coverage">出題範囲の違いを見る</a>　他試験：{other_links}</li></ul></details></div>
 <div class="sets hidden" id="setTabs" role="group" aria-label="回の切り替え"></div>
 <div class="tools hidden" id="tools"><div class="seg" role="group" aria-label="モード"><button type="button" class="tb" id="btnModePractice" aria-pressed="true">練習</button><button type="button" class="tb" id="btnModeExam" aria-pressed="false">模試（{m["minutes"]}分）</button></div>
-<button type="button" class="tb" id="btnReview">問題一覧</button><button type="button" class="tb" id="btnResults">成績</button><button type="button" class="tb" id="btnReset">リセット</button><span id="timerPill" class="timer" role="timer" aria-label="残り時間"></span></div>
+<button type="button" class="tb" id="btnReview">問題一覧</button><button type="button" class="tb" id="btnResults">成績</button><button type="button" class="tb" id="btnReset">リセット</button><button type="button" class="tb" data-transfer hidden>引き継ぎ</button><span id="timerPill" class="timer" role="timer" aria-label="残り時間"></span></div>
 <p id="loadMsg" role="status">問題を読み込んでいます。</p>
 <noscript><p class="empty">問題の表示にはJavaScriptを有効にしてください。</p></noscript>
 <section class="empty hidden" id="preparing"><h2>{code}の問題は準備中です</h2><p>公開までは、公式ガイドの出題範囲と例題から始めてください。</p>
@@ -268,7 +273,7 @@ def practice(c):
 <aside class="case" id="caseBox" aria-label="設定文"><button type="button" class="case__bar" id="btnTogglePremise" aria-expanded="false" aria-controls="premiseBody"><span id="caseBadge"></span><span id="premiseToggleLabel"></span></button>
 <h2 id="caseTitle"></h2><div class="case__body" id="premiseBody"><p id="caseRole"></p><ul id="caseContextList"></ul><div class="pills" id="caseQPills"></div>
 <div class="stats"><div>解答済<b id="statAnswered"></b></div><div>ブックマーク<b id="statFlagged">0</b></div><div>正答率<b id="statAcc">—</b></div></div></div></aside>
-<section id="questionCard" aria-label="問題"><div class="qhead"><p class="tags"><b id="qNumTag"></b><span id="qDomainTag"></span><br><span id="qSkillTag" lang="en"></span></p><button type="button" class="tb" id="btnFlag" aria-pressed="false">☆ ブックマーク</button></div>
+<section id="questionCard" aria-label="問題"><div class="trail hidden" id="trailBar"><b id="trailLabel"></b><button type="button" class="tb" id="btnTrailEnd">通常の順番に戻る</button></div><div class="qhead"><p class="tags"><b id="qNumTag"></b><span id="qDomainTag"></span><br><span id="qSkillTag" lang="en"></span></p><button type="button" class="tb" id="btnFlag" aria-pressed="false">☆ ブックマーク</button></div>
 <div class="q" id="qText"></div><p class="need hidden" id="needTip"></p><div class="opts" id="optionsContainer"></div>
 <div class="exp hidden" id="explanationBox" aria-live="polite"></div>
 <p class="note hint">キーボード：A〜E（または1〜5）で解答、←・→で移動、Fでブックマーク。右の「×」で選択肢を消去できます。</p>

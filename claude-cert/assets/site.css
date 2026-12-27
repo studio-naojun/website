@@ -53,6 +53,23 @@ a:hover{color:var(--blue-2);text-decoration-thickness:2px}
 .btn--main:hover:not(:disabled){background:var(--blue-2);color:#fff}
 .btn:disabled{border-color:var(--rule);background:var(--tint);color:var(--ink-2);cursor:not-allowed}
 
+.tb{font:inherit;font-size:.875rem;font-weight:700;line-height:1.4;min-height:44px;padding:8px 14px;border:1px solid var(--edge);border-radius:4px;background:var(--paper);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.tb:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.tb[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tb small{margin-left:6px;font-weight:400;font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:16px}
+.dlg{width:min(100% - 32px,460px);padding:24px;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink)}
+.dlg::backdrop{background:rgba(18,26,46,.55)}
+.dlg h2{font-size:1.1875rem;margin-bottom:8px}
+.dlg p{white-space:pre-line}
+.dlg .bar{position:sticky;bottom:-24px;margin-block:8px -24px;padding-block:12px 24px;background:var(--paper)}
+.dlg h2:focus{outline:0}
+.dlg__list{list-style:none;padding:0;margin-block:12px;font-size:.875rem;line-height:1.7}
+.dlg__list li{padding-block:6px;border-top:1px solid var(--rule)}
+.dlg__list b{display:block}
+.dlg__url{display:block;width:100%;margin-block:12px;padding:10px;border:1px solid var(--edge);border-radius:4px;background:var(--tint);color:var(--ink);font:1rem/1.5 var(--mono);word-break:break-all;resize:none}
+.dlg__said{flex:1 0 100%;font-weight:700;color:var(--ok)}
+
 .foot{margin-top:96px;background:var(--ink);color:#dfe5f3;font-size:.875rem}
 .foot .wrap{padding-block:48px 40px;display:grid;gap:32px}
 .foot a{color:#fff}
@@ -60,6 +77,7 @@ a:hover{color:var(--blue-2);text-decoration-thickness:2px}
 .foot b{display:block;color:#fff;font-size:1rem;margin-bottom:8px}
 .foot ul{list-style:none;padding:0}
 .foot li a{display:inline-flex;align-items:center;min-height:44px}
+.foot li button{min-height:44px;padding:0;border:0;background:none;color:#fff;font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}
 .foot__end{border-top:1px solid #3a4560;padding-top:20px}
 @media (min-width:800px){.foot .wrap{grid-template-columns:1.6fr 1fr 1fr;gap:48px}.foot__end{grid-column:1/-1}}
 
