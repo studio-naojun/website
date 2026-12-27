@@ -428,24 +428,24 @@
    "case": 2,
    "domain": "D3",
    "skill": "CLAUDE.md Hierarchy and Modular Organization",
-   "q": "全30個のrepositoryで、製品の署名用の鍵があるfolderをClaudeに読ませないことになりました。各repositoryのCLAUDE.mdに「読まないこと」と書きましたが、新しいrepositoryで書き忘れがあり、書いてある場所でも1度読まれました。開発者が個別に外せないことも条件です。最も適切な方法はどれですか。",
+   "q": "このrepositoryには、製品の署名用テスト鍵が入った signing-keys/ ディレクトリがあります。rootのCLAUDE.mdに「signing-keys/は読まないこと」と書きましたが、長い調査の途中でClaudeがRead toolで1度読み取ってしまいました。新しいメンバーがcloneした環境でも全員に適用され、かつReadやGrepなどClaudeのファイル用toolによる読み取りを、モデルの判断に頼らず拒否できる設定はどれですか。",
    "options": [
-    "各repositoryの .claude/settings.json に、読み取りの拒否を足す",
-    "組織で配布するmanaged settingsに、そのfolderの読み取りの拒否を書く",
-    "組織で配布するCLAUDE.mdに、そのfolderを読まないことと理由を書く",
-    "各開発者の ~/.claude/settings.json に、読み取りの拒否を書いてもらう"
+    "repository直下の .claudeignore に signing-keys/ を1行書き、Gitで全員に共有して対象から外す",
+    "repositoryの .claude/settings.json に signing-keys/ の読み取り拒否規則を書き、共有する",
+    "各開発者の ~/.claude/settings.json に読み取り拒否規則を書く手順をwikiに載せる",
+    ".claude/rules/keys.md に paths: [\"signing-keys/**\"] と禁止の理由を書き、共有する"
    ],
    "answer": [
     1
    ],
-   "why": "条件は「全員に届く」「外せない」「必ず止める」の3つです。CLAUDE.mdは指示なので止める力がなく、projectや個人の設定は漏れます。組織で配布するsettingsの拒否だけが、全てを満たします。",
+   "why": "CLAUDE.mdやrulesはモデルへの指示で、強制力はありません。.claude/settings.json の拒否規則は、cloneした全員に適用され、ファイル用toolと、catなど認識されるcommandでの読み取りを拒否します。ただし、scriptが内部でファイルを開く経路までは防げないため、そこも止めるならsandboxを併用します。",
    "notes": [
-    "拒否は確実になりますが、新しいrepositoryでの書き忘れは残ります。特定のrepositoryだけの規則なら、この場所が正解です。",
-    "全員に届き、外せず、判断にも左右されません。",
-    "全員に届きますが、指示なので守る保証がありません。社内の書き方の方針のような、守ってほしい考え方の共有に向きます。",
-    "設定漏れが起き、本人が外すこともできます。自分だけに必要な制限を、全projectにかけたい場合の置き場所です。"
+    "Claude Codeは .claudeignore を読まないため、書いても何も止まりません。既にこのファイルがある場合は、中の項目を読み取りの拒否規則へ移すと、意図した働きになります。",
+    "強制力のある拒否規則をGitで共有するため、cloneした全員の環境で、Claudeのファイル用toolによる読み取りを拒否できます。",
+    "個人設定はバージョン管理で共有されず、新規メンバーの設定漏れが起きます。特定の開発者だけに適用したい個人用の制限なら ~/.claude/ が適切です。",
+    "path指定のruleもモデルへの指示であり、しかも対象ファイルを読んだときに読み込まれるため、読み取りを拒否する仕組みではありません。対象ファイルを編集するときの規約を伝える用途に使います。"
    ],
-   "tip": "「知らせる」はCLAUDE.md、「止める」は設定の拒否です。さらに、誰に届き、誰が外せるかで、置く階層を選びます。"
+   "tip": "「指示（CLAUDE.md / rules）」と「強制（settingsの権限規則・hook）」、「共有（project）」と「個人（user）」の2軸で選びます。Readの拒否規則は任意のsubprocessまでは止めない点も押さえます。"
   },
   {
    "id": 17,

@@ -1753,7 +1753,7 @@
     "--output-format json だけを付け、resultの文章を正規表現で読む",
     "promptに正しいJSONの例を5つ加え、前置きを書かないようにさらに強く求める",
     "正規表現で失敗したときは同じjobを3回まで再実行し、読めた結果だけを使う形にしておく",
-    "--json-schema で出力の形を指定し、structured_outputを読む"
+    "--output-format jsonと--json-schemaで指定項目を読む"
    ],
    "answer": [
     3
