@@ -6,6 +6,7 @@ on:
       - 'tools/jan/**'
       - 'assets/js/jan-search.js'
       - 'assets/css/jan-search.css'
+      - 'tests/test_jan*.py'
       - 'index.html'
       - 'works/index.html'
       - '.github/workflows/jan-search-smoke.yml'
@@ -36,8 +37,8 @@ jobs:
           node --check assets/js/jan-search.js
           node --check tools/jan/ci-smoke.mjs
 
-      - name: JAN example link regression
-        run: python3 -m unittest discover -s tests -p test_jan_quickstart.py
+      - name: JAN design and example regression
+        run: python3 -m unittest discover -s tests -p 'test_jan*.py'
 
   browser-smoke:
     runs-on: ubuntu-latest

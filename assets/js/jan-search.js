@@ -7,6 +7,8 @@
   const status = document.getElementById('search-status');
   const storeSearch = document.getElementById('store-search');
   const storeTabs = document.getElementById('store-tabs');
+  const storePanel = document.getElementById('store-panel');
+  const resultsTitle = document.getElementById('jan-results-title');
   const storeName = document.getElementById('store-name');
   const storeDescription = document.getElementById('store-description');
   const storeLink = document.getElementById('store-link');
@@ -132,6 +134,7 @@
   const showError = (message) => {
     error.textContent = message;
     error.hidden = !message;
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
   };
 
   const buildTabs = () => {
@@ -147,6 +150,7 @@
       link.rel = 'noopener noreferrer';
       link.setAttribute('role', 'tab');
       link.setAttribute('aria-controls', 'store-panel');
+      link.setAttribute('aria-describedby', 'jan-store-help');
       link.setAttribute('aria-selected', index === activeStoreIndex ? 'true' : 'false');
       link.tabIndex = index === activeStoreIndex ? 0 : -1;
       link.textContent = store.name;
@@ -160,6 +164,7 @@
     const store = stores[activeStoreIndex];
     if (!store || !currentQuery) return;
 
+    storePanel.setAttribute('aria-labelledby', `store-tab-${store.id}`);
     storeName.textContent = store.name;
     storeDescription.textContent = store.description;
     storeLink.href = store.buildUrl(currentQuery);
@@ -181,6 +186,11 @@
   };
 
   function handleTabKeydown(event) {
+    if (event.key === ' ') {
+      event.preventDefault();
+      event.currentTarget.click();
+      return;
+    }
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return;
     event.preventDefault();
 
@@ -194,7 +204,7 @@
     currentQueryEl.textContent = query;
     storeSearch.hidden = false;
     copyQueryButton.hidden = false;
-    status.textContent = '店舗名を押すと、この検索語の結果を新しいWindowで開きます。';
+    status.textContent = `${stores.length}件の販売店への検索リンクを用意しました。`;
     buildTabs();
     renderStore();
 
@@ -210,13 +220,16 @@
 
     if (!query) {
       showError('検索キーワードを入力してください。');
+      input.focus();
       return false;
     }
 
     showError('');
     showStoreSearch(query);
     if (shouldScroll) {
-      document.getElementById('results-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      resultsTitle?.focus({ preventScroll: true });
+      document.getElementById('results-section')?.scrollIntoView({ behavior, block: 'start' });
     }
     return true;
   };
@@ -264,6 +277,7 @@
     scannerDialog.hidden = false;
     document.body.style.overflow = 'hidden';
     scannerStatus.textContent = 'カメラを起動しています…';
+    scannerClose.focus();
 
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
       scannerStatus.textContent = 'このブラウザではカメラを利用できません。検索キーワードを入力してください。';
@@ -316,7 +330,15 @@
     if (event.target === scannerDialog) closeScanner();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !scannerDialog.hidden) closeScanner();
+    if (scannerDialog.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeScanner();
+    } else if (event.key === 'Tab') {
+      // The scanner has one actionable control. Keep focus inside the modal.
+      event.preventDefault();
+      scannerClose.focus();
+    }
   });
 
   const params = new URLSearchParams(window.location.search);
