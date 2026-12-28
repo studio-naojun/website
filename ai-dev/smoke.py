@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 from html.parser import HTMLParser
 import json
+import hashlib
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -24,6 +25,45 @@ class Links(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "a":
             self.links.append(dict(attrs))
+
+
+def validate_href(url: str) -> None:
+    """Reject malformed/unsafe rendered hrefs, not merely non-HTTPS schemes."""
+    assert not re.search(r"[\s\x00-\x1f\x7f`<>\\]", url), url
+    try:
+        parsed = urlsplit(url)
+        port = parsed.port
+    except ValueError as exc:
+        raise AssertionError("Malformed link") from exc
+    if not parsed.scheme:
+        assert not parsed.netloc and not url.startswith("//"), url
+        return
+    assert parsed.scheme == "https" and parsed.hostname and parsed.username is None and parsed.password is None, url
+    assert port in (None, 443), url
+    try:
+        host = parsed.hostname.encode("idna").decode("ascii").lower()
+    except UnicodeError as exc:
+        raise AssertionError("Malformed hostname") from exc
+    labels = host.split(".")
+    assert len(labels) >= 2 and len(host) <= 253 and re.search(r"[a-z]", labels[-1]), url
+    assert all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", x) for x in labels), url
+    assert not host.endswith((".local", ".localhost", ".internal", ".test", ".invalid")), url
+
+
+# The only pre-existing malformed source link as of the 2026-12-28
+# correction. This is not a general bypass: exact issue, exact href, exactly
+# one occurrence, and exact unchanged paragraph. It is visible in smoke output
+# and must not silently allow a new or altered bad link.
+LEGACY_HREF_ISSUE = "ai-dev/daily/2026-11-16/index.html"
+LEGACY_HREF = "https://github.blog/changelog/2026-11-02-<code>pull_request_target</code>-blocked-by-default-december-2/"
+LEGACY_HREF_PARAGRAPH_SHA256 = "781108181b988f59ed12e484c06990b60c37f3f2d4d1bc0aaf87ba5dd3247e03"
+
+
+def exact_legacy_href(article_path: str, article: str, url: str) -> bool:
+    if article_path != LEGACY_HREF_ISSUE or url != LEGACY_HREF or article.count(url) != 1:
+        return False
+    lines = [line for line in article.splitlines() if url in line]
+    return len(lines) == 1 and hashlib.sha256(lines[0].encode()).hexdigest() == LEGACY_HREF_PARAGRAPH_SHA256
 
 
 def load_hiatus_dates(path: Path = HIATUS_FILE) -> set[date]:
@@ -158,7 +198,13 @@ def validate() -> None:
         assert "https://" in article and "source-note" in article
         assert "更新履歴" in article
         for link in Links(article).links:
-            url = (link.get("href") or "").strip()
+            url = link.get("href") or ""
+            try:
+                validate_href(url)
+            except AssertionError:
+                if not exact_legacy_href(article_file.relative_to(ROOT).as_posix(), article, url):
+                    raise
+                print("WARNING: historical 2026-11-16 source link defect retained unchanged; separate correction required")
             parsed = urlsplit(url)
             if parsed.scheme in {"http", "https"}:
                 assert parsed.scheme == "https", url
