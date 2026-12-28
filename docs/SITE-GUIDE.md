@@ -56,6 +56,8 @@ python scripts/build_discovery.py --check
 
 ## 5. リンク・SNS・運用
 
+新規・重要な公開の広報計画、理由付きskip、実Pages/LIVE後の検索通知・許可済み告知、受領と7/28日効果測定は [PROMOTION-RUNBOOK.md](PROMOTION-RUNBOOK.md) を正本とする。技術修正・訂正・休刊・私的対象は宣伝のために増やさない。
+
 - 公式YouTubeとストアのURLの正は `content/site.json`。Organization の `sameAs` は YouTube、Bluesky、STORES のみ。
 - 新しいタブで開くリンクは、その旨を支援技術に伝え `rel="noopener noreferrer"` を付ける。
 - 中学受験・投資の一覧は静的HTMLに記事リンクを持たせる（JavaScriptだけに依存しない）。
