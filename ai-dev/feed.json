@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T13:05:57+09:00",
+  "updated_at": "2026-12-28T14:19:57+09:00",
   "entries": [
     {
       "id": "daily-2026-12-28",
       "type": "daily",
       "published_at": "2026-12-28",
-      "updated_at": "2026-12-28T13:05:57+09:00",
+      "updated_at": "2026-12-28T14:19:57+09:00",
       "first_published_at": "2026-12-28",
       "title": "AI開発・セキュリティ日報｜2026年12月28日号",
       "summary": "PyPI「adalflow」1.1.5〜1.1.13の悪性配布（P0）に加え、Vim端末版・Adminer・Kerasの重大脆弱性とClaude/Cloudflare障害の安全な確認・対処を整理。",

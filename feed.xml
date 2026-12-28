@@ -5,13 +5,13 @@
   <link rel="self" href="https://naojun.jp/feed.xml"/>
   <link rel="alternate" href="https://naojun.jp/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
-  <updated>2026-12-28T13:05:57+09:00</updated>
+  <updated>2026-12-28T14:19:57+09:00</updated>
   <entry>
     <title>AI開発・セキュリティ日報｜2026年12月28日号</title>
     <id>https://naojun.jp/ai-dev/daily/2026-12-28/</id>
     <link href="https://naojun.jp/ai-dev/daily/2026-12-28/"/>
-    <updated>2026-12-28T13:05:57+09:00</updated>
-    <published>2026-12-28T13:05:57+09:00</published>
+    <updated>2026-12-28T14:19:57+09:00</updated>
+    <published>2026-12-28T14:19:57+09:00</published>
     <category term="ai-dev"/>
     <summary>PyPI「adalflow」1.1.5〜1.1.13の悪性配布（P0）に加え、Vim端末版・Adminer・Kerasの重大脆弱性とClaude/Cloudflare障害の安全な確認・対処を整理。</summary>
   </entry>
