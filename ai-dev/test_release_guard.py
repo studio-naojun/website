@@ -164,6 +164,14 @@ class SourceHrefTests(unittest.TestCase):
         for href in ("https://`","https:///host.org","https://localhost/x","https://user@host.org/x","https://bad..org/x","https://host.org/a b","http://host.org","javascript:alert(1)","//host.org/a"):
             with self.subTest(href=href):
                 with self.assertRaises(AssertionError):smoke.validate_href(href)
+    def test_legacy_exception_is_exact_unchanged_paragraph_and_single_issue(self):
+        article=(smoke.ROOT/smoke.LEGACY_HREF_ISSUE).read_text()
+        self.assertTrue(smoke.exact_legacy_href(smoke.LEGACY_HREF_ISSUE,article,smoke.LEGACY_HREF))
+        self.assertFalse(smoke.exact_legacy_href("ai-dev/daily/2026-12-28/index.html",article,smoke.LEGACY_HREF))
+        self.assertFalse(smoke.exact_legacy_href(smoke.LEGACY_HREF_ISSUE,article+smoke.LEGACY_HREF,smoke.LEGACY_HREF))
+        self.assertFalse(smoke.exact_legacy_href(smoke.LEGACY_HREF_ISSUE,article.replace("11月2日公式告知","変更"),smoke.LEGACY_HREF))
+        with self.assertRaises(AssertionError):smoke.validate_href(smoke.LEGACY_HREF)
+
     def test_good_https_query_and_fragment_and_internal_nav(self):
         for href in ("https://www.cve.org/CVERecord?id=CVE-2026-14284#detail","https://github.com/vendor/project/files?q=a%20b","/ai-dev/","#section","daily/2026-12-28/"):
             smoke.validate_href(href)
