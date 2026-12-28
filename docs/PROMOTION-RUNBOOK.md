@@ -55,7 +55,19 @@ python docs/promotion/validate_plan.py /path/to/private-distribution-plan.json
 
 - `scripts/release_gate.py` と `scripts/notify_discovery.py` は、最後に受領確認済みの正規ページ単位の内容SHAと最新main/成功deploy/実GETを比べ、途中のpushイベントが消えても未受領の差分を取りこぼさない。mtime、共通ヘッダー/フッター・「ほかの号」の生成導線・CSS・共通navigation/analytics JSだけの差、サイト限定AIしりとりは自動の検索通知対象外。ページ固有JS・設定、および現行各試験ページの個別問題データは実公開依存artifactとして差分と実GETを確認する。その他の間接データだけの重要更新では担当が正規ページの利用者価値/内容も更新し、事前の計画と対象URLを明示する（任意の全資産をページ差分として扱わない）。初回は実公開が確認された固定seedをbaselineと記録し、全既存URLを送信済みと偽らず、また全URLを再通知しない。更新された公開ページだけのIndexNow、実feed変更のWebSubは別々の受領。削除URLは以前の公開canonicalの実ソース・mainでの削除・成功deploy・実404/410を全て確認する。移転301やnoindex切替は自動で削除通知しない。
 - 既存Pulseの `contents:write` 権限だけを使い、専用 `refs/heads/naojun-discovery-checkpoint` のJSON1ファイルに公開canonical・内容SHA/デプロイSHA・HTTP状態・時刻だけを保持する。main・Pagesや他の配信キューには書かない。秘密、承認ID、個別統計、非公開URL、外部応答の生データは記録しない。非force fast-forward CASで送信前claimと実受領を確定し、並行run・失われた受領を再送の根拠にしない。refが不在かつ公開内容がseedから変わっているときは失われた受領の可能性として保留し、勝手にreseedしない。
-- IndexNow 200/202は受付であり検索登録ではない。429はRetry-Afterと既存枠で最低1時間待つ。403/422等の明示拒否や認証不明は他endpointで迂回しない。通信切断/5xx/受領保存失敗は `unknown/inflight` として保留し、同じURL/別feedの成功受領を盲目的に再送しない。新規送信失敗と既確認の保留（held_previous、完了ではないが新たな失敗を発生させない）を区別し、無衝突の別URL・別媒体は既存権限の範囲で継続できる。HUBに実理由を残し、手動修正は実事実と個別承認に基づく。自動の新しいcron、APIキー、DB、課金を追加しない（既存の時刻2つを利用）。
+- IndexNow 200/202は受付であり検索登録ではない。429はRetry-Afterと既存枠で最低1時間待つ。403/422等の明示拒否や認証不明は他endpointで迂回しない。[IndexNow公式仕様](https://www.indexnow.org/documentation) の422はURL/host不一致とkey schemaの両方があり、403も応答だけでは個々の原因を断定できない。現行adapterは集約HTTP statusだけを受けるので、証拠のない4xx（429を除く）はchannel全体の拒否として停止。URLが特定された明示的な拒否と区別する（現行endpointではexact target証拠未取得、推測でscopeを狭めない）。別channel、無衝突の対象は既存権限内で継続。通信切断/5xx/受領保存失敗は `unknown/inflight`。同一URL・同じ内容signature、または同一feed SHAの自動再送は禁止。異なる意味内容・feed SHAは全体の拒否/429がない場合に限り、従来どおり新しいLIVE照合とCAS claimのうえ1回だけ送信可能（既存429 cooldown後の再試行は別）。昔の不明signatureが再出現しても再送しない。台帳schema 2はsignatureごとの全試行と既存schema 1受領/成功・baselineを保持。旧refの読取だけではmigrationを保存しない。自動の新cron、APIキー、DB、課金は追加しない。
+- Receiptの `delivery_complete:false` は未達。新たな失敗、集約またはURL明示拒否、retry_once消費済み、checkpoint失敗は `attention_required:true`・非0。`held_previous` の通信不明/429は最初の既存試行時刻を基準に2時間以上（既存1時間枠2回相当）で非0。実証できた通常のdeploy待ち (`pending_live`) および次の bounded batch は、exact current mainと受領済みcheckpointを読み取って、未受領の正規ページ/実feedの「現signatureが連続して存在する最初の内容変更commit」をfirst-parent履歴で確認し、未達の最古時刻から2時間未満だけ通常待機として扱う。別ページ・共通ナビ・文書/コードだけの新しいcommitで未達の時刻を若返らせない。未受領対象が無いdeployだけの待機ではexact mainのcommit時刻を使う。履歴不足・履歴探索上限40/対象20・時刻不明または2時間以上は非0。以前のchannel/対象の拒否・不明保留はdeploy待ちでも読み取りで可視化する。未証明の待ち（認証・取得・不明な公開SHA/状態）、明示的な生成不一致も非0。新規送信無しでも保持中の集約拒否を非0で可視化し、原因が未判明ならHUBにその通り記載。通常Pages deploy中の短い待機を新規障害と捏造しない。
+
+#### 個別の復旧（通常の配信とは別、Jun承認が必要）
+
+既存の正規 `Discovery Pulse` の **workflow_dispatch** で、Jun本人のアカウントによる実際の個別承認・実対象とcheckpoint最新SHAを照合してから `discovery_recovery` を入力する。通常実行時は空欄。承認記録/秘密は公開workflow入力には置かず、private承認記録で確認する。入力欄には公開checkpoint SHA、channel (`indexnow`/`websub`)、正規対象URL（WebSubは `https://naojun.jp/feed.xml`）、HTTP送信時の意味内容signature（削除は `deleted`）、action (`release`/`retry_once`) のみ。実値は直前に既存checkpointから読み、例示値で実行しない。次は**形式のみ**：
+
+```json
+{"action":"release","channel":"indexnow","url":"https://naojun.jp/","signature":"<exact 64hex>","checkpoint":"<exact 40hex>"}
+```
+
+- `release` が安全な既定：旧未確定/拒否signatureを `abandoned` として保持し永久に自動再送しない。実送信0、accepted偽造なし、他の保留・feed・SNSも発行しない。全channelの拒否が複数あれば1件ずつ実確認し、他の拒否は勝手に解除しない。拒否に対する一回のretryがtimeout/5xx/別の失敗でも元の集約拒否は継続し、そのsignatureの実成功受領か明示releaseだけで解除する。429のRetry-Afterはreleaseでも短縮しない。記録を消去・reset・reseedしない。
+- `retry_once` は同一signatureを一度だけ再送する明示承認（releaseと別の選択）。追加実行前にprovider拒否の根拠とリスクを確認し、同一endpointのexact current main/Pages/公開hash・key公開実体・全体cooldownを再照合。未受領の同一signature以外は不可。CASで `retry_used` とinflightをPOST前に永続確定、所有権を再照合。CAS競合・応答喪失・前提変化なら再送0/または未確定のまま追加送信0。一回の許可を自然runやdispatchの再実行で復活させない（手動429も自動再試行0）。成功/失敗は実HTTPと別CAS受領に基づく。旧signatureのrelease後は同じsignatureへのretry不可。復旧dispatchで通常SNS・profile変更・他targetを実行しない。今回の復旧コードを公開する承認は、実際のrelease/retryを承認するものではない。
 - Xの別ワークフロー/Buffer・note/Zenn・YouTube接続はこのPulseの実装対象外で変更しない。Xの承認済み単発投稿はNINA/担当者が実LIVE・同一canonical・期限・既存費用枠を照合する責務を維持し、追加の自動LIVEゲートが必要なら別途規約と承認範囲内で検証する。
 
 ## 4. 媒体別の扱い（費用を増やさない）

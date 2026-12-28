@@ -36,6 +36,8 @@ SOURCE_FILES={'content/social.json','admissions/feed.json','investment/feed.json
 
 class PendingLive(RuntimeError):
     """No verified release; caller records pending and never sends."""
+    def __init__(self,message,*,expected_wait=False):
+        super().__init__(message);self.expected_wait=expected_wait
 
 
 def digest(data):return hashlib.sha256(data).hexdigest()
@@ -169,6 +171,9 @@ class GitRepo:
         return result[0]
     def ancestor(self,old,new):return self.run('merge-base','--is-ancestor',old,new,check=False).returncode==0
     def clean(self):return not self.run('status','--porcelain','--untracked-files=no').stdout
+    def commit_time(self,commit):
+        if not SHA.fullmatch(commit):raise PendingLive('invalid timestamp revision')
+        return self.run('show','-s','--format=%cI',commit).stdout.decode().strip()
     def blob(self,commit,path):
         if not SHA.fullmatch(commit) or not safe_artifact(path):raise PendingLive('invalid artifact reference')
         result=self.run('show',commit+':'+path,check=False)
@@ -182,6 +187,10 @@ class GitRepo:
         if not SHA.fullmatch(commit) or not safe_artifact(path) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,120}',identity):raise PendingLive('invalid historical identity')
         pattern=r'"id"[[:space:]]*:[[:space:]]*"'+identity+r'"'
         return self.run('log','--first-parent','--format=%H','-G',pattern,commit,'--',path).stdout.decode().splitlines()
+    def path_history(self,old,new,paths,limit):
+        if not SHA.fullmatch(old) or not SHA.fullmatch(new) or not paths or not all(safe_artifact(p) for p in paths) or type(limit) is not int or not 1<=limit<=100:
+            raise PendingLive('invalid pending history scope')
+        return self.run('log','--first-parent','--format=%H','-n',str(limit),old+'..'+new,'--',*paths).stdout.decode().splitlines()
     def historical_changes(self,first,commit,*paths):
         if not SHA.fullmatch(first) or not SHA.fullmatch(commit) or not all(safe_artifact(p) for p in paths):raise PendingLive('invalid historical scope')
         return self.run('log','--first-parent','--format=%H',first+'..'+commit,'--',*paths).stdout.decode().splitlines()
@@ -244,12 +253,14 @@ class Gate:
             if (type(dep_id) is not int or not SHA.fullmatch(deployed) or dep['ref']!='main' or dep['environment']!='github-pages'
                 or dep.get('performed_via_github_app',{}).get('slug')!='github-pages' or not repo.ancestor(deployed,current)):
                 raise PendingLive('untrusted Pages deployment')
-            if deployed!=current and not all(delivery_only(p) for p in repo.changed_paths(deployed,current)):
-                raise PendingLive('current public changes not yet deployed')
             states=api(f'/deployments/{dep_id}/statuses')
             state=states[0] if isinstance(states,list) and states else {}
             if state.get('state')!='success' or state.get('environment')!='github-pages' or state.get('environment_url')!=SITE+'/':
-                raise PendingLive('latest Pages deployment not successful')
+                # A verified official deployment can be in its natural build
+                # wait. A failure, absent metadata, or wrong environment is
+                # not proof that a deployment is merely waiting.
+                waiting=state.get('state') in ('queued','pending','in_progress') and state.get('environment')=='github-pages'
+                raise PendingLive('latest Pages deployment not successful',expected_wait=waiting)
             match=re.fullmatch(r'https://github.com/'+re.escape(REPOSITORY)+r'/actions/runs/(\d+)/job/\d+',state.get('log_url',''))
             if not match:raise PendingLive('official Pages run missing')
             run_id=int(match.group(1));run=api(f'/actions/runs/{run_id}')
@@ -257,6 +268,8 @@ class Gate:
                 or run['head_sha']!=deployed or run['status']!='completed' or run['conclusion']!='success'
                 or run['head_repository']['full_name']!=REPOSITORY or run['repository']['full_name']!=REPOSITORY):
                 raise PendingLive('untrusted or unsuccessful Pages run')
+            if deployed!=current and not all(delivery_only(p) for p in repo.changed_paths(deployed,current)):
+                raise PendingLive('current public changes not yet deployed',expected_wait=True)
             return cls(repo,current,deployed,dep_id,run_id,fetch)
         except PendingLive:raise
         except (KeyError,TypeError,ValueError,AttributeError,IndexError,OSError,subprocess.SubprocessError,urllib.error.URLError) as exc:
@@ -269,7 +282,8 @@ class Gate:
     def verify_artifact(self,path):
         if not safe_artifact(path):raise PendingLive('invalid artifact path')
         expected=self.repo.blob(self.main_sha,path)
-        if expected is None or self.repo.blob(self.deployed_sha,path)!=expected:raise PendingLive('deployed artifact differs from main')
+        if expected is None:raise PendingLive('expected source artifact missing')
+        if self.repo.blob(self.deployed_sha,path)!=expected:raise PendingLive('deployed artifact differs from main',expected_wait=True)
         url=SITE+'/'+path
         if path.endswith('/index.html') or path=='index.html':url=SITE+'/'+path.removesuffix('index.html')
         try:status,final,actual=self.fetch(url)
