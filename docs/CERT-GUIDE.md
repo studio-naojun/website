@@ -182,7 +182,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 公開前の見本は、非公開のartifactなど持ち主だけが開ける場所に作る。絶対pathを相対pathに直す必要がある。見本であることを画面に書く。
 
 ### 公開と戻し方
-1. 下書きPRに、何を変えたか、検査の結果、未確認の点を書く。
+1. 下書きPRに、何を変えたか、検査の結果、未確認の点を書く。 新規・重要な更新は [PROMOTION-RUNBOOK.md](PROMOTION-RUNBOOK.md) の広報計画を用意し、実LIVE後に許可済み媒体・検索導線・測定を確認する。サイト公開承認だけで新たな媒体へ送信しない。
 2. 持ち主が「公開する」と言ったら、`main` の最新を取り込み、PRを ready にして merge する。
 3. deploy（GitHub Pages）の成功を確かめ、本番を1回読み戻す。読めなければ「未確認」と伝える。
 4. 戻すときは、merge commit を revert するPRを作って merge する。問題dataだけの誤りは、その `setN.json` を直すPRで足りる。

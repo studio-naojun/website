@@ -9,6 +9,7 @@ from the repository root, then `python scripts/build_discovery.py`. Commit gener
 files together. `python scripts/sync_studio.py --check` and the `Studio Design Contract`
 CI must pass alongside existing editorial/discovery checks. This does not change
 the publication authority or source requirements below.
+For discovery, approved distribution, `web_only`/correction/hiatus exclusions, receipts and measurement, read [PROMOTION-RUNBOOK.md](../docs/PROMOTION-RUNBOOK.md). This does not add a publisher, change standing release authority, or authorize new X posts.
 
 ## Purpose
 

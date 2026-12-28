@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "template": true,
+  "release_id": "example-plan-only",
+  "kind": "new",
+  "topic": "works",
+  "owner": "EXAMPLE-ONLY",
+  "audience": "例：特定の困りごとを解決したい読者",
+  "user_value": "例：その読者が無料ツールで具体的な作業を完了できる",
+  "canonical_url": "https://naojun.jp/works/example/",
+  "web_only": false,
+  "skip_reason": null,
+  "max_extra_cost_yen": 0,
+  "live": null,
+  "discovery": {
+    "mode": "changed_urls",
+    "changed_urls": ["https://naojun.jp/works/example/"],
+    "reason": null,
+    "indexnow_receipt": null,
+    "gsc": {"verdict": "unknown", "checked_at_jst": null},
+    "google_request": null
+  },
+  "channels": [
+    {
+      "medium": "bluesky",
+      "account": "@naojun.jp",
+      "format": "post",
+      "state": "planned",
+      "copy": "サンプル文。公開内容と読者の価値を確かめてから実際の原稿に置き換える。",
+      "utm_url": "https://naojun.jp/works/example/?utm_source=bluesky&utm_medium=organic_social&utm_campaign=example-plan-only",
+      "not_before_jst": null,
+      "approval": null,
+      "receipt": null,
+      "reason": null
+    }
+  ],
+  "measurement": {
+    "coverage": "unknown",
+    "reason": "例示のみ。実測・送信・権限の証拠ではない。",
+    "baseline_at_jst": null,
+    "checks": [
+      {"days": 7, "status": "planned", "observed_at_jst": null, "metrics": {"site_pv": null, "utm_landings": null}, "reason": null},
+      {"days": 28, "status": "planned", "observed_at_jst": null, "metrics": {"site_pv": null, "utm_landings": null}, "reason": null}
+    ]
+  }
+}
