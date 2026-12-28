@@ -26,6 +26,29 @@ class Links(HTMLParser):
             self.links.append(dict(attrs))
 
 
+def validate_href(url: str) -> None:
+    """Reject malformed/unsafe rendered hrefs, not merely non-HTTPS schemes."""
+    assert not re.search(r"[\s\x00-\x1f\x7f`<>\\]", url), url
+    try:
+        parsed = urlsplit(url)
+        port = parsed.port
+    except ValueError as exc:
+        raise AssertionError("Malformed link") from exc
+    if not parsed.scheme:
+        assert not parsed.netloc and not url.startswith("//"), url
+        return
+    assert parsed.scheme == "https" and parsed.hostname and parsed.username is None and parsed.password is None, url
+    assert port in (None, 443), url
+    try:
+        host = parsed.hostname.encode("idna").decode("ascii").lower()
+    except UnicodeError as exc:
+        raise AssertionError("Malformed hostname") from exc
+    labels = host.split(".")
+    assert len(labels) >= 2 and len(host) <= 253 and re.search(r"[a-z]", labels[-1]), url
+    assert all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", x) for x in labels), url
+    assert not host.endswith((".local", ".localhost", ".internal", ".test", ".invalid")), url
+
+
 def load_hiatus_dates(path: Path = HIATUS_FILE) -> set[date]:
     """Load approved AI Developer Watch hiatus dates (fail closed on malformed data)."""
     if not path.exists():
@@ -158,7 +181,8 @@ def validate() -> None:
         assert "https://" in article and "source-note" in article
         assert "更新履歴" in article
         for link in Links(article).links:
-            url = (link.get("href") or "").strip()
+            url = link.get("href") or ""
+            validate_href(url)
             parsed = urlsplit(url)
             if parsed.scheme in {"http", "https"}:
                 assert parsed.scheme == "https", url

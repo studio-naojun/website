@@ -159,5 +159,15 @@ class ReleaseGuardTest(unittest.TestCase):
             self.assertEqual(smoke.load_hiatus_dates(Path(tmp) / "missing.json"), set())
 
 
+class SourceHrefTests(unittest.TestCase):
+    def test_actual_malformed_link_is_rejected(self):
+        for href in ("https://`","https:///host.org","https://localhost/x","https://user@host.org/x","https://bad..org/x","https://host.org/a b","http://host.org","javascript:alert(1)","//host.org/a"):
+            with self.subTest(href=href):
+                with self.assertRaises(AssertionError):smoke.validate_href(href)
+    def test_good_https_query_and_fragment_and_internal_nav(self):
+        for href in ("https://www.cve.org/CVERecord?id=CVE-2026-14284#detail","https://github.com/vendor/project/files?q=a%20b","/ai-dev/","#section","daily/2026-12-28/"):
+            smoke.validate_href(href)
+
+
 if __name__ == "__main__":
     unittest.main()
