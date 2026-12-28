@@ -5,6 +5,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import URLError, HTTPError
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
@@ -31,9 +32,9 @@ class PublicationTests(unittest.TestCase):
                 self.item]}),encoding='utf-8')
             (root/'admissions/feed.json').write_text(json.dumps({'entries':[
                 {'id':'blocked','path':'weekly/blocked/','title':'Private syndication','published_at':'2026-10-30','web_only':True},
-                {'id':'allowed','path':'weekly/allowed/','title':'Allowed','published_at':'2026-10-30'}]}),encoding='utf-8')
+                {'id':'weekly-2026-10-30','path':'weekly/2026-10-30/','title':'Allowed','published_at':'2026-10-30'}]}),encoding='utf-8')
             ids={x['id'] for x in p.load_candidates(root,self.now)}
-            self.assertEqual(ids,{'test-ametsuta-v1','admissions-allowed'})
+            self.assertEqual(ids,{'test-ametsuta-v1','admissions-weekly-2026-10-30'})
 
     def test_deterministic_key_and_canonical_identity(self):
         self.assertEqual(p.record_key(self.item),p.record_key(dict(self.item)))
@@ -68,7 +69,7 @@ class PublicationTests(unittest.TestCase):
         def fake(endpoint,payload=None,token=None):
             if 'getRecord' in endpoint:
                 if state['record'] is None: raise p.RecordMissing()
-                return {'uri':'at://did:plc:test/app.bsky.feed.post/key','value':state['record']}
+                return {'uri':'at://did:plc:test/app.bsky.feed.post/'+p.record_key(self.item),'value':state['record']}
             if endpoint.endswith('createRecord'):
                 state['writes']+=1; state['record']=payload['record']; raise URLError('lost response')
             raise AssertionError(endpoint)
@@ -79,7 +80,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_existing_deterministic_post_does_not_write(self):
         def fake(endpoint,payload=None,token=None):
-            if 'getRecord' in endpoint:return {'uri':'at://did/x/k','value':{'text':'previous'}}
+            if 'getRecord' in endpoint:return {'uri':'at://did:plc:test/app.bsky.feed.post/'+p.record_key(self.item),'value':{'text':'previous '+self.item['url']}}
             raise AssertionError('unexpected write')
         result=p.publish_one(p.Client('https://example.invalid',request=fake),'t','did:plc:test',self.item,self.now,sleeper=lambda _:None)
         self.assertEqual(result['status'],'already_published')
@@ -102,8 +103,12 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(len(calls),2)
 
     def test_missing_credentials_are_not_a_green_success(self):
-        self.assertEqual(p.main(['--dry-run'],environ={},root=ROOT),0)
-        self.assertEqual(p.main([],environ={},root=ROOT),2)
+        # Fixtures must never create/replace the actual workflow receipt.
+        with patch.object(p,'write_result') as receipt:
+            self.assertEqual(p.main(['--dry-run'],environ={},root=ROOT),0)
+            self.assertEqual(receipt.call_args.args[0]['status'],'dry_run')
+            self.assertEqual(p.main([],environ={},root=ROOT),2)
+            self.assertEqual(receipt.call_args.args[0]['status'],'needs_auth')
 
     def test_unowned_url_and_at_mentions_rejected(self):
         self.assertFalse(p.valid_item({**self.item,'url':'https://unknown.example/'}))
