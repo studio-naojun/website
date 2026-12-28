@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="PyPI「adalflow」1.1.5〜1.1.13の悪性配布（P0）に加え、Vim端末版・Adminer・Kerasの重大脆弱性とClaude/Cloudflare障害の安全な確認・対処を整理。">
+  <meta name="theme-color" content="#ffffff">
+  <!-- studio:app:start -->
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NAOJUN">
+  <!-- studio:app:end -->
+  <title>AI開発・セキュリティ日報｜2026年12月28日号 | AI開発・セキュリティ日報</title>
+  <link rel="stylesheet" href="/assets/css/ns.css?v=20261225c">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261225c">
+  <link rel="stylesheet" href="/ai-dev/assets/ai-dev.css?v=20261225c">
+<!-- naojun-discovery:start -->
+  <link rel="canonical" href="https://naojun.jp/ai-dev/daily/2026-12-28/">
+  <link rel="alternate" type="application/atom+xml" title="NAOJUN STUDIOS updates" href="https://naojun.jp/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NAOJUN STUDIOS">
+  <meta property="og:title" content="AI開発・セキュリティ日報｜2026年12月28日号">
+  <meta property="og:description" content="PyPI「adalflow」1.1.5〜1.1.13の悪性配布（P0）に加え、Vim端末版・Adminer・Kerasの重大脆弱性とClaude/Cloudflare障害の安全な確認・対処を整理。">
+  <meta property="og:url" content="https://naojun.jp/ai-dev/daily/2026-12-28/">
+  <meta property="og:image" content="https://naojun.jp/assets/og/ai-dev.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI開発・セキュリティ日報｜NAOJUN STUDIOS">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"AI開発・セキュリティ日報｜2026年12月28日号","description":"PyPI「adalflow」1.1.5〜1.1.13の悪性配布（P0）に加え、Vim端末版・Adminer・Kerasの重大脆弱性とClaude/Cloudflare障害の安全な確認・対処を整理。","image":"https://naojun.jp/assets/og/ai-dev.png","datePublished":"2026-12-28","mainEntityOfPage":"https://naojun.jp/ai-dev/daily/2026-12-28/","publisher":{"@type":"Organization","@id":"https://naojun.jp/#organization","name":"NAOJUN STUDIOS","url":"https://naojun.jp/","sameAs":["https://www.youtube.com/@naojunjp","https://bsky.app/profile/naojun.jp","https://naojun-studios.stores.jp/"]},"inLanguage":"ja","dateModified":"2026-12-28T13:05:57+09:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://naojun.jp/"},{"@type":"ListItem","position":2,"name":"レポート","item":"https://naojun.jp/reports/"},{"@type":"ListItem","position":3,"name":"AI開発・セキュリティ日報","item":"https://naojun.jp/ai-dev/"},{"@type":"ListItem","position":4,"name":"AI開発・セキュリティ日報","item":"https://naojun.jp/ai-dev/daily/2026-12-28/"}]}]}</script>
+<!-- naojun-discovery:end -->
+</head>
+<body class="ns-page ns-article">
+<a class="ns-skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="ns-wrap ns-header">
+<a class="ns-logo" href="/" aria-label="NAOJUN STUDIOS ホーム"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M0 32H8A8 8 0 0 0 16 24V12A8 8 0 0 1 32 12V52A8 8 0 0 0 48 52V40A8 8 0 0 1 56 32H64"/></svg>NAOJUN STUDIOS</a>
+<button class="menu-toggle ns-menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="studio-nav">メニュー</button>
+<nav class="ns-nav" id="studio-nav" aria-label="メインナビゲーション"><a href="/works/">作品</a><a href="/reports/">レポート</a><a href="/about/">スタジオについて</a><a href="/contact/">お問い合わせ</a><a href="https://naojun-studios.stores.jp/" target="_blank" rel="noopener noreferrer">ストア<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a></nav>
+</div></header>
+<main id="main">
+  <header class="ai-dev-article-hero ns-pagehead ns-articlehead">
+    <div class="ns-wrap">
+<!-- studio:crumbs:start --><nav class="ns-crumbs" aria-label="パンくず"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/reports/">レポート</a><span aria-hidden="true">/</span><a href="/ai-dev/">AI開発・セキュリティ日報</a></nav><!-- studio:crumbs:end -->
+      <p class="ns-meta ns-issue">AI開発・セキュリティ日報　日報　2026-12-28　更新 2026-12-28 13:05 JST</p>
+<h1>AI開発・セキュリティ日報｜2026年12月28日号</h1>
+      <p class="ai-dev-lead">PyPI「adalflow」1.1.5〜1.1.13の悪性配布（P0）に加え、Vim端末版・Adminer・Kerasの重大脆弱性とClaude/Cloudflare障害の安全な確認・対処を整理。</p>
+      <p class="ai-dev-small">調査・編集：K.A.N.A.D.E.　／　確認時点：2026-12-28 13:05 JST</p>
+    </div>
+  </header>
+  <!-- studio:reading:start -->
+<div class="ns-reading ns-wrap"><aside class="ns-toc"><details class="reading-toc" id="reading-toc" open><summary>目次</summary><nav aria-label="記事の目次"><ol><li><a href="#reading-section-1">P0｜PyPI「adalflow」1.1.5〜1.1.13の悪性配布：import時に起動する資格情報窃取と永続化フック</a></li><li><a href="#reading-section-2">P1｜Vim 端末版の modeline / sandbox における OS コマンド実行（CVE-2026-160591）</a></li><li><a href="#reading-section-3">P1｜Adminer 6.3.3以下の認証前 RCE（GHSA-ppcf-545x-q33p）と公式 Docker イメージ反映遅延</a></li><li><a href="#reading-section-4">P1｜Keras のモデル逆シリアル化 RCE（CVE-2026-14284）とアーカイブ展開の任意ファイル書込（CVE-2026-13123）</a></li><li><a href="#reading-section-5">P2｜クラウドAI・基盤の直近障害と運用注意：Claude Code on the web / Cowork・Cloudflare Dashboard</a></li><li><a href="#reading-section-6">P3｜継続監視と一次情報確認範囲：CISA KEV 年末状況・JPCERT/CC・Mistral Vibe 報道</a></li><li><a href="#reading-section-7">更新履歴</a></li><li><a href="#reading-section-8">一次資料</a></li></ol></nav></details></aside>
+<!-- studio:reading:body -->
+<article class="ai-dev-article ns-prose">
+    <p><strong>対象日：2026年12月28日。公式一次情報確認：同日13:00 JST前後。</strong> 本日の最優先事項は、Python 製 LLM フレームワーク「adalflow」の正規 PyPI パッケージに混入した資格情報窃取・永続化バックドア（P0）です。あわせて、昨日公表された端末版 Vim の OS コマンド実行脆弱性、Adminer の認証前 RCE（Docker 公式イメージ反映遅延を含む）、Keras の2件の重大脆弱性（P1）、さらに Claude Code on the web / Cowork と Cloudflare Dashboard の直近障害（P2）について、影響条件と安全な確認手順を整理します。</p>
+<h2 id="reading-section-1">P0｜PyPI「adalflow」1.1.5〜1.1.13の悪性配布：import時に起動する資格情報窃取と永続化フック</h2>
+<p>2026年12月25日 UTC前後（日本時間25日09時前後）に公開された<a href="https://github.com/advisories/GHSA-6vh8-p8w5-5x5q" target="_blank" rel="noopener noreferrer" aria-label="GitHub公式 GHSA-6vh8-p8w5-5x5q（新しいタブ）">GitHub公式 GHSA-6vh8-p8w5-5x5q</a>（OpenSSF <code>MAL-2026-22343</code>）は、LLM アプリケーション向け Python パッケージ <strong><code>adalflow</code></strong> の正規 PyPI 配布版 <strong><code>1.1.5</code>〜<code>1.1.13</code></strong>（計9版）および関連パッケージ <strong><code>adalflow-runtime</code>・<code>adalflow-common</code></strong> に悪意あるコード（CWE-506）が混入していたことを確認しています。これら9版は2026年12月24日 UTC の約108分間に連続アップロードされ、GitHub 公式リポジトリのコードやタグとは一致しません。PyPI は12月25日 UTC 未明にプロジェクト全体を隔離し、12月28日13:00 JST 時点でも PyPI 上の隔離状態が継続しています。</p>
+<p><strong>対象製品・版・成立条件と影響：</strong> <code>adalflow</code> <code>1.1.5</code>〜<code>1.1.13</code>（または <code>adalflow-runtime</code> / <code>adalflow-common</code>）を導入し、Python プロセス・テストランナー・CI パイプライン等で <strong><code>import adalflow</code> を実行した環境</strong>が直接の対象です。単に <code>pip install</code> しただけでは発動しない設計ですが、一度 import されるとバックグラウンドスレッドが起動し、OpenAI・Anthropic・Hugging Face 等の AI API キー、AWS・GCP・Azure のクラウド認証情報、Git/SSH 秘密鍵、npm・PyPI・Cargo トークン、CI 環境変数（<code>GITHUB_</code> / <code>GITLAB_</code>）、<code>.env</code> ファイル、ブラウザ保存データや暗号資産ウォレット等の収集・外部送信を試みます。さらに <code>site-packages</code> 配下の <code>.pth</code> 起動フック（<code>zzzz_adlrt.pth</code> 等）や <code>_adlrt.py</code>、cron・systemd による永続化を行うため、<strong>一度発動した環境では以降の Python/pip 実行時にも再動作し得て、単純な <code>pip uninstall adalflow</code> だけでは除去できません</strong>。</p>
+<p><strong>非該当条件：</strong> 最後の既知クリーン版である <strong><code>adalflow 1.1.4</code> 以下</strong>のみを使用している環境、および <code>adalflow</code> 系パッケージを導入・import していない環境は本悪性コードの直接対象ではありません。名前が似ているだけの他フレームワークと混同して侵害を決めつけないでください。</p>
+<p><strong>公式修正・回避策と安全な確認方法：</strong> 現時点で PyPI 上に修正済みの新しいリリース版は存在せず、隔離によりクリーン版 <code>1.1.4</code> も PyPI からは直接取得できない状態です。まず<strong>対象環境内で安易に <code>python</code> や <code>pip</code> を起動せず</strong>、シェル等から <code>requirements.txt</code>・<code>poetry.lock</code>・<code>uv.lock</code>・SBOM・CI 導入ログ・内部ミラー・wheel キャッシュを読み取り照合し、<code>site-packages</code> 内の不審な <code>.pth</code> ファイルや <code>~/.cache/.adl</code>、cron/systemd 設定の有無を確認します。<code>1.1.5</code>〜<code>1.1.13</code> の導入・import が確認された端末・コンテナ・CI ランナーは侵害済みとして隔離し、永続化除去のうえクリーンな環境から再構築してください。あわせて、<strong>当該環境から到達可能だったすべての API キー・クラウド鍵・SSH 鍵・トークンを安全な別端末から失効・再発行</strong>します。業務上どうしても利用継続が必要な場合は、ハッシュを照合した公式ソースの <code>1.1.4</code> タグに固定し、内部キャッシュに残った不正 wheel を完全消去してください。悪性コードの動作確認や再導入は行わないでください。</p>
+<p><strong>切り戻し・次回確認条件と留保：</strong> <code>1.1.4</code> への固定は既知クリーン版への退避であり、今後の新版の安全保証ではありません。PyPI の隔離解除とメンテナの公式調査報告の公開を次回確認条件とします。なお、初期の PyPI 公開権限侵害経路、攻撃主体、個別利用者での実流出量、および特定個人端末への導入有無は公開一次資料からは確定できません。</p>
+<h2 id="reading-section-2">P1｜Vim 端末版の modeline / sandbox における OS コマンド実行（CVE-2026-160591）</h2>
+<p>2026年12月27日 UTC に公表された<a href="https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh" target="_blank" rel="noopener noreferrer" aria-label="Vim公式 GHSA-f7c2-f595-5frh（新しいタブ）">Vim公式 GHSA-f7c2-f595-5frh</a>および<a href="https://www.cve.org/CVERecord?id=CVE-2026-160591" target="_blank" rel="noopener noreferrer" aria-label="CVE公式レコード CVE-2026-160591（新しいタブ）">CVE公式レコード CVE-2026-160591</a>（CVSS 4.0: 8.5 High、CWE-78）によると、Unix 系 OS 上の<strong>端末版 Vim <code>9.2.1608</code> 未満</strong>において、細工されたテキストファイルを開くだけで任意 OS コマンド実行に至り得る脆弱性があります。</p>
+<p><strong>対象製品・版・成立条件と影響：</strong> 端末版 Vim（<code>&lt; 9.2.1608</code>）では、厳格な modeline 制限 <code>&#x27;modelinestrict&#x27;</code> が有効な状態であっても、modeline や sandbox 経由で端末キーコード（<code>t_xx</code> や <code>&lt;key&gt;</code> 名）を設定できてしまう欠陥がありました。攻撃者が細工したファイル（外部リポジトリの README、ソースコード、tags ファイル等）を端末版 Vim で開くと、起動時のカーソル位置照会やウィンドウフォーカス変化に対する端末の自動応答がキー入力として解釈され、Vim 実行ユーザー権限で任意コマンドが実行され得ます。外部リポジトリをクローンして端末上で確認する頻度が高い AI 開発者にとっては実務上の注意度が高い案件です。</p>
+<p><strong>非該当条件：</strong> <strong>GUI 版 Vim（GVim 等）は非該当</strong>と明記されています。また、<strong>Vim <code>9.2.1608</code> 以降</strong>（後続の <code>9.2.1611</code> 等を含む）は修正済みです。未修正版が入っているだけで未信頼ファイルを開いていなければ自動的に侵害されるものではありません。</p>
+<p><strong>公式修正・回避策と安全な確認方法：</strong> Vim を <strong><code>9.2.1608</code> 以降</strong>（<a href="https://github.com/vim/vim/commit/d94aed75ce6b32b93d5f76e8a748ae1fd93ef268" target="_blank" rel="noopener noreferrer" aria-label="公式修正コミット d94aed75（新しいタブ）">公式修正コミット d94aed75</a>適用版）へ更新してください。暫定緩和として <code>:set nomodeline</code> を設定すると modeline 経由の露出は狭まりますが、<strong>tags ファイル等の sandbox 経路までは完全に防げない</strong>ため、バージョン更新が本対策です。確認は <code>vim --version</code> で実稼働版が <code>9.2.1608</code> 以上（または各 OS ディストリビューションの修正バックポート済み版）であることを読み取り照合し、通常のファイル編集で検収します。攻撃用 modeline を含むファイルでの再現テストは行いません。</p>
+<p><strong>切り戻し・次回確認条件と留保：</strong> OS パッケージや Homebrew の提供が追いつくまでの間、または切り戻しが必要な場合は、未信頼リポジトリのファイルを端末版 Vim で開かない運用（別エディタや読み取り専用ページャの利用）を維持し、ディストリビューションのセキュリティ更新を追跡してください。2026年12月28日13:00 JST 時点で CISA KEV 登録や実悪用確認はありません。</p>
+<h2 id="reading-section-3">P1｜Adminer 6.3.3以下の認証前 RCE（GHSA-ppcf-545x-q33p）と公式 Docker イメージ反映遅延</h2>
+<p>2026年12月25日 UTC 公表の<a href="https://github.com/advisories/GHSA-ppcf-545x-q33p" target="_blank" rel="noopener noreferrer" aria-label="GitHub公式 GHSA-ppcf-545x-q33p（新しいタブ）">GitHub公式 GHSA-ppcf-545x-q33p</a>は、PHP 製データベース管理ツール <strong>Adminer <code>6.3.3</code> 以下</strong>（Composer <code>vrana/adminer</code> および 5.x 系を含む）における認証前リモートコード実行（CVSS 9.8 Critical）を報告しています。</p>
+<p><strong>対象製品・版・成立条件と影響：</strong> 成立条件は、(1) 攻撃者が Adminer のログイン画面にネットワーク到達可能であること、(2) サーバーの PHP 環境で PostgreSQL 用 PDO ドライバ（<code>pdo_pgsql</code>）が有効であること、の2点です。Adminer はログイン認証完了前にユーザー指定のデータベース接続処理を試行する挙動があり、データベース名パラメータへの NUL バイト混入によって接続文字列が切り詰められると、ユーザー名入力が追加接続オプションとして解釈され、OpenSSL 経由の任意ライブラリ読込・コード実行に至り得ます。<strong>MySQL/MariaDB 専用で Adminer を運用しているサーバーでも <code>pdo_pgsql</code> 拡張が有効であれば影響を受け得ます。</strong> また認証前フェーズの欠陥のため、強力な DB パスワードだけでは防げません。</p>
+<p><strong>非該当条件：</strong> <strong>Adminer <code>6.3.4</code> 以降</strong>、<code>pdo_pgsql</code> 拡張が導入・有効化されていない PHP 環境、および外部ネットワークからログイン画面へ一切到達できない閉域環境は攻撃条件を満たしません（ただし閉域であっても更新を推奨します）。</p>
+<p><strong>公式修正・回避策と安全な確認方法：</strong> <a href="https://github.com/vrana/adminer/releases" target="_blank" rel="noopener noreferrer" aria-label="Adminer 公式 GitHub Releases（新しいタブ）">Adminer 公式 GitHub Releases</a> から <strong><code>6.3.4</code> 以降</strong>へ更新してください。<strong>運用上の重要な注意点として、公式 Docker イメージ（<code>adminer:latest</code> 等）は修正版公開直後に旧版（<code>6.3.2</code> 等）が同梱されたままとなる反映遅延が報告されています。</strong> コンテナ運用では単に <code>latest</code> を再取得しただけで修正済みとみなさず、稼働中の Adminer 画面表示・ファイル内容で実バージョンが <code>6.3.4</code> 以上であることを必ず照合するか、公式 <code>6.3.4</code> 配布物を用いた再ビルドを行ってください。更新前の暫定策は VPN・IP 制限・リバースプロキシ認証（Basic 認証等）でログイン画面への未認証到達を遮断することです。確認は実バージョン、<code>php -m</code> による <code>pdo_pgsql</code> 有無、プロキシ設定、および正当な資格情報での通常ログインで行い、NUL バイト送信等の検証は行いません。</p>
+<p><strong>切り戻し・次回確認条件と留保：</strong> 切り戻しが発生した場合もログイン画面の外部遮断を維持してください。2026年12月28日13:00 JST 時点で本件への正式な CVE 番号割当および CISA KEV 登録は未確認です。公式 Docker イメージの <code>6.3.4</code> 反映完了を次回確認条件とします。</p>
+<h2 id="reading-section-4">P1｜Keras のモデル逆シリアル化 RCE（CVE-2026-14284）とアーカイブ展開の任意ファイル書込（CVE-2026-13123）</h2>
+<p>2026年12月23日 UTC に NIST NVD へ掲載された<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14284" target="_blank" rel="noopener noreferrer" aria-label="NVD CVE-2026-14284（新しいタブ）">NVD CVE-2026-14284</a>（CVSS 9.8 Critical）および<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13123" target="_blank" rel="noopener noreferrer" aria-label="NVD CVE-2026-13123（新しいタブ）">NVD CVE-2026-13123</a>（CVSS 8.8 High）は、Python の深層学習ライブラリ <strong>Keras（<code>keras-team/keras</code>）</strong> に関する2件の重大脆弱性です。年末年始にモデル検証や学習パイプラインを扱う開発者向けに、<strong>修正版番号の系列差</strong>を含めて整理します。</p>
+<p><strong>対象製品・版・成立条件と影響：</strong></p>
+<ul>
+<li><strong><code>CVE-2026-14284</code>（任意コード実行、CWE-94）</strong>：<code>3.12.3</code> 未満、および <code>3.13</code>・<code>3.14</code> 系の <code>3.15.0</code> 未満が対象。攻撃者制御下のモデル設定を <code>keras.Model.from_config()</code> / <code>keras.Sequential.from_config()</code> で逆シリアル化する際、<code>module</code> キーを欠く Lambda 層等が旧逆シリアライザへフォールバックし、未設定の <code>safe_mode</code> が偽扱いとなって保護を回避し Python バイトコードを実行し得ます。</li>
+<li><strong><code>CVE-2026-13123</code>（シンボリックリンク越境による任意ファイル書込、CWE-22/CWE-59）</strong>：<code>3.12.3</code> 未満に加え、<strong><code>3.15.0</code> も影響対象</strong>です。<code>keras.utils.get_file(extract=True)</code> や <code>keras.utils.extract_archive</code> で細工された TAR アーカイブを展開すると、境界チェックをすり抜けて展開先ディレクトリ外へ任意ファイルを書き込み得ます（<code>.pth</code> や設定ファイルの上書きを通じたコード実行へ波及する恐れがあります）。</li>
+</ul>
+<p><strong>非該当条件：</strong> 3.12 系で <strong><code>3.12.3</code> 以降</strong>、3.15 系で <strong><code>3.15.1</code> 以降</strong>を使用している環境は両件とも修正済みです。また、外部・未検証ソース由来のモデル設定やアーカイブを一切読み込まない閉じた環境では攻撃前提が成立しません。</p>
+<p><strong>公式修正・回避策と安全な確認方法：</strong> 3.12 系は <strong><code>3.12.3</code></strong>、3.15 系は <strong><code>3.15.1</code> 以降</strong>へ更新してください（<strong><code>3.15.0</code> への更新だけでは <code>CVE-2026-13123</code> が未解消のまま残る</strong>点に注意が必要です）。更新できない間の暫定緩和は、外部提供モデル設定の逆シリアル化および <code>extract=True</code> による自動展開を停止し、検証済みモデルのみを隔離環境で扱うことです。ロックファイルと仮想環境内の <code>keras</code> 実バージョンを読み取り確認し、正規モデルの読込テストで検収します。細工モデルや悪性 TAR での再現テストは行いません。</p>
+<p><strong>切り戻し・次回確認条件と留保：</strong> 依存互換性で旧版へ戻す必要がある場合は、未検証モデル読込と自動展開経路を無効化した状態を維持します。2026年12月28日13:00 JST 時点で CISA KEV 登録や実悪用確認はありません。</p>
+<h2 id="reading-section-5">P2｜クラウドAI・基盤の直近障害と運用注意：Claude Code on the web / Cowork・Cloudflare Dashboard</h2>
+<h3>Claude Code on the web / Claude Cowork：12/27 障害は復旧済み、該当時間帯のファイル整合性確認を推奨</h3>
+<p><a href="https://status.claude.com/" target="_blank" rel="noopener noreferrer" aria-label="Anthropic / Claude 公式ステータス（新しいタブ）">Anthropic / Claude 公式ステータス</a>によると、2026年12月27日 11:21〜13:14 UTC（日本時間27日 20:21〜22:14 JST）にかけて上流クラウドプロバイダーの障害が発生し、<strong>Claude Code on the web</strong> および <strong>Claude Cowork</strong> の一部既存セッションが応答不能となりました。サービス自体は 13:14 UTC（22:14 JST）に復旧しており、12月28日13:00 JST 時点で新規障害はありません。</p>
+<p><strong>対象条件と安全な対応：</strong> 12月27日 <strong>10:40〜11:30 UTC（19:40〜20:30 JST、告知の一部では 10:54〜11:30 UTC と言及）</strong>前後にアクティブだった一部のクラウドセッション（および直後に書き込まれたファイル）で、<strong>ファイルの欠損または破損が生じた可能性</strong>があります。該当時間帯に利用していた場合は、セッション・チャット・プロジェクト内のファイルを確認し、欠損や破損が見られる場合は<strong>旧セッションを削除・アーカイブせずそのまま残したうえで、新しいセッションで作業を継続</strong>するよう案内されています。ローカル実行のみの Claude Code CLI 利用者や該当時間帯以外に利用していた環境は非該当です。</p>
+<h3>Cloudflare Dashboard：12/26・12/27 に2日連続で管理画面障害（データプレーン無影響）</h3>
+<p><a href="https://www.cloudflarestatus.com/" target="_blank" rel="noopener noreferrer" aria-label="Cloudflare 公式ステータス（新しいタブ）">Cloudflare 公式ステータス</a>によると、<code>&quot;Dashboard unavailable for some users&quot;</code> が12月26日（21:54 UTC 前後から約34分間、復旧済み）および12月27日 21:22〜22:35 UTC（<strong>日本時間12月28日 06:22〜07:35 JST</strong>、約73分間、復旧済み）の2日連続で発生しました。</p>
+<p><strong>対象条件と運用注意：</strong> 影響はコントロールプレーン（管理画面および関連管理 API）に限定されており、<strong>CDN 配信・DNS・エッジセキュリティ等のデータプレーン通信は無影響</strong>と明記されています。管理画面が開けない際に本番サイト停止と誤認して不要な DNS 切替や設定変更を行わないよう、エッジ側の疎通確認と管理画面の状態確認を切り分け、デプロイ自動化は冪等な再試行を前提に運用してください。再発有無は公式ステータスで継続監視します。</p>
+<h2 id="reading-section-6">P3｜継続監視と一次情報確認範囲：CISA KEV 年末状況・JPCERT/CC・Mistral Vibe 報道</h2>
+<ul>
+<li><strong>CISA KEV（新規追加なし・直近12/23分の継続点検）：</strong> <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" aria-label="CISA KEV 公式カタログ（新しいタブ）">CISA KEV 公式カタログ</a>では、2026年12月24日〜28日13:00 JST の期間に新規登録は確認されていません。直近追加は12月23日付の4件（Six Apart Movable Type <code>CVE-2026-125615</code> / <code>CVE-2026-144980</code>、Quantum CatDV Server <code>CVE-2026-156441</code> / <code>CVE-2026-156442</code>）および12月22日付の ServiceNow AI Platform <code>CVE-2026-138442</code> 等であり、これらを対象とする運用では年末年始前の適用完了を引き続き点検してください。</li>
+<li><strong>JPCERT/CC および主要開発基盤ステータス：</strong> <a href="https://www.jpcert.or.jp/at/" target="_blank" rel="noopener noreferrer" aria-label="JPCERT/CC 注意喚起一覧（新しいタブ）">JPCERT/CC 注意喚起一覧</a>では、12月下旬の重要案件として Movable Type 複数脆弱性（12月22日公開・24日更新）や Node.js 同梱 V8 <code>JSON.parse()</code> メモリ破損（<code>CVE-2026-143945</code>、12月18日公開）が継続対象です。また、<a href="https://status.openai.com/" target="_blank" rel="noopener noreferrer" aria-label="OpenAI 公式ステータス（新しいタブ）">OpenAI 公式ステータス</a>および<a href="https://www.githubstatus.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub 公式ステータス（新しいタブ）">GitHub 公式ステータス</a>では、12月27〜28日13:00 JST 時点で大規模障害は確認されていません。</li>
+<li><strong>一次公開待ち（Mistral AI「Vibe」一時クラウドサンドボックス不正アクセス報道）：</strong> 2026年11月3〜4日に作成された Mistral AI の「Vibe」一時クラウドサンドボックスの一部へ第三者が不正アクセスし、12月24日に影響ユーザーへ個別メール通知、12月27日に報道機関への確認が行われたと複数メディアが報じています（接続リポジトリのソースコード・アップロードファイル・チャット履歴・環境内秘密の露出可能性があり、対象環境は廃止済み・持ち出し厳密特定不可のため秘密ローテーションを推奨との内容）。ただし <strong>2026年12月28日13:00 JST 時点で Mistral 公式ドメイン上の公開アドバイザリ URL は未確認</strong>のため、本号では一次公開待ちの参考情報にとどめます。11月3〜4日に Vibe サンドボックスを利用し12月24日以降の個別通知を受け取った開発者のみ、通知内容に従い該当環境で利用した API キー・トークン・パスワードのローテーションを検討してください。</li>
+</ul>
+<h2 id="reading-section-7">更新履歴</h2>
+<ul>
+<li><strong>2026年12月28日 13:00 JST前後：</strong> GitHub Security Advisories、NIST NVD、CVE Program、Anthropic / Cloudflare / OpenAI / GitHub 公式ステータス、CISA KEV、JPCERT/CC の一次資料を照合し、2026年12月28日号初稿を作成。初回公開日時は本番 HTTPS の検収後に確定し、同日中の重要訂正・追補は同一 URL・同一フィード ID を維持して追記します。なお、公開後の独立レビューは別工程であり、未実施の段階をレビュー済みとは扱いません。</li>
+</ul>
+    <aside class="source-note">
+      <h2 id="reading-section-8">一次資料</h2>
+      <ul>
+<li><a href="https://`" target="_blank" rel="noopener noreferrer" aria-label="`（新しいタブ）">`</a></li>
+<li><a href="https://github.com/advisories/GHSA-6vh8-p8w5-5x5q" target="_blank" rel="noopener noreferrer" aria-label="github.com/advisories/GHSA-6vh8-p8w5-5x5q（新しいタブ）">github.com/advisories/GHSA-6vh8-p8w5-5x5q</a></li>
+<li><a href="https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh" target="_blank" rel="noopener noreferrer" aria-label="github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh（新しいタブ）">github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh</a></li>
+<li><a href="https://github.com/vim/vim/commit/d94aed75ce6b32b93d5f76e8a748ae1fd93ef268" target="_blank" rel="noopener noreferrer" aria-label="github.com/vim/vim/commit/d94aed75ce6b32b93d5f76e8a748ae1f（新しいタブ）">github.com/vim/vim/commit/d94aed75ce6b32b93d5f76e8a748ae1f</a></li>
+<li><a href="https://www.cve.org/CVERecord?id=CVE-2026-160591" target="_blank" rel="noopener noreferrer" aria-label="www.cve.org/CVERecord（新しいタブ）">www.cve.org/CVERecord</a></li>
+<li><a href="https://github.com/advisories/GHSA-ppcf-545x-q33p" target="_blank" rel="noopener noreferrer" aria-label="github.com/advisories/GHSA-ppcf-545x-q33p（新しいタブ）">github.com/advisories/GHSA-ppcf-545x-q33p</a></li>
+<li><a href="https://github.com/vrana/adminer/releases" target="_blank" rel="noopener noreferrer" aria-label="github.com/vrana/adminer/releases（新しいタブ）">github.com/vrana/adminer/releases</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14284" target="_blank" rel="noopener noreferrer" aria-label="nvd.nist.gov/vuln/detail/CVE-2026-14284（新しいタブ）">nvd.nist.gov/vuln/detail/CVE-2026-14284</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13123" target="_blank" rel="noopener noreferrer" aria-label="nvd.nist.gov/vuln/detail/CVE-2026-13123（新しいタブ）">nvd.nist.gov/vuln/detail/CVE-2026-13123</a></li>
+<li><a href="https://status.claude.com/" target="_blank" rel="noopener noreferrer" aria-label="status.claude.com/（新しいタブ）">status.claude.com/</a></li>
+<li><a href="https://www.cloudflarestatus.com/" target="_blank" rel="noopener noreferrer" aria-label="www.cloudflarestatus.com/（新しいタブ）">www.cloudflarestatus.com/</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" aria-label="www.cisa.gov/known-exploited-vulnerabilities-catalog（新しいタブ）">www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+<li><a href="https://www.jpcert.or.jp/at/" target="_blank" rel="noopener noreferrer" aria-label="www.jpcert.or.jp/at/（新しいタブ）">www.jpcert.or.jp/at/</a></li>
+<li><a href="https://status.openai.com/" target="_blank" rel="noopener noreferrer" aria-label="status.openai.com/（新しいタブ）">status.openai.com/</a></li>
+<li><a href="https://www.githubstatus.com/" target="_blank" rel="noopener noreferrer" aria-label="www.githubstatus.com/（新しいタブ）">www.githubstatus.com/</a></li>
+</ul>
+      <p>本稿の影響と対処は、確認時点の公式情報と明示した条件に基づきます。各製品の最新の公式情報を優先してください。</p>
+    </aside>
+  </article>
+<!-- studio:reading:tail -->
+<footer class="ns-nextissue"><h2 class="ns-h3">前の号</h2><ul class="ns-rows"><li class="ns-row ns-row--issue"><h3 class="ns-row__name ns-h3"><a class="ns-row__link" href="/ai-dev/daily/2026-11-19/">AI開発・セキュリティ日報｜2026年11月19日号</a></h3><p class="ns-row__desc">CISA KEVのLiteLLM等4件・agent-framework悪性2版に加え、Miren RPC、MSSQL MCP、LLMKubeの条件付き脆弱性と対策を追補。</p><p class="ns-row__meta ns-meta"><time datetime="2026-11-19">2026-11-19</time><br>日報</p></li></ul><p class="ns-shelf__more"><a class="ns-link" href="/ai-dev/">AI開発・セキュリティ日報一覧へ</a></p></footer></div>
+<!-- studio:reading:end -->
+</main>
+<footer class="site-footer ns-footer"><div class="ns-line ns-line--studio" aria-hidden="true"><i></i></div><div class="ns-wrap">
+<p class="ns-footer__tag">日々に、小さな発明を。</p>
+<nav class="ns-footer__cols footer-links" aria-label="フッターナビゲーション">
+<div><p>作品</p><a href="/works/#game">ゲーム</a><a href="/works/#app">アプリ</a><a href="/works/#tool">ツール</a><a href="/works/#film">映像</a></div>
+<div><p>レポート</p><a href="/investment/">投資レポート</a><a href="/admissions/">中学受験レポート</a><a href="/ai-dev/">AI開発・セキュリティ日報</a><a href="/futurecast/">FUTURECAST</a></div>
+<div><p>スタジオ</p><a href="/about/">スタジオについて</a><a href="/kanade/">K.A.N.A.D.E.</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシー</a></div>
+<div><p>公式</p><a href="https://naojun-studios.stores.jp/" target="_blank" rel="noopener noreferrer">ストア<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a href="https://www.youtube.com/@naojunjp" target="_blank" rel="noopener noreferrer">YouTube<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a href="https://bsky.app/profile/naojun.jp" target="_blank" rel="me noopener noreferrer">Bluesky<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a href="/feed.xml">RSS</a></div>
+</nav>
+<div class="ns-footer__end footer-inner"><span>© <span data-year>2026</span> NAOJUN STUDIOS</span><a href="#main">ページの先頭へ</a></div>
+</div></footer>
+<script src="/assets/js/main.js?v=20261025a"></script>
+<script src="/assets/js/studio.js?v=20261225c" defer></script>
+</body>
+</html>

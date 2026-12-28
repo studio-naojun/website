@@ -5,7 +5,16 @@
   <link rel="self" href="https://naojun.jp/feed.xml"/>
   <link rel="alternate" href="https://naojun.jp/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
-  <updated>2026-12-28T11:00:07+09:00</updated>
+  <updated>2026-12-28T13:05:57+09:00</updated>
+  <entry>
+    <title>AI開発・セキュリティ日報｜2026年12月28日号</title>
+    <id>https://naojun.jp/ai-dev/daily/2026-12-28/</id>
+    <link href="https://naojun.jp/ai-dev/daily/2026-12-28/"/>
+    <updated>2026-12-28T13:05:57+09:00</updated>
+    <published>2026-12-28T13:05:57+09:00</published>
+    <category term="ai-dev"/>
+    <summary>PyPI「adalflow」1.1.5〜1.1.13の悪性配布（P0）に加え、Vim端末版・Adminer・Kerasの重大脆弱性とClaude/Cloudflare障害の安全な確認・対処を整理。</summary>
+  </entry>
   <entry>
     <title>令和9年度予算案と国立附属の越境連携、年末の確定出願・帰国生結果を読む</title>
     <id>https://naojun.jp/admissions/weekly/2026-12-28/</id>
@@ -446,14 +455,5 @@
     <published>2026-09-19T00:00:00+09:00</published>
     <category term="investment"/>
     <summary>Fedと日銀が同じ週に利上げした一方、米消費と信用市場はなお崩れていない。米2年4.76%、10年5.01%、ドル円157円台、原油100ドル台の下で、金利感応度による選別相場を整理する。</summary>
-  </entry>
-  <entry>
-    <title>募集枠は人気ではない――2027私立中、埼玉は75人減・千葉は外部募集20人増</title>
-    <id>https://naojun.jp/admissions/weekly/2026-09-14/</id>
-    <link href="https://naojun.jp/admissions/weekly/2026-09-14/"/>
-    <updated>2026-09-14T00:00:00+09:00</updated>
-    <published>2026-09-14T00:00:00+09:00</published>
-    <category term="admissions"/>
-    <summary>埼玉・千葉が2027年度私立中募集人員を正式公表。募集枠を需要や人気と混同せず、開智・明大明治の正式要項、帝京八王子の審議予定、R4データの限界を整理する。</summary>
   </entry>
 </feed>
