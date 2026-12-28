@@ -1,0 +1,10 @@
+/* ウィズダフネ依頼一覧だけの部品。色は --ns- 変数のみ。 */
+.wzq-filter{display:grid;gap:0 var(--ns-4);margin-top:var(--ns-5)}
+@media (min-width:640px){.wzq-filter{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#count{margin-bottom:var(--ns-3)}
+.ns-section>.ns-meta,.ns-section>.ns-scroll{margin-top:var(--ns-4)}
+.ns-row__desc p+p{margin-top:var(--ns-2)}
+.wzq-stars{color:var(--ns-accent);font-size:var(--ns-fs-body);letter-spacing:.1em}
+.wzq-sources{list-style:none;padding:0;overflow-wrap:anywhere}
+.wzq-sources li{scroll-margin-top:var(--ns-5)}
+@media print{.wzq-filter{display:none}}
