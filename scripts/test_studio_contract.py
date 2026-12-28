@@ -35,6 +35,35 @@ class StudioContractTest(unittest.TestCase):
         self.assertEqual(self.module.render_pickup(data,{}),'')
         with self.assertRaises(ValueError):self.module.render_pickup(data,{'pickup_id':'missing'})
 
+    def test_cert_entry_uses_one_registry_pickup_and_four_clear_destinations(self):
+        data=self.module.load_works(ROOT)
+        config=self.module.site_config(ROOT)
+        self.assertEqual(config['pickup_id'],'cert')
+        block=self.module.render_pickup(data,config)
+        self.assertEqual(block.count('class="ns-pickup"'),1)
+        for href in ('/cert/','/cert/ai-901/','/cert/genai-leader/','/claude-cert/'):
+            self.assertEqual(block.count(f'href="{href}"'),1)
+            self.assertTrue((ROOT/href.strip('/')/'index.html').is_file())
+        for term in ('7試験','2,375問','無料','登録不要','非公式','AI-901','Generative AI Leader','Claude'):
+            self.assertIn(term,block)
+        # Other registered pickups retain the existing single-destination component.
+        other=self.module.render_pickup(data,{'pickup_id':'claude-cert'})
+        self.assertNotIn('href="/cert/ai-901/"',other)
+
+    def test_ai_dev_index_cert_entry_is_generated_without_extra_rows(self):
+        path=ROOT/'ai-dev/index.html'
+        source=path.read_text(encoding='utf-8')
+        result=self.module.sync_page(ROOT,path,source)
+        self.assertEqual(result,source)
+        block=result.split('aria-labelledby="ai-dev-related-tools-title"',1)[1].split('</section>',1)[0]
+        self.assertEqual(block.count('<li class="ns-row"'),1)
+        for href in ('/cert/','/cert/ai-901/','/cert/genai-leader/','/claude-cert/'):
+            self.assertEqual(block.count(f'href="{href}"'),1)
+        for term in ('7試験','2,375問','無料','登録不要','非公式','AI-901','Generative AI Leader','Claude'):
+            self.assertIn(term,block)
+        self.assertIn('href="/works/#tool"',block)
+        self.assertIn('<!-- studio:cert-related:start -->',source)
+
     def test_long_shelf_is_shortened_on_home_only(self):
         data=self.module.load_works(ROOT)
         base=next(w for w in data if w['category']=='tool')
