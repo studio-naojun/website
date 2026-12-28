@@ -32,21 +32,26 @@ on:
       - 'sitemap.xml'
       - 'feed.xml'
       - 'robots.txt'
-      - 'scripts/**'
-      - 'tests/test_social_publish.py'
-      - '.github/workflows/discovery-pulse.yml'
+      # Code/policy/test-only pushes are not publication events. Existing
+      # scheduled runs reconcile real pending deliveries instead.
 
 permissions:
   contents: read
 
 jobs:
   pulse:
-    # Skip discovery side effects only for the exact AI Shiritori release title.
+    # Both existing cron entries are retained; an hourly run only submits
+    # unaccepted changed URLs after trusted Pages/LIVE proof.
     if: >-
-      (github.event_name != 'push' || (github.event.head_commit.message != 'Publish AI Shiritori [site-only]' && !startsWith(github.event.head_commit.message, fromJSON('"Publish AI Shiritori [site-only]\n"')))) &&
-      (github.event_name != 'schedule' || github.event.schedule == '15 0 * * *')
+      github.repository == 'studio-naojun/website' && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'push' || (github.event.head_commit.message != 'Publish AI Shiritori [site-only]' && !startsWith(github.event.head_commit.message, fromJSON('"Publish AI Shiritori [site-only]\n"'))))
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
+    concurrency:
+      group: naojun-discovery-checkpoint
+      cancel-in-progress: false
+    env:
+      NAOJUN_DISCOVERY_RECEIPT: /tmp/naojun-discovery-${{ github.run_id }}-${{ github.run_attempt }}/naojun-discovery-result.json
     permissions:
       contents: write
     steps:
@@ -56,18 +61,34 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Refresh discovery assets
-        run: python scripts/build_discovery.py
-      - name: Commit refreshed discovery assets
+      - name: Verify generated assets without changing main
+        id: metadata
         run: |
-          if git diff --quiet; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- '**/*.html' sitemap.xml feed.xml robots.txt '*.txt'
-          git commit -m 'Refresh discovery metadata'
-          git push
-      - name: Notify IndexNow and WebSub
-        run: python scripts/notify_discovery.py
+          mkdir -p "$(dirname "$NAOJUN_DISCOVERY_RECEIPT")"
+          if python scripts/build_discovery.py --check; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            printf '%s\n' '{"status":"pending_live","reason":"published metadata not synchronized; source PR required"}' > "$NAOJUN_DISCOVERY_RECEIPT"
+          fi
+      - name: Notify only verified differential IndexNow and WebSub targets
+        if: steps.metadata.outputs.ready == 'true'
+        run: |
+          code=0
+          python scripts/notify_discovery.py || code=$?
+          if [ ! -s "$NAOJUN_DISCOVERY_RECEIPT" ]; then
+            printf '{"status":"receipt_missing","reason":"actual discovery process exited without receipt","exit_code":%s}\n' "$code" > "$NAOJUN_DISCOVERY_RECEIPT"
+            if [ "$code" -eq 0 ]; then code=1; fi
+          fi
+          exit "$code"
+      - name: Keep differential discovery receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: naojun-discovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.NAOJUN_DISCOVERY_RECEIPT }}
+          retention-days: 14
+          if-no-files-found: warn
       - name: Update Bluesky profile
         if: github.event_name == 'workflow_dispatch' && inputs.update_bluesky_profile
         env:
@@ -82,6 +103,7 @@ jobs:
         run: python scripts/bluesky_profile.py --refresh-handle
   social:
     if: >-
+      github.repository == 'studio-naojun/website' && github.ref == 'refs/heads/main' &&
       (github.event_name != 'push' || (github.event.head_commit.message != 'Publish AI Shiritori [site-only]' && !startsWith(github.event.head_commit.message, fromJSON('"Publish AI Shiritori [site-only]\n"')))) &&
       (github.event_name != 'workflow_dispatch' || inputs.publish_latest_bluesky)
     runs-on: ubuntu-latest
@@ -89,35 +111,44 @@ jobs:
     concurrency:
       group: naojun-owned-bluesky-publisher
       cancel-in-progress: false
+    env:
+      NAOJUN_SOCIAL_RECEIPT: /tmp/naojun-social-${{ github.run_id }}-${{ github.run_attempt }}/naojun-social-result.json
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Focused delivery checks after code changes
         if: github.event_name != 'schedule'
+        env:
+          NAOJUN_SOCIAL_RECEIPT: ${{ runner.temp }}/naojun-social-fixture.json
         run: python -m unittest discover -s tests -p test_social_publish.py
       - name: Deliver and reconcile one pending owned item
         env:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
-          NAOJUN_SOCIAL_RECEIPT: /tmp/naojun-social-result.json
         run: |
-          set +e
-          code=1
-          for attempt in 1 2 3; do
-            python scripts/social_publish.py
-            code=$?
-            if [ "$code" -eq 0 ] || [ "$code" -eq 2 ]; then break; fi
-            if [ -f /tmp/naojun-social-result.json ] && grep -q '"http_status": 429' /tmp/naojun-social-result.json; then break; fi
-            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 10)); fi
-          done
+          mkdir -p "$(dirname "$NAOJUN_SOCIAL_RECEIPT")"
+          if ! python scripts/build_discovery.py --check; then
+            printf '%s\n' '{"status":"pending_live","reason":"generated metadata is not synchronized"}' > "$NAOJUN_SOCIAL_RECEIPT"
+            exit 0
+          fi
+          # One deterministic delivery/reconciliation attempt per existing
+          # trigger. Uncertain POST is not retried immediately.
+          code=0
+          python scripts/social_publish.py || code=$?
+          if [ ! -s "$NAOJUN_SOCIAL_RECEIPT" ]; then
+            printf '{"status":"receipt_missing","reason":"actual social process exited without receipt","exit_code":%s}\n' "$code" > "$NAOJUN_SOCIAL_RECEIPT"
+            if [ "$code" -eq 0 ]; then code=1; fi
+          fi
           exit "$code"
       - name: Keep publication receipt, including failures
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: naojun-social-${{ github.run_id }}-${{ github.run_attempt }}
-          path: /tmp/naojun-social-result.json
+          path: ${{ env.NAOJUN_SOCIAL_RECEIPT }}
           retention-days: 14
           if-no-files-found: warn

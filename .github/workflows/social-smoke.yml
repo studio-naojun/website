@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'scripts/social_publish.py'
+      - 'scripts/release_gate.py'
+      - 'scripts/notify_discovery.py'
+      - 'docs/promotion/**'
+      - 'docs/PROMOTION-RUNBOOK.md'
+      - 'tests/test_promotion_plan.py'
       - 'scripts/muse_reply_lab.py'
       - 'tests/test_social*.py'
       - 'tests/fixtures/muse_reply_cases.json'
@@ -19,7 +24,11 @@ jobs:
     timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_social*.py'
+      - run: python -m unittest discover -s tests -p 'test_promotion_plan.py'
+      - run: python docs/promotion/validate_plan.py --template docs/promotion/distribution-plan.template.json
