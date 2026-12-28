@@ -254,6 +254,27 @@
           "alt": "公式YouTubeサムネイル。朝日が差す湖畔の部屋のヨガマット、朝のヨガ・60 MINの文字。",
           "focus": "50% 50%"
         }
+      },
+      {
+        "youtube_id": "1CwYNJPXSmE",
+        "visibility": "public",
+        "published_at": "2026-12-28T19:30:25+09:00",
+        "duration_seconds": 3600,
+        "visual_format": "湖畔の焚き火（AI生成映像）",
+        "uses": [
+          "夜の読書の時間に。",
+          "手帳を書く時間に。",
+          "就寝前のひとときに。"
+        ],
+        "title": "焚き火の音 1時間",
+        "summary": "薪が静かにはぜる音を、音楽・ナレーションなしで1時間。夜の読書、手帳を書く時間や就寝前に。音と風景はAI生成・編集したもので、現地録音・撮影ではありません。",
+        "specimen": {
+          "src": "/works/ambient-sounds/assets/campfire-1h.jpg",
+          "width": 1280,
+          "height": 720,
+          "alt": "公式YouTubeサムネイル。夜の湖畔で赤く燃える薪と炎、焚き火・60 MINの文字。",
+          "focus": "50% 50%"
+        }
       }
     ]
   }
