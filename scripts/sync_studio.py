@@ -158,6 +158,24 @@ def render_hero(spotlight):
             '<div class="ns-hero__body"><p class="ns-lede">NAOJUN STUDIOSは、ゲーム、アプリ、ツールの制作と、調査レポートの発行を行うクリエイティブスタジオです。</p>'
             f'<div class="ns-actions"><a class="ns-btn" href="/works/">作品を見る</a><a class="ns-btn ns-btn--line" href="{esc(spotlight["href"])}">{esc(spotlight["title"])}を{verb}</a></div></div>')
 
+def cert_entry_links():
+    """Direct, crawlable routes for the three existing groups of certification practice."""
+    links=(('/cert/ai-901/','Microsoft AI-901'),('/cert/genai-leader/','Google Cloud Generative AI Leader'),('/claude-cert/','Claude認定試験（5試験）'))
+    return '<div class="ns-actions">'+''.join(f'<a class="ns-link" href="{href}">{esc(label)}</a>' for href,label in links)+'</div>'
+
+
+def cert_entry_description():
+    return '<p>7試験・2,375問。全選択肢解説と模試。無料・登録不要の非公式教材。</p>'+cert_entry_links()
+
+
+def render_cert_related(items):
+    item=next(item for item in items if item['id']=='cert')
+    return (f'<ul class="ns-rows"><li class="ns-row" {work_data(item)}>'
+            f'<h3 class="ns-row__name ns-h3"><a class="ns-btn ns-btn--line" href="{esc(item["href"])}">{esc(item["title"])}</a></h3>'
+            f'<div class="ns-row__desc">{cert_entry_description()}</div>'
+            '<p class="ns-row__meta ns-meta">無料 / 登録不要</p></li></ul>'
+            '<p class="ns-shelf__more"><a class="ns-link" href="/works/#tool">ツール一覧へ</a></p>')
+
 def render_pickup(items,config):
     """The one featured work under the home hero, chosen by site.json pickup_id. Empty when unset."""
     chosen=config.get('pickup_id')
@@ -165,6 +183,12 @@ def render_pickup(items,config):
     item=next((item for item in items if item['id']==chosen),None)
     if not item:raise ValueError('pickup_id is not a registered work: '+chosen)
     href=item['href']
+    if chosen=='cert':
+        return ('<section class="ns-pickup" aria-labelledby="pickup-title"><div class="ns-wrap ns-pickup__inner">'
+                '<p class="ns-pickup__label">一押し</p>'
+                f'<h2 class="ns-h2 ns-pickup__title" id="pickup-title">{esc(item["title"])}</h2>'
+                f'<div class="ns-pickup__desc">{cert_entry_description()}</div>'
+                f'<p class="ns-pickup__go"><a class="ns-btn ns-btn--line" href="{esc(href)}">全試験へ<span class="ns-sr">：{esc(item["title"])}</span></a></p></div></section>')
     return ('<section class="ns-pickup" aria-labelledby="pickup-title"><div class="ns-wrap ns-pickup__inner">'
             '<p class="ns-pickup__label">一押し</p>'
             f'<h2 class="ns-h2 ns-pickup__title" id="pickup-title">{esc(item["title"])}</h2>'
@@ -418,6 +442,7 @@ def sync_page(root,path,source):
         'series':lambda:'<ul class="ns-rows">\n'+'\n'.join(work_row(root,item,'h2') for item in shelf_items(root,items,'research'))+'\n</ul>',
         'recent':lambda:render_recent(root),
         'related':lambda:render_related(root,items,url),
+        'cert-related':lambda:render_cert_related(items),
         'latest':lambda:render_latest(root,rel.split('/')[0]),
         'issues':lambda:render_issues(root,rel.split('/')[0]),
     }
