@@ -5,7 +5,16 @@
   <link rel="self" href="https://naojun.jp/feed.xml"/>
   <link rel="alternate" href="https://naojun.jp/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
-  <updated>2026-12-26T18:18:20+09:00</updated>
+  <updated>2026-12-28T11:00:07+09:00</updated>
+  <entry>
+    <title>令和9年度予算案と国立附属の越境連携、年末の確定出願・帰国生結果を読む</title>
+    <id>https://naojun.jp/admissions/weekly/2026-12-28/</id>
+    <link href="https://naojun.jp/admissions/weekly/2026-12-28/"/>
+    <updated>2026-12-28T00:00:00+09:00</updated>
+    <published>2026-12-28T00:00:00+09:00</published>
+    <category term="admissions"/>
+    <summary>年末の対象週は、中長期の制度・財政環境に関わる2つの重要発表と、2027年度入試の実務・確定データの公表が重なった。</summary>
+  </entry>
   <entry>
     <title>株価反発でも長期金利は5%台――米中休戦と粘着PCEを検証する</title>
     <id>https://naojun.jp/investment/weekly/2026-12-26/</id>
@@ -446,14 +455,5 @@
     <published>2026-09-14T00:00:00+09:00</published>
     <category term="admissions"/>
     <summary>埼玉・千葉が2027年度私立中募集人員を正式公表。募集枠を需要や人気と混同せず、開智・明大明治の正式要項、帝京八王子の審議予定、R4データの限界を整理する。</summary>
-  </entry>
-  <entry>
-    <title>原油100ドル、米2年4.6%。再インフレと再引き締めが主役になった</title>
-    <id>https://naojun.jp/investment/weekly/2026-09-12/</id>
-    <link href="https://naojun.jp/investment/weekly/2026-09-12/"/>
-    <updated>2026-09-12T00:00:00+09:00</updated>
-    <published>2026-09-12T00:00:00+09:00</published>
-    <category term="investment"/>
-    <summary>原油100ドル、PPI・CPI上振れ、米短期金利急上昇、ECB利上げが重なった週を整理。信用ストレスはなお限定的で、FOMCとBOJを次の分岐点として検証する。</summary>
   </entry>
 </feed>

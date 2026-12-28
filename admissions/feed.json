@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T09:09:02+09:00",
+  "updated_at": "2026-12-28T11:00:07+09:00",
   "entries": [
+    {
+      "id": "weekly-2026-12-28",
+      "type": "weekly",
+      "published_at": "2026-12-28",
+      "title": "令和9年度予算案と国立附属の越境連携、年末の確定出願・帰国生結果を読む",
+      "summary": "年末の対象週は、中長期の制度・財政環境に関わる2つの重要発表と、2027年度入試の実務・確定データの公表が重なった。",
+      "path": "weekly/2026-12-28/",
+      "source_cycle": "admissions-weekly-2026-12-28"
+    },
     {
       "id": "weekly-2026-12-21",
       "type": "weekly",
