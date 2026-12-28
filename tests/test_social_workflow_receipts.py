@@ -47,6 +47,17 @@ exit 99
                 code,body=self.run_case(lane,7,True)
                 self.assertEqual(code,7)
                 self.assertEqual(body,{'status':'delivery_pending','source':'actual-fixture-process'})
+    def test_manual_discovery_recovery_cannot_send_social_or_profile(self):
+        self.assertIn("NAOJUN_DISCOVERY_RECOVERY: ${{ inputs.discovery_recovery || '' }}",WORKFLOW)
+        self.assertIn("(inputs.discovery_recovery == '' && inputs.publish_latest_bluesky)",WORKFLOW)
+        self.assertIn("inputs.discovery_recovery == '' && inputs.update_bluesky_profile",WORKFLOW)
+        self.assertIn("inputs.discovery_recovery == '' && inputs.refresh_bluesky_handle",WORKFLOW)
+    def test_unsynchronized_metadata_receipt_is_not_green(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);fake=root/'python';fake.write_text('#!/bin/sh\nexit 1\n');fake.chmod(0o755)
+            receipt=root/'out'/'receipt.json';output=root/'output'
+            proc=subprocess.run(['/bin/bash','-c',step_script('Verify generated assets without changing main')],env={'PATH':str(root)+':/usr/bin:/bin','NAOJUN_DISCOVERY_RECEIPT':str(receipt),'GITHUB_OUTPUT':str(output)},capture_output=True,text=True)
+            self.assertEqual(proc.returncode,1);body=json.loads(receipt.read_text());self.assertTrue(body['attention_required']);self.assertFalse(body['delivery_complete'])
     def test_no_fixture_receipt_alias_or_new_cron_write_scope(self):
         self.assertIn("NAOJUN_SOCIAL_RECEIPT: ${{ runner.temp }}/naojun-social-fixture.json",WORKFLOW)
         self.assertEqual(re.findall(r"cron: '([^']+)'",WORKFLOW),['15 0 * * *','23 * * * *'])

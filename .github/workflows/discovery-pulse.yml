@@ -18,6 +18,11 @@ on:
         required: false
         default: false
         type: boolean
+      discovery_recovery:
+        description: 'Jun-approved discovery-only recovery JSON (public checkpoint/channel/url/signature/action; no secrets)'
+        required: false
+        default: ''
+        type: string
   schedule:
     - cron: '15 0 * * *'
     - cron: '23 * * * *'
@@ -52,6 +57,7 @@ jobs:
       cancel-in-progress: false
     env:
       NAOJUN_DISCOVERY_RECEIPT: /tmp/naojun-discovery-${{ github.run_id }}-${{ github.run_attempt }}/naojun-discovery-result.json
+      NAOJUN_DISCOVERY_RECOVERY: ${{ inputs.discovery_recovery || '' }}
     permissions:
       contents: write
     steps:
@@ -69,7 +75,8 @@ jobs:
             echo 'ready=true' >> "$GITHUB_OUTPUT"
           else
             echo 'ready=false' >> "$GITHUB_OUTPUT"
-            printf '%s\n' '{"status":"pending_live","reason":"published metadata not synchronized; source PR required"}' > "$NAOJUN_DISCOVERY_RECEIPT"
+            printf '%s\n' '{"status":"pending_live","reason":"published metadata not synchronized; source PR required","delivery_complete":false,"attention_required":true}' > "$NAOJUN_DISCOVERY_RECEIPT"
+            exit 1
           fi
       - name: Notify only verified differential IndexNow and WebSub targets
         if: steps.metadata.outputs.ready == 'true'
@@ -90,13 +97,13 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
       - name: Update Bluesky profile
-        if: github.event_name == 'workflow_dispatch' && inputs.update_bluesky_profile
+        if: github.event_name == 'workflow_dispatch' && inputs.discovery_recovery == '' && inputs.update_bluesky_profile
         env:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
         run: python scripts/bluesky_profile.py
       - name: Refresh Bluesky handle
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.refresh_bluesky_handle
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.discovery_recovery == '' && inputs.refresh_bluesky_handle
         env:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
@@ -105,7 +112,7 @@ jobs:
     if: >-
       github.repository == 'studio-naojun/website' && github.ref == 'refs/heads/main' &&
       (github.event_name != 'push' || (github.event.head_commit.message != 'Publish AI Shiritori [site-only]' && !startsWith(github.event.head_commit.message, fromJSON('"Publish AI Shiritori [site-only]\n"')))) &&
-      (github.event_name != 'workflow_dispatch' || inputs.publish_latest_bluesky)
+      (github.event_name != 'workflow_dispatch' || (inputs.discovery_recovery == '' && inputs.publish_latest_bluesky))
     runs-on: ubuntu-latest
     timeout-minutes: 6
     concurrency:

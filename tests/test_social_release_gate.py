@@ -73,6 +73,15 @@ class ReleaseGateTests(unittest.TestCase):
     def test_wrong_deploy_app_workflow_or_run_or_pending_rejected(self):
         for a in (api(A,state='in_progress'),api(A,slug='unknown'),api(A,workflow_path='.github/workflows/fake.yml'),api(A,head_repo='fork/website'),api(A,event='workflow_dispatch')):
             with self.assertRaises(g.PendingLive):g.Gate.open(Repo(),ENV,a,response)
+    def test_normal_wait_requires_actual_deployment_evidence_not_unknown_failure(self):
+        r=Repo();r.changed=['example/index.html'];r.files[B]['example/index.html']=HTML.replace(b'Content A',b'Content B')
+        for actual,expected in ((api(A),True),(api(B,state='in_progress'),True),(api(A,state='failure'),False),(api(A,slug='unknown'),False),(api(A,workflow_path='.github/workflows/fake.yml'),False)):
+            with self.subTest(expected=expected),self.assertRaises(g.PendingLive) as error:
+                g.Gate.open(r,ENV,actual,response)
+            self.assertEqual(error.exception.expected_wait,expected)
+        p=g.Gate.open(Repo(),ENV,api(B),lambda url:(200,url,b'old'))
+        with self.assertRaises(g.PendingLive) as error:p.verify_page(URL)
+        self.assertFalse(error.exception.expected_wait)
     def test_wrong_old_200_or_redirect_or_404_never_pass(self):
         for bad in ((200,URL,HTML.replace(b'Content A',b'OLD')),(200,URL+'alias/',HTML),(301,URL,HTML),(404,URL,b'')):
             with self.subTest(bad=bad[:2]):
