@@ -275,6 +275,27 @@
           "alt": "公式YouTubeサムネイル。夜の湖畔で赤く燃える薪と炎、焚き火・60 MINの文字。",
           "focus": "50% 50%"
         }
+      },
+      {
+        "youtube_id": "NhBoO9iE8hA",
+        "visibility": "public",
+        "published_at": "2026-12-29T07:00:22+09:00",
+        "duration_seconds": 3600,
+        "visual_format": "森の渓流（AI生成映像）",
+        "uses": [
+          "読書の時間に。",
+          "勉強や作業中のBGMとして。",
+          "お好みの曲に音量を控えめにして重ねるときに。"
+        ],
+        "title": "川のせせらぎ 1時間",
+        "summary": "苔むした岩の間を流れる川のせせらぎを、音楽・ナレーションなしで1時間。読書や勉強、作業の時間に。音と風景はAI生成・編集したもので、現地録音・撮影ではありません。",
+        "specimen": {
+          "src": "/works/ambient-sounds/assets/river-stream-1h.jpg",
+          "width": 1280,
+          "height": 720,
+          "alt": "公式YouTubeサムネイル。緑の森と苔むした岩の間を流れる川、川のせせらぎ・60 MINの文字。",
+          "focus": "50% 50%"
+        }
       }
     ]
   }
