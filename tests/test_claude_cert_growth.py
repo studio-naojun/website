@@ -73,9 +73,8 @@ class ClaudeCertGrowthTest(unittest.TestCase):
             page_html = path.read_text(encoding="utf-8")
             self.assertNotIn('href="/ccao-f/"', page_html, f"Stale /ccao-f/ link found in {path}")
 
-    def test_new_internal_links_to_claude_cert_exist_with_1850_count(self):
+    def test_claude_specific_internal_links_exist_with_1850_count(self):
         targets = (
-            "ai-dev/index.html",
             "tools/3lines/meeting-notes/index.html",
             "tools/3lines/school-notices/index.html",
             "tools/3lines/travel-booking/index.html",
@@ -84,6 +83,44 @@ class ClaudeCertGrowthTest(unittest.TestCase):
             page_html = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIn('href="/claude-cert/"', page_html, f"{rel} should link to /claude-cert/")
             self.assertIn("1,850問", page_html, f"{rel} should show updated 1,850問 count")
+
+    def test_general_cert_entries_show_all_seven_and_keep_claude_specific_link(self):
+        # The approved home and AI-dev entries now promote all certifications,
+        # not only the Claude bank. Keep the Claude-specific total separate.
+        claude_counts = {
+            code: sum(len(json.loads(p.read_text(encoding="utf-8"))["questions"])
+                      for p in (ROOT / "claude-cert/data" / code).glob("set*.json"))
+            for code in CODES
+        }
+        other_counts = {
+            code: sum(len(json.loads(p.read_text(encoding="utf-8"))["questions"])
+                      for p in (ROOT / "cert/data" / code).glob("set*.json"))
+            for code in ("ai-901", "genai-leader")
+        }
+        self.assertEqual(sum(claude_counts.values()), 1850)
+        self.assertEqual(other_counts, {"ai-901": 250, "genai-leader": 275})
+        self.assertEqual(sum(claude_counts.values()) + sum(other_counts.values()), 2375)
+        for rel, counts in (
+            ("claude-cert/index.html", ("5試験", "1,850問")),
+            ("cert/index.html", ("7試験", "2,375問")),
+        ):
+            page_html = (ROOT / rel).read_text(encoding="utf-8")
+            for count in counts:
+                self.assertIn(count, page_html, rel)
+
+        destinations = ("/cert/", "/cert/ai-901/", "/cert/genai-leader/", "/claude-cert/")
+        for rel, marker in (("index.html", "pickup"), ("ai-dev/index.html", "cert-related")):
+            page_html = (ROOT / rel).read_text(encoding="utf-8")
+            start, end = f"<!-- studio:{marker}:start -->", f"<!-- studio:{marker}:end -->"
+            self.assertEqual(page_html.count(start), 1, rel)
+            self.assertEqual(page_html.count(end), 1, rel)
+            entry = page_html.split(start, 1)[1].split(end, 1)[0]
+            for word in ("7試験", "2,375問", "無料", "登録不要", "非公式"):
+                self.assertIn(word, entry, rel)
+            for href in destinations:
+                self.assertEqual(entry.count(f'href="{href}"'), 1, f"{rel}: {href}")
+                self.assertTrue((ROOT / href.strip("/") / "index.html").is_file(), href)
+            self.assertRegex(entry, r'<a\b[^>]*href="/claude-cert/"[^>]*>Claude認定試験（5試験）</a>')
 
     def test_growth_doc_utms_match_main_js_token_rules_and_use_1850(self):
         doc = (ROOT / "docs/CLAUDE-CERT-GROWTH.md").read_text(encoding="utf-8")
