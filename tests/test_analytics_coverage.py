@@ -93,7 +93,7 @@ class AnalyticsCoverageTest(unittest.TestCase):
     def test_admission_planner_retains_local_only_inputs(self):
         directory = ROOT / "tools/admission-planner-v2"
         html = (directory / "index.html").read_text(encoding="utf-8")
-        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs", "app-growth.mjs", "app-growth2.mjs", "app-growth3.mjs", "planner-growth3.mjs", "hourly-growth2.mjs", "hourly-growth3.mjs", "planner-growth.mjs"))
+        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs", "app-growth.mjs", "app-growth2.mjs", "app-growth3.mjs", "planner-growth3.mjs", "hourly-growth2.mjs", "hourly-growth3.mjs", "planner-growth.mjs", "app-growth4.mjs", "planner-growth4.mjs", "hourly-growth4.mjs"))
         self.assertNotIn("assets/js/main.js", html)
         self.assertNotIn("naojun-metrics.pages.dev", html + script)
         self.assertNotIn("sendBeacon", script)
@@ -131,7 +131,7 @@ class AnalyticsCoverageTest(unittest.TestCase):
         for filename, expected in old.items():
             self.assertEqual(hashlib.sha256((directory / filename).read_bytes()).hexdigest(), expected)
         html = (directory / "index.html").read_text(encoding="utf-8")
-        self.assertIn("./app-growth3.mjs?v=7", html)
+        self.assertIn("./app-growth4.mjs?v=8", html)
         self.assertNotIn("./app-ampm.mjs?v=", html)
         self.assertIn("./planner-growth.mjs?v=5", (directory / "app-growth.mjs").read_text(encoding="utf-8"))
         self.assertIn("./planner-expanded.mjs?v=4", (directory / "app-expanded.mjs").read_text(encoding="utf-8"))
