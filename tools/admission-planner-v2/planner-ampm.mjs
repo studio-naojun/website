@@ -41,9 +41,18 @@ export function pairSelectionIssue(a,b){
  if(a.id===b.id)return null;
  const issue=(code,message)=>({code,message,ids:[a.id,b.id],date:a.examDate});
  if(a.exclusive&&a.exclusive===b.exclusive)return issue('exclusive','同じ試験の択一時間帯です。いずれか一方を選んでください。');
- if(a.examDate!==b.examDate||!isFeb(a))return null;
+ if(a.examDate!==b.examDate)return null;
  const x=examSlot(a),y=examSlot(b);
  if(x==='both'||y==='both')return issue('full-day',a.id==='futaba-1'||b.id==='futaba-1'?'午後面接の終了時刻が未確認です。雙葉の午前・午後枠を確保し、別試験との併願は学校に確認してください。':'終日・午前午後にまたがる試験は、同日の別試験と組み合わせられません。');
+ if(!isFeb(a)){
+  // January keeps its original two-per-day picker, but a known start inside
+  // another's exam or exactly at its end can never be a viable combination.
+  const within=(earlier,later)=>later.arrival&&earlier.arrival&&earlier.finish&&later.arrival>=earlier.arrival&&later.arrival<=earlier.finish;
+  const equal=(v,w)=>v&&w&&v===w;
+  if(within(a,b)||within(b,a)||equal(a.arrival,b.arrival)||equal(a.finish,b.arrival)||equal(b.finish,a.arrival))
+   return issue('time-overlap','同じ日の試験時間・集合時刻が重なるか同時です。別の日程を選んでください。');
+  return null;
+ }
  if(x==='unknown'||y==='unknown')return issue('unknown-slot','時間帯未確認の試験は同日の別試験と組み合わせず、公式要項で確認してください。');
  if(x===y)return issue('same-slot',(x==='AM'?'午前':'午後')+'は各日1校・回までです。選択済みの試験を外して変更してください。');
  const morning=x==='AM'?a:b,afternoon=x==='PM'?a:b;

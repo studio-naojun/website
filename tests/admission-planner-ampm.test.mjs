@@ -34,3 +34,25 @@ test('full-day choices persist and legacy invalid manual slots require explicit 
  const normalized=m.parseSaved(JSON.stringify(raw),c);
  assert.deepEqual(normalized.selected,raw.selected);assert.equal(normalized.step,1);assert.equal(m.selectionConflicts(normalized,c)[0].code,'slot-time');
 });
+
+test('January known clashes and exact boundaries are rejected while valid or uncertain times retain the original picker',()=>{
+ for(const [a,b] of [['kaichi-1','sakae-1'],['omiya-1a','sakae-1'],['kaichi-2','sakae-2'],['kaichi-3','sakae-3'],['urawa-1','omiya-4']]){
+  assert.throws(()=>add(plan(a),b),/重な|同時/);assert.throws(()=>add(plan(b),a),/重な|同時/);
+ }
+ assert.throws(()=>add(plan('omiya-1a'),'omiya-1b'),/択一/);
+ const valid=plan('kaichi-2','kaichi-math');assert.equal(valid.selected.length,2);assert.ok(m.advise(valid,c).some(x=>x.code==='travel'));
+ const day='2028-01-10',p=m.createPlan(2028),a=manual(p,'AM Jan','AM','08:40','12:30',day),one=attach(p,a);
+ assert.throws(()=>attach(one,manual(one,'Exact boundary','PM','12:30','14:00',day)),/重な|同時/);
+ assert.throws(()=>attach(one,manual(one,'Known start only','PM','12:00',null,day)),/重な|同時/);
+ assert.throws(()=>attach(one,manual(one,'Same start','unknown','08:40',null,day)),/重な|同時/);
+ const unknown=attach(one,manual(one,'Unknown January','unknown',null,null,day));
+ assert.equal(unknown.selected.length,2);assert.ok(m.advise(unknown,c).some(x=>x.code==='travel-unknown'));
+});
+
+test('January legacy conflict is retained for manual repair without losing entered status or rank',()=>{
+ const original={...m.createPlan(),selected:['kaichi-1','sakae-1'],ranks:['sakae','kaichi'],applications:{'kaichi-1':'entered','sakae-1':'not-entered'},step:3};
+ const p=m.parseSaved(JSON.stringify(original),c);
+ assert.equal(p.step,1);assert.deepEqual(p.selected,original.selected);assert.deepEqual(p.ranks,original.ranks);assert.deepEqual(p.applications,original.applications);
+ assert.equal(m.selectionConflicts(p,c)[0].code,'time-overlap');
+ const repaired=m.removeRound(p,'sakae-1',c);assert.equal(m.selectionConflicts(repaired,c).length,0);assert.equal(repaired.applications['kaichi-1'],'entered');
+});
