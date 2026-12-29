@@ -305,6 +305,27 @@
           "alt": "公式YouTubeサムネイル。緑の森と苔むした岩の間を流れる川、川のせせらぎ・60 MINの文字。",
           "focus": "50% 50%"
         }
+      },
+      {
+        "youtube_id": "ErxFYgYPx4A",
+        "visibility": "public",
+        "published_at": "2026-12-29T19:30:07+09:00",
+        "duration_seconds": 3600,
+        "visual_format": "夜の電車の車内・車窓（AI生成映像）",
+        "uses": [
+          "読書の時間に。",
+          "夜の作業中に。",
+          "おやすみ前や、お好みの曲に小さな音量で重ねるときに。"
+        ],
+        "title": "夜の電車の走行音 1時間",
+        "summary": "窓の外に夜景が流れる車内で、レールの継ぎ目を渡る音と低い走行音を1時間。アナウンス・会話・音楽なし。音と風景はAI生成・編集したもので、実在の路線の録音・撮影ではありません。",
+        "specimen": {
+          "src": "/works/ambient-sounds/assets/night-train-1h.jpg",
+          "width": 1280,
+          "height": 720,
+          "alt": "公式YouTubeサムネイル。暖かい照明の車内と窓の外に広がる暗い夜景、夜の電車・1時間の文字。",
+          "focus": "50% 50%"
+        }
       }
     ]
   }
