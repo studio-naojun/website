@@ -11,6 +11,7 @@
   var trail=null; // 不正解だけを見直す間の {list:問の位置, domain:分野}。通常はnull
   var frozen=false;
   var previewExam=false; // 問へのリンクから保存中の模試を変更せずに試す一時練習
+  var setLoadGeneration=0,setLoading=false,pendingQuestion=0;
   var premiseOpen=window.innerWidth>=960;
 
   function $(id){return document.getElementById(id);}
@@ -94,7 +95,11 @@
     if(SETS.length<2)return;
     if(!box.children.length)SETS.forEach(function(n){
       var b=el("button","tb","第"+n+"回");b.type="button";b.dataset.set=n;b.appendChild(el("small"));
-      b.addEventListener("click",function(){if(previewExam&&n===setNo)return;openSet(n);});box.appendChild(b);
+      b.addEventListener("click",function(){
+        if(n===setNo&&(setLoading||previewExam))return;
+        // 読込失敗後の同じ回の再選択でも、問へのリンクの意図を失わない。
+        openSet(n,n===setNo?pendingQuestion:0);
+      });box.appendChild(b);
     });
     Array.prototype.forEach.call(box.children,function(b){
       var n=+b.dataset.set,s=n===setNo&&state&&!previewExam?state:loadState(n);
@@ -117,12 +122,14 @@
     });
   }
   function openSet(n,targetQ){
-    stopTimer();setNo=n;state=null;trail=null;previewExam=false;if(!targetQ)write(SET_KEY,String(n));renderTabs();
+    var generation=++setLoadGeneration;
+    stopTimer();setNo=n;state=null;trail=null;previewExam=false;setLoading=true;pendingQuestion=targetQ||0;
+    if(!pendingQuestion)write(SET_KEY,String(n));renderTabs();
     $("btnModeExam").textContent="模試（"+META.minutes+"分）";
     message("問題を読み込んでいます。");show($("workspaceView"),false);show($("reviewView"),false);show($("resultsView"),false);show($("preparing"),false);show($("tools"),false);
     (cache[n]?Promise.resolve(cache[n]):getJSON("set"+n+".json")).then(function(data){
+      if(generation!==setLoadGeneration)return;
       cache[n]=data;
-      if(n!==setNo)return;
       CASES=data.cases;BANK=data.questions;state=loadState(n);
       // 問へのリンクは模試再開の意思表示ではない。先に別の一時練習を作り、タイマーと保存を止める。
       previewExam=!!targetQ&&state.mode==="exam"&&!state.examSubmitted;
@@ -134,9 +141,11 @@
       message(previewExam?"保存中の模試は変更していません。リンク先を記録しない練習として表示しています。「模試を再開」で続きから再開できます。":"");show($("tools"),true);
       if(previewExam)$("btnModeExam").textContent="模試を再開";
       buildDomainFilter();switchView("workspace");renderAll();
+      setLoading=false;pendingQuestion=0;
       if(state.mode==="exam"&&!state.examSubmitted)startTimer();
     }).catch(function(e){
-      if(n!==setNo)return;
+      if(generation!==setLoadGeneration)return;
+      setLoading=false;
       if(e.missing)preparing();
       else message("問題を読み込めませんでした。通信を確認して、ページを再読み込みしてください。");
     });
