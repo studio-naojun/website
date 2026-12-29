@@ -93,7 +93,7 @@ class AnalyticsCoverageTest(unittest.TestCase):
     def test_admission_planner_retains_local_only_inputs(self):
         directory = ROOT / "tools/admission-planner-v2"
         html = (directory / "index.html").read_text(encoding="utf-8")
-        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs", "app-growth.mjs", "planner-growth.mjs"))
+        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs", "app-growth.mjs", "app-growth2.mjs", "hourly-growth2.mjs", "planner-growth.mjs"))
         self.assertNotIn("assets/js/main.js", html)
         self.assertNotIn("naojun-metrics.pages.dev", html + script)
         self.assertNotIn("sendBeacon", script)
@@ -119,12 +119,16 @@ class AnalyticsCoverageTest(unittest.TestCase):
             "catalog.json": "66fe5c99cf03d3ab2ad74c6af24d5800d68dd884c730f409bb8b316d798046fd",
             "catalog-expanded.json": "f7dea57ec6c63e776418c96ddec3e591afde6a62aa8e75f63eb5bd9c6e7f1521",
             "app-expanded.mjs": "d51efe830f0e0fa75c1c978d016e0cd505bdbc1a522b253a1595100a52ef2bb8",
+            "app-growth.mjs": "a9211b4f6d7b4e830ba68f3dd29ac2b9d0a11a71970126ec065bcde31f4cc840",
+            "catalog-growth.json": "b400a59db3d8d919298caadb7787da1563e343c98c2ee4b448407bbc526a53cd",
+            "planner-growth.css": "f90bb5568abb01ac0c2e50613f798c1ecf3b0528b8637495b16f70f82a3b2595",
+            "planner-growth.mjs": "e637a85767ab70dd2293cfa14ea728b23c7a5caddb98ca30420395571cd7273a",
             "planner-expanded.mjs": "43874bb0e31790e040df0f780f89f73bc948dd201f89109647b9d160b59acc24",
         }
         for filename, expected in old.items():
             self.assertEqual(hashlib.sha256((directory / filename).read_bytes()).hexdigest(), expected)
         html = (directory / "index.html").read_text(encoding="utf-8")
-        self.assertIn("./app-growth.mjs?v=5", html)
+        self.assertIn("./app-growth2.mjs?v=6", html)
         self.assertNotIn("./app-ampm.mjs?v=", html)
         self.assertIn("./planner-growth.mjs?v=5", (directory / "app-growth.mjs").read_text(encoding="utf-8"))
         self.assertIn("./planner-expanded.mjs?v=4", (directory / "app-expanded.mjs").read_text(encoding="utf-8"))
