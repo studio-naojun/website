@@ -13,7 +13,7 @@ test('2027 evidence, one-time deposit and final deadline are separate; years not
  const p=m.addRound(m.createPlan(2027),r('hongo-2'),c);assert.equal(m.examSlot(r('hongo-2')),'unknown');assert.equal(m.candidateIssue(p,r('yokojogakuin-10'),c).code,'unknown-slot');
 });
 test('physical asset release and new storage do not overwrite old user plans',()=>{
- const html=fs.readFileSync(new URL('index.html',dir),'utf8'),app=fs.readFileSync(new URL('app-growth4.mjs',dir),'utf8');assert.match(html,/app-growth4\.mjs\?v=8/);assert.match(app,/catalog-growth4\.json/);assert.match(app,/growth:3/);assert.match(app,/growth:2/);assert.match(app,/growth:1/);assert.match(app,/expanded:1/);assert.doesNotMatch(app,/sendBeacon|naojun-metrics/);
+ const html=fs.readFileSync(new URL('index.html',dir),'utf8'),app=fs.readFileSync(new URL('app-growth6.mjs',dir),'utf8');assert.match(html,/app-growth6\.mjs\?v=10/);assert.match(app,/catalog-growth4\.json/);assert.match(app,/growth:3/);assert.match(app,/growth:2/);assert.match(app,/growth:1/);assert.match(app,/expanded:1/);assert.doesNotMatch(app,/sendBeacon|naojun-metrics/);
 });
 test('distinct official windows calculate from final deadline without inventing open gap; qualifying result not treated as admission',async()=>{
  const h=await import(new URL('hourly-growth2.mjs',dir));const c=read('catalog-growth2.json'),r=id=>c.rounds.find(x=>x.id===id);
