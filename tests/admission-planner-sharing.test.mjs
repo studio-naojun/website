@@ -31,3 +31,28 @@ test('one source cohort, score descending, tied official kana, unknown score las
  assert.equal(f.referenceFor(rs[0],{...p,provider:'sapix'},refs),null);assert.equal(f.referenceFor(rs[0],{...p,year:2028},refs),null);assert.equal(f.referenceFor(rs[0],{...p,gender:'all'},refs),null);
  assert.throws(()=>f.parseReferenceInput('senzoku-2,91\nsenzoku-2,90',{year:2027,gender:'girls',provider:'yotsuya',edition:'fixture'},c));
 });
+test('actual same-score Ohyu and Otsuma follow modern kana spelling, not source availability',async()=>{
+ const {readings}=await import(new URL('readings-growth5.mjs',dir));
+ const p={...old.createPlan(),gender:'girls',provider:'yotsuya'},ref=f.parseReferenceInput('ohyu-1,60\notsuma-1,60',{year:2027,gender:'girls',provider:'yotsuya',edition:'synthetic'},c);
+ assert.ok(readings.ohyu.kana.startsWith('おう')&&readings.otsuma.kana.startsWith('おお'));
+ // Modern kana spelling: う precedes お. Do not normalize both spellings to a long-o or sort by source.
+ assert.deepEqual(f.rankCandidates([rd('otsuma-1'),rd('ohyu-1')],p,c,ref,readings).map(x=>x.id),['ohyu-1','otsuma-1']);
+});
+test('every sourced school reading has explicit provenance; secondary is distinguished',async()=>{
+ const {readings}=await import(new URL('readings-growth5.mjs',dir));
+ assert.equal(Object.keys(readings).length,328);
+ for(const s of c.schools){const x=readings[s.id];assert.ok(x.kana&&x.source.startsWith('https://')&&x.checked==='2026-12-29'&&['primary-school-association','primary-school','secondary-wikipedia','secondary-wikidata','secondary-individual-fact'].includes(x.kind)&&x.license,s.id)}
+ assert.ok(readings.ohyu.kind.startsWith('primary'));assert.equal(readings.urawa.kind,'secondary-wikipedia');
+});
+test('all actual date/slot groups use stable kana order and distinguish unranked references',async()=>{
+ const {readings}=await import(new URL('readings-growth5.mjs',dir));
+ const codes=Object.values(readings).map(r=>r.mextCode).filter(Boolean);assert.equal(new Set(codes).size,codes.length);for(const x of Object.values(readings))assert.match(x.kana,/^[ぁ-ゖー・ 　]+$/);
+ const groups=new Map(),collator=new Intl.Collator('ja',{sensitivity:'variant',numeric:true});
+ for(const r of c.rounds){const k=r.examDate+':'+r.slot;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+ for(const rows of groups.values()){
+  const a=f.rankCandidates(rows,old.createPlan(),c,null,readings),b=f.rankCandidates([...rows].reverse(),old.createPlan(),c,null,readings);
+  assert.deepEqual(a.map(r=>r.id),b.map(r=>r.id));for(let i=1;i<a.length;i++)assert.ok(collator.compare(readings[a[i-1].schoolId].kana,readings[a[i].schoolId].kana)<=0);
+ }
+ const p={...old.createPlan(),gender:'girls',provider:'yotsuya'},res=f.parseReferenceInput('ohyu-1,67\notsuma-1,67',{year:2027,gender:'girls',provider:'yotsuya',edition:'synthetic'},c);
+ assert.deepEqual(f.rankCandidates([rd('chuo-1'),rd('otsuma-1'),rd('ohyu-1')],p,c,res,readings).map(r=>r.id),['ohyu-1','otsuma-1','chuo-1']);
+});

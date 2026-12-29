@@ -58,7 +58,7 @@ export function referenceFor(r,p,ref){
 }
 function readingFor(r,readings){const x=readings[r.schoolId];return x&&typeof x.kana==='string'&&/^[ぁ-ゖー・ 　]+$/.test(x.kana)&&typeof x.source==='string'&&x.source.startsWith('https://')?x.kana:null}
 export function rankCandidates(rows,p,c,ref,readings={}){
- const names=new Map(c.schools.map(s=>[s.id,s.name])),collator=new Intl.Collator('ja',{sensitivity:'base',numeric:true});
+ const names=new Map(c.schools.map(s=>[s.id,s.name])),collator=new Intl.Collator('ja',{sensitivity:'variant',numeric:true});
  const name=r=>names.get(r.schoolId)??r.schoolName??r.schoolId;
  return [...rows].sort((a,b)=>{
   const date=a.examDate.localeCompare(b.examDate);if(date)return date;

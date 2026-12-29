@@ -114,8 +114,9 @@ function renderPicker(){
  const filtered=eligibleMatches.filter(r=>selectedDay?(r.examDate.slice(5,7)==='01'&&(!target||target===r.examDate)):r.examDate===activeDay&&(r.slot===activeSlot||r.slot==='unknown'));
  const rows=rankCandidates(filtered,p,catalog,reference,readings);
  const ranked=rows.filter(r=>referenceFor(r,p,reference)!==null).length;
- const knownReadings=new Set(rows.filter(r=>readings[r.schoolId]).map(r=>r.schoolId)).size;
- $('rank-order-note').textContent=ranked?('参考値登録 '+ranked+'件を高い順。同値は確認済みの読み順、未確認は名称順。参考値なしは後ろ。時間帯未確認は別扱い。'):'参考値が未登録のため偏差値順ではありません。読み確認済み '+knownReadings+'校は五十音順、読み未確認校は名称順。';
+ const readingIds=[...new Set(rows.map(r=>r.schoolId))],knownReadings=readingIds.filter(id=>readings[id]).length,primaryReadings=readingIds.filter(id=>readings[id]?.kind?.startsWith('primary')).length;
+ const readingInfo='校名読み '+knownReadings+'校（学校・協会等 '+primaryReadings+'、公開二次資料 '+(knownReadings-primaryReadings)+'）。'+(knownReadings<readingIds.length?'読み未確認 '+(readingIds.length-knownReadings)+'校は同じ条件の末尾に名称順。':'');
+ $('rank-order-note').textContent=(ranked?('参考値登録 '+ranked+'件を高い順。同値は校名読みの五十音順（仮名表記）。参考値なしは後ろ。時間帯未確認は別扱い。'):'参考値が未登録のため偏差値順ではありません。校名読みの五十音順（仮名表記）。')+readingInfo;
  const unknownCount=rows.filter(r=>r.slot==='unknown').length;
  $('picker-subtitle').textContent=(rows.length-unknownCount)+'件の確認済み枠'+(unknownCount?'＋時間帯未確認 '+unknownCount+'件（単独保留）':'')+'｜収録済みの候補（開催の全件数ではありません）'+(rows.length>4?'・一覧を上下スクロール':'');
  const list=$('candidate-list');const scroll=list.scrollTop;list.replaceChildren();
@@ -125,7 +126,7 @@ function renderPicker(){
   const issue=!picked?candidateIssue(p,r,catalog):null;b.disabled=!!issue;
   const details=node('div');
   append(details,node('h4','',s.name),node('p','',r.name+' ｜ '+dateLabel(r.examDate)+' '+slotLabel(r)+' ｜ '+s.area+'・'+institutionName(r)+'・'+genderName[r.gender??s.gender]),
-   node('p','',r.arrival?('集合/開始 '+r.arrival+(r.finish?'〜'+r.finish+'（予定終了・退出時刻ではない）':'（終了未確認）')):'集合・終了時刻は要確認'),r.requirements?node('p','',r.requirements):null,node('p','planner-note',evidenceLabel(r)),r.slot==='unknown'?node('p','planner-note','学校要項で時間帯を確認後「この日・枠の学校を手入力」で実際の枠を指定できます。仮選択は単独保留です。'):null,
+   node('p','',r.arrival?('集合/開始 '+r.arrival+(r.finish?'〜'+r.finish+'（予定終了・退出時刻ではない）':'（終了未確認）')):'集合・終了時刻は要確認'),r.requirements?node('p','',r.requirements):null,node('p','planner-note',evidenceLabel(r)+' ｜ 校名読み：'+(readings[r.schoolId]?.kind?.startsWith('primary')?'学校・協会等':readings[r.schoolId]?'公開二次資料':'未確認')),r.slot==='unknown'?node('p','planner-note','学校要項で時間帯を確認後「この日・枠の学校を手入力」で実際の枠を指定できます。仮選択は単独保留です。'):null,
    r.source.url?link(r.source.url,sourceLabel(r)+' ↗'):node('p','','手入力・公式未確認'));
   if(reference&&p.provider===reference.provider&&p.gender===reference.gender&&p.year===reference.year&&r.status==='official')details.append(button('参考値を登録・編集',{'data-reference-round':r.id},'planner-reference-link'));
   if(r.prerequisite&&!p.priorStages?.includes(r.id))details.append(button('一次通過済みと確認する',{'data-prior-stage':r.id},'ns-btn ns-btn--line'));
@@ -311,7 +312,7 @@ function manualStamp(field){const day=$('manual-'+field).value,time=$('manual-'+
 function updateReferenceStatus(){
  const match=reference&&p.year===reference.year&&p.provider===reference.provider&&p.gender===reference.gender;
  $('reference-clear-inline').hidden=!reference;
- $('reference-status').textContent=match?('登録済み '+Object.keys(reference.scores).length+'試験 ｜ '+providerName[reference.provider]+'・'+reference.edition+'。学校別の数値は表示しません。'):reference?'登録済みの参考値は現在の年度・模試・男女区分には使用していません。':'参考値の公開配布はありません。登録がない場合は確定した読み順と名称順。';
+ $('reference-status').textContent=match?('登録済み '+Object.keys(reference.scores).length+'試験 ｜ '+providerName[reference.provider]+'・'+reference.edition+'。学校別の数値は表示しません。'):reference?'登録済みの参考値は現在の年度・模試・男女区分には使用していません。':'参考値の公開配布はありません。登録がない場合は校名読みの五十音順。';
 }
 function openReference(id=null){
  if(!p.provider||p.gender==='all'){notice('参考値を登録するには、先に受けた模試と募集対象（女子・共学／男子・共学）を指定してください。');$(p.provider?'gender':'provider').focus();return}
