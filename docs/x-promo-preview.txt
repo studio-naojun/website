@@ -1,0 +1,100 @@
+# X定時投稿 dry-run プレビュー（7日分 21件）
+生成基準時刻: 2026-12-29 16:18 JST
+※ enabled: false のため実予約・投稿は行っていません。
+
+--- [1/21] 2026-12-29 21:00 JST | lane: aidev | id: xp_20261229_2100_night_claude | weight: 220/280 ---
+AI開発・セキュリティ日報（2026年12月28日号）を公開しています。PyPI「adalflow」1.1.5〜1.1.13の悪性配布（P0）、Vim端末版・Adminer・Kerasの重大脆弱性とClaude・Cloudflare障害の確認手順を整理しました。
+https://naojun.jp/ai-dev/daily/2026-12-28/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_aidev
+
+--- [2/21] 2026-12-30 07:40 JST | lane: works | id: xp_20261230_0740_morning_works | weight: 136/280 ---
+押してツタを伸ばし、離して葉へ倒すだけの無料ブラウザゲーム「アメツタ」。スマホでもPCでも登録なしですぐ遊べます。
+https://naojun.jp/works/ametsuta/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works
+
+--- [3/21] 2026-12-30 12:15 JST | lane: cert | id: xp_20261230_1215_noon_cert | weight: 267/280 ---
+【AI-901 非公式練習問題】
+献立相談チャットで、アレルギーの質問にmodelが自信ありげに答えてしまいます。どの利用者のどの会話でも、アレルギーの相談にはサービスカウンターを案内させたいと考えています。最初に行う変更として最も適切なものはどれですか。
+https://naojun.jp/cert/ai-901/?set=1&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert
+
+--- [4/21] 2026-12-30 21:00 JST | lane: claude | id: xp_20261230_2100_night_claude | weight: 269/280 ---
+【CCAO-F 非公式練習問題】
+毎月末に、1,800社分の利用ログCSVからプラン別の利用率と解約リスク件数を正確に集計し、その結果を経営会議向けに2ページの資料へまとめ、関係者の指摘を受けながら何度か直します。この作業に最も合う機能の組み合わせはどれですか？
+https://naojun.jp/claude-cert/ccao-f/?set=1&q=3&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude
+
+--- [5/21] 2026-12-31 07:40 JST | lane: works | id: xp_20261231_0740_morning_works | weight: 140/280 ---
+長い日本語の文章を3つの要点にまとめる無料ブラウザツール「究極の3行」。読む時間を減らし、確認すべき点を整理できます。
+https://naojun.jp/tools/3lines/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works
+
+--- [6/21] 2026-12-31 12:15 JST | lane: cert | id: xp_20261231_1215_noon_cert | weight: 240/280 ---
+【Gen AI Leader 非公式練習問題】
+需要予測の学習dataを点検すると、店舗Aは「欠品」を0、店舗Bは空欄、店舗Cは「-」と記録していました。行数は十分で、最近の売上も入っています。学習の前に最も優先して直すべき点はどれですか。
+https://naojun.jp/cert/genai-leader/?set=1&q=2&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert
+
+--- [7/21] 2026-12-31 21:00 JST | lane: claude | id: xp_20261231_2100_night_claude | weight: 279/280 ---
+【CCAR-F 非公式練習問題】
+3つのMCP serverが、注文日をUnix時刻、ISO 8601、「2=発送済」のような数値コードなど、別々の形で返します。agentは返品期限の計算を時々誤ります。2つのserverは他社製で変更できず、toolは今後も増える予定です。最も適切な対処はどれですか。
+https://naojun.jp/claude-cert/ccar-f/?set=1&q=7&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude
+
+--- [8/21] 2027-01-01 07:40 JST | lane: works | id: xp_20270101_0740_morning_works | weight: 152/280 ---
+長押しで小鳥の群れを導き、弾や門をすれすれでよけて得点を伸ばす無料ブラウザゲーム「FLOCK RUNNER」。五つの空と五体の主に挑めます。
+https://naojun.jp/works/flock-runner/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works
+
+--- [9/21] 2027-01-01 12:15 JST | lane: cert | id: xp_20270101_1215_noon_cert | weight: 243/280 ---
+【AI-901 非公式練習問題】
+agentを試したところ、社内の組立説明書に答えがある質問でも、公開webの古い情報を使うことがあります。file searchとweb searchの両方のtoolは必要です。最初に行う改善として最も適切なものはどれですか。
+https://naojun.jp/cert/ai-901/?set=2&q=2&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert
+
+--- [10/21] 2027-01-01 21:00 JST | lane: claude | id: xp_20270101_2100_night_claude | weight: 275/280 ---
+【CCDV-F 非公式練習問題】
+学習appの試作版では、API keyをapp内に暗号化して埋め込み、iOSとAndroidから直接Claude APIを呼んでいます。来月、一般公開します。利用者ごとの回数制限と、keyの入替えをappの更新なしで行うことが必要です。最も適切な構成はどれですか。
+https://naojun.jp/claude-cert/ccdv-f/?set=1&q=47&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude
+
+--- [11/21] 2027-01-02 07:40 JST | lane: works | id: xp_20270102_0740_morning_works | weight: 168/280 ---
+JANコード（13桁・8桁）、型番、商品名から14の販売店をまとめて探せる無料ツール「商品横断検索」。スマホのカメラでバーコード読取にも対応しています。
+https://naojun.jp/tools/jan/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works
+
+--- [12/21] 2027-01-02 12:15 JST | lane: cert | id: xp_20270102_1215_noon_cert | weight: 270/280 ---
+【Gen AI Leader 非公式練習問題】
+販売店向けの説明文で、modelは商品の内容を正しく書きますが、対象の読者に合わない専門用語が多くなります。来週までに直したく、学習に使える例は手元にほとんどありません。最初に取る方法として最も適切なものはどれですか。
+https://naojun.jp/cert/genai-leader/?set=2&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert
+
+--- [13/21] 2027-01-02 21:00 JST | lane: claude | id: xp_20270102_2100_night_claude | weight: 275/280 ---
+【CCDV-P 非公式練習問題】
+一斉移行の完了後、CIの所要時間が平均で12%延びました。4,000件のagentのtraceがあり、無作為に30件を読みましたが、異常は見つかりませんでした。延びはpackageの約5%に集中しています。原因を探す分析として、最も適切なものはどれですか。
+https://naojun.jp/claude-cert/ccdv-p/?set=1&q=15&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude
+
+--- [14/21] 2027-01-03 07:40 JST | lane: works | id: xp_20270103_0740_morning_works | weight: 134/280 ---
+高音を抑えたやわらかなホワイトノイズを黒画面で2時間流せる公開映像を紹介しています。作業や読書、就寝前のBGMに。
+https://naojun.jp/works/ambient-sounds/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works
+
+--- [15/21] 2027-01-03 12:15 JST | lane: cert | id: xp_20270103_1215_noon_cert | weight: 236/280 ---
+【AI-901 非公式練習問題】
+試験運用で、問診文に書かれていない症状が要約に加わる例が、まれに見つかりました。生成AIの出力は誤ることがあるという前提で、「信頼性と安全性」の原則に沿って最初に行うべき対応はどれですか。
+https://naojun.jp/cert/ai-901/?set=3&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert
+
+--- [16/21] 2027-01-03 21:00 JST | lane: claude | id: xp_20270103_2100_night_claude | weight: 280/280 ---
+【CCAO-F 非公式練習問題】
+Claudeに不良の原因分析を下書きさせたところ、「金型温度が規定より12℃高かったため」と書かれていました。渡した調査メモには「金型温度は未測定」とあります。文章全体の流れは自然で、顧客への提出は明後日です。最も適切な扱いはどれですか？
+https://naojun.jp/claude-cert/ccao-f/?set=2&q=2&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude
+
+--- [17/21] 2027-01-04 07:40 JST | lane: works | id: xp_20270104_0740_morning_works | weight: 182/280 ---
+日本国内のヒルトン・マリオット系133ホテルを、添い寝の年齢上限・朝食・プール・温泉・ラウンジで比べられる無料検索「NaoJun Stay Atlas」。地図から地域で絞れます。
+https://naojun.jp/stay/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works
+
+--- [18/21] 2027-01-04 12:15 JST | lane: cert | id: xp_20270104_1215_noon_cert | weight: 267/280 ---
+【Gen AI Leader 非公式練習問題】
+新しい炊飯器の本体に、操作を文章で案内するmodelを載せて出荷します。家庭のネットワークにつながっていなくても動くことと、自社の用語に合わせて調整したmodelを本体に入れることが条件です。最も適切な選択はどれですか。
+https://naojun.jp/cert/genai-leader/?set=3&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert
+
+--- [19/21] 2027-01-04 21:00 JST | lane: claude | id: xp_20270104_2100_night_claude | weight: 278/280 ---
+【CCAR-F 非公式練習問題】
+process_refundは決済会社を呼びます。応答が30秒ないと「timeout, isRetryable: true」を返し、agentは再実行します。先月、二重返金が11件ありました。決済会社の記録では、1回目の返金はどれも成功していました。最も適切な修正はどれですか。
+https://naojun.jp/claude-cert/ccar-f/?set=2&q=4&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude
+
+--- [20/21] 2027-01-05 07:40 JST | lane: works | id: xp_20270105_0740_morning_works | weight: 182/280 ---
+Microsoft AI-901、Google Cloud Generative AI Leader、Claudeの5試験をまとめた非公式の無料練習問題サイト「認定試験 対策室」。全2,375問・全選択肢の解説つきです。
+https://naojun.jp/cert/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works
+
+--- [21/21] 2027-01-05 12:15 JST | lane: cert | id: xp_20270105_1215_noon_cert | weight: 169/280 ---
+【AI-901 非公式練習問題】
+相談の記録を生成AIのアプリで使い始めます。「プライバシーとセキュリティ」の原則に沿った対応を選んでください。（2つ選択）
+https://naojun.jp/cert/ai-901/?set=4&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert
