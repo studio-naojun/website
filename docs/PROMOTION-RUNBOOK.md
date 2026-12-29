@@ -76,7 +76,7 @@ python docs/promotion/validate_plan.py /path/to/private-distribution-plan.json
 |---|---|
 | 公式サイト | 既存作品/レポート/学習案内から自然な静的内部リンク。作品棚・同シリーズページへ集約。自動再生、強制遷移、ダミー流入、検索語だけの薄いページは作らない。 |
 | Bluesky `@naojun.jp` | 既存 `content/social.json` + feed と `discovery-pulse.yml`。1日最大3件/JST 7–23時/最短4時間、対象同一URLは再投稿しない。実URL・読者への価値・正規UTM/画像カードの見え方を確認。DM/返信で宣伝しない。 |
-| X | `@naojun_security` はAI開発・認定、`@naojun_juken` は受験、`@naojun_markets` は投資。テーマ外に送らない。現在は `x-social-nina.yml` + `content/x-social-approved.json` の承認済み単発経路または既存Bufferの本人承認済み予約。毎号の自動X投稿ではない。ブラウザの非公式スクリプト、同内容複数口座、トレンド便乗・有料APIの無断消費をしない。Buffer Free（最大3チャネル・各10予約）の既存接続を優先し、実費0円は既存Free接続と実際の利用条件を照合できた場合だけ記録する。有料X APIは既存の承認済み年額上限（private正本）の残枠・実消費と見積を区別してprivate受領記録に残す。残枠/費用不明なら利用を保留。新API認可・鍵・追加費用・上限増は別許可、実権限と残枠の確認後のみ。 |
+| X | `@naojun_security` はAI開発・認定、`@naojun_juken` は受験、`@naojun_markets` は投資。テーマ外に送らない（例外として、X定時投稿の works 枠で扱う無料ゲーム・無料ツール・公開映像の紹介は `@naojun_security` の候補に含め、公開・有効化は Jun の判断による）。現在は `x-social-nina.yml` + `content/x-social-approved.json` の承認済み単発経路または既存Bufferの本人承認済み予約。毎号の自動X投稿ではない。ブラウザの非公式スクリプト、同内容複数口座、トレンド便乗・有料APIの無断消費をしない。Buffer Free（最大3チャネル・各10予約）の既存接続を優先し、実費0円は既存Free接続と実際の利用条件を照合できた場合だけ記録する。有料X APIは既存の承認済み年額上限（private正本）の残枠・実消費と見積を区別してprivate受領記録に残す。残枠/費用不明なら利用を保留。新API認可・鍵・追加費用・上限増は別許可、実権限と残枠の確認後のみ。 |
 | note `@naojunjp` | 自分の一次資料や実際に試した操作・学習方法・比較、読者が役立つ独自の記事1本。記事自体に価値を持たせ、関係する正規リンク1件。個人Freeは正規エディター/承認済み公開を使う。note pro契約・公式MCPは現在使わない。 |
 | Zenn `@naojunjp` | 実際の技術・検証結果・環境・再現方法・限界が主。宣伝専用記事や未検証/機械的記事量産はしない。正規エディターと確認済み無料下書き。GitHub連携・権限追加は別承認。 |
 | YouTube `@naojunjp` | 既存公開ID/サムネ・動画説明・正規紹介ページと、視聴者用途に沿う再生リスト/内部リンク候補を再利用。投稿/タイトル/説明/playlist等変更は個別承認と正式Studio権限。予約は公開と区別。AI合成申告・権利・初回URL・尺を維持。Shorts/Community追加は利用可能な公式機能・本人承認範囲のみ。再生時間/保存等の取得には実Analytics認可が必要。 |
