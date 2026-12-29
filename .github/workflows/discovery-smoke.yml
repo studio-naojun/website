@@ -8,6 +8,7 @@ on:
       - 'investment/feed.json'
       - 'ai-dev/feed.json'
       - 'scripts/build_discovery.py'
+      - 'tests/test_discovery_atom.py'
       - 'sitemap.xml'
       - 'feed.xml'
       - 'robots.txt'
@@ -28,3 +29,5 @@ jobs:
           python-version: '3.12'
       - name: Verify generated discovery assets
         run: python scripts/build_discovery.py --check
+      - name: Validate Atom discovery metadata
+        run: python -m unittest discover -s tests -p test_discovery_atom.py

@@ -103,7 +103,7 @@
   },
   {
     "id": "planner",
-    "title": "Admissions Planner",
+    "title": "中学受験の学校検索",
     "href": "https://tokyo-school-discovery-demo.studio-naoju-2747.chatgpt.site/",
     "category": "tool",
     "status": "学校検索 / 外部サイト",
@@ -112,11 +112,11 @@
   },
   {
     "id": "admission-planner-v2",
-    "title": "Admission Planner 受験日程・手続き",
+    "title": "中学受験 併願日程プランナー",
     "href": "/tools/admission-planner-v2/",
     "category": "tool",
     "status": "無料 / ブラウザ版",
-    "summary": "前受け・2月の併願校を選び、志望順と公式出願・合格発表・手続期限を予定表に。印刷・PDF対応。",
+    "summary": "前受け・2月の併願校を選び、出願・合格発表・手続きの期限を志望順に見える化。2027年度の公式日程、2028年度は手入力。印刷・PDF対応。",
     "featured": false
   },
   {
