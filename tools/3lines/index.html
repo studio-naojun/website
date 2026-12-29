@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="長い日本語文章を、3つの意味単位にまとめるブラウザ内要約ツール。">
+  <meta name="theme-color" content="#ffffff">
   <title>究極の3行 | NAOJUN STUDIOS</title>
-  <link rel="stylesheet" href="app.css?v=1.7.1">
+  <link rel="stylesheet" href="/assets/css/ns.css?v=20261225c">
+  <link rel="stylesheet" href="app-v2.css?v=20261229a">
 <!-- naojun-discovery:start -->
   <link rel="canonical" href="https://naojun.jp/tools/3lines/">
   <link rel="alternate" type="application/atom+xml" title="NAOJUN STUDIOS updates" href="https://naojun.jp/feed.xml">
@@ -22,125 +24,141 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"name":"究極の3行 | NAOJUN STUDIOS","description":"長い日本語文章を、3つの意味単位にまとめるブラウザ内要約ツール。","url":"https://naojun.jp/tools/3lines/","publisher":{"@type":"Organization","@id":"https://naojun.jp/#organization","name":"NAOJUN STUDIOS","url":"https://naojun.jp/","sameAs":["https://www.youtube.com/@naojunjp","https://bsky.app/profile/naojun.jp","https://naojun-studios.stores.jp/"]},"inLanguage":"ja"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://naojun.jp/"},{"@type":"ListItem","position":2,"name":"作品","item":"https://naojun.jp/works/#tool"},{"@type":"ListItem","position":3,"name":"究極の3行","item":"https://naojun.jp/tools/3lines/"}]}]}</script>
 <!-- naojun-discovery:end -->
 </head>
-<body>
-  <main class="app-shell">
-    <header class="app-header">
-      <a class="back-link" href="../../">NAOJUN STUDIOS</a>
-      <span class="tool-label">Tool / Free</span>
-    </header>
-
-    <section class="hero" aria-labelledby="app-title">
-      <p class="eyebrow">長文を貼る → 3行！ → 分かる</p>
-      <h1 id="app-title">究極の3行</h1>
-      <p class="lead">長い文章が何を言っているのか、3つの意味単位にまとめます。</p>
+<body class="ns-page">
+  <a class="ns-skip" href="#main">本文へスキップ</a>
+<!-- studio:header:start -->
+<header class="site-header"><div class="ns-wrap ns-header">
+<a class="ns-logo" href="/" aria-label="NAOJUN STUDIOS ホーム"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M0 32H8A8 8 0 0 0 16 24V12A8 8 0 0 1 32 12V52A8 8 0 0 0 48 52V40A8 8 0 0 1 56 32H64"/></svg>NAOJUN STUDIOS</a>
+<button class="menu-toggle ns-menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="studio-nav">メニュー</button>
+<nav class="ns-nav" id="studio-nav" aria-label="メインナビゲーション"><a href="/works/">作品</a><a href="/reports/">レポート</a><a href="/about/">スタジオについて</a><a href="/contact/">お問い合わせ</a><a href="https://naojun-studios.stores.jp/" target="_blank" rel="noopener noreferrer">ストア<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a></nav>
+</div></header>
+<!-- studio:header:end -->
+  <main class="ns-wrap three-lines-app" id="main">
+    <section class="three-lines-intro" aria-labelledby="app-title">
+      <nav class="ns-crumbs" aria-label="パンくず"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/works/#tool">ツール</a><span aria-hidden="true">/</span><span aria-current="page">究極の3行</span></nav>
+      <p class="three-lines-kicker">無料・登録不要</p>
+      <h1 class="ns-h1" id="app-title">究極の3行</h1>
+      <p class="ns-lede three-lines-lede">長い日本語の文章を、3つの意味に整理します。</p>
     </section>
 
-    <form id="summary-form" class="input-card" novalidate>
-      <div class="field-heading">
-        <label for="source-text">文章を貼り付ける</label>
-        <span id="char-count" class="char-count">0 / 20,000</span>
-      </div>
-      <textarea id="source-text" name="source" rows="11"
-        placeholder="Xなどからコピーした文章をここに貼り付けてください。"
-        aria-describedby="input-help input-error"></textarea>
-      <div class="sample-action">
-        <p class="sample-heading" id="sample-heading">使い道から試す（すべて架空の例文）</p>
-        <div class="sample-options" role="group" aria-labelledby="sample-heading">
-          <button id="sample-button" class="secondary-button sample-option" type="button" data-sample="notice" aria-describedby="sample-help">お知らせを整理</button>
-          <button class="secondary-button sample-option" type="button" data-sample="meeting" aria-describedby="sample-help">会議メモを整理</button>
-          <button class="secondary-button sample-option" type="button" data-sample="comparison" aria-describedby="sample-help">比較メモを整理</button>
-          <button class="secondary-button sample-option" type="button" data-sample="travel" aria-describedby="sample-help">旅行予約を整理</button>
-        </div>
-        <p id="sample-help" class="field-help">選ぶと例文が入力欄に入ります。入力済みの文章は置き換わります。続けて「3行！」を押してください。</p>
-        <p class="field-help"><a href="/tools/3lines/guide/">4つのまとめ方の選び方・要約後の確認ポイント</a></p>
-        <p class="field-help"><a href="/tools/3lines/school-notices/">学校のお知らせを3行に整理する具体例を見る（期限・持ち物・雨天時）</a></p>
-        <p class="field-help"><a href="/tools/3lines/meeting-notes/">会議メモを3行に整理する具体例を見る</a></p>
-        <p class="field-help"><a href="/tools/3lines/travel-booking/">旅行予約メールの具体例を見る（取消期限・支払・遅延時）</a></p>
-      </div>
-      <p id="input-help" class="field-help">10,000文字以上の長文にも対応。追加モデルのダウンロードは不要で、入力した文章はこのブラウザ内だけで整理します。</p>
-      <p id="input-error" class="error-message" role="alert" hidden></p>
-      <button id="summarize-button" class="primary-button" type="submit">3行！</button>
-    </form>
-
-    <section class="status-card" aria-live="polite" aria-atomic="true">
-      <div class="status-dot" aria-hidden="true"></div>
-      <div>
-        <p id="status-label" class="status-label">準備完了</p>
-        <p id="status-detail" class="status-detail">文章を貼り付けて「3行！」を押してください。</p>
-      </div>
-    </section>
-
-    <section id="result-section" class="result-section" aria-labelledby="result-title" tabindex="-1" hidden>
-      <div class="section-heading result-heading">
-        <div>
-          <p class="eyebrow">Your three lines</p>
-          <h2 id="result-title">3行</h2>
-        </div>
-        <button id="copy-button" class="secondary-button" type="button">コピー</button>
-      </div>
-
-      <div class="result-style-switcher">
-        <p id="result-style-label" class="result-style-label">まとめ方</p>
-        <div id="style-options" class="style-options" role="radiogroup" aria-labelledby="result-style-label">
-          <button class="style-option is-selected" type="button" role="radio" aria-checked="true" data-style="gist">要するに</button>
-          <button class="style-option" type="button" role="radio" aria-checked="false" data-style="points">論点3つ</button>
-          <button class="style-option" type="button" role="radio" aria-checked="false" data-style="easy">やさしく</button>
-          <button class="style-option" type="button" role="radio" aria-checked="false" data-style="faithful">忠実に</button>
-        </div>
-      </div>
-
-      <ol id="result-items" class="result-items"></ol>
-
-      <section id="notes-section" class="notes-section" aria-labelledby="notes-title" hidden>
-        <h3 id="notes-title">補足</h3>
-        <ul id="notes-items"></ul>
-      </section>
-
-      <div id="detail-control" class="detail-control" hidden>
-        <div>
-          <p class="detail-control-title">もう少し細かく見る</p>
-          <p class="detail-control-note">3行より詳しい本文要約を表示します。</p>
-        </div>
-        <button id="detail-toggle" class="secondary-button detail-toggle" type="button" aria-expanded="false" aria-controls="detail-section">要約文を見る</button>
-      </div>
-      <section id="detail-section" class="detail-section" aria-labelledby="detail-title" hidden>
-        <h3 id="detail-title">要約文</h3>
-        <div id="detail-text" class="detail-text"></div>
-      </section>
-
-      <p id="result-meta" class="result-meta"></p>
-      <div class="feedback-card" aria-labelledby="feedback-title">
-        <div>
-          <p id="feedback-title" class="feedback-title">この3行は役に立ちましたか？</p>
-          <p id="feedback-status" class="feedback-status" aria-live="polite"></p>
-        </div>
-        <div class="feedback-actions">
-          <button id="good-button" class="feedback-button" type="button" data-rating="good">良かった</button>
-          <button id="bad-button" class="feedback-button" type="button" data-rating="bad">悪かった</button>
-        </div>
-        <div id="bad-reasons" class="bad-reasons" hidden>
-          <p>理由（任意）</p>
-          <div class="reason-options">
-            <button type="button" data-reason="wrong">内容が違う</button>
-            <button type="button" data-reason="missing">大事な点が抜けた</button>
-            <button type="button" data-reason="unclear">分かりにくい</button>
-            <button type="button" data-reason="too_short">短くしすぎ</button>
-            <button type="button" data-reason="other">その他</button>
+    <div class="three-lines-workspace">
+      <div class="three-lines-source">
+        <form id="summary-form" class="input-card" novalidate aria-busy="false">
+          <div class="field-heading">
+            <label for="source-text">文章を貼り付ける</label>
+            <span id="char-count" class="char-count" aria-label="文字数と上限">0 / 20,000</span>
           </div>
-        </div>
+          <textarea id="source-text" class="ns-input" rows="7" placeholder="お知らせ、会議メモ、長い投稿などをここに貼り付けてください。" aria-describedby="input-help input-error" aria-invalid="false"></textarea>
+          <p id="input-help" class="field-help">20,000文字まで。入力した文章は端末内で整理され、外部に送信されません。追加モデルのダウンロードも不要です。</p>
+          <p id="input-error" class="ns-error error-message" role="alert" hidden></p>
+          <button id="summarize-button" class="ns-btn primary-button" type="submit" disabled>3行！</button>
+        </form>
+        <noscript><p class="ns-error">このツールはブラウザのJavaScriptを使って文章を整理します。有効にしてからお試しください。</p></noscript>
+        <section class="status-card" role="status" aria-live="polite" aria-atomic="true">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div><p id="status-label" class="status-label">準備完了</p><p id="status-detail" class="status-detail">文章を貼り付けて「3行！」を押してください。</p></div>
+        </section>
+    <section class="three-lines-samples sample-action" aria-labelledby="sample-heading">
+            <div><h2 class="ns-h2 sample-heading" id="sample-heading">例文で試す</h2><p id="sample-help" class="field-help">すべて架空の例文です。選ぶと入力済みの文章が置き換わります。</p></div>
+            <div class="sample-options" role="group" aria-labelledby="sample-heading">
+              <button id="sample-button" class="ns-btn ns-btn--line secondary-button sample-option" type="button" data-sample="notice" aria-describedby="sample-help" disabled>お知らせを整理</button>
+              <button class="ns-btn ns-btn--line secondary-button sample-option" type="button" data-sample="meeting" aria-describedby="sample-help" disabled>会議メモを整理</button>
+              <button class="ns-btn ns-btn--line secondary-button sample-option" type="button" data-sample="comparison" aria-describedby="sample-help" disabled>比較メモを整理</button>
+              <button class="ns-btn ns-btn--line secondary-button sample-option" type="button" data-sample="travel" aria-describedby="sample-help" disabled>旅行予約を整理</button>
+            </div>
+          </section>
       </div>
-    </section>
 
-    <section id="error-section" class="error-card" aria-live="polite" hidden>
-      <h2>3行にできませんでした</h2>
-      <p id="error-detail">入力した文章は残っています。もう一度試してください。</p>
-      <button id="retry-button" class="secondary-button" type="button">もう一度試す</button>
-    </section>
+      <div class="three-lines-output">
+        <section id="empty-result" class="three-lines-empty" aria-labelledby="empty-result-title">
+          <h2 class="ns-h2" id="empty-result-title">3行の結果</h2>
+          <p>要点を3つにまとめて表示します。必要なら補足や詳しい要約も読めます。</p>
+          <p class="field-help">重要な数字・期限・例外は、原文と照らし合わせて確認してください。</p>
+        </section>
+        <section id="result-section" class="result-section" aria-labelledby="result-title" tabindex="-1" hidden>
+          <div class="section-heading result-heading">
+            <div><p class="three-lines-kicker">要点を読む</p><h2 class="ns-h2" id="result-title">3行の結果</h2></div>
+            <button id="copy-button" class="ns-btn ns-btn--line secondary-button" type="button" aria-describedby="copy-help" disabled>コピー</button>
+          </div>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+          <ol id="result-items" class="result-items" role="list"></ol>
+          <p class="three-lines-limit">要約では条件や例外が省かれる場合があります。数字・期限・否定の有無は原文で確認してください。</p>
+          <div class="result-style-switcher">
+            <p id="result-style-label" class="result-style-label">まとめ方</p>
+            <div id="style-options" class="style-options" role="radiogroup" aria-labelledby="result-style-label">
+              <button class="style-option is-selected" type="button" role="radio" aria-checked="true" tabindex="0" data-style="gist">要するに</button>
+              <button class="style-option" type="button" role="radio" aria-checked="false" tabindex="-1" data-style="points">論点3つ</button>
+              <button class="style-option" type="button" role="radio" aria-checked="false" tabindex="-1" data-style="easy">やさしく</button>
+              <button class="style-option" type="button" role="radio" aria-checked="false" tabindex="-1" data-style="faithful">忠実に</button>
+            </div>
+          </div>
+          <section id="notes-section" class="notes-section" aria-labelledby="notes-title" hidden>
+            <h3 class="ns-h3" id="notes-title">補足</h3>
+            <ul id="notes-items"></ul>
+          </section>
+          <div id="detail-control" class="detail-control" hidden>
+            <div><p class="detail-control-title">もう少し細かく読む</p><p class="detail-control-note">3行より詳しい本文要約を表示します。</p></div>
+            <button id="detail-toggle" class="ns-btn ns-btn--line secondary-button detail-toggle" type="button" aria-expanded="false" aria-controls="detail-section">要約文を見る</button>
+          </div>
+          <section id="detail-section" class="detail-section" aria-labelledby="detail-title" hidden>
+            <h3 class="ns-h3" id="detail-title">要約文</h3>
+            <div id="detail-text" class="detail-text"></div>
+          </section>
+          <p id="copy-help" class="field-help">コピーには補足と、開いている詳しい要約も含まれます。</p>
+          <p id="result-meta" class="result-meta"></p>
+          <div class="feedback-card" aria-labelledby="feedback-title">
+            <div><p id="feedback-title" class="feedback-title">この3行は役に立ちましたか？</p><p id="feedback-status" class="feedback-status" aria-live="polite"></p></div>
+            <div class="feedback-actions">
+              <button id="good-button" class="ns-btn ns-btn--line feedback-button" type="button" data-rating="good" aria-pressed="false">良かった</button>
+              <button id="bad-button" class="ns-btn ns-btn--line feedback-button" type="button" data-rating="bad" aria-pressed="false">悪かった</button>
+            </div>
+            <div id="bad-reasons" class="bad-reasons" hidden>
+              <p>理由（任意）</p>
+              <div class="reason-options">
+                <button type="button" data-reason="wrong" aria-pressed="false">内容が違う</button>
+                <button type="button" data-reason="missing" aria-pressed="false">大事な点が抜けた</button>
+                <button type="button" data-reason="unclear" aria-pressed="false">分かりにくい</button>
+                <button type="button" data-reason="too_short" aria-pressed="false">短くしすぎ</button>
+                <button type="button" data-reason="other" aria-pressed="false">その他</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="error-section" class="error-card" aria-live="polite" aria-labelledby="error-title" tabindex="-1" hidden>
+          <h2 class="ns-h2" id="error-title">3行にできませんでした</h2>
+          <p id="error-detail">入力した文章は残っています。もう一度試してください。</p>
+          <button id="retry-button" class="ns-btn ns-btn--line secondary-button" type="button">もう一度試す</button>
+        </section>
+      </div>
+    </div>
 
-    <p class="disclaimer">これは要約です。内容の真偽を確認するものではありません。</p>
+    <section class="three-lines-guides" aria-labelledby="guide-heading">
+      <h2 class="ns-h2" id="guide-heading">使い方と確認のコツ</h2>
+      <ul>
+        <li><a class="ns-link" href="/tools/3lines/guide/">4つのまとめ方の選び方・要約後の確認ポイント</a></li>
+        <li><a class="ns-link" href="/tools/3lines/school-notices/">学校のお知らせを3行に整理する具体例（期限・持ち物・雨天時）</a></li>
+        <li><a class="ns-link" href="/tools/3lines/meeting-notes/">会議メモを3行に整理する具体例</a></li>
+        <li><a class="ns-link" href="/tools/3lines/travel-booking/">旅行予約メールの具体例（取消期限・支払・遅延時）</a></li>
+      </ul>
+      <p class="disclaimer">これは要約です。内容の真偽を確認するものではありません。重要な内容は必ず原文と照合してください。</p>
+      <a class="ns-back" href="/works/#tool">ほかの無料ツールを見る</a>
+    </section>
   </main>
+<!-- studio:footer:start -->
+<footer class="site-footer ns-footer"><div class="ns-line ns-line--studio" aria-hidden="true"><i></i></div><div class="ns-wrap">
+<p class="ns-footer__tag">日々に、小さな発明を。</p>
+<nav class="ns-footer__cols footer-links" aria-label="フッターナビゲーション">
+<div><p>作品</p><a href="/works/#game">ゲーム</a><a href="/works/#app">アプリ</a><a href="/works/#tool">ツール</a><a href="/works/#film">映像</a></div>
+<div><p>レポート</p><a href="/investment/">投資レポート</a><a href="/admissions/">中学受験レポート</a><a href="/ai-dev/">AI開発・セキュリティ日報</a><a href="/futurecast/">FUTURECAST</a></div>
+<div><p>スタジオ</p><a href="/about/">スタジオについて</a><a href="/kanade/">K.A.N.A.D.E.</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシー</a></div>
+<div><p>公式</p><a href="https://naojun-studios.stores.jp/" target="_blank" rel="noopener noreferrer">ストア<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a href="https://www.youtube.com/@naojunjp" target="_blank" rel="noopener noreferrer">YouTube<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a href="https://bsky.app/profile/naojun.jp" target="_blank" rel="me noopener noreferrer">Bluesky<span aria-hidden="true">↗</span><span class="ns-sr">（新しいタブ）</span></a><a href="/feed.xml">RSS</a></div>
+</nav>
+<div class="ns-footer__end footer-inner"><span>© <span data-year>2026</span> NAOJUN STUDIOS</span><a href="#main">ページの先頭へ</a></div>
+</div></footer>
+<!-- studio:footer:end -->
   <script>window.THREELINES_CONFIG = { feedbackEndpoint: '' };</script>
-  <script type="module" src="src/main.js?v=1.7.2"></script>
+  <script type="module" src="src/main-v2.js?v=20261229a"></script>
+  <script src="/assets/js/studio.js?v=20261225c" defer></script>
   <!-- Reuse the existing privacy-aware first-party PV and daily browser estimate collector. -->
   <script src="/assets/js/main.js?v=20261025a"></script>
 </body>

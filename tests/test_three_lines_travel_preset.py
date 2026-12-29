@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL_HTML = ROOT / "tools/3lines/index.html"
-TOOL_JS = ROOT / "tools/3lines/src/main.js"
+TOOL_JS = ROOT / "tools/3lines/src/main-v2.js"
 TRAVEL = ROOT / "tools/3lines/travel-booking/index.html"
 GUIDE = ROOT / "tools/3lines/guide/index.html"
 
