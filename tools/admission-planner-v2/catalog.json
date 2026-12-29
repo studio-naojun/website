@@ -1,0 +1,4930 @@
+{
+  "schema": 1,
+  "checked": "2026-12-29",
+  "years": [
+    2027,
+    2028
+  ],
+  "schools": [
+    {
+      "id": "urawa",
+      "name": "浦和明の星女子中学校",
+      "gender": "girls",
+      "area": "埼玉",
+      "source": {
+        "url": "https://www.urawa-akenohoshi.ed.jp/contents/wp-content/uploads/2026/09/youkou2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1 出願・手続一覧"
+      }
+    },
+    {
+      "id": "kaichi",
+      "name": "開智所沢中等教育学校",
+      "gender": "coed",
+      "area": "埼玉",
+      "source": {
+        "url": "https://secondary.kts.ed.jp/wp-content/uploads/2026/10/info_general_kts2027_syusei.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4, 6–7 試験・出願・手続"
+      }
+    },
+    {
+      "id": "sakae",
+      "name": "栄東中学校",
+      "gender": "coed",
+      "area": "埼玉",
+      "source": {
+        "url": "https://www.sakaehigashi.ed.jp/exam/img/R9chuY.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3,5–6"
+      }
+    },
+    {
+      "id": "omiya",
+      "name": "大宮開成中学校",
+      "gender": "coed",
+      "area": "埼玉",
+      "source": {
+        "url": "https://www.omiyakaisei.jp/contents/wp-content/uploads/2026/07/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E5%BA%A6%E5%85%A5%E8%A9%A6-%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85%E4%B8%AD%E5%AD%A6.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2,4,6"
+      }
+    },
+    {
+      "id": "ichikawa",
+      "name": "市川中学校",
+      "gender": "coed",
+      "area": "千葉",
+      "source": {
+        "url": "https://www.ichigaku.ac.jp/wp-content/uploads/2026/09/2027%E4%B8%AD%E5%AD%A6%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.3,5"
+      }
+    },
+    {
+      "id": "shibumaku",
+      "name": "渋谷教育学園幕張中学校",
+      "gender": "coed",
+      "area": "千葉",
+      "source": {
+        "url": "https://www.shibumaku.jp/wp-content/uploads/2026/07/2027jryoukou.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–5,10"
+      }
+    },
+    {
+      "id": "chuo",
+      "name": "中央大学附属中学校",
+      "gender": "coed",
+      "area": "東京",
+      "source": {
+        "url": "https://www.hs.chuo-u.ac.jp/contents/wp-content/uploads/chufu_youkou_2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "2027募集要項・出願・合否・入学手続"
+      }
+    },
+    {
+      "id": "hosei2",
+      "name": "法政大学第二中学校",
+      "gender": "coed",
+      "area": "神奈川",
+      "source": {
+        "url": "https://www.hosei2.ed.jp/application/files/5317/8805/6900/-2027-.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3,7"
+      }
+    },
+    {
+      "id": "hosei",
+      "name": "法政大学中学校",
+      "gender": "coed",
+      "area": "東京",
+      "source": {
+        "url": "https://www.hosei.ed.jp/exam/junior/youkou.html",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "2027年度 中学入学試験要項・試験と手続"
+      }
+    },
+    {
+      "id": "futaba",
+      "name": "雙葉中学校",
+      "gender": "girls",
+      "area": "東京",
+      "source": {
+        "url": "https://www.futabagakuen-jh.ed.jp/jsh/wp-content/uploads/sites/4/2025/12/2027yoko.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–3 入試と手続"
+      }
+    },
+    {
+      "id": "koka",
+      "name": "晃華学園中学校",
+      "gender": "girls",
+      "area": "東京",
+      "source": {
+        "url": "https://jhs.kokagakuen.ac.jp/wp/wp-content/uploads/2026/08/542760063ddf1710b4ee482e5581e806.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4 生徒募集要項（手続 p.2）"
+      }
+    },
+    {
+      "id": "meihachi",
+      "name": "明治大学付属八王子中学校",
+      "gender": "coed",
+      "area": "東京",
+      "source": {
+        "url": "https://www.mnh.ed.jp/contents/wp-content/uploads/2968a2e00bda4c351e596afdc3586530.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "学校案内 p.27–28 中学募集要項"
+      }
+    },
+    {
+      "id": "gakushuin-girls",
+      "name": "学習院女子中等科",
+      "gender": "girls",
+      "area": "東京",
+      "source": {
+        "url": "https://www.gakushuin.ac.jp/girl/admission/pdf/2027Ippan_youkou.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–3 一般生入試"
+      }
+    },
+    {
+      "id": "kaisei",
+      "name": "開成中学校",
+      "gender": "boys",
+      "area": "東京",
+      "source": {
+        "url": "https://kaiseigakuen.jp/cmswp/wp-content/uploads/2026/09/2027M_on_entrance_exam.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–2"
+      }
+    },
+    {
+      "id": "azabu",
+      "name": "麻布中学校",
+      "gender": "boys",
+      "area": "東京",
+      "source": {
+        "url": "https://www.azabu-jh.ed.jp/admission/item/yoko2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–2"
+      }
+    },
+    {
+      "id": "kyoritsu",
+      "name": "共立女子中学校",
+      "gender": "girls",
+      "area": "東京",
+      "source": {
+        "url": "https://www.kyoritsu-wu.ac.jp/chukou/wp/wp-content/uploads/2026/07/2027_youkou.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–2"
+      }
+    },
+    {
+      "id": "ohyu",
+      "name": "鷗友学園女子中学校",
+      "gender": "girls",
+      "area": "東京",
+      "source": {
+        "url": "https://www.ohyu.jp/contents/wp-content/uploads/2026/10/2027_youkou-2.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2,6–7"
+      }
+    },
+    {
+      "id": "toshima",
+      "name": "豊島岡女子学園中学校",
+      "gender": "girls",
+      "area": "東京",
+      "source": {
+        "url": "https://www.toshimagaoka.ed.jp/wp/wp-content/uploads/2026/09/2d18576f23c6894918990b0a9e74e267.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3, 時間割"
+      }
+    },
+    {
+      "id": "nodai",
+      "name": "東京農業大学第一高等学校中等部",
+      "gender": "coed",
+      "area": "東京",
+      "source": {
+        "url": "https://www.nodai-1-h.ed.jp/wp-content/uploads/2026/08/boshu_junior2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3"
+      }
+    },
+    {
+      "id": "toin",
+      "name": "桐蔭学園中等教育学校",
+      "gender": "coed",
+      "area": "神奈川",
+      "source": {
+        "url": "https://toin.ac.jp/ses/wp-content/uploads/sites/7/2026/06/2027_chuto_boshu_ippan.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.3–6"
+      }
+    },
+    {
+      "id": "denenchofu",
+      "name": "田園調布学園中等部",
+      "gender": "girls",
+      "area": "東京",
+      "source": {
+        "url": "https://www.chofu.ed.jp/wordpress/wp-content/themes/chofu/assets/pdf/2027dcg_admission.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3（出願、試験、合格発表、手続）"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "id": "urawa-1",
+      "schoolId": "urawa",
+      "year": 2027,
+      "name": "第1回",
+      "examDate": "2027-01-14",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "12:10",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.urawa-akenohoshi.ed.jp/contents/wp-content/uploads/2026/09/youkou2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1 出願・手続一覧"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-16T09:00",
+          "end": "2027-01-06T16:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-16T09:00",
+          "end": "2027-01-16T16:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-01-20T16:00",
+          "amount": 250000,
+          "condition": "延納申請しない場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "extension",
+          "label": "延納申請（無料）",
+          "start": null,
+          "end": "2027-01-20T16:00",
+          "amount": null,
+          "condition": "延納を希望する場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-03T16:00",
+          "amount": 250000,
+          "condition": "1/20 16:00までに延納申請済の場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "施設費",
+          "start": null,
+          "end": "2027-02-06T16:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "urawa-2",
+      "schoolId": "urawa",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-02-04",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "12:10",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.urawa-akenohoshi.ed.jp/contents/wp-content/uploads/2026/09/youkou2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1 出願・手続一覧"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-22T09:00",
+          "end": "2027-02-03T14:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-05T09:00",
+          "end": "2027-02-05T16:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金＋施設費",
+          "start": null,
+          "end": "2027-02-06T16:00",
+          "amount": 500000,
+          "condition": null,
+          "note": "入学金25万円、施設費25万円。延納不可。",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "kaichi-1",
+      "schoolId": "kaichi",
+      "year": 2027,
+      "name": "第1回",
+      "examDate": "2027-01-10",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": "12:30",
+      "venue": "出願時に会場を確認",
+      "source": {
+        "url": "https://secondary.kts.ed.jp/wp-content/uploads/2026/10/info_general_kts2027_syusei.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4, 6–7 試験・出願・手続"
+      },
+      "status": "official",
+      "notes": "選択した試験方式以外も要項にあり。日本橋併願・会場選択条件を確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T09:00",
+          "end": "2027-01-10T06:00",
+          "amount": 20000,
+          "condition": null,
+          "note": "全系列・全回の受験料。同一試験で複数判定、出願後の併願・会場変更不可。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-10T22:30",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-10T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": "特待も納入手続が必要",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "kaichi-2",
+      "schoolId": "kaichi",
+      "year": 2027,
+      "name": "特待I",
+      "examDate": "2027-01-11",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": "12:30",
+      "venue": "出願時に会場を確認",
+      "source": {
+        "url": "https://secondary.kts.ed.jp/wp-content/uploads/2026/10/info_general_kts2027_syusei.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4, 6–7 試験・出願・手続"
+      },
+      "status": "official",
+      "notes": "選択した試験方式以外も要項にあり。日本橋併願・会場選択条件を確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T09:00",
+          "end": "2027-01-11T06:00",
+          "amount": 20000,
+          "condition": null,
+          "note": "全系列・全回の受験料。同一試験で複数判定、出願後の併願・会場変更不可。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-11T22:30",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-10T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": "特待も納入手続が必要",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "kaichi-math",
+      "schoolId": "kaichi",
+      "year": 2027,
+      "name": "算数特待",
+      "examDate": "2027-01-11",
+      "slot": "PM",
+      "arrival": "14:20",
+      "finish": "15:50",
+      "venue": "出願時に会場を確認",
+      "source": {
+        "url": "https://secondary.kts.ed.jp/wp-content/uploads/2026/10/info_general_kts2027_syusei.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4, 6–7 試験・出願・手続"
+      },
+      "status": "official",
+      "notes": "選択した試験方式以外も要項にあり。日本橋併願・会場選択条件を確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T09:00",
+          "end": "2027-01-11T06:00",
+          "amount": 20000,
+          "condition": null,
+          "note": "全系列・全回の受験料。同一試験で複数判定、出願後の併願・会場変更不可。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-11T22:30",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-10T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": "特待も納入手続が必要",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "kaichi-3",
+      "schoolId": "kaichi",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-01-12",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": "12:30",
+      "venue": "出願時に会場を確認",
+      "source": {
+        "url": "https://secondary.kts.ed.jp/wp-content/uploads/2026/10/info_general_kts2027_syusei.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4, 6–7 試験・出願・手続"
+      },
+      "status": "official",
+      "notes": "選択した試験方式以外も要項にあり。日本橋併願・会場選択条件を確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T09:00",
+          "end": "2027-01-12T06:00",
+          "amount": 20000,
+          "condition": null,
+          "note": "全系列・全回の受験料。同一試験で複数判定、出願後の併願・会場変更不可。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-12T22:30",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-10T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": "特待も納入手続が必要",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "kaichi-4",
+      "schoolId": "kaichi",
+      "year": 2027,
+      "name": "特待II（4科）",
+      "examDate": "2027-01-15",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": "12:30",
+      "venue": "出願時に会場を確認",
+      "source": {
+        "url": "https://secondary.kts.ed.jp/wp-content/uploads/2026/10/info_general_kts2027_syusei.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4, 6–7 試験・出願・手続"
+      },
+      "status": "official",
+      "notes": "選択した試験方式以外も要項にあり。日本橋併願・会場選択条件を確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T09:00",
+          "end": "2027-01-15T06:00",
+          "amount": 20000,
+          "condition": null,
+          "note": "全系列・全回の受験料。同一試験で複数判定、出願後の併願・会場変更不可。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-15T22:30",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-10T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": "特待も納入手続が必要",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "kaichi-5",
+      "schoolId": "kaichi",
+      "year": 2027,
+      "name": "日本橋併願（4科）",
+      "examDate": "2027-02-04",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "11:50",
+      "venue": "出願時に会場を確認",
+      "source": {
+        "url": "https://secondary.kts.ed.jp/wp-content/uploads/2026/10/info_general_kts2027_syusei.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4, 6–7 試験・出願・手続"
+      },
+      "status": "official",
+      "notes": "選択した試験方式以外も要項にあり。日本橋併願・会場選択条件を確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-02-04T06:00",
+          "amount": 20000,
+          "condition": null,
+          "note": "全系列・全回の受験料。同一試験で複数判定、出願後の併願・会場変更不可。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-04T20:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-10T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": "特待も納入手続が必要",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "sakae-1",
+      "schoolId": "sakae",
+      "year": 2027,
+      "name": "I",
+      "examDate": "2027-01-10",
+      "slot": "AM",
+      "arrival": "09:00",
+      "finish": "12:30",
+      "venue": "指定会場",
+      "source": {
+        "url": "https://www.sakaehigashi.ed.jp/exam/img/R9chuY.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3,5–6"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T10:00",
+          "end": "2027-01-07T15:00",
+          "amount": 25000,
+          "condition": null,
+          "note": "25,000円で2回出願可。3回以上は追加10,000円で5回まで。合計を重複計上しない。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-11T10:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学書類 窓口提出",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "入金と窓口手続の双方が必要",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "sakae-2",
+      "schoolId": "sakae",
+      "year": 2027,
+      "name": "II",
+      "examDate": "2027-01-11",
+      "slot": "AM",
+      "arrival": "09:00",
+      "finish": "12:30",
+      "venue": "指定会場",
+      "source": {
+        "url": "https://www.sakaehigashi.ed.jp/exam/img/R9chuY.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3,5–6"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T10:00",
+          "end": "2027-01-07T15:00",
+          "amount": 25000,
+          "condition": null,
+          "note": "25,000円で2回出願可。3回以上は追加10,000円で5回まで。合計を重複計上しない。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-12T10:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学書類 窓口提出",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "入金と窓口手続の双方が必要",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "sakae-3",
+      "schoolId": "sakae",
+      "year": 2027,
+      "name": "東大特待（4科）",
+      "examDate": "2027-01-12",
+      "slot": "AM",
+      "arrival": "09:00",
+      "finish": "13:05",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.sakaehigashi.ed.jp/exam/img/R9chuY.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3,5–6"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T10:00",
+          "end": "2027-01-11T15:00",
+          "amount": 25000,
+          "condition": null,
+          "note": "25,000円で2回出願可。3回以上は追加10,000円で5回まで。合計を重複計上しない。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-13T10:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学書類 窓口提出",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "入金と窓口手続の双方が必要",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "sakae-4",
+      "schoolId": "sakae",
+      "year": 2027,
+      "name": "III",
+      "examDate": "2027-01-16",
+      "slot": "AM",
+      "arrival": "09:00",
+      "finish": "12:30",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.sakaehigashi.ed.jp/exam/img/R9chuY.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3,5–6"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T10:00",
+          "end": "2027-01-15T15:00",
+          "amount": 25000,
+          "condition": null,
+          "note": "25,000円で2回出願可。3回以上は追加10,000円で5回まで。合計を重複計上しない。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-17T10:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学書類 窓口提出",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "入金と窓口手続の双方が必要",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "omiya-1a",
+      "schoolId": "omiya",
+      "year": 2027,
+      "name": "第1回 前半",
+      "examDate": "2027-01-10",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "12:05",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.omiyakaisei.jp/contents/wp-content/uploads/2026/07/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E5%BA%A6%E5%85%A5%E8%A9%A6-%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85%E4%B8%AD%E5%AD%A6.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2,4,6"
+      },
+      "status": "official",
+      "notes": "退出は到着順等で前後するため、下校・移動時間を原典等で確認。",
+      "requirements": null,
+      "exclusive": "omiya-first",
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T09:00",
+          "end": "2027-01-08T23:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-11T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "必要情報登録",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "omiya-1b",
+      "schoolId": "omiya",
+      "year": 2027,
+      "name": "第1回 後半",
+      "examDate": "2027-01-10",
+      "slot": "AM",
+      "arrival": "09:30",
+      "finish": "13:05",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.omiyakaisei.jp/contents/wp-content/uploads/2026/07/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E5%BA%A6%E5%85%A5%E8%A9%A6-%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85%E4%B8%AD%E5%AD%A6.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2,4,6"
+      },
+      "status": "official",
+      "notes": "退出は到着順等で前後するため、下校・移動時間を原典等で確認。",
+      "requirements": null,
+      "exclusive": "omiya-first",
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T09:00",
+          "end": "2027-01-08T23:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-11T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "必要情報登録",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "omiya-2",
+      "schoolId": "omiya",
+      "year": 2027,
+      "name": "特待生選抜",
+      "examDate": "2027-01-12",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "12:05",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.omiyakaisei.jp/contents/wp-content/uploads/2026/07/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E5%BA%A6%E5%85%A5%E8%A9%A6-%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85%E4%B8%AD%E5%AD%A6.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2,4,6"
+      },
+      "status": "official",
+      "notes": "退出は到着順等で前後するため、下校・移動時間を原典等で確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T09:00",
+          "end": "2027-01-11T23:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-13T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "必要情報登録",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "omiya-3",
+      "schoolId": "omiya",
+      "year": 2027,
+      "name": "算数選抜",
+      "examDate": "2027-01-12",
+      "slot": "PM",
+      "arrival": "15:00",
+      "finish": "16:15",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.omiyakaisei.jp/contents/wp-content/uploads/2026/07/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E5%BA%A6%E5%85%A5%E8%A9%A6-%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85%E4%B8%AD%E5%AD%A6.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2,4,6"
+      },
+      "status": "official",
+      "notes": "退出は到着順等で前後するため、下校・移動時間を原典等で確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T09:00",
+          "end": "2027-01-11T23:00",
+          "amount": 10000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-13T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "必要情報登録",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "omiya-4",
+      "schoolId": "omiya",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-01-14",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "12:05",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.omiyakaisei.jp/contents/wp-content/uploads/2026/07/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E5%BA%A6%E5%85%A5%E8%A9%A6-%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85%E4%B8%AD%E5%AD%A6.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2,4,6"
+      },
+      "status": "official",
+      "notes": "退出は到着順等で前後するため、下校・移動時間を原典等で確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-01T09:00",
+          "end": "2027-01-13T23:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-15T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "必要情報登録",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "ichikawa-1",
+      "schoolId": "ichikawa",
+      "year": 2027,
+      "name": "第1回",
+      "examDate": "2027-01-20",
+      "slot": "AM",
+      "arrival": "08:15",
+      "finish": "12:55",
+      "venue": "幕張メッセ",
+      "source": {
+        "url": "https://www.ichigaku.ac.jp/wp-content/uploads/2026/09/2027%E4%B8%AD%E5%AD%A6%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.3,5"
+      },
+      "status": "official",
+      "notes": " 筆記終了12:55、退場予定13:15–13:45。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-15T12:00",
+          "end": "2027-01-16T15:00",
+          "amount": 28000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-22T12:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "手続金",
+          "start": null,
+          "end": "2027-01-25T15:00",
+          "amount": 330000,
+          "condition": "分納しない場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "前納金",
+          "start": null,
+          "end": "2027-01-25T15:00",
+          "amount": 150000,
+          "condition": "分納を希望する場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "残額",
+          "start": null,
+          "end": "2027-02-03T17:30",
+          "amount": 180000,
+          "condition": "前納金を期限までに納入済の場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続書類を期間内に印刷",
+          "start": null,
+          "end": "2027-01-25T15:00",
+          "amount": null,
+          "condition": null,
+          "note": "入学手続とは別に印刷を確認。",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "ichikawa-2",
+      "schoolId": "ichikawa",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-02-04",
+      "slot": "AM",
+      "arrival": "08:15",
+      "finish": "12:55",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.ichigaku.ac.jp/wp-content/uploads/2026/09/2027%E4%B8%AD%E5%AD%A6%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.3,5"
+      },
+      "status": "official",
+      "notes": "",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-22T13:00",
+          "end": "2027-02-03T17:00",
+          "amount": 26000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-04T17:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-05T14:00",
+          "amount": 330000,
+          "condition": null,
+          "note": "延納なし",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続書類を期間内に印刷",
+          "start": null,
+          "end": "2027-02-05T14:00",
+          "amount": null,
+          "condition": null,
+          "note": "入学手続とは別に印刷を確認。",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "shibumaku-1",
+      "schoolId": "shibumaku",
+      "year": 2027,
+      "name": "一次",
+      "examDate": "2027-01-22",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "13:55",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.shibumaku.jp/wp-content/uploads/2026/07/2027jryoukou.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–5,10"
+      },
+      "status": "official",
+      "notes": "退出は14時以降予定",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-15T09:00",
+          "end": "2027-01-10T15:00",
+          "amount": 28000,
+          "condition": null,
+          "note": "単回受験料。施設拡充費は入学後。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-01-24T14:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-01-25T15:00",
+          "amount": null,
+          "condition": "延納しない場合",
+          "note": "2026年度実績のみ掲載。2027年の入学金・残額は要確認。",
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "前納金",
+          "start": null,
+          "end": "2027-01-25T15:00",
+          "amount": 50000,
+          "condition": "延納を希望する場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "残額",
+          "start": null,
+          "end": "2027-02-03T18:00",
+          "amount": null,
+          "condition": "前納金を期限までに納入済の場合",
+          "note": "2026年度実績のみ掲載。2027年の入学金・残額は要確認。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格者のしおりをダウンロード",
+          "start": null,
+          "end": "2027-01-25T15:00",
+          "amount": null,
+          "condition": null,
+          "note": "延納時も閲覧期限・手続を確認",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "最終手続 来校",
+          "start": "2027-02-07T08:30",
+          "end": "2027-02-07T14:00",
+          "amount": null,
+          "condition": null,
+          "note": "本人＋保護者1名必須。受験番号偶数8:30–11:30、奇数11–14時。未手続は入学不可。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "保護者説明会",
+          "start": "2027-02-19T10:00",
+          "end": "2027-02-19T12:00",
+          "amount": null,
+          "condition": null,
+          "note": "保護者1名のみ参加。欠席は入学意思なし扱い。",
+          "approximate": false,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "shibumaku-2",
+      "schoolId": "shibumaku",
+      "year": 2027,
+      "name": "二次",
+      "examDate": "2027-02-02",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "13:55",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.shibumaku.jp/wp-content/uploads/2026/07/2027jryoukou.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–5,10"
+      },
+      "status": "official",
+      "notes": "退出は14時以降予定",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-24T09:00",
+          "end": "2027-01-27T15:00",
+          "amount": 28000,
+          "condition": null,
+          "note": "単回受験料。施設拡充費は入学後。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-03T10:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-03T18:00",
+          "amount": null,
+          "condition": null,
+          "note": "2026年度実績のみ掲載。2027年の入学金・残額は要確認。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格者のしおりをダウンロード",
+          "start": null,
+          "end": "2027-02-03T18:00",
+          "amount": null,
+          "condition": null,
+          "note": "延納時も閲覧期限・手続を確認",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "最終手続 来校",
+          "start": "2027-02-07T08:30",
+          "end": "2027-02-07T14:00",
+          "amount": null,
+          "condition": null,
+          "note": "本人＋保護者1名必須。受験番号偶数8:30–11:30、奇数11–14時。未手続は入学不可。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "保護者説明会",
+          "start": "2027-02-19T10:00",
+          "end": "2027-02-19T12:00",
+          "amount": null,
+          "condition": null,
+          "note": "保護者1名のみ参加。欠席は入学意思なし扱い。",
+          "approximate": false,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "chuo-1",
+      "schoolId": "chuo",
+      "year": 2027,
+      "name": "第1回",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "12:45",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.hs.chuo-u.ac.jp/contents/wp-content/uploads/chufu_youkou_2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "2027募集要項・出願・合否・入学手続"
+      },
+      "status": "official",
+      "notes": " 下校は試験終了後30分程度の時差あり。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-01-24T14:00",
+          "amount": 30000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "小学校の出欠記録報告書を準備",
+          "start": "2027-01-10T00:00",
+          "end": "2027-01-24",
+          "amount": null,
+          "condition": null,
+          "note": "小学校が厳封。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T06:00",
+          "end": "2027-02-03T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-03T12:00",
+          "amount": 290000,
+          "condition": null,
+          "note": "返還なし",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "出欠記録報告書 郵送（消印）",
+          "start": null,
+          "end": "2027-01-24",
+          "amount": null,
+          "condition": null,
+          "note": "最終日は速達 小学校が厳封。",
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "検定料先払い可",
+          "start": "2026-12-20T00:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "受験票印刷",
+          "start": null,
+          "end": "2027-01-24T14:00",
+          "amount": null,
+          "condition": null,
+          "note": "出願手続期間内",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "在学保証書・同意書、住民票等 郵送必着",
+          "start": null,
+          "end": "2027-02-08",
+          "amount": null,
+          "condition": "郵送する場合",
+          "note": "2/7発送は速達。到着に間に合わない場合は2/11持参。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続書類 持参",
+          "start": null,
+          "end": "2027-02-11",
+          "amount": null,
+          "condition": "2/8までに郵送必着が間に合わない場合",
+          "note": "第1回新入生登校日に提出。",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "chuo-2",
+      "schoolId": "chuo",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-02-04",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "12:45",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.hs.chuo-u.ac.jp/contents/wp-content/uploads/chufu_youkou_2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "2027募集要項・出願・合否・入学手続"
+      },
+      "status": "official",
+      "notes": "第1回出願済みで提出済みの書類は再提出不要。 下校は試験終了後30分程度の時差あり。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-02-03T14:00",
+          "amount": 30000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-05T06:00",
+          "end": "2027-02-06T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": 290000,
+          "condition": null,
+          "note": "返還なし",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "出欠記録報告書 郵送（消印）",
+          "start": null,
+          "end": "2027-01-24",
+          "amount": null,
+          "condition": "1/24 14:00までの出願・初回未提出",
+          "note": "最終日は速達 小学校が厳封。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "出欠記録報告書 当日持参",
+          "start": null,
+          "end": "2027-02-04",
+          "amount": null,
+          "condition": "1/25以降の出願・初回未提出",
+          "note": "小学校が厳封。",
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "検定料先払い可",
+          "start": "2026-12-20T00:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "受験票印刷",
+          "start": null,
+          "end": "2027-02-03T14:00",
+          "amount": null,
+          "condition": null,
+          "note": "出願手続期間内",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "在学保証書・同意書、住民票等 郵送必着",
+          "start": null,
+          "end": "2027-02-08",
+          "amount": null,
+          "condition": "郵送する場合",
+          "note": "2/7発送は速達。到着に間に合わない場合は2/11持参。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続書類 持参",
+          "start": null,
+          "end": "2027-02-11",
+          "amount": null,
+          "condition": "2/8までに郵送必着が間に合わない場合",
+          "note": "第1回新入生登校日に提出。",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "hosei2-1",
+      "schoolId": "hosei2",
+      "year": 2027,
+      "name": "一般1",
+      "examDate": "2027-02-02",
+      "slot": "AM",
+      "arrival": "08:15",
+      "finish": "12:30",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.hosei2.ed.jp/application/files/5317/8805/6900/-2027-.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3,7"
+      },
+      "status": "official",
+      "notes": "退出13時目安",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-06T10:00",
+          "end": "2027-01-29T23:00",
+          "amount": 30000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T22:00",
+          "end": "2027-02-04T16:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学手続金",
+          "start": null,
+          "end": "2027-02-04T16:00",
+          "amount": 350000,
+          "condition": null,
+          "note": "入学申込金30万円＋教育充実費5万円。期日内に決済完了。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続書類 来校交付",
+          "start": null,
+          "end": "2027-02-04T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "2/3・2/4 10–11:30・12:30–16時。入金とは別に来校が必要",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "口座振替依頼書 提出",
+          "start": null,
+          "end": "2027-03-03T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "学校事務室への持参または郵送必着。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "新入生オリエンテーション",
+          "start": "2027-02-13T14:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": "保護者（本人同伴可）",
+          "approximate": false,
+          "appointment": true
+        },
+        {
+          "kind": "document",
+          "label": "辞退時の教育充実費返還願",
+          "start": null,
+          "end": "2027-03-31T16:00",
+          "amount": null,
+          "condition": "入学辞退し返還を希望する場合",
+          "note": "窓口提出16時または同日消印郵送。入学申込金は返金なし。",
+          "approximate": false,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "hosei2-2",
+      "schoolId": "hosei2",
+      "year": 2027,
+      "name": "一般2",
+      "examDate": "2027-02-04",
+      "slot": "AM",
+      "arrival": "08:15",
+      "finish": "12:30",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.hosei2.ed.jp/application/files/5317/8805/6900/-2027-.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3,7"
+      },
+      "status": "official",
+      "notes": "退出13時目安",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-06T10:00",
+          "end": "2027-02-03T16:00",
+          "amount": 30000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-04T22:00",
+          "end": "2027-02-08T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学手続金",
+          "start": null,
+          "end": "2027-02-08T12:00",
+          "amount": 350000,
+          "condition": null,
+          "note": "入学申込金30万円＋教育充実費5万円。期日内に決済完了。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続書類 来校交付",
+          "start": null,
+          "end": "2027-02-08T12:00",
+          "amount": null,
+          "condition": null,
+          "note": "2/5・6・8の指定時間帯。入金とは別に来校が必要",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "口座振替依頼書 提出",
+          "start": null,
+          "end": "2027-03-03T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "学校事務室への持参または郵送必着。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "新入生オリエンテーション",
+          "start": "2027-02-13T14:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": "保護者（本人同伴可）",
+          "approximate": false,
+          "appointment": true
+        },
+        {
+          "kind": "document",
+          "label": "辞退時の教育充実費返還願",
+          "start": null,
+          "end": "2027-03-31T16:00",
+          "amount": null,
+          "condition": "入学辞退し返還を希望する場合",
+          "note": "窓口提出16時または同日消印郵送。入学申込金は返金なし。",
+          "approximate": false,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "hosei-1",
+      "schoolId": "hosei",
+      "year": 2027,
+      "name": "第1回",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.hosei.ed.jp/exam/junior/youkou.html",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "2027年度 中学入学試験要項・試験と手続"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-01-24T23:59",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-04T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "分割・延納不可。2027額未確認",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "hosei-2",
+      "schoolId": "hosei",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-02-03",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.hosei.ed.jp/exam/junior/youkou.html",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "2027年度 中学入学試験要項・試験と手続"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-02-02T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-03",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "分割・延納不可。2027額未確認",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "hosei-3",
+      "schoolId": "hosei",
+      "year": 2027,
+      "name": "第3回",
+      "examDate": "2027-02-05",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.hosei.ed.jp/exam/junior/youkou.html",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "2027年度 中学入学試験要項・試験と手続"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-02-04T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-05",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "分割・延納不可。2027額未確認",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "futaba-1",
+      "schoolId": "futaba",
+      "year": 2027,
+      "name": "一般",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": null,
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.futabagakuen-jh.ed.jp/jsh/wp-content/uploads/sites/4/2025/12/2027yoko.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–3 入試と手続"
+      },
+      "status": "official",
+      "notes": "筆記開始8:30、午後面接終了時刻は後日案内。",
+      "requirements": "保護者と同居し通常交通で通学90分以内。",
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T10:00",
+          "end": "2027-01-16T16:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "事前出願情報入力",
+          "start": "2026-12-20",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T08:00",
+          "end": "2027-02-02T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-03T13:00",
+          "amount": 240000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "通知表等 郵送必着",
+          "start": null,
+          "end": "2027-01-18",
+          "amount": null,
+          "condition": null,
+          "note": "小6の1・2学期の通知表（表紙全頁、B4横、出欠欄は指定箇所以外を黒塗り）または報告書＋受験票控。簡易書留。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学書類受取",
+          "start": "2027-02-02T09:00",
+          "end": "2027-02-02T12:00",
+          "amount": null,
+          "condition": null,
+          "note": "受取期限を過ぎると棄権。受験票を持参。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学書類提出",
+          "start": null,
+          "end": "2027-02-03T15:00",
+          "amount": null,
+          "condition": null,
+          "note": "2/2 9–12時または2/3 9–15時",
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "koka-1",
+      "schoolId": "koka",
+      "year": 2027,
+      "name": "第1回",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:45",
+      "finish": "12:30",
+      "venue": "本校",
+      "source": {
+        "url": "https://jhs.kokagakuen.ac.jp/wp/wp-content/uploads/2026/08/542760063ddf1710b4ee482e5581e806.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4 生徒募集要項（手続 p.2）",
+        "additional": [
+          {
+            "url": "https://jhs.kokagakuen.ac.jp/wp/wp-content/uploads/2026/10/b65a1ed95ccb12bc2fdcefc09f88f5bc.pdf",
+            "section": "合格者手続き要項 PDF p.2–3"
+          }
+        ]
+      },
+      "status": "official",
+      "notes": "受験料は複数同時出願で割引あり。 第1・2回とも合格した場合は第1回で納入手続。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-01-31T12:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "写真・出願入力／検定料支払い",
+          "start": "2026-12-20T09:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01T21:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-04T16:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "手続書類提出・制服等申込",
+          "start": "2027-02-11T09:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": "本人・保護者1名必須、欠席は辞退。誓約書、住民票原本（3ヶ月以内）、通知表コピー、口座書類等。1・2回とも合格のときは9:00集合。",
+          "approximate": false,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "koka-2",
+      "schoolId": "koka",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-02-01",
+      "slot": "PM",
+      "arrival": "15:15",
+      "finish": "17:10",
+      "venue": "本校",
+      "source": {
+        "url": "https://jhs.kokagakuen.ac.jp/wp/wp-content/uploads/2026/08/542760063ddf1710b4ee482e5581e806.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4 生徒募集要項（手続 p.2）",
+        "additional": [
+          {
+            "url": "https://jhs.kokagakuen.ac.jp/wp/wp-content/uploads/2026/10/b65a1ed95ccb12bc2fdcefc09f88f5bc.pdf",
+            "section": "合格者手続き要項 PDF p.2–3"
+          }
+        ]
+      },
+      "status": "official",
+      "notes": "受験料は複数同時出願で割引あり。 第1・2回とも合格した場合は第1回で納入手続。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-01-31T12:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "写真・出願入力／検定料支払い",
+          "start": "2026-12-20T09:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01T23:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-04T16:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "手続書類提出・制服等申込",
+          "start": "2027-02-11T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": "本人・保護者1名必須、欠席は辞退。誓約書、住民票原本（3ヶ月以内）、通知表コピー、口座書類等。1・2回とも合格のときは9:00集合。",
+          "approximate": false,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "koka-3",
+      "schoolId": "koka",
+      "year": 2027,
+      "name": "第3回",
+      "examDate": "2027-02-02",
+      "slot": "AM",
+      "arrival": "08:45",
+      "finish": "12:30",
+      "venue": "本校",
+      "source": {
+        "url": "https://jhs.kokagakuen.ac.jp/wp/wp-content/uploads/2026/08/542760063ddf1710b4ee482e5581e806.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–4 生徒募集要項（手続 p.2）",
+        "additional": [
+          {
+            "url": "https://jhs.kokagakuen.ac.jp/wp/wp-content/uploads/2026/10/b65a1ed95ccb12bc2fdcefc09f88f5bc.pdf",
+            "section": "合格者手続き要項 PDF p.2–3"
+          }
+        ]
+      },
+      "status": "official",
+      "notes": "受験料は複数同時出願で割引あり。 第1・2回とも合格した場合は第1回で納入手続。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-02-02T07:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "写真・出願入力／検定料支払い",
+          "start": "2026-12-20T09:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T21:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-05T16:00",
+          "amount": 250000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "手続書類提出・制服等申込",
+          "start": "2027-02-11T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": "本人・保護者1名必須、欠席は辞退。誓約書、住民票原本（3ヶ月以内）、通知表コピー、口座書類等。1・2回とも合格のときは9:00集合。",
+          "approximate": false,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "meihachi-1",
+      "schoolId": "meihachi",
+      "year": 2027,
+      "name": "A方式 第1回",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:45",
+      "finish": "12:35",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.mnh.ed.jp/contents/wp-content/uploads/2968a2e00bda4c351e596afdc3586530.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "学校案内 p.27–28 中学募集要項"
+      },
+      "status": "official",
+      "notes": "受験票と写真票を持参。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-01-31T12:00",
+          "amount": 30000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01T18:00",
+          "end": "2027-02-03T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-03T12:00",
+          "amount": 280000,
+          "condition": null,
+          "note": "返還なし",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "制服採寸",
+          "start": "2027-02-06",
+          "end": "2027-02-07",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "新入生登校日",
+          "start": null,
+          "end": "2027-02-13",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "meihachi-2",
+      "schoolId": "meihachi",
+      "year": 2027,
+      "name": "A方式 第2回",
+      "examDate": "2027-02-03",
+      "slot": "AM",
+      "arrival": "08:45",
+      "finish": "12:35",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.mnh.ed.jp/contents/wp-content/uploads/2968a2e00bda4c351e596afdc3586530.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "学校案内 p.27–28 中学募集要項"
+      },
+      "status": "official",
+      "notes": "受験票と写真票を持参。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-02-02T12:00",
+          "amount": 30000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-03T18:00",
+          "end": "2027-02-05T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-05T12:00",
+          "amount": 280000,
+          "condition": null,
+          "note": "返還なし",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "制服採寸",
+          "start": "2027-02-06",
+          "end": "2027-02-07",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "新入生登校日",
+          "start": null,
+          "end": "2027-02-13",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "meihachi-3",
+      "schoolId": "meihachi",
+      "year": 2027,
+      "name": "B方式",
+      "examDate": "2027-02-05",
+      "slot": "AM",
+      "arrival": "08:45",
+      "finish": "10:10",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.mnh.ed.jp/contents/wp-content/uploads/2968a2e00bda4c351e596afdc3586530.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "学校案内 p.27–28 中学募集要項"
+      },
+      "status": "official",
+      "notes": "受験票と写真票を持参。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-02-04T12:00",
+          "amount": 20000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-05T16:00",
+          "end": "2027-02-06T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T12:00",
+          "amount": 280000,
+          "condition": null,
+          "note": "返還なし",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "制服採寸",
+          "start": "2027-02-06",
+          "end": "2027-02-07",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "新入生登校日",
+          "start": null,
+          "end": "2027-02-13",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "gakushuin-a",
+      "schoolId": "gakushuin-girls",
+      "year": 2027,
+      "name": "A入試",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": null,
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.gakushuin.ac.jp/girl/admission/pdf/2027Ippan_youkou.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–3 一般生入試"
+      },
+      "status": "official",
+      "notes": "A/B両方受験は同時出願必須。入学金は返還なし。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-20T09:00",
+          "end": "2027-01-27T15:00",
+          "amount": 30000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T14:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-03T13:00",
+          "amount": 300000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "出願書類 郵送（消印）",
+          "start": "2027-01-10",
+          "end": "2027-01-27",
+          "amount": null,
+          "condition": null,
+          "note": "入学願書・出席状況証明書・志願者資料シートの3点。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続書類 窓口提出",
+          "start": "2027-02-03T09:00",
+          "end": "2027-02-03T13:00",
+          "amount": null,
+          "condition": null,
+          "note": "保証書・新入生計算機登録票・住民票等を提出。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "父母保証人会（予定）",
+          "start": "2027-02-13T14:00",
+          "end": "2027-02-13T16:30",
+          "amount": null,
+          "condition": null,
+          "note": "保護者1名必須、欠席は辞退。親族代理可。",
+          "approximate": true,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "gakushuin-b",
+      "schoolId": "gakushuin-girls",
+      "year": 2027,
+      "name": "B入試",
+      "examDate": "2027-02-03",
+      "slot": "AM",
+      "arrival": null,
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.gakushuin.ac.jp/girl/admission/pdf/2027Ippan_youkou.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–3 一般生入試"
+      },
+      "status": "official",
+      "notes": "A/B両方受験は同時出願必須。入学金は返還なし。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-20T09:00",
+          "end": "2027-01-27T15:00",
+          "amount": 30000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-04T14:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-05T13:00",
+          "amount": 300000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "出願書類 郵送（消印）",
+          "start": "2027-01-10",
+          "end": "2027-01-27",
+          "amount": null,
+          "condition": null,
+          "note": "入学願書・出席状況証明書・志願者資料シートの3点。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続書類 窓口提出",
+          "start": "2027-02-05T09:00",
+          "end": "2027-02-05T13:00",
+          "amount": null,
+          "condition": null,
+          "note": "保証書・新入生計算機登録票・住民票等を提出。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "父母保証人会（予定）",
+          "start": "2027-02-13T14:00",
+          "end": "2027-02-13T16:30",
+          "amount": null,
+          "condition": null,
+          "note": "保護者1名必須、欠席は辞退。親族代理可。",
+          "approximate": true,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "kaisei-1",
+      "schoolId": "kaisei",
+      "year": 2027,
+      "name": "一般",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:40",
+      "finish": "14:00",
+      "venue": "本校",
+      "source": {
+        "url": "https://kaiseigakuen.jp/cmswp/wp-content/uploads/2026/09/2027M_on_entrance_exam.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–2"
+      },
+      "status": "official",
+      "notes": "退場は14:20以降で順次。昼食持参。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2026-12-20T12:00",
+          "end": "2027-01-22T23:59",
+          "amount": 30000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-03T12:30",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金・施設拡充資金",
+          "start": null,
+          "end": "2027-02-04T15:00",
+          "amount": 440000,
+          "condition": null,
+          "note": "入学金32万円、施設拡充資金12万円。2/27正午までの辞退は施設拡充資金のみ返金。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "受験票印刷",
+          "start": "2027-01-10T12:00",
+          "end": "2027-02-01T09:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "手続書類受取",
+          "start": "2027-02-03T13:00",
+          "end": "2027-02-03T15:30",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学許可者説明会・書類提出",
+          "start": "2027-02-11T13:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": "本人・保護者必須",
+          "approximate": false,
+          "appointment": true
+        },
+        {
+          "kind": "document",
+          "label": "施設拡充資金返金のための辞退届",
+          "start": null,
+          "end": "2027-02-27T12:00",
+          "amount": null,
+          "condition": "入学を辞退し返金を希望する場合",
+          "note": null,
+          "approximate": false,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "azabu-1",
+      "schoolId": "azabu",
+      "year": 2027,
+      "name": "一般",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:30",
+      "finish": "14:30",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.azabu-jh.ed.jp/admission/item/yoko2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–2"
+      },
+      "status": "official",
+      "notes": "試験終了予定・発表は前後する可能性あり。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-01-20T13:00",
+          "amount": 30000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-03T15:00",
+          "end": "2027-02-03T17:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-04T12:00",
+          "amount": 300000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "手続書類受取",
+          "start": "2027-02-03T15:00",
+          "end": "2027-02-03T17:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "書類提出・入学説明会",
+          "start": "2027-02-11T13:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": "本人と保護者同伴。",
+          "approximate": false,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "kyoritsu-1",
+      "schoolId": "kyoritsu",
+      "year": 2027,
+      "name": "第1回",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:10",
+      "finish": "12:00",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.kyoritsu-wu.ac.jp/chukou/wp/wp-content/uploads/2026/07/2027_youkou.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–2"
+      },
+      "status": "official",
+      "notes": "合格した場合、以後の日程は受験不可。同時出願割引あり。 合格者は以後の試験を受験できない。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-01-30T23:59",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01T19:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-04T14:30",
+          "amount": 300000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続 窓口",
+          "start": "2027-02-04T12:30",
+          "end": "2027-02-04T15:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "繰上合格連絡予定",
+          "start": "2027-02-05T12:30",
+          "end": "2027-02-05T13:30",
+          "amount": null,
+          "condition": "繰上合格候補の場合",
+          "note": "連絡当日中に入学手続・銀行振込。",
+          "approximate": false,
+          "optional": false
+        },
+        {
+          "kind": "document",
+          "label": "繰上合格連絡予定",
+          "start": "2027-02-10T12:30",
+          "end": "2027-02-10T13:30",
+          "amount": null,
+          "condition": "繰上合格候補の場合",
+          "note": "連絡当日中に手続。",
+          "approximate": false,
+          "optional": false
+        }
+      ],
+      "noLaterAfterPass": true
+    },
+    {
+      "id": "kyoritsu-2",
+      "schoolId": "kyoritsu",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-02-02",
+      "slot": "AM",
+      "arrival": "08:10",
+      "finish": "12:00",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.kyoritsu-wu.ac.jp/chukou/wp/wp-content/uploads/2026/07/2027_youkou.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–2"
+      },
+      "status": "official",
+      "notes": "合格した場合、以後の日程は受験不可。同時出願割引あり。 合格者は以後の試験を受験できない。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-02-01T23:59",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T19:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-04T14:30",
+          "amount": 300000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続 窓口",
+          "start": "2027-02-04T12:30",
+          "end": "2027-02-04T15:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "繰上合格連絡予定",
+          "start": "2027-02-05T12:30",
+          "end": "2027-02-05T13:30",
+          "amount": null,
+          "condition": "繰上合格候補の場合",
+          "note": "連絡当日中に入学手続・銀行振込。",
+          "approximate": false,
+          "optional": false
+        },
+        {
+          "kind": "document",
+          "label": "繰上合格連絡予定",
+          "start": "2027-02-10T12:30",
+          "end": "2027-02-10T13:30",
+          "amount": null,
+          "condition": "繰上合格候補の場合",
+          "note": "連絡当日中に手続。",
+          "approximate": false,
+          "optional": false
+        }
+      ],
+      "noLaterAfterPass": true
+    },
+    {
+      "id": "kyoritsu-3",
+      "schoolId": "kyoritsu",
+      "year": 2027,
+      "name": "第3回 午後2科",
+      "examDate": "2027-02-03",
+      "slot": "PM",
+      "arrival": "14:00",
+      "finish": "16:15",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.kyoritsu-wu.ac.jp/chukou/wp/wp-content/uploads/2026/07/2027_youkou.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.1–2"
+      },
+      "status": "official",
+      "notes": "合格した場合、以後の日程は受験不可。同時出願割引あり。 合格者は以後の試験を受験できない。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-02-02T23:59",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-04T17:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-04T23:59",
+          "amount": 300000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学手続 窓口",
+          "start": "2027-02-05T08:30",
+          "end": "2027-02-05T11:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "繰上合格連絡予定",
+          "start": "2027-02-05T12:30",
+          "end": "2027-02-05T13:30",
+          "amount": null,
+          "condition": "繰上合格候補の場合",
+          "note": "連絡当日中に入学手続・銀行振込。",
+          "approximate": false,
+          "optional": false
+        },
+        {
+          "kind": "document",
+          "label": "繰上合格連絡予定",
+          "start": "2027-02-10T12:30",
+          "end": "2027-02-10T13:30",
+          "amount": null,
+          "condition": "繰上合格候補の場合",
+          "note": "連絡当日中に手続。",
+          "approximate": false,
+          "optional": false
+        }
+      ],
+      "noLaterAfterPass": true
+    },
+    {
+      "id": "ohyu-1",
+      "schoolId": "ohyu",
+      "year": 2027,
+      "name": "第1回",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:10",
+      "finish": "12:20",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.ohyu.jp/contents/wp-content/uploads/2026/10/2027_youkou-2.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2,6–7",
+        "additional": [
+          {
+            "url": "https://www.ohyu.jp/admissions/yoko/",
+            "section": "公式HTML 2027出願締切"
+          }
+        ]
+      },
+      "status": "official",
+      "notes": "試験科目終了時刻。受付・退場を別途確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-01-29T23:59",
+          "amount": 25000,
+          "condition": null,
+          "note": "要項PDFは当日24:00、公式HTMLは23:59。早い方を採用。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-03T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "2027金額未確定（要項記載は2026実績）",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格通知書等 窓口受取",
+          "start": "2027-02-02T11:00",
+          "end": "2027-02-03T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "窓口交付時間を公式要項で確認。2/7（日）は交付なし。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学説明会・書類提出",
+          "start": "2027-02-11T10:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false,
+          "appointment": true
+        },
+        {
+          "kind": "document",
+          "label": "自己申告書など 試験日持参",
+          "start": null,
+          "end": "2027-02-01",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "事前入力・検定料先払い",
+          "start": "2026-12-20T09:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学辞退届兼入学金返還申請書",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": null,
+          "condition": "辞退して入学金返還を希望する場合",
+          "note": null,
+          "approximate": false,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "ohyu-2",
+      "schoolId": "ohyu",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-02-03",
+      "slot": "AM",
+      "arrival": "08:10",
+      "finish": "12:20",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.ohyu.jp/contents/wp-content/uploads/2026/10/2027_youkou-2.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2,6–7",
+        "additional": [
+          {
+            "url": "https://www.ohyu.jp/admissions/yoko/",
+            "section": "公式HTML 2027出願締切"
+          }
+        ]
+      },
+      "status": "official",
+      "notes": "試験科目終了時刻。受付・退場を別途確認。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-02-02T23:59",
+          "amount": 25000,
+          "condition": null,
+          "note": "要項PDFは当日24:00、公式HTMLは23:59。早い方を採用。",
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-04T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "2027金額未確定（要項記載は2026実績）",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格通知書等 窓口受取",
+          "start": "2027-02-04T11:00",
+          "end": "2027-02-08T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "窓口交付時間を公式要項で確認。2/7（日）は交付なし。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学説明会・書類提出",
+          "start": "2027-02-11T10:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false,
+          "appointment": true
+        },
+        {
+          "kind": "document",
+          "label": "自己申告書など 試験日持参",
+          "start": null,
+          "end": "2027-02-03",
+          "amount": null,
+          "condition": "第1回で自己申告書を提出済なら自己申告書の再提出不要",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "事前入力・検定料先払い",
+          "start": "2026-12-20T09:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学辞退届兼入学金返還申請書",
+          "start": null,
+          "end": "2027-02-08T16:00",
+          "amount": null,
+          "condition": "辞退して入学金返還を希望する場合",
+          "note": null,
+          "approximate": false,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "toshima-1",
+      "schoolId": "toshima",
+      "year": 2027,
+      "name": "第1回（4教科）",
+      "examDate": "2027-02-02",
+      "slot": "AM",
+      "arrival": null,
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.toshimagaoka.ed.jp/wp/wp-content/uploads/2026/09/2d18576f23c6894918990b0a9e74e267.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3, 時間割"
+      },
+      "status": "official",
+      "notes": "グループ別点呼8:05–8:25、終了11:30–11:50。退出時刻別。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-01-31T12:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T19:00",
+          "end": "2027-02-03T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-03T12:00",
+          "amount": null,
+          "condition": null,
+          "note": "要項の金額は2026年度実績。2027額は要確認。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格証・入学書類受取",
+          "start": null,
+          "end": "2027-02-09T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "2/3–5 13–15時、2/6・8・9 8:30–16時。通知表コピー持参。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格者ガイダンス",
+          "start": "2027-02-11T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": "欠席すると入学取消。",
+          "approximate": false,
+          "appointment": true
+        },
+        {
+          "kind": "document",
+          "label": "繰上候補の通知受取",
+          "start": null,
+          "end": "2027-02-03T11:00",
+          "amount": null,
+          "condition": "繰上合格候補者の場合",
+          "note": "試験翌日9–11時に窓口。第一希望ならその旨を申告。",
+          "approximate": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "toshima-2",
+      "schoolId": "toshima",
+      "year": 2027,
+      "name": "第2回（4教科）",
+      "examDate": "2027-02-03",
+      "slot": "AM",
+      "arrival": null,
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.toshimagaoka.ed.jp/wp/wp-content/uploads/2026/09/2d18576f23c6894918990b0a9e74e267.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3, 時間割"
+      },
+      "status": "official",
+      "notes": "グループ別点呼8:05–8:25、終了11:30–11:50。退出時刻別。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-02-02T12:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-03T19:00",
+          "end": "2027-02-04T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-04T12:00",
+          "amount": null,
+          "condition": null,
+          "note": "要項の金額は2026年度実績。2027額は要確認。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格証・入学書類受取",
+          "start": null,
+          "end": "2027-02-09T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "2/3–5 13–15時、2/6・8・9 8:30–16時。通知表コピー持参。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格者ガイダンス",
+          "start": "2027-02-11T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": "欠席すると入学取消。",
+          "approximate": false,
+          "appointment": true
+        },
+        {
+          "kind": "document",
+          "label": "繰上候補の通知受取",
+          "start": null,
+          "end": "2027-02-04T11:00",
+          "amount": null,
+          "condition": "繰上合格候補者の場合",
+          "note": "試験翌日9–11時に窓口。第一希望ならその旨を申告。",
+          "approximate": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "toshima-3",
+      "schoolId": "toshima",
+      "year": 2027,
+      "name": "第3回（4教科）",
+      "examDate": "2027-02-04",
+      "slot": "AM",
+      "arrival": null,
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.toshimagaoka.ed.jp/wp/wp-content/uploads/2026/09/2d18576f23c6894918990b0a9e74e267.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3, 時間割"
+      },
+      "status": "official",
+      "notes": "グループ別点呼8:05–8:25、終了11:30–11:50。退出時刻別。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T00:00",
+          "end": "2027-02-03T12:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-04T19:00",
+          "end": "2027-02-05T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": true
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-05T12:00",
+          "amount": null,
+          "condition": null,
+          "note": "要項の金額は2026年度実績。2027額は要確認。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格証・入学書類受取",
+          "start": null,
+          "end": "2027-02-09T16:00",
+          "amount": null,
+          "condition": null,
+          "note": "2/3–5 13–15時、2/6・8・9 8:30–16時。通知表コピー持参。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格者ガイダンス",
+          "start": "2027-02-11T11:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": "欠席すると入学取消。",
+          "approximate": false,
+          "appointment": true
+        },
+        {
+          "kind": "document",
+          "label": "繰上候補の通知受取",
+          "start": null,
+          "end": "2027-02-05T11:00",
+          "amount": null,
+          "condition": "繰上合格候補者の場合",
+          "note": "試験翌日9–11時に窓口。第一希望ならその旨を申告。",
+          "approximate": false,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "nodai-1",
+      "schoolId": "nodai",
+      "year": 2027,
+      "name": "第1回",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": "12:40",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.nodai-1-h.ed.jp/wp-content/uploads/2026/08/boshu_junior2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3"
+      },
+      "status": "official",
+      "notes": "筆記終了12:40、解散予定12:50。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-01-31T23:59",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "写真・出願情報登録／検定料納入",
+          "start": "2026-12-20T09:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01T21:00",
+          "end": "2027-02-06T16:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T16:00",
+          "amount": 230000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格通知書を出力",
+          "start": null,
+          "end": "2027-02-11T23:59",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "生徒情報入力（入学書類で確認）",
+          "start": null,
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "新入生登校日",
+          "start": null,
+          "end": "2027-02-11",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "nodai-2",
+      "schoolId": "nodai",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-02-01",
+      "slot": "PM",
+      "arrival": null,
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.nodai-1-h.ed.jp/wp-content/uploads/2026/08/boshu_junior2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3"
+      },
+      "status": "official",
+      "notes": "集合15:20または16:00、解散17:30または18:10",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-01-31T23:59",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "写真・出願情報登録／検定料納入",
+          "start": "2026-12-20T09:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01T23:00",
+          "end": "2027-02-06T16:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T16:00",
+          "amount": 230000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格通知書を出力",
+          "start": null,
+          "end": "2027-02-11T23:59",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "生徒情報入力（入学書類で確認）",
+          "start": null,
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "新入生登校日",
+          "start": null,
+          "end": "2027-02-11",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "nodai-3",
+      "schoolId": "nodai",
+      "year": 2027,
+      "name": "第3回",
+      "examDate": "2027-02-02",
+      "slot": "PM",
+      "arrival": null,
+      "finish": null,
+      "venue": "本校",
+      "source": {
+        "url": "https://www.nodai-1-h.ed.jp/wp-content/uploads/2026/08/boshu_junior2027.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3"
+      },
+      "status": "official",
+      "notes": "集合14:30または15:30、解散16:50または17:50",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T09:00",
+          "end": "2027-02-01T23:59",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "写真・出願情報登録／検定料納入",
+          "start": "2026-12-20T09:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T23:00",
+          "end": "2027-02-06T16:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-06T16:00",
+          "amount": 230000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格通知書を出力",
+          "start": null,
+          "end": "2027-02-11T23:59",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "生徒情報入力（入学書類で確認）",
+          "start": null,
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "新入生登校日",
+          "start": null,
+          "end": "2027-02-11",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        }
+      ]
+    },
+    {
+      "id": "toin-1a",
+      "schoolId": "toin",
+      "year": 2027,
+      "name": "第1回 午前4科",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:10",
+      "finish": "12:20",
+      "venue": "本校",
+      "source": {
+        "url": "https://toin.ac.jp/ses/wp-content/uploads/sites/7/2026/06/2027_chuto_boshu_ippan.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.3–6"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-08T10:00",
+          "end": "2027-01-30T13:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01T19:00",
+          "end": "2027-02-02T13:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-08T14:00",
+          "amount": 240000,
+          "condition": null,
+          "note": "銀行振込。入学金返金なし。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格書類受取",
+          "start": "2027-02-02T10:00",
+          "end": "2027-02-02T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "施設設備費",
+          "start": null,
+          "end": "2027-03-04T14:00",
+          "amount": 287000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "授業料等",
+          "start": null,
+          "end": "2027-03-04T14:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "学園債等（任意）",
+          "start": null,
+          "end": "2027-03-12T14:00",
+          "amount": null,
+          "condition": null,
+          "note": "寄付・学園債は任意。必須支出に含めない。",
+          "approximate": false,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "toin-1p",
+      "schoolId": "toin",
+      "year": 2027,
+      "name": "第1回 午後2科",
+      "examDate": "2027-02-01",
+      "slot": "PM",
+      "arrival": "15:30",
+      "finish": "17:40",
+      "venue": "本校",
+      "source": {
+        "url": "https://toin.ac.jp/ses/wp-content/uploads/sites/7/2026/06/2027_chuto_boshu_ippan.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.3–6"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-08T10:00",
+          "end": "2027-02-01T13:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01T23:00",
+          "end": "2027-02-02T13:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-08T14:00",
+          "amount": 240000,
+          "condition": null,
+          "note": "銀行振込。入学金返金なし。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格書類受取",
+          "start": "2027-02-02T10:00",
+          "end": "2027-02-02T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "施設設備費",
+          "start": null,
+          "end": "2027-03-04T14:00",
+          "amount": 287000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "授業料等",
+          "start": null,
+          "end": "2027-03-04T14:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "学園債等（任意）",
+          "start": null,
+          "end": "2027-03-12T14:00",
+          "amount": null,
+          "condition": null,
+          "note": "寄付・学園債は任意。必須支出に含めない。",
+          "approximate": false,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "toin-2",
+      "schoolId": "toin",
+      "year": 2027,
+      "name": "第2回 午後2科",
+      "examDate": "2027-02-02",
+      "slot": "PM",
+      "arrival": "15:30",
+      "finish": "17:40",
+      "venue": "本校",
+      "source": {
+        "url": "https://toin.ac.jp/ses/wp-content/uploads/sites/7/2026/06/2027_chuto_boshu_ippan.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.3–6"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-08T10:00",
+          "end": "2027-02-02T13:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T23:00",
+          "end": "2027-02-03T13:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-08T14:00",
+          "amount": 240000,
+          "condition": null,
+          "note": "銀行振込。入学金返金なし。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格書類受取",
+          "start": "2027-02-03T10:00",
+          "end": "2027-02-03T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "施設設備費",
+          "start": null,
+          "end": "2027-03-04T14:00",
+          "amount": 287000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "授業料等",
+          "start": null,
+          "end": "2027-03-04T14:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "学園債等（任意）",
+          "start": null,
+          "end": "2027-03-12T14:00",
+          "amount": null,
+          "condition": null,
+          "note": "寄付・学園債は任意。必須支出に含めない。",
+          "approximate": false,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "toin-3",
+      "schoolId": "toin",
+      "year": 2027,
+      "name": "第3回 4科",
+      "examDate": "2027-02-05",
+      "slot": "AM",
+      "arrival": "08:10",
+      "finish": "12:20",
+      "venue": "本校",
+      "source": {
+        "url": "https://toin.ac.jp/ses/wp-content/uploads/sites/7/2026/06/2027_chuto_boshu_ippan.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.3–6"
+      },
+      "status": "official",
+      "notes": null,
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-08T10:00",
+          "end": "2027-02-04T13:00",
+          "amount": 25000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-05T18:00",
+          "end": "2027-02-06T13:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-08T14:00",
+          "amount": 240000,
+          "condition": null,
+          "note": "銀行振込。入学金返金なし。",
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "合格書類受取",
+          "start": "2027-02-06T10:00",
+          "end": "2027-02-06T12:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "施設設備費",
+          "start": null,
+          "end": "2027-03-04T14:00",
+          "amount": 287000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "授業料等",
+          "start": null,
+          "end": "2027-03-04T14:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "学園債等（任意）",
+          "start": null,
+          "end": "2027-03-12T14:00",
+          "amount": null,
+          "condition": null,
+          "note": "寄付・学園債は任意。必須支出に含めない。",
+          "approximate": false,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "denenchofu-1",
+      "schoolId": "denenchofu",
+      "year": 2027,
+      "name": "第1回",
+      "examDate": "2027-02-01",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": "12:35",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.chofu.ed.jp/wordpress/wp-content/themes/chofu/assets/pdf/2027dcg_admission.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3（出願、試験、合格発表、手続）"
+      },
+      "status": "official",
+      "notes": "筆記終了と実際の退出は別。 第1回・午後両方に合格なら第1回合格として入学手続。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T08:00",
+          "end": "2027-01-31T23:59",
+          "amount": 22000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "事前入力",
+          "start": "2026-12-20T08:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01T21:00",
+          "end": "2027-02-02T16:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-02T16:00",
+          "amount": 250000,
+          "condition": "延納手続をしない場合",
+          "note": "納入金返還なし。",
+          "approximate": false
+        },
+        {
+          "kind": "extension",
+          "label": "延納手続",
+          "start": null,
+          "end": "2027-02-02T16:00",
+          "amount": null,
+          "condition": "延納を希望する場合",
+          "note": "延納手続費用は未確認。",
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-09T12:00",
+          "amount": 250000,
+          "condition": "期限内の延納手続済の場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "手続書類ダウンロード",
+          "start": null,
+          "end": null,
+          "amount": null,
+          "condition": "入学金納入後",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "生徒情報入力",
+          "start": null,
+          "end": "2027-02-28",
+          "amount": null,
+          "condition": "入学金納入後",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学予定者説明会",
+          "start": "2027-02-11T09:00",
+          "end": "2027-02-11T12:30",
+          "amount": null,
+          "condition": null,
+          "note": "本人・保護者必須。口座振替依頼書提出など。第1回と午後両回合格は第1回の時間帯。",
+          "approximate": false,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "denenchofu-p",
+      "schoolId": "denenchofu",
+      "year": 2027,
+      "name": "午後入試",
+      "examDate": "2027-02-01",
+      "slot": "PM",
+      "arrival": "15:15",
+      "finish": "16:30",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.chofu.ed.jp/wordpress/wp-content/themes/chofu/assets/pdf/2027dcg_admission.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3（出願、試験、合格発表、手続）"
+      },
+      "status": "official",
+      "notes": "午後の開始に間に合わない場合、学校連絡のうえ16:30–17:30の受験可。16:30以降入室不可。 第1回・午後両方に合格なら第1回合格として入学手続。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T08:00",
+          "end": "2027-01-31T23:59",
+          "amount": 10000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "事前入力",
+          "start": "2026-12-20T08:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-01T22:00",
+          "end": "2027-02-02T16:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-02T16:00",
+          "amount": 250000,
+          "condition": "延納手続をしない場合",
+          "note": "納入金返還なし。",
+          "approximate": false
+        },
+        {
+          "kind": "extension",
+          "label": "延納手続",
+          "start": null,
+          "end": "2027-02-02T16:00",
+          "amount": null,
+          "condition": "延納を希望する場合",
+          "note": "延納手続費用は未確認。",
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-09T12:00",
+          "amount": 250000,
+          "condition": "期限内の延納手続済の場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "手続書類ダウンロード",
+          "start": null,
+          "end": null,
+          "amount": null,
+          "condition": "入学金納入後",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "生徒情報入力",
+          "start": null,
+          "end": "2027-02-28",
+          "amount": null,
+          "condition": "入学金納入後",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学予定者説明会",
+          "start": "2027-02-11T13:00",
+          "end": "2027-02-11T16:30",
+          "amount": null,
+          "condition": null,
+          "note": "本人・保護者必須。口座振替依頼書提出など。第1回と午後両回合格は第1回の時間帯。",
+          "approximate": false,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "denenchofu-2",
+      "schoolId": "denenchofu",
+      "year": 2027,
+      "name": "第2回",
+      "examDate": "2027-02-02",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": "12:35",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.chofu.ed.jp/wordpress/wp-content/themes/chofu/assets/pdf/2027dcg_admission.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3（出願、試験、合格発表、手続）"
+      },
+      "status": "official",
+      "notes": "筆記終了と実際の退出は別。 第1回・午後両方に合格なら第1回合格として入学手続。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T08:00",
+          "end": "2027-02-01T23:59",
+          "amount": 22000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "事前入力",
+          "start": "2026-12-20T08:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-02T21:00",
+          "end": "2027-02-03T16:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-03T16:00",
+          "amount": 250000,
+          "condition": "延納手続をしない場合",
+          "note": "納入金返還なし。",
+          "approximate": false
+        },
+        {
+          "kind": "extension",
+          "label": "延納手続",
+          "start": null,
+          "end": "2027-02-03T16:00",
+          "amount": null,
+          "condition": "延納を希望する場合",
+          "note": "延納手続費用は未確認。",
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-09T12:00",
+          "amount": 250000,
+          "condition": "期限内の延納手続済の場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "手続書類ダウンロード",
+          "start": null,
+          "end": null,
+          "amount": null,
+          "condition": "入学金納入後",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "生徒情報入力",
+          "start": null,
+          "end": "2027-02-28",
+          "amount": null,
+          "condition": "入学金納入後",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学予定者説明会",
+          "start": "2027-02-11T13:00",
+          "end": "2027-02-11T16:30",
+          "amount": null,
+          "condition": null,
+          "note": "本人・保護者必須。口座振替依頼書提出など。第1回と午後両回合格は第1回の時間帯。",
+          "approximate": false,
+          "appointment": true
+        }
+      ]
+    },
+    {
+      "id": "denenchofu-3",
+      "schoolId": "denenchofu",
+      "year": 2027,
+      "name": "第3回",
+      "examDate": "2027-02-04",
+      "slot": "AM",
+      "arrival": "08:20",
+      "finish": "12:35",
+      "venue": "本校",
+      "source": {
+        "url": "https://www.chofu.ed.jp/wordpress/wp-content/themes/chofu/assets/pdf/2027dcg_admission.pdf",
+        "title": "2027年度 公式募集要項",
+        "checked": "2026-12-29",
+        "section": "PDF p.2–3（出願、試験、合格発表、手続）"
+      },
+      "status": "official",
+      "notes": "筆記終了と実際の退出は別。 第1回・午後両方に合格なら第1回合格として入学手続。",
+      "requirements": null,
+      "exclusive": null,
+      "events": [
+        {
+          "kind": "application",
+          "label": "出願・検定料",
+          "start": "2027-01-10T08:00",
+          "end": "2027-02-03T23:59",
+          "amount": 22000,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "prepare",
+          "label": "事前入力",
+          "start": "2026-12-20T08:00",
+          "end": null,
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "result",
+          "label": "合格発表",
+          "start": "2027-02-04T20:00",
+          "end": "2027-02-05T16:00",
+          "amount": null,
+          "condition": null,
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-05T16:00",
+          "amount": 250000,
+          "condition": "延納手続をしない場合",
+          "note": "納入金返還なし。",
+          "approximate": false
+        },
+        {
+          "kind": "extension",
+          "label": "延納手続",
+          "start": null,
+          "end": "2027-02-05T16:00",
+          "amount": null,
+          "condition": "延納を希望する場合",
+          "note": "延納手続費用は未確認。",
+          "approximate": false
+        },
+        {
+          "kind": "payment",
+          "label": "入学金",
+          "start": null,
+          "end": "2027-02-09T12:00",
+          "amount": 250000,
+          "condition": "期限内の延納手続済の場合",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "手続書類ダウンロード",
+          "start": null,
+          "end": null,
+          "amount": null,
+          "condition": "入学金納入後",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "生徒情報入力",
+          "start": null,
+          "end": "2027-02-28",
+          "amount": null,
+          "condition": "入学金納入後",
+          "note": null,
+          "approximate": false
+        },
+        {
+          "kind": "document",
+          "label": "入学予定者説明会",
+          "start": "2027-02-11T09:00",
+          "end": "2027-02-11T12:30",
+          "amount": null,
+          "condition": null,
+          "note": "本人・保護者必須。口座振替依頼書提出など。第1回と午後両回合格は第1回の時間帯。",
+          "approximate": false,
+          "appointment": true
+        }
+      ]
+    }
+  ],
+  "difficulty": []
+}

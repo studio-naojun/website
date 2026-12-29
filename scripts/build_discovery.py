@@ -105,6 +105,13 @@ APP_SCHEMAS: dict[str, dict[str, object]] = {
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
     },
+    "/tools/admission-planner-v2/": {
+        "@type": "WebApplication",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+    },
     "/tools/jan/": {
         "@type": "WebApplication",
         "applicationCategory": "ShoppingApplication",

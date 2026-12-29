@@ -1,0 +1,229 @@
+import {validateCatalog,createPlan,addRound,removeRound,moveRank,selectedRounds,buildSchedule,advise,alternatives,parseSaved,makeManual,eligible,timelineBounds,dayNumber,formatStamp} from './planner.mjs?v=1';
+const $=id=>document.getElementById(id);
+const node=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x};
+const append=(el,...kids)=>{el.append(...kids.filter(Boolean));return el};
+const button=(label,attrs={},cls='ns-btn ns-btn--line')=>{const b=node('button',cls,label);b.type='button';for(const [k,v] of Object.entries(attrs))b.setAttribute(k,v);return b};
+const link=(url,label)=>{if(!url)return node('span','',label);const a=node('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(node('span','ns-sr','（新しいタブ）'));return a};
+const KEY='naojun-admission-planner-v2:1';
+const slotName={AM:'午前',PM:'午後',unknown:'時間帯未確認'};
+const genderName={girls:'女子',boys:'男子',coed:'共学'};
+const providerName={yotsuya:'四谷大塚',nichinoken:'日能研',sapix:'SAPIX'};
+const kinds={prepare:'準備',application:'出願',exam:'試験',result:'発表',payment:'納入',extension:'延納',document:'書類・手続'};
+const dateLabel=s=>s?Number(s.slice(5,7))+'/'+Number(s.slice(8,10)):'未確認';
+const weekdayLabel=s=>dateLabel(s)+'（'+'日月火水木金土'[new Date(s+'T00:00:00Z').getUTCDay()]+'）';
+const clockLabel=s=>s?.length>10?' '+s.slice(11):'';
+const yen=n=>n==null?'金額未確認':n.toLocaleString('ja-JP')+'円';
+const actionDate=e=>e.kind==='result'||e.kind==='exam'||e.kind==='prepare'||e.appointment?(e.start??e.end):(e.end??e.start);
+let catalog,p,activeDay='jan',pendingYear,pendingGender,altCandidate=null,scale='week';
+const base=new URL('./',import.meta.url);
+const school=r=>r.status==='user-entered'?{name:r.schoolName,gender:'coed',area:'手入力'}:catalog.schools.find(s=>s.id===r.schoolId);
+const schoolById=id=>catalog.schools.find(s=>s.id===id)?.name??p.manual.find(r=>r.schoolId===id)?.schoolName??'未確認';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(p));$('save-status').textContent='この端末に保存済み。外部送信なし。'}catch{$('save-status').textContent='端末保存は利用できません。この画面内で作成できます。'}}
+function notice(s){$('planner-alert').hidden=!s;$('planner-alert').textContent=s||''}
+function changeStep(n){
+ if(n>1&&!p.selected.length){notice('試験を1回以上選んでください。');return}
+ p.step=n;altCandidate=null;save();render();const h=$('panel-'+n).querySelector('h2');h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:'instant'});
+}
+function syncSettings(){
+ $('year').value=String(p.year);$('gender').value=p.gender;$('provider').value=p.provider;$('band').value=p.band;
+ const rs=catalog.rounds.filter(r=>r.year===p.year);
+ const sc=new Set(rs.map(r=>r.schoolId)).size;
+ $('coverage').textContent=rs.length?`${p.year}年度：公式 ${sc}校・${rs.length}試験回（確認日 ${catalog.checked}）。収録した一般方式のみ。他方式は学校要項を確認。${p.provider&&p.band?'学校別の参考難度は未配備です。':''}`:`${p.year}年度：公式日程は未公表・未収録です。前年の日付は使用せず、手元の要項から入力できます。`;
+}
+function render(){
+ syncSettings();
+ for(let i=1;i<=3;i++){
+  $('panel-'+i).hidden=i!==p.step;
+  const b=document.querySelector('.planner-step[data-step="'+i+'"]');b.disabled=i!==1&&!p.selected.length;
+  if(i===p.step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+ }
+ notice('');
+ if(p.step===1){renderPicker();renderSelected()}
+ if(p.step===2)renderRanks();
+ if(p.step===3)renderResults();
+}
+function selectedOn(day){return selectedRounds(p,catalog).filter(r=>day==='jan'?r.examDate.slice(5,7)==='01':r.examDate===day)}
+function renderDays(){
+ const days=['jan',...Array.from({length:5},(_,i)=>p.year+'-02-0'+(i+1))]; const el=$('day-strip');el.replaceChildren();
+ for(const day of days){const b=button('',{'data-day':day,'aria-pressed':String(activeDay===day)},'planner-day');const n=selectedOn(day).length;append(b,node('strong','',day==='jan'?'1月前受け':dateLabel(day)),node('small','',day==='jan'?n+'回選択':n+' / 2回'));el.append(b)}
+}
+function renderPicker(){
+ renderDays();
+ const official=catalog.rounds.filter(r=>r.year===p.year);const all=[...official,...p.manual];const query=$('school-search').value.trim().normalize('NFKC').toLowerCase();
+ const selectedDay=activeDay==='jan';$('jan-date-row').hidden=!selectedDay;$('picker-title').textContent=selectedDay?'1月の前受け候補':dateLabel(activeDay)+' の試験候補';
+ const prev=$('jan-date').value;let dates=[...new Set(all.filter(r=>eligible(r,p,catalog)&&r.examDate.slice(5,7)==='01').map(r=>r.examDate))].sort();
+ $('jan-date').replaceChildren(new Option('すべての1月日程',''),...dates.map(d=>new Option(dateLabel(d),d)));if(dates.includes(prev))$('jan-date').value=prev;
+ const target=$('jan-date').value;
+ const rows=all.filter(r=>eligible(r,p,catalog)&&(selectedDay?(r.examDate.slice(5,7)==='01'&&(!target||target===r.examDate)):r.examDate===activeDay)).filter(r=>{
+  const s=school(r);return !query||[s.name,s.area,genderName[s.gender],r.name].join(' ').normalize('NFKC').toLowerCase().includes(query)
+ }).sort((a,b)=>a.examDate.localeCompare(b.examDate)||a.slot.localeCompare(b.slot)||school(a).name.localeCompare(school(b).name,'ja'));
+ $('picker-subtitle').textContent=rows.length+'回｜公式要項または手入力を区別';
+ const list=$('candidate-list');const scroll=list.scrollTop;list.replaceChildren();
+ for(const r of rows){
+  const s=school(r),picked=p.selected.includes(r.id);
+  const b=button(picked?'選択済み':'選ぶ',{'data-round':r.id,'aria-pressed':String(picked),'aria-label':(picked?'外す：':'選ぶ：')+s.name+' '+r.name});
+  b.disabled=!picked&&(selectedRounds(p,catalog).filter(x=>x.examDate===r.examDate).length>=2||(r.exclusive&&selectedRounds(p,catalog).some(x=>x.exclusive===r.exclusive)));
+  const details=node('div');
+  append(details,node('h4','',s.name),node('p','',r.name+' ｜ '+dateLabel(r.examDate)+' '+slotName[r.slot]+' ｜ '+s.area+'・'+genderName[s.gender]),
+   node('p','',r.arrival?('集合/開始 '+r.arrival+(r.finish?'〜'+r.finish+'（科目終了）':'（終了未確認）')):'集合・終了時刻は要確認'),r.requirements?node('p','',r.requirements):null,
+   r.source.url?link(r.source.url,(r.status==='user-entered'?'入力した出典':'学校公式要項')+' ↗'):node('p','','手入力・公式未確認'));
+  const row=node('article','planner-item');append(row,details,b);list.append(row)
+ }
+ if(!rows.length)list.append(node('p','planner-note',p.year===2028?'この年度の確認済み試験はまだありません。学校の要項から手入力できます。':'該当する候補がありません。検索条件を変えるか、学校・日程を手入力してください。'));
+ list.scrollTop=scroll;
+}
+function renderSelected(){
+ const rows=selectedRounds(p,catalog),list=$('selected-list');list.replaceChildren();
+ $('selection-count').textContent=new Set(rows.map(x=>x.schoolId)).size+'校・'+rows.length+'回';
+ for(const r of rows){const li=node('li'),d=node('div');append(d,node('h4','',school(r).name),node('p','',r.name+' ｜ '+slotName[r.slot]+(r.status==='user-entered'?' ｜ 手入力':'')));append(li,node('span','planner-date-tag',dateLabel(r.examDate)),d,button('外す',{'data-remove':r.id,'aria-label':'外す：'+school(r).name+' '+r.name}));list.append(li)}
+ if(!rows.length)list.append(node('li','planner-empty','まだ選ばれていません。前受けや本命・併願の試験を追加します。'));
+ $('choose-next').disabled=!rows.length;$('mobile-selection').hidden=!rows.length;$('selection-jump').textContent='選択した試験（'+rows.length+'回）を見る ↓';
+}
+function renderRanks(){
+ const list=$('rank-list');list.replaceChildren();
+ for(const [index,id] of p.ranks.entries()){
+  const li=node('li');const body=node('div');append(body,node('strong','',schoolById(id)),node('p','',selectedRounds(p,catalog).filter(r=>r.schoolId===id).map(r=>dateLabel(r.examDate)+' '+r.name).join(' ／ ')));
+  const up=button('上へ',{'data-rank-up':id,'aria-label':schoolById(id)+' の志望順位を上へ'}),down=button('下へ',{'data-rank-down':id,'aria-label':schoolById(id)+' の志望順位を下へ'});up.disabled=index===0;down.disabled=index===p.ranks.length-1;
+  append(li,node('span','planner-position',index===0?'本命':index+1+'位'),body,append(node('div','planner-rank-controls'),up,down));list.append(li)
+ }
+}
+function eventTitle(e){return e.school+' '+e.round+' ｜ '+e.label}
+function eventDetail(e){
+ const pieces=[];
+ if(e.kind==='payment')pieces.push(yen(e.amount));else if(e.kind==='application')pieces.push(e.amount==null?'検定料未確認':yen(e.amount)+'（単回・複数回条件は原典）');
+ if(e.start&&e.end)pieces.push(formatStamp(e.start)+' 〜 '+formatStamp(e.end));
+ else if(e.start||e.end)pieces.push(formatStamp(e.start??e.end));
+ else pieces.push('日付未確認');
+ if(e.approximate)pieces.push('予定・前後の可能性');
+ if(e.optional)pieces.push('任意');if(e.appointment)pieces.push('開始時刻までに集合');
+ if(e.condition)pieces.push('条件：'+e.condition);
+ if(e.status==='user-entered')pieces.push('手入力・公式未確認');
+ if(e.suggested)pieces.push('準備の目安');
+ if(e.note)pieces.push(e.note);
+ return pieces.join(' ｜ ');
+}
+function renderResults(){
+ const {events,unknowns,rounds}=buildSchedule(p,catalog);
+ const advice=advise(p,catalog),priority=advice.filter(x=>x.severity==='alert').length;
+ $('plan-caption').textContent=`${p.year}年度 ｜ ${providerName[p.provider]??'模試未指定'} ${p.band?p.band+'（入力値）':''} ｜ 公式要項確認日 ${catalog.checked}`;
+ const met=$('overview');met.replaceChildren();
+ for(const [n,l] of [[rounds.length,'受験予定'],[priority,'優先確認'],[unknowns.length,'主要未確認']])met.append(append(node('p','planner-metric'),node('strong','',n+'件'),node('span','',l)));
+ met.append(node('p','planner-metric-note','主要未確認：期限日・検定料や入学金・集合／試験／発表などの必要時刻・会場。日付まで確認した一般の期限は別表示。0件でも全項目確定を意味しません。'));
+ const action=$('action-list');action.replaceChildren();
+ const due=e=>e.appointment?(e.start??e.end):(e.end??e.start);const relevant=events.filter(e=>due(e)&&['payment','extension','application','document'].includes(e.kind)&&!e.optional);
+ // Take upcoming by current JST date; preserve all historical dates in schedule list.
+ const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const upcoming=relevant.filter(e=>due(e).slice(0,10)>=now).sort((a,b)=>due(a).localeCompare(due(b)));
+ const first=(upcoming.length?upcoming:relevant).slice(0,5);
+ if(!first.length)action.append(node('p','planner-note','確認済みの締切がありません。公式要項を確認してください。'));
+ if(!upcoming.length&&relevant.length)action.append(node('p','planner-note','掲載の締切は過去日付です。日付は下の全予定で確認できます。'));
+ for(const e of first){const time=node('time','',dateLabel(due(e))+clockLabel(due(e)));time.dateTime=due(e);append(action,append(node('div','planner-action-item'),time,append(node('div'),node('strong','',eventTitle(e)),node('p','',eventDetail(e)))))}
+ const ad=$('advice');ad.replaceChildren();if(!advice.length)ad.append(node('p','planner-note','確認済みの範囲で大きな日程衝突は見つかりませんでした。必ず各校の要項を確認してください。'));
+ for(const a of advice){const box=node('div','planner-advice-item');box.dataset.severity=a.severity;append(box,node('span','planner-risk-tag',a.severity==='alert'?'優先確認':'要確認'),append(node('div'),node('strong','',a.title),node('p','',a.detail)));ad.append(box)}
+ renderGantt(events);
+ const days=$('schedule-list');days.replaceChildren();const groups=new Map();
+ // Put deadline and opening/result in distinct dated rows. Never assign an artificial date to unknowns.
+ for(const e of events){
+  const targets=[];
+  if(e.start&&e.end&&e.start.slice(0,10)!==e.end.slice(0,10)&&['application','document'].includes(e.kind))targets.push([e.start,'開始']);
+  if(e.start&&e.end&&e.kind==='result'&&e.start.slice(0,10)!==e.end.slice(0,10))targets.push([e.end,'閲覧終了']);
+  targets.push([actionDate(e),e.kind==='application'?'締切':'']);
+  for(const [when,tag] of targets){if(!when)continue;const key=when.slice(0,10);if(!groups.has(key))groups.set(key,[]);groups.get(key).push({e,when,tag})}
+ }
+ for(const [day,items] of [...groups.entries()].sort(([a],[b])=>a.localeCompare(b))){
+  const group=node('div','planner-day-group'),ul=node('ul','planner-day-events');append(group,node('h4','',weekdayLabel(day)),ul);
+  for(const {e,when,tag} of items.sort((a,b)=>a.when.localeCompare(b.when)||a.e.rank-b.e.rank)){
+   const li=node('li');append(li,node('strong','',clockLabel(when).trim()?(clockLabel(when).trim()+'　'):'日付のみ　'),node('strong','',kinds[e.kind]+' '+eventTitle(e)+(tag?'（'+tag+'）':'')),node('p','',eventDetail(e)));ul.append(li)
+  }days.append(group)
+ }
+ if(!groups.size)days.append(node('p','planner-note','日付が未確認のため、日別予定を表示できません。'));
+ const un=$('unknowns');un.replaceChildren(node('p','planner-note','主要未確認 '+unknowns.length+'項目。日付だけ確認した一般の期限は日別表に表示し、この件数に含めません。集合・来校、試験、発表の必要時刻が未確認の場合は含みます。空欄は期限なしを意味せず、0件も全項目確定の保証ではありません。'));
+ const ul=node('ul','planner-unknown-list');for(const x of unknowns)ul.append(node('li','',x.school+' '+x.round+' ｜ '+x.label+(x.status==='user-entered'?'（手入力）':'')));if(unknowns.length)un.append(ul);
+ const src=$('source-list');src.replaceChildren();
+ for(const r of rounds){const li=node('li'),s=school(r);append(li,node('strong','',s.name+' '+r.name),link(r.source.url,r.status==='official'?'学校公式募集要項 ↗':r.source.url?'入力した参照先 ↗':'手入力・出典未設定'),node('span','',[r.source.section,r.source.checked?'確認 '+r.source.checked:'公式未確認'].filter(Boolean).join(' ｜ ')));if(r.source.url)li.append(node('span','planner-print-only',r.source.url));for(const a of r.source.additional??[]){append(li,link(a.url,'追加公式資料 ↗'),node('span','',a.section),node('span','planner-print-only',a.url))}src.append(li)}
+ const sel=$('alternate-round');const prev=sel.value;sel.replaceChildren(new Option('試験を選択してください',''),...rounds.map(r=>new Option(school(r).name+' '+r.name+' '+dateLabel(r.examDate),r.id)));if(rounds.some(r=>r.id===prev))sel.value=prev;renderAlternatives();
+}
+function renderGantt(events){
+ const bounds=timelineBounds(events);const el=$('gantt');el.replaceChildren();if(!bounds){el.append(node('p','planner-note','日時の確認済み項目がありません。'));return}
+ const rows=events.filter(e=>e.start||e.end),days=bounds.days,start=dayNumber(bounds.start),step=scale==='day'?1:Math.max(7,Math.ceil(days/18));
+ const chart=node('div','planner-chart');chart.style.setProperty('--chart-width',Math.max(700,days*(scale==='day'?40:13)+180)+'px');chart.style.setProperty('--tick-width',100*step/days+'%');
+ const header=node('div','planner-chart-row'),headLabel=node('div','planner-chart-label planner-chart-head','学校／項目'),rail=node('div','planner-chart-rail planner-chart-head'),headerPlot=node('div','planner-plot');rail.append(headerPlot);
+ for(let i=0;i<days;i+=step){const d=new Date((start+i)*86400000).toISOString().slice(0,10);const tick=node('span','planner-tick',dateLabel(d));tick.style.left=Math.min(97,i/days*100)+'%';headerPlot.append(tick)}
+ append(header,headLabel,rail);chart.append(header);
+ const groups=new Map();for(const e of rows){if(!groups.has(e.roundId))groups.set(e.roundId,[]);groups.get(e.roundId).push(e)}
+ const lane=e=>e.kind==='prepare'||e.kind==='application'?0:e.kind==='exam'||e.kind==='result'?1:e.kind==='payment'||e.kind==='extension'?2:3;
+ for(const [,group] of [...groups].sort(([,a],[,b])=>a[0].rank-b[0].rank||a.find(e=>e.kind==='exam')?.start?.localeCompare(b.find(e=>e.kind==='exam')?.start??''))){
+  const first=group[0];const row=node('div','planner-chart-row planner-chart-group');
+  const label=node('div','planner-chart-label planner-chart-group-label');append(label,node('strong','',first.rank+'位 '+first.school),node('span','',first.round),node('span','planner-chart-date',dateLabel(group.find(e=>e.kind==='exam')?.start??first.start??first.end)));
+  const track=node('div','planner-chart-rail planner-chart-lanes'),plot=node('div','planner-plot');track.append(plot);
+  for(const [i,name] of ['準備・出願','試験・発表','納入・延納','書類・手続'].entries()){const band=node('div','planner-chart-lane');band.style.top=i*25+'%';band.append(node('span','planner-chart-lane-title',name));plot.append(band)}
+  for(const e of group){
+   const a=dayNumber(e.start??e.end),b=dayNumber(e.end??e.start),rowIndex=lane(e),isRange=!!(e.start&&e.end&&a!==b);
+   const mark=node('span','planner-bar'+(isRange?'':' planner-milestone'));mark.dataset.kind=e.kind;mark.dataset.conditional=e.condition||e.optional?'yes':'no';
+   // Offset within the relevant lane so different event kinds are distinct when dates overlap.
+   const stagger=e.kind==='result'||e.kind==='extension'||e.kind==='prepare'?5:0;
+   mark.style.left=(a-start+.5)/days*100+'%';mark.style.top='calc('+(rowIndex*25+12.5)+'% - '+(isRange?5:8)+'px + '+stagger+'px)';
+   if(isRange)mark.style.width=(b-a)/days*100+'%';
+   mark.title=eventTitle(e)+'｜'+eventDetail(e);mark.setAttribute('aria-hidden','true');plot.append(mark)
+  }
+  append(row,label,track);chart.append(row)
+ }
+ const legend=node('p','planner-note planner-chart-legend','凡例：緑の横棒＝出願期間、黒の印＝試験、緑の枠印＝結果・納入、破線＝条件・任意。');
+ el.append(chart,legend)
+}
+function renderAlternatives(){
+ const list=$('alternate-list'),preview=$('alternate-preview');list.replaceChildren();preview.replaceChildren();altCandidate=null;const id=$('alternate-round').value;
+ if(!id)return;
+ const a=alternatives(p,catalog,id);
+ if(!a.length){list.append(node('p','planner-note','同じ学校で変更できる確認済み別回がありません。学校選択から他校の候補を探せます。'));return}
+ for(const item of a){
+  const r=item.round;const detail=append(node('div'),node('h4','',school(r).name+' '+r.name),node('p','',dateLabel(r.examDate)+' '+slotName[r.slot]+' ｜ 変更後の優先確認 '+item.risk+'件'));
+  list.append(append(node('div','planner-item'),detail,button('比較',{'data-preview-alt':r.id})))
+ }
+}
+function previewAlt(id){
+ const from=$('alternate-round').value,item=alternatives(p,catalog,from).find(a=>a.round.id===id);if(!item)return;
+ altCandidate=item;const r=item.round;
+ const old=p.selected.map(x=>[...catalog.rounds,...p.manual].find(r=>r.id===x)).find(r=>r?.id===from);
+ const newRisk=advise(item.plan,catalog).filter(x=>x.ids.includes(r.id));
+ const card=node('div','planner-alt-preview');
+ append(card,node('h4','',old.name+' '+dateLabel(old.examDate)+' → '+r.name+' '+dateLabel(r.examDate)),node('p','','この比較では現在の選択は変わりません。変更後も、試験日・出願・発表・手続期限を確認してください。'));
+ const e=r.events.filter(x=>['application','result','payment','extension'].includes(x.kind));for(const x of e)card.append(node('p','',x.label+'：'+eventDetail(x)));
+ for(const x of newRisk)card.append(node('p','',x.title+'：'+x.detail));
+ append(card,button('この日程に変更する',{'id':'apply-alt'},'ns-btn'),button('比較を閉じる',{'id':'close-alt'}));$('alternate-preview').replaceChildren(card);
+}
+function restoreFocus(selector){const target=document.querySelector(selector);if(target&&!target.disabled)target.focus({preventScroll:true})}
+function manualStamp(field){const day=$('manual-'+field).value,time=$('manual-'+field+'-time').value;if(time&&!day)throw Error('時刻を入力した項目は日付も指定してください。');return day+(day&&time?'T'+time:'')}
+function bind(){
+ $('selection-jump').onclick=e=>{e.preventDefault();$('selection-title').setAttribute('tabindex','-1');$('selection-title').focus({preventScroll:true});$('selection-title').scrollIntoView({block:'start'});};
+ $('year').onchange=()=>{pendingYear=Number($('year').value);if(p.selected.length||p.manual.length){$('year').value=p.year;$('year-change').showModal()}else setYear()};
+ $('year-cancel').onclick=()=>$('year-change').close();$('year-confirm').onclick=()=>{$('year-change').close();setYear()};
+ function setYear(){p={...createPlan(pendingYear),provider:p.provider,band:p.band,gender:p.gender};activeDay='jan';$('school-search').value='';save();render()}
+ $('gender').onchange=()=>{pendingGender=$('gender').value;if(selectedRounds(p,catalog).some(r=>!eligible(r,{...p,gender:pendingGender},catalog))){$('gender').value=p.gender;$('gender-change').showModal()}else setGender()};$('gender-cancel').onclick=()=>$('gender-change').close();$('gender-confirm').onclick=()=>{$('gender-change').close();setGender()};function setGender(){p.gender=pendingGender;for(const r of selectedRounds(p,catalog))if(!eligible(r,p,catalog))p=removeRound(p,r.id,catalog);save();render()}
+ $('provider').onchange=()=>{p.provider=$('provider').value;save();syncSettings()};$('band').onchange=()=>{p.band=$('band').value;save();syncSettings()};
+ $('school-search').oninput=renderPicker;$('jan-date').onchange=renderPicker;
+ $('day-strip').onclick=e=>{const b=e.target.closest('[data-day]');if(b){activeDay=b.dataset.day;$('school-search').value='';renderPicker();restoreFocus('[data-day="'+CSS.escape(activeDay)+'"]')}};
+ $('candidate-list').onclick=e=>{const b=e.target.closest('[data-round]');if(!b)return;const id=b.dataset.round;const r=[...catalog.rounds,...p.manual].find(r=>r.id===id);
+ try{p=p.selected.includes(id)?removeRound(p,id,catalog):addRound(p,r,catalog);save();renderPicker();renderSelected();notice('');restoreFocus('[data-round="'+CSS.escape(id)+'"]')}catch(ex){notice(ex.message)}};
+ $('selected-list').onclick=e=>{const b=e.target.closest('[data-remove]');if(b){p=removeRound(p,b.dataset.remove,catalog);save();renderPicker();renderSelected();$('selection-title').setAttribute('tabindex','-1');$('selection-title').focus({preventScroll:true})}};
+ document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>changeStep(Number(b.dataset.step)));$('choose-next').onclick=()=>changeStep(2);$('rank-next').onclick=()=>changeStep(3);$('edit-plan').onclick=()=>changeStep(1);
+ $('rank-list').onclick=e=>{const up=e.target.closest('[data-rank-up]'),down=e.target.closest('[data-rank-down]'),b=up||down;if(!b)return;const id=up?up.dataset.rankUp:down.dataset.rankDown;p=moveRank(p,id,up?-1:1);save();renderRanks();restoreFocus('[data-rank-'+(up?'up':'down')+'="'+CSS.escape(id)+'"]');if(!document.activeElement?.closest('#rank-list'))$('rank-list').querySelector('[data-rank-'+(up?'down':'up')+'="'+CSS.escape(id)+'"]')?.focus()};
+ $('manual-open').onclick=()=>{$('manual-form').reset();$('manual-error').hidden=true;$('manual-date').min=p.year+'-01-01';$('manual-date').max=p.year+'-02-05';if(activeDay!=='jan')$('manual-date').value=activeDay;$('manual-dialog').showModal()};
+ $('manual-cancel').onclick=()=>$('manual-dialog').close();$('manual-form').onsubmit=e=>{e.preventDefault();try{
+ const m=makeManual(p,{name:$('manual-name').value,round:$('manual-round').value,date:$('manual-date').value,slot:$('manual-slot').value,arrival:$('manual-arrival').value,finish:$('manual-finish').value,applicationStart:manualStamp('start'),application:manualStamp('application'),result:manualStamp('result'),payment:manualStamp('payment'),source:$('manual-source').value});
+ if(p.manual.some(x=>x.id===m.id))throw Error('同じ手入力の試験が既にあります。');
+ if(p.manual.length>=64)throw Error('手入力できる試験は64回までです。');
+ const n={...p,manual:[...p.manual,m]};p=addRound(n,m,catalog);activeDay=m.examDate.slice(5,7)==='01'?'jan':m.examDate;$('school-search').value='';$('manual-dialog').close();save();render();
+ }catch(ex){$('manual-error').textContent=ex.message;$('manual-error').hidden=false}};
+ $('gantt-scale').onchange=()=>{scale=$('gantt-scale').value;renderGantt(buildSchedule(p,catalog).events)};
+ $('alternate-round').onchange=renderAlternatives;$('alternate-list').onclick=e=>{const b=e.target.closest('[data-preview-alt]');if(b)previewAlt(b.dataset.previewAlt)};
+ $('alternate-preview').onclick=e=>{if(e.target.id==='close-alt'){renderAlternatives()}if(e.target.id==='apply-alt'&&altCandidate){p=altCandidate.plan;save();renderResults();$('overview').scrollIntoView({block:'start'});notice('比較した日程へ変更しました。')}};
+ $('print-plan').onclick=()=>{scale='week';$('gantt-scale').value='week';renderGantt(buildSchedule(p,catalog).events);window.print()};
+ $('reset-plan').onclick=()=>$('reset-dialog').showModal();$('reset-cancel').onclick=()=>$('reset-dialog').close();$('reset-confirm').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}p=createPlan();activeDay='jan';$('school-search').value='';$('reset-dialog').close();render();$('year').focus()};
+}
+try{
+ const response=await fetch(new URL('catalog.json?v=1',base));if(!response.ok)throw Error('catalog');
+ catalog=await response.json();if(validateCatalog(catalog).length)throw Error('catalog invalid');
+ let stored=null;try{stored=localStorage.getItem(KEY)}catch{}
+ p=parseSaved(stored,catalog);bind();$('load-status').hidden=true;$('planner-ready').hidden=false;render();
+}catch{$('load-status').textContent='日程データを読み込めませんでした。ページを再読み込みしてください。未確認の予定は作成しません。'}

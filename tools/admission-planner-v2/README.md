@@ -1,0 +1,27 @@
+# Admission Planner — 日程・手続き（新版）
+
+従来版の学校検索とは独立した静的ブラウザツール。アカウント・外部API・サーバーへの入力転送は不要です。選択した試験、年度、模試・偏差値帯、志望順、手入力項目はこのブラウザの localStorage に保存し、リセット操作で削除できます。匿名ページ計測もこのページでは行いません。公式出典リンクは読者が明示的に開くものです。
+
+## 日程データ
+
+- `catalog.json` は確認日 2026-12-29 現在の2027年度代表21校・58試験回（1月17回、2/1–5は41回）を収録。各回への公式要項リンク・参照節・確認日、同一校IDと回IDを保持。すべての学校・全方式の網羅ではありません。
+- 2028年度は2027年度の推測値を一切生成しません。未収録年度・学校・方式は利用者の手入力で明示区別します。学校の最新案内を必ず優先します。
+- 日付は ISO YYYY-MM-DD または YYYY-MM-DDTHH:mm（JST）、時刻/額不明は null。主要未確認件数は期限日・必須金額・試験/発表/来校必要時刻・会場を数え、日付のみ公式確認済みの一般期限は時刻未確認と区別表示します。0件は全項目確定を意味しません。公式の目安は `approximate`、分納・延納・書類・特別資格は `condition`、本当に任意の支出等は `optional`、指定集合は `appointment`。資料に別途条件がある場合は `notes`、`requirements`、追加参照。試験終時刻は科目終了で、退出時刻や移動可否の確定ではないことを表示。
+- 学校の公式募集要項・修正告知・手続資料の当年の事実（数値、日程、条件）を照合。PDF原文/画像を同梱せず、前年参考額を新年度確定額に置き換えない。条件付き延納は申請・前納等期限を別イベントにする。共通支出や同時出願の割引を重複集計しない。特定方式の対象・会場・日付が確認できなければ未知または対象外。
+- `difficulty` は空。学校別偏差値一覧、合格率の推定、他塾からの換算は配布しない。利用しうるのは同じ提供元・年度・回で公開許諾が確認された範囲のみ。公開JS内のデータは秘匿情報ではないため、生の第三者データ・非公開契約データを埋め込まない。利用条件を満たさない場合は日程・期限の助言のみ。
+- 毎年公表・修正された公式日程を確認して日程データを更新する場合は、学校・回・年度・出典・確認日ごとに照合し、更新日の以前/以後で不明範囲が変わることを明示します。
+
+## 実装・検証
+
+`planner.mjs` は純粋な計画、日程、順位、日単位の2回制限、条件付き手続の比較、手入力の検証・保存復元。代替回はまず比較表示し、本人の明示選択でのみ更新。`app.mjs` は DOM とローカル保存。`planner.css` は共通 NAOJUN Studios tokens と専用ガントを使用。PDF はブラウザの印刷ダイアログから A4 横で保存可能。データの追加・削除を行う外部サービスはありません。
+
+```
+node --test tests/admission-planner-v2.test.mjs
+PLAYWRIGHT_MODULE=/path/to/playwright PLANNER_CHROMIUM=/path/to/chrome PLANNER_EVIDENCE=/path/to/output node tests/admission-planner-v2-browser.mjs
+PLAYWRIGHT_MODULE=/path/to/playwright PLANNER_WEBKIT=1 PLANNER_EVIDENCE=/path/to/output node tests/admission-planner-v2-browser.mjs
+python scripts/sync_studio.py --check
+python scripts/build_discovery.py --check
+python scripts/test_studio_contract.py
+python scripts/design-integrity.py
+```
+Browser tests start a local ephemeral server, prevent external requests, use synthetic plan selections and no real family data. 2028 manual entries are test fixtures only. For new content, inspect issue corrections and official source, compare existing and intended data, check both browsers, actual print PDF. Follow site promotion runbook; the release itself never sends user selections, and public searches or media actions are not performed by this tool.
