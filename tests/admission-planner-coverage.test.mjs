@@ -36,8 +36,8 @@ test('each added official round is reachable on its actual slot without confusin
 
 });
 test('active HTML points to a distinct new app and new catalog; old published app stays available',()=>{
- const html=fs.readFileSync(new URL('index.html',dir),'utf8');assert.match(html,/app-expanded\.mjs\?v=4/);
- const app=fs.readFileSync(new URL('app-expanded.mjs',dir),'utf8');assert.match(app,/catalog-expanded\.json/);assert.match(app,/data-manual-missing/);assert.doesNotMatch(app,/sendBeacon|naojun-metrics/);
+ const html=fs.readFileSync(new URL('index.html',dir),'utf8');assert.match(html,/app-growth\.mjs\?v=5/);
+ const app=fs.readFileSync(new URL('app-growth.mjs',dir),'utf8');assert.match(app,/catalog-growth\.json/);assert.match(app,/data-manual-missing/);assert.doesNotMatch(app,/sendBeacon|naojun-metrics/);
 });
 test('independently checked deadlines and mandatory attendance cannot regress',()=>{
  assert.equal(byId('megurome-1').name,'第1回 4科');assert.equal(byId('megurome-3').name,'第3回 4科');

@@ -1,0 +1,4 @@
+/* Keep the visually-hidden link hints inside the candidate list's own scroll
+   container. Otherwise offscreen absolute descendants extend the document
+   below the footer as the catalog grows. Preserve assistive text and focus. */
+#candidate-list{position:relative}
