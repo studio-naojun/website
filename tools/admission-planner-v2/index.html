@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/assets/css/ns.css?v=20261225c">
   <link rel="stylesheet" href="/assets/css/site.css?v=20261225c">
  <link rel="stylesheet" href="./planner.css?v=20261225c">
+ <link rel="stylesheet" href="./planner-hourly.css?v=20261225c">
 <!-- naojun-discovery:start -->
   <link rel="canonical" href="https://naojun.jp/tools/admission-planner-v2/">
   <link rel="alternate" type="application/atom+xml" title="NAOJUN STUDIOS updates" href="https://naojun.jp/feed.xml">
@@ -92,8 +93,18 @@
     <div class="planner-sectionhead planner-print-title"><div><h2 class="ns-h2" tabindex="-1">併願プラン・予定表</h2><p id="plan-caption"></p></div><div class="planner-actions planner-noprint"><button class="ns-btn ns-btn--line" id="edit-plan" type="button">学校を変更</button><button class="ns-btn" id="print-plan" type="button">印刷・PDF保存</button></div></div>
     <p class="planner-note planner-print-notice"><span class="planner-noprint">PDF保存は印刷画面で「PDFに保存」を選択してください。</span> 金額・延納・試験時刻・応募資格は公式要項で最終確認を。</p>
     <section id="overview" class="planner-overview" aria-label="プランの概要"></section>
-    <section class="planner-result-part" aria-labelledby="gantt-title"><div class="planner-sectionhead"><div><h3 class="ns-h3" id="gantt-title">準備から手続きまで</h3><p class="ns-meta">学校ごとに準備・出願、試験・発表、納入・延納、書類・手続を4段で表示。横棒は期間、印は日付。正確な時刻は日別表で確認。</p></div><div class="planner-noprint planner-gantt-actions"><label for="gantt-scale">目盛り</label><select id="gantt-scale" class="ns-input"><option value="week">週</option><option value="day">日</option></select></div></div>
+    <section class="planner-result-part" aria-labelledby="gantt-title"><div class="planner-sectionhead"><div><h3 class="ns-h3" id="gantt-title">準備から手続きまで</h3><p class="ns-meta">学校ごとに準備・出願、試験・発表、納入・延納、書類・手続を4段で表示。横棒は期間、印は日付。時間別に切り替えると発表・出願締切の時間差を確認できます。</p></div><div class="planner-noprint planner-gantt-actions"><label for="gantt-scale">目盛り</label><select id="gantt-scale" class="ns-input"><option value="week">週</option><option value="day">日</option><option value="hour">時間別</option></select><button class="ns-btn ns-btn--line" id="print-chart" type="button">チャートのみ印刷・PDF</button></div></div>
     <div id="gantt" class="planner-gantt" role="region" aria-label="横スクロール可能なガントチャート" tabindex="0"></div>
+    <div id="hourly-panel" hidden class="hourly-panel planner-noprint">
+     <div class="hour-intro"><h4>発表から次の出願締切まで</h4><p class="planner-note">不合格を仮定した比較です。上位校の発表を待つ場合に、次順位校の出願締切と受付条件を確認します。ここでは出願・支払いは行いません。</p></div>
+     <div class="hour-controls"><label>表示日<input id="hour-date" class="ns-input" type="date"></label><div class="hour-date-buttons"><button id="hour-prev" class="ns-btn ns-btn--line" type="button">前日</button><button id="hour-next" class="ns-btn ns-btn--line" type="button">翌日</button></div><label>表示範囲<select id="hour-count" class="ns-input"><option value="1">1日</option><option value="2">2日</option><option value="3">3日</option></select></label></div>
+     <p id="hour-range" class="hour-range" aria-live="polite"></p>
+     <details class="hour-app-status"><summary>出願状況を入力する（端末内）</summary><p class="planner-note">未入力は未確認。出願完了した回だけ「出願済み」を選んでください。</p><div id="hour-status-list"></div></details>
+     <div id="hour-active-decisions" class="hour-decision-list"></div>
+     <details class="hour-all"><summary id="hour-all-label">全ての判断を確認</summary><div id="hour-all-decisions" class="hour-decision-list"></div></details>
+     <p id="hour-legend" class="hour-legend"></p><div id="hour-charts"></div>
+     <p id="hour-unknown" class="planner-note"></p>
+    </div>
     </section>
     <section class="planner-result-part" aria-labelledby="action-title"><div class="planner-sectionhead"><div><h3 class="ns-h3" id="action-title">先に確認したい締切</h3><p class="ns-meta">締切順。支払いなどの条件付き項目は、該当する場合だけ実施します。</p></div></div><div id="action-list"></div></section>
     <section class="planner-result-part" aria-labelledby="advice-title"><div class="planner-sectionhead"><div><h3 class="ns-h3" id="advice-title">プランを考えるヒント</h3><p class="ns-meta">志望順位と公式日程に基づく確認事項です。合格確率や移動可否は推測しません。</p></div></div><div id="advice"></div></section>
@@ -111,6 +122,7 @@
    <p><a href="/works/#tool">ツール一覧へ戻る</a></p>
   </section>
  </main>
+ <div id="planner-chart-print-sheet" class="hour-print-sheet" aria-hidden="true"></div>
  <dialog id="manual-dialog" class="ns-dialog planner-dialog" aria-labelledby="manual-title">
   <form id="manual-form">
    <h2 id="manual-title" class="ns-h2">学校・試験日を手入力</h2><p>公式資料を見ながら入力してください。分からない時刻や締切は空欄のままで大丈夫です。</p>
@@ -139,6 +151,6 @@
 <div class="ns-footer__end footer-inner"><span>© <span data-year>2026</span> NAOJUN STUDIOS</span><a href="#main">ページの先頭へ</a></div>
 </div></footer>
  <script src="/assets/js/studio.js?v=20261225c" defer></script>
- <script type="module" src="./app.mjs?v=1"></script>
+ <script type="module" src="./app-hourly.mjs?v=2"></script>
 </body>
 </html>

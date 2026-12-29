@@ -93,12 +93,28 @@ class AnalyticsCoverageTest(unittest.TestCase):
     def test_admission_planner_retains_local_only_inputs(self):
         directory = ROOT / "tools/admission-planner-v2"
         html = (directory / "index.html").read_text(encoding="utf-8")
-        script = (directory / "app.mjs").read_text(encoding="utf-8")
+        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs"))
         self.assertNotIn("assets/js/main.js", html)
         self.assertNotIn("naojun-metrics.pages.dev", html + script)
         self.assertNotIn("sendBeacon", script)
         self.assertIn("選択内容はこの端末内だけ", html)
         self.assertIn("localStorage", script)
+
+    def test_admission_planner_old_cache_asset_bytes_and_new_names(self):
+        import hashlib
+        directory = ROOT / "tools/admission-planner-v2"
+        old = {
+            "app.mjs": "b7c3c73e3e9bda55b24ecf04c9e941e0b681a37311dc58134b31f5b74b2b2785",
+            "planner.mjs": "1781110f0539944f13840d1624b6ad13c9cb9a7e0fba0e80fad4868a3c32cd23",
+            "planner.css": "f1d3d696f5cc80a1af69fc7ec69fdcaa006f3ebfcd307f44f7a212bf6a3bc6fa",
+        }
+        for filename, expected in old.items():
+            self.assertEqual(hashlib.sha256((directory / filename).read_bytes()).hexdigest(), expected)
+        html = (directory / "index.html").read_text(encoding="utf-8")
+        self.assertIn("./app-hourly.mjs?v=2", html)
+        self.assertIn("./planner-hourly.css?v=", html)
+        self.assertNotIn("./app.mjs?v=", html)
+        self.assertIn("./planner-hourly.mjs?v=2", (directory / "app-hourly.mjs").read_text(encoding="utf-8"))
 
     def test_futurecast_and_contact_preserve_strict_meta_csp(self):
         for path in sorted((ROOT / "futurecast").rglob("index.html")):

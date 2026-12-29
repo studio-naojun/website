@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validateCatalog, createPlan, addRound, removeRound, moveRank, selectedRounds, buildSchedule, advise, alternatives, difficultyReference, parseSaved, makeManual, validExamDate, timelineBounds, formatStamp} from '../tools/admission-planner-v2/planner.mjs';
+import {validateCatalog, createPlan, addRound, removeRound, moveRank, selectedRounds, buildSchedule, advise, alternatives, difficultyReference, parseSaved, makeManual, validExamDate, timelineBounds, formatStamp} from '../tools/admission-planner-v2/planner-hourly.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../tools/admission-planner-v2/catalog.json',import.meta.url)));
 const r=(id)=>catalog.rounds.find(x=>x.id===id);
 const add=(p,id)=>addRound(p,r(id),catalog);
