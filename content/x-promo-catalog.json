@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "works": [
+    {
+      "id": "works_ametsuta_intro",
+      "workId": "ametsuta",
+      "url": "https://naojun.jp/works/ametsuta/",
+      "text": "押してツタを伸ばし、離して葉へ倒すだけの無料ブラウザゲーム「アメツタ」。スマホでもPCでも登録なしですぐ遊べます。"
+    },
+    {
+      "id": "works_3lines_intro",
+      "workId": "3lines",
+      "url": "https://naojun.jp/tools/3lines/",
+      "text": "長い日本語の文章を3つの要点にまとめる無料ブラウザツール「究極の3行」。読む時間を減らし、確認すべき点を整理できます。"
+    },
+    {
+      "id": "works_flock_runner_intro",
+      "workId": "flock-runner",
+      "url": "https://naojun.jp/works/flock-runner/",
+      "text": "長押しで小鳥の群れを導き、弾や門をすれすれでよけて得点を伸ばす無料ブラウザゲーム「FLOCK RUNNER」。五つの空と五体の主に挑めます。"
+    },
+    {
+      "id": "works_jan_intro",
+      "workId": "jan",
+      "url": "https://naojun.jp/tools/jan/",
+      "text": "JANコード（13桁・8桁）、型番、商品名から14の販売店をまとめて探せる無料ツール「商品横断検索」。スマホのカメラでバーコード読取にも対応しています。"
+    },
+    {
+      "id": "works_ambient_white_noise",
+      "workId": "ambient-sounds",
+      "url": "https://naojun.jp/works/ambient-sounds/",
+      "text": "高音を抑えたやわらかなホワイトノイズを黒画面で2時間流せる公開映像を紹介しています。作業や読書、就寝前のBGMに。"
+    },
+    {
+      "id": "works_stay_intro",
+      "workId": "stay",
+      "url": "https://naojun.jp/stay/",
+      "text": "日本国内のヒルトン・マリオット系133ホテルを、添い寝の年齢上限・朝食・プール・温泉・ラウンジで比べられる無料検索「NaoJun Stay Atlas」。地図から地域で絞れます。"
+    },
+    {
+      "id": "works_cert_portal",
+      "workId": "cert",
+      "url": "https://naojun.jp/cert/",
+      "text": "Microsoft AI-901、Google Cloud Generative AI Leader、Claudeの5試験をまとめた非公式の無料練習問題サイト「認定試験 対策室」。全2,375問・全選択肢の解説つきです。"
+    },
+    {
+      "id": "works_ai_shiritori_intro",
+      "workId": "ai-shiritori",
+      "url": "https://naojun.jp/ai-shiritori/",
+      "text": "3人の司会が声でカウントダウンする無料ブラウザゲーム「AIしりとり」。文字数指定・四則演算・スーパーの3レベルを、1人でも2〜4人でも遊べます。"
+    },
+    {
+      "id": "works_admission_planner_v2_intro",
+      "workId": "admission-planner-v2",
+      "url": "https://naojun.jp/tools/admission-planner-v2/",
+      "text": "前受け・2月の併願校を選び、志望順と公式出願・合格発表・手続期限を予定表にまとめる無料ブラウザツール「Admission Planner 受験日程・手続き」。印刷・PDFにも対応しています。"
+    },
+    {
+      "id": "works_wizdaphne_guide",
+      "workId": "game-guides",
+      "url": "https://naojun.jp/guides/wizardry-daphne/",
+      "text": "ウィズダフネの非公式研究ノートを公開しています。個体値と成長ランダム値の違い、同一化の手順、35系統の個別結論と103レコードの初期値検索を無料で見られます。"
+    },
+    {
+      "id": "works_claude_cert_portal",
+      "workId": "claude-cert",
+      "url": "https://naojun.jp/claude-cert/",
+      "text": "CCAO-F・CCDV-F/P・CCAR-F/Pの全5試験・1,850問を収録した無料の非公式対策サイト「Claude認定試験 対策室」。練習モードと120分模試、全選択肢の解説を登録不要で使えます。"
+    },
+    {
+      "id": "works_3lines_school_notices",
+      "workId": "3lines",
+      "url": "https://naojun.jp/tools/3lines/school-notices/",
+      "text": "学校の連絡プリントから活動日・提出期限・持ち物・雨天時の変更を見落とさずに整理する例文と確認手順を公開しています。「究極の3行」の無料ページで試せます。"
+    },
+    {
+      "id": "works_jan_compatible_parts",
+      "workId": "jan",
+      "url": "https://naojun.jp/tools/jan/compatible-parts/",
+      "text": "プリンターのインクや掃除機のフィルターなど、家電の消耗品・交換部品の買い間違いを防ぐ探し方をまとめました。本体型番から適合部品を特定して販売店を確認する手順です。"
+    },
+    {
+      "id": "works_ambient_mountain_birdsong",
+      "workId": "ambient-sounds",
+      "url": "https://naojun.jp/works/ambient-sounds/",
+      "text": "早朝の山と小鳥のさえずりを音楽なしで1時間流せる公式YouTube映像を紹介しています。朝の支度や読書、ヨガの時間に。"
+    },
+    {
+      "id": "works_ametsuta_guide",
+      "workId": "ametsuta",
+      "url": "https://naojun.jp/works/ametsuta/guide/",
+      "text": "無料ブラウザゲーム「アメツタ」の遊び方とコツをまとめたガイドです。押す時間の調整や、葉の中心・雫を狙って自己ベストを伸ばすポイントを解説しています。"
+    },
+    {
+      "id": "works_3lines_meeting_notes",
+      "workId": "3lines",
+      "url": "https://naojun.jp/tools/3lines/meeting-notes/",
+      "text": "会議メモから決定事項・未決事項・担当と期限を3行で整理する例文と、要約後に原文を確認するポイントを公開しています。無料の「究極の3行」で練習できます。"
+    },
+    {
+      "id": "works_stay_guide",
+      "workId": "stay",
+      "url": "https://naojun.jp/stay/guide/",
+      "text": "日本国内のヒルトン・マリオット系133ホテルを地域別にまとめた子連れ宿泊ガイド。添い寝の年齢上限や子ども朝食、プール・温泉・ラウンジを一覧で比較できます。"
+    },
+    {
+      "id": "works_jan_guide",
+      "workId": "jan",
+      "url": "https://naojun.jp/tools/jan/guide/",
+      "text": "JANコード（13桁・8桁）の調べ方と、型番・商品名との使い分けを解説しています。バーコードが読めないときや商品が見つからないときの確認手順もまとめました。"
+    },
+    {
+      "id": "works_ambient_quiet_piano",
+      "workId": "ambient-sounds",
+      "url": "https://naojun.jp/works/ambient-sounds/",
+      "text": "夕暮れの湖と静かなピアノの旋律を60分収めた公式YouTube映像を紹介しています。読書や静かな作業、夕方のひと息に流せるBGMです。"
+    },
+    {
+      "id": "works_3lines_travel_booking",
+      "workId": "3lines",
+      "url": "https://naojun.jp/tools/3lines/travel-booking/",
+      "text": "旅行の予約確認メールからチェックイン時間・無料取消期限・支払条件を取り違えずに整理する例文を公開しています。無料の「究極の3行」の確認手順もまとめています。"
+    },
+    {
+      "id": "works_flock_runner_daily",
+      "workId": "flock-runner",
+      "url": "https://naojun.jp/works/flock-runner/",
+      "text": "「FLOCK RUNNER ことりの渡り」は、五つの空と五体の主に加えて毎日かわる空にも挑める無料ブラウザゲームです。スマホ・PCの両方ですぐに遊べます。"
+    },
+    {
+      "id": "works_3lines_guide",
+      "workId": "3lines",
+      "url": "https://naojun.jp/tools/3lines/guide/",
+      "text": "無料の「究極の3行」で「要するに」「論点3つ」「やさしく」「忠実に」の4つのまとめ方を使い分けるコツと、結果の確認方法を解説しています。"
+    },
+    {
+      "id": "works_guides_index",
+      "workId": "game-guides",
+      "url": "https://naojun.jp/guides/",
+      "text": "遊んでいるゲームを調べてまとめる非公式の研究ノート「ゲーム攻略ノート」。第1弾のウィズダフネ厳選研究とあわせて、自作ブラウザゲームも案内しています。"
+    },
+    {
+      "id": "works_ambient_morning_yoga",
+      "workId": "ambient-sounds",
+      "url": "https://naojun.jp/works/ambient-sounds/",
+      "text": "朝の湖畔の映像（AI生成映像）とゆるやかな弦・ハープの音を60分収めた公式YouTube映像を紹介しています。声のガイドなしで、朝のヨガやストレッチの時間に。"
+    },
+    {
+      "id": "works_catalog_all",
+      "workId": "works",
+      "url": "https://naojun.jp/works/",
+      "text": "無料ブラウザゲーム、調べる・比べる・まとめる無料ツール、非公式の認定試験対策、環境音映像まで、NAOJUN STUDIOSの公開作品を種類ごとにまとめています。"
+    },
+    {
+      "id": "works_ai_shiritori_levels",
+      "workId": "ai-shiritori",
+      "url": "https://naojun.jp/ai-shiritori/",
+      "text": "小学5〜6年生向けの無料ブラウザゲーム「AIしりとり」。声のカウントダウンに合わせ、文字数指定や四則演算で難しさを選んで遊べます。"
+    },
+    {
+      "id": "works_admission_planner_v2_privacy",
+      "workId": "admission-planner-v2",
+      "url": "https://naojun.jp/tools/admission-planner-v2/",
+      "text": "「Admission Planner 受験日程・手続き」は端末内保存で使える無料の併願プランナーです。2027年度の確認済みデータと2028年度の手入力を区別して予定表を作れます。"
+    },
+    {
+      "id": "works_ambient_campfire",
+      "workId": "ambient-sounds",
+      "url": "https://naojun.jp/works/ambient-sounds/",
+      "text": "湖畔の焚き火で薪が静かにはぜる音を音楽・ナレーションなしで1時間収めた公開映像を紹介しています（音と風景はAI生成・編集）。夜の読書や手帳を書く時間に。"
+    },
+    {
+      "id": "works_ametsuta_one_touch",
+      "workId": "ametsuta",
+      "url": "https://naojun.jp/works/ametsuta/",
+      "text": "雨の鳥居の前、葉から葉へツタをかけて登る無料のワンタッチゲーム「アメツタ」。短い空き時間でもブラウザからすぐ遊べます。"
+    },
+    {
+      "id": "works_stay_filters",
+      "workId": "stay",
+      "url": "https://naojun.jp/stay/",
+      "text": "子連れ旅行のホテル選びで、添い寝の年齢条件や朝食・プール・温泉・ラウンジをまとめて比較したいときに。ヒルトン・マリオット系133軒から各ホテル公式ページへ進めます。"
+    },
+    {
+      "id": "works_ambient_river_stream",
+      "workId": "ambient-sounds",
+      "url": "https://naojun.jp/works/ambient-sounds/",
+      "text": "森の渓流で苔むした岩の間を流れる川のせせらぎを音楽・ナレーションなしで1時間収めた公開映像を紹介しています（音と風景はAI生成・編集）。読書や作業のBGMに。"
+    },
+    {
+      "id": "works_cert_ai901_genai",
+      "workId": "cert",
+      "url": "https://naojun.jp/cert/",
+      "text": "AI関連の認定試験を日本語で練習したい方向けの無料・登録不要の非公式対策室。AI-901、Generative AI Leader、Claude 5試験の全選択肢に解説を載せています。"
+    }
+  ],
+  "aidev": [
+    {
+      "id": "aidev_daily_2026_12_28",
+      "entryId": "daily-2026-12-28",
+      "url": "https://naojun.jp/ai-dev/daily/2026-12-28/",
+      "text": "AI開発・セキュリティ日報（2026年12月28日号）を公開しています。PyPI「adalflow」1.1.5〜1.1.13の悪性配布（P0）、Vim端末版・Adminer・Kerasの重大脆弱性とClaude・Cloudflare障害の確認手順を整理しました。"
+    }
+  ],
+  "aidevTemplates": [
+    {
+      "id": "aidev_tpl_summary",
+      "format": "{title}\n{summary}"
+    },
+    {
+      "id": "aidev_tpl_title_only",
+      "format": "{title}を公開しています。個人AI開発者向けにセキュリティ情報・障害・開発環境への影響を整理しました。"
+    }
+  ]
+}

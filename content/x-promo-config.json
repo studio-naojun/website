@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "enabled": false,
+  "account": "naojun_security",
+  "timezone": "Asia/Tokyo",
+  "horizonHours": 48,
+  "maxScheduled": 6,
+  "bufferQueueLimit": 10,
+  "samePathCooldownHours": 72,
+  "questionSamePathCooldownHours": 24,
+  "bufferConflictMinutes": 60,
+  "aidevOverrideHours": 36,
+  "retentionDays": 60,
+  "slots": [
+    {
+      "id": "morning_works",
+      "timeJst": "07:40",
+      "lane": "works",
+      "utmCampaign": "xp_works"
+    },
+    {
+      "id": "noon_cert",
+      "timeJst": "12:15",
+      "lane": "cert",
+      "utmCampaign": "xp_cert"
+    },
+    {
+      "id": "night_claude",
+      "timeJst": "21:00",
+      "lane": "claude",
+      "utmCampaign": "xp_claude",
+      "overrideLane": "aidev",
+      "overrideUtmCampaign": "xp_aidev",
+      "overrideWithinHours": 36
+    }
+  ]
+}
