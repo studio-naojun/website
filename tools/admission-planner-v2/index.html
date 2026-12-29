@@ -20,6 +20,7 @@
  <link rel="stylesheet" href="./planner-growth.css?v=20261225c">
  <link rel="stylesheet" href="./planner-flow.css?v=20261225c">
  <link rel="stylesheet" href="./planner-strategy.css?v=20261225c">
+ <link rel="stylesheet" href="./planner-continuous.css?v=20261225c">
 <!-- naojun-discovery:start -->
   <link rel="canonical" href="https://naojun.jp/tools/admission-planner-v2/">
   <link rel="alternate" type="application/atom+xml" title="NAOJUN STUDIOS updates" href="https://naojun.jp/feed.xml">
@@ -70,7 +71,8 @@
      <label>持ち偏差値帯<select id="band" class="ns-input"><option value="">指定しない</option><option value="under-40">40未満</option><option value="40-44">40〜44</option><option value="45-49">45〜49</option><option value="50-54">50〜54</option><option value="55-59">55〜59</option><option value="60-64">60〜64</option><option value="65-69">65〜69</option><option value="70-plus">70以上</option></select></label>
     </fieldset>
     <div class="planner-note" id="coverage"></div>
-    <div class="planner-reference planner-noprint"><div><strong>候補の並び順</strong><p id="reference-status" class="ns-meta" role="status"></p></div><div class="planner-reference-actions"><button class="ns-btn ns-btn--line" type="button" id="reference-open">参考値を登録</button><button class="planner-reference-link" type="button" id="reference-clear-inline" hidden>登録値を消す</button></div></div>
+    <div class="planner-reference planner-noprint"><div><strong>候補の並び順</strong><p id="reference-status" class="ns-meta" role="status"></p></div><div class="planner-reference-actions"><button class="ns-btn ns-btn--line" type="button" id="reference-open">端末の参考値を登録</button><button class="planner-reference-link" type="button" id="reference-clear-inline" hidden>登録値を消す</button></div></div>
+    <details class="planner-note planner-noprint"><summary>標準参考順の出典と注意</summary><p>2027年度の候補のみ。選択した模試・男女区分・日程の順を表示します。四谷大塚のAライン80%（2026/7/5）と日能研の予想R4（2026/7/9）は別尺度で換算しません。回別参考は年度・学校・募集対象・日程・方式を照合したもの。学校別参考は同校通常回の代表値で個別の試験回の偏差値ではありません。未照合の候補は校名読みで並べます。元の数値や原表を配信せず、候補順だけ表示します。合格可能性や学校の優劣を保証しません。原資料には利用条件があり、本ツールの表示順の再利用を許諾するものではありません。</p><p>原資料：<a href="https://www.yotsuyaotsuka.com/njc/dev_pdf/26_2_female_80-1.pdf" target="_blank" rel="noopener noreferrer">四谷大塚 2027年参考資料（例）</a> ｜ <a href="https://www.nichinoken.co.jp/np5/schoolinfo/pdf/r4/expect/r4_2709_e_f.pdf" target="_blank" rel="noopener noreferrer">日能研 2027年予想R4（例）</a>。<a href="https://www.yotsuyaotsuka.com/link_popularity/" target="_blank" rel="noopener noreferrer">四谷大塚のサイト利用条件</a> ｜ <a href="https://www.nichinoken.co.jp/baseinfo/aboutsite.html" target="_blank" rel="noopener noreferrer">日能研のサイト利用条件</a></p></details>
     <details class="planner-note planner-noprint"><summary>校名読みの出典・確度</summary><p>2026年12月29日確認。328校の校名読みの並び替えキー（同一校の中高併記や固有名部分を含む。正式なふりがな一覧ではありません）のうち、学校・自治体・私学協会資料21校、公開二次資料307校。二次資料を学校公式とは扱いません。文部科学省学校コード・学校名と地域・現行の募集資料を照合し、読みという事実だけを利用します。現代仮名づかいの表記順（うはおより先）で並べます。本文・偏差値表は転載しません。</p><p><a href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noopener noreferrer">Wikidataの構造化データ（CC0）</a> ｜ <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Wikipediaのライセンス（CC BY-SA）</a> ｜ <a href="./readings-growth5.mjs" download>各校の読み・出典データ</a></p></details>
     <p class="planner-note slot-rule">午前・午後が分かれていても、集合、退出、会場と移動を必ず確認してください。1月も明白な時間重複は選択できません。2月の終日・時間帯未確認は同日の別枠と組み合わせません。</p>
     <section id="selection-conflicts" class="planner-selection-warning" role="alert" hidden></section><div class="planner-mobile-selection" id="mobile-selection" hidden><a href="#selection-title" id="selection-jump">選択した試験を見る</a></div>
@@ -82,7 +84,7 @@
       <details class="planner-note"><summary>公式募集要項の一覧から学校を探す</summary><p>各自治体の募集一覧は公表時点の情報です。変更がある場合は各校の最新案内を優先してください。</p><ul><li><a href="https://www.metro.tokyo.lg.jp/ja/information/press/2026/10/2026100712" target="_blank" rel="noopener noreferrer">東京都 2027年度私立中学校募集一覧</a></li><li><a href="https://www.pref.kanagawa.jp/docs/v3e/prs/r3416067.html" target="_blank" rel="noopener noreferrer">神奈川県 2027年度募集一覧</a></li><li><a href="https://www.pref.saitama.lg.jp/a0204/nyuusiyoukou.html" target="_blank" rel="noopener noreferrer">埼玉県 私立学校入試要項</a></li><li><a href="https://www.pref.chiba.lg.jp/gakuji/press/2026/r9boshuuyoukou.html" target="_blank" rel="noopener noreferrer">千葉県 2027年度募集一覧</a></li></ul></details>
       <input class="ns-input planner-search" id="school-search" type="search" placeholder="例：中央大学、共学、国立" maxlength="80" autocomplete="off">
       <div id="jan-date-row"><label for="jan-date">1月の日付</label><select id="jan-date" class="ns-input"></select></div>
-      <p id="rank-order-note" class="planner-note"></p><div id="candidate-list" class="planner-list" aria-label="試験候補" tabindex="0"></div>
+      <p id="rank-order-note" class="planner-note" role="status"></p><div id="candidate-list" class="planner-list" aria-label="試験候補" tabindex="0"></div>
       <p class="planner-note">この一覧にない学校・未発表の年度は、手元の募集要項を見て追加できます。</p>
       <div class="planner-flow-actions"><button id="manual-open" class="ns-btn ns-btn--line" type="button">この日・枠の学校を手入力</button><button id="next-slot" class="ns-btn" type="button">次の枠へ</button></div>
      </section>
@@ -103,18 +105,16 @@
     <div class="planner-sectionhead planner-print-title"><div><h2 class="ns-h2" tabindex="-1">併願プラン・予定表</h2><p id="plan-caption"></p></div><div class="planner-actions planner-noprint"><button class="ns-btn ns-btn--line" id="edit-plan" type="button">学校を変更</button><button data-share-open class="ns-btn ns-btn--line" type="button">共有URL</button><button class="ns-btn" id="print-plan" type="button">印刷・PDF保存</button></div></div>
     <p class="planner-note planner-print-notice"><span class="planner-noprint">PDF保存は印刷画面で「PDFに保存」を選択してください。</span> 金額・延納・試験時刻・応募資格は公式要項で最終確認を。</p>
     <section id="overview" class="planner-overview" aria-label="プランの概要"></section>
-    <section class="planner-result-part" aria-labelledby="gantt-title"><div class="planner-sectionhead"><div><h3 class="ns-h3" id="gantt-title">準備から手続きまで</h3><p class="ns-meta">学校ごとに準備・出願、試験・発表、納入・延納、書類・手続を4段で表示。横棒は期間、印は日付。時間別に切り替えると発表・出願締切の時間差を確認できます。</p></div><div class="planner-noprint planner-gantt-actions"><label for="gantt-scale">目盛り</label><select id="gantt-scale" class="ns-input"><option value="week">週</option><option value="day">日</option><option value="hour">時間別</option></select><button class="ns-btn ns-btn--line" id="print-chart" type="button">チャートのみ印刷・PDF</button></div></div>
+    <section class="planner-result-part" aria-labelledby="gantt-title"><div class="planner-sectionhead"><div><h3 class="ns-h3" id="gantt-title">準備から手続きまで</h3><p class="ns-meta">週・日別は準備から手続きまで。時間別は2/1から横にスクロールし、試験ごとに出願・試験時間・発表・入金締切を同じ行で確認できます。</p></div><div class="planner-noprint planner-gantt-actions"><label for="gantt-scale">目盛り</label><select id="gantt-scale" class="ns-input"><option value="week">週</option><option value="day">日</option><option value="hour">時間別</option></select><button class="ns-btn ns-btn--line" id="print-chart" type="button">チャートのみ印刷・PDF</button></div></div>
     <div id="chart-date-controls" class="chart-date-controls planner-noprint">
      <label>表示開始日<input id="chart-date" type="date" class="ns-input"></label>
      <div class="chart-date-buttons"><button id="chart-prev" class="ns-btn ns-btn--line" type="button">前へ</button><button id="chart-next" class="ns-btn ns-btn--line" type="button">次へ</button><button id="chart-feb1" class="ns-btn ns-btn--line" type="button">2/1へ</button><button id="chart-earliest" class="ns-btn ns-btn--line" type="button">最初の予定</button></div><p id="chart-range" aria-live="polite"></p>
     </div>
     <div id="gantt" class="planner-gantt" role="region" aria-label="横スクロール可能なガントチャート" tabindex="0"></div>
     <div id="hourly-panel" hidden class="hourly-panel planner-noprint">
-     <div class="hour-intro"><h4>発表から次の出願締切まで</h4><p class="planner-note">併願先の予定行に「先に出願が必要」などの判断をまとめます。上位校の合格後に併願先を受けない場合の費用も確認してください。ここでは出願・支払いは行いません。</p></div>
-     <div class="hour-controls"><label>表示日<input id="hour-date" class="ns-input" type="date"></label><div class="hour-date-buttons"><button id="hour-prev" class="ns-btn ns-btn--line" type="button">前日</button><button id="hour-next" class="ns-btn ns-btn--line" type="button">翌日</button><button id="hour-feb1" class="ns-btn ns-btn--line" type="button">2/1へ</button><button id="hour-earliest" class="ns-btn ns-btn--line" type="button">最初の予定</button></div><label>表示範囲<select id="hour-count" class="ns-input"><option value="1">1日</option><option value="2">2日</option><option value="3">3日</option></select></label></div>
+     <div class="hour-intro"><h4>試験ごとの時間別チャート</h4><p class="planner-note">左右にスクロールして2/1からの日程を確認。先に必要な併願出願・入金は「!」で強調します。印にマウスを重ねるか、選択すると実際の日時や条件を確認できます。2/1より前の締切は左端に表示します。出願・支払いは行いません。</p></div>
      <p id="hour-range" class="hour-range" aria-live="polite"></p>
      <details class="hour-app-status"><summary>出願状況を入力する（端末内）</summary><p class="planner-note">未入力は未確認。出願完了した回だけ「出願済み」を選んでください。</p><div id="hour-status-list"></div></details>
-     <div id="hour-active-decisions" class="planner-strategy-outside" hidden></div>
 
      <p id="hour-legend" class="hour-legend"></p><div id="hour-charts"></div>
      <p id="hour-unknown" class="planner-note"></p>
@@ -179,6 +179,6 @@
 <div class="ns-footer__end footer-inner"><span>© <span data-year>2026</span> NAOJUN STUDIOS</span><a href="#main">ページの先頭へ</a></div>
 </div></footer>
  <script src="/assets/js/studio.js?v=20261225c" defer></script>
- <script type="module" src="./app-growth6.mjs?v=10"></script>
+ <script type="module" src="./app-growth8-integrated.mjs?v=12"></script>
 </body>
 </html>
