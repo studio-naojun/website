@@ -1,4 +1,6 @@
-import {validateCatalog,createPlan,addRound,removeRound,moveRank,selectedRounds,buildSchedule,advise,alternatives,parseSaved,makeManual,eligible,timelineBounds,dayNumber,formatStamp} from './planner.mjs?v=1';
+import {validateCatalog,createPlan,addRound,removeRound,moveRank,selectedRounds,buildSchedule,advise,alternatives,parseSaved,makeManual,eligible,timelineBounds,dayNumber,formatStamp} from './planner.mjs?v=2';
+import {applicationDecisions,hourlyDay,chartDays,dateShift,setApplicationStatus} from './hourly.mjs?v=2';
+import {decisionCard,hourChart,hourLegend,statusNames,buildHourPrint,buildDatePrint,scrollToHour} from './hourly-view.mjs?v=2';
 const $=id=>document.getElementById(id);
 const node=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x};
 const append=(el,...kids)=>{el.append(...kids.filter(Boolean));return el};
@@ -14,7 +16,7 @@ const weekdayLabel=s=>dateLabel(s)+'（'+'日月火水木金土'[new Date(s+'T00
 const clockLabel=s=>s?.length>10?' '+s.slice(11):'';
 const yen=n=>n==null?'金額未確認':n.toLocaleString('ja-JP')+'円';
 const actionDate=e=>e.kind==='result'||e.kind==='exam'||e.kind==='prepare'||e.appointment?(e.start??e.end):(e.end??e.start);
-let catalog,p,activeDay='jan',pendingYear,pendingGender,altCandidate=null,scale='week';
+let catalog,p,activeDay='jan',pendingYear,pendingGender,altCandidate=null,scale='week',hourDate=null,hourCount=1,printState=null;
 const base=new URL('./',import.meta.url);
 const school=r=>r.status==='user-entered'?{name:r.schoolName,gender:'coed',area:'手入力'}:catalog.schools.find(s=>s.id===r.schoolId);
 const schoolById=id=>catalog.schools.find(s=>s.id===id)?.name??p.manual.find(r=>r.schoolId===id)?.schoolName??'未確認';
@@ -120,7 +122,7 @@ function renderResults(){
  for(const e of first){const time=node('time','',dateLabel(due(e))+clockLabel(due(e)));time.dateTime=due(e);append(action,append(node('div','planner-action-item'),time,append(node('div'),node('strong','',eventTitle(e)),node('p','',eventDetail(e)))))}
  const ad=$('advice');ad.replaceChildren();if(!advice.length)ad.append(node('p','planner-note','確認済みの範囲で大きな日程衝突は見つかりませんでした。必ず各校の要項を確認してください。'));
  for(const a of advice){const box=node('div','planner-advice-item');box.dataset.severity=a.severity;append(box,node('span','planner-risk-tag',a.severity==='alert'?'優先確認':'要確認'),append(node('div'),node('strong','',a.title),node('p','',a.detail)));ad.append(box)}
- renderGantt(events);
+ renderChart(events);
  const days=$('schedule-list');days.replaceChildren();const groups=new Map();
  // Put deadline and opening/result in distinct dated rows. Never assign an artificial date to unknowns.
  for(const e of events){
@@ -142,6 +144,44 @@ function renderResults(){
  const src=$('source-list');src.replaceChildren();
  for(const r of rounds){const li=node('li'),s=school(r);append(li,node('strong','',s.name+' '+r.name),link(r.source.url,r.status==='official'?'学校公式募集要項 ↗':r.source.url?'入力した参照先 ↗':'手入力・出典未設定'),node('span','',[r.source.section,r.source.checked?'確認 '+r.source.checked:'公式未確認'].filter(Boolean).join(' ｜ ')));if(r.source.url)li.append(node('span','planner-print-only',r.source.url));for(const a of r.source.additional??[]){append(li,link(a.url,'追加公式資料 ↗'),node('span','',a.section),node('span','planner-print-only',a.url))}src.append(li)}
  const sel=$('alternate-round');const prev=sel.value;sel.replaceChildren(new Option('試験を選択してください',''),...rounds.map(r=>new Option(school(r).name+' '+r.name+' '+dateLabel(r.examDate),r.id)));if(rounds.some(r=>r.id===prev))sel.value=prev;renderAlternatives();
+}
+function renderChart(events=buildSchedule(p,catalog).events){
+ const hourly=scale==='hour';$('gantt').hidden=hourly;$('hourly-panel').hidden=!hourly;
+ if(hourly)renderHourly(events);else renderGantt(events);
+}
+function renderHourly(events=buildSchedule(p,catalog).events,{preserveStatus=false}={}){
+ const decisions=applicationDecisions(p,catalog),bounds=timelineBounds(events);
+ const important=decisions.find(d=>d.status!=='entered'&&['late','same','tight'].includes(d.relation)&&d.deadline)||decisions.find(d=>d.result||d.deadline);
+ const defaultDate=(important?.deadline??important?.result)?.slice(0,10)??events.find(e=>e.kind==='exam')?.start?.slice(0,10)??bounds?.start;
+ if(!bounds){$('hour-charts').replaceChildren(node('p','planner-note','確認済みの日付はありません。'));return}
+ if(!hourDate||hourDate<bounds.start||hourDate>bounds.end)hourDate=defaultDate??bounds.start;
+ const maxCount=Math.max(1,Math.min(hourCount,dayNumber(bounds.end)-dayNumber(hourDate)+1));
+ const dates=chartDays(hourDate,maxCount);$('hour-date').min=bounds.start;$('hour-date').max=bounds.end;$('hour-date').value=hourDate;$('hour-count').value=String(hourCount);$('hour-prev').disabled=hourDate<=bounds.start;$('hour-next').disabled=hourDate>=bounds.end;
+ $('hour-range').textContent=weekdayLabel(dates[0])+' 〜 '+weekdayLabel(dates.at(-1))+'　JST・1時間目盛（分単位）';$('hour-legend').textContent=hourLegend;
+ const views=dates.map(d=>hourlyDay(events,decisions,d)),shown=new Set(views.flatMap(v=>v.decisions.map(d=>d.id)));
+ const list=$('hour-active-decisions');list.replaceChildren(node('h4','','この期間に関わる判断'));
+ for(const d of decisions.filter(d=>shown.has(d.id)))list.append(decisionCard(d));if(!shown.size)list.append(node('p','planner-note','この表示期間に関連する判断はありません。全ての判断から該当日へ移動できます。'));
+ const all=$('hour-all-decisions');all.replaceChildren(...decisions.map(d=>decisionCard(d)));if(!decisions.length)all.append(node('p','planner-note','異なる志望順位の学校を追加すると、発表と出願締切を比較できます。'));
+ $('hour-all-label').textContent='全ての判断 '+decisions.length+'件（別日・時刻未確認も含む）';
+ if(!preserveStatus){const statuses=$('hour-status-list');statuses.replaceChildren();for(const r of selectedRounds(p,catalog)){
+  const label=node('label','hour-status-row');label.append(node('span','',school(r).name+' '+r.name));const select=node('select','ns-input');select.dataset.hourApplication=r.id;select.setAttribute('aria-label',school(r).name+' '+r.name+' の出願状況');for(const status of ['unknown','not-entered','entered'])select.append(new Option(statusNames[status],status));select.value=p.applications?.[r.id]??'unknown';label.append(select);statuses.append(label);
+ }}
+ const previous=new Map([...$('hour-charts').querySelectorAll('.hour-day-section[data-hour-day]')].map(el=>[el.dataset.hourDay,el.querySelector('.hour-scroll').scrollLeft]));$('hour-charts').replaceChildren(...views.map(v=>hourChart(v)));
+ for(const v of views){const section=$('hour-charts').querySelector('.hour-day-section[data-hour-day=\"'+v.day+'\"]');if(preserveStatus&&previous.has(v.day))section.querySelector('.hour-scroll').scrollLeft=previous.get(v.day);else{const minutes=v.decisions.flatMap(d=>[d.resultMinute,d.deadlineMinute]).filter(x=>x!=null);if(minutes.length)scrollToHour(section,Math.max(0,Math.floor(Math.min(...minutes)/60)-1))}}
+ const missing=events.filter(e=>!e.start&&!e.end&&!e.optional&&!e.suggested&&e.kind!=='prepare');$('hour-unknown').textContent=missing.length?'日時未確認で軸に表示できない項目 '+missing.length+'件。主要項目の未確認と日別表・出典で確認してください。':'日付のみ、予定時刻、条件付きの期限は、学校公式要項で確認してください。';
+}
+function endPrint(){if(!printState)return;document.body.classList.remove('hour-chart-print');$('planner-chart-print-sheet').replaceChildren();const prior=printState;printState=null;if(prior.mode==='full'){scale=prior.scale;$('gantt-scale').value=scale;renderChart()}}
+function beginPrint(mode){
+ if(printState)endPrint();printState={mode,scale};const events=buildSchedule(p,catalog).events;
+ if(mode==='chart'){
+  const sheet=$('planner-chart-print-sheet'),caption=$('plan-caption').textContent;
+  if(scale==='hour'){
+   const bounds=timelineBounds(events),count=bounds&&hourDate?Math.max(1,Math.min(hourCount,dayNumber(bounds.end)-dayNumber(hourDate)+1)):1;
+   buildHourPrint(sheet,events,applicationDecisions(p,catalog),hourDate??bounds?.start,count,caption);
+  }else buildDatePrint(sheet,events,scale,caption);
+  document.body.classList.add('hour-chart-print');
+ }else{scale='week';$('gantt-scale').value='week';renderChart(events);}
+ try{window.print()}catch{endPrint()}
 }
 function renderGantt(events){
  const bounds=timelineBounds(events);const el=$('gantt');el.replaceChildren();if(!bounds){el.append(node('p','planner-note','日時の確認済み項目がありません。'));return}
@@ -198,7 +238,7 @@ function bind(){
  $('selection-jump').onclick=e=>{e.preventDefault();$('selection-title').setAttribute('tabindex','-1');$('selection-title').focus({preventScroll:true});$('selection-title').scrollIntoView({block:'start'});};
  $('year').onchange=()=>{pendingYear=Number($('year').value);if(p.selected.length||p.manual.length){$('year').value=p.year;$('year-change').showModal()}else setYear()};
  $('year-cancel').onclick=()=>$('year-change').close();$('year-confirm').onclick=()=>{$('year-change').close();setYear()};
- function setYear(){p={...createPlan(pendingYear),provider:p.provider,band:p.band,gender:p.gender};activeDay='jan';$('school-search').value='';save();render()}
+ function setYear(){p={...createPlan(pendingYear),provider:p.provider,band:p.band,gender:p.gender};activeDay='jan';hourDate=null;$('school-search').value='';save();render()}
  $('gender').onchange=()=>{pendingGender=$('gender').value;if(selectedRounds(p,catalog).some(r=>!eligible(r,{...p,gender:pendingGender},catalog))){$('gender').value=p.gender;$('gender-change').showModal()}else setGender()};$('gender-cancel').onclick=()=>$('gender-change').close();$('gender-confirm').onclick=()=>{$('gender-change').close();setGender()};function setGender(){p.gender=pendingGender;for(const r of selectedRounds(p,catalog))if(!eligible(r,p,catalog))p=removeRound(p,r.id,catalog);save();render()}
  $('provider').onchange=()=>{p.provider=$('provider').value;save();syncSettings()};$('band').onchange=()=>{p.band=$('band').value;save();syncSettings()};
  $('school-search').oninput=renderPicker;$('jan-date').onchange=renderPicker;
@@ -215,11 +255,16 @@ function bind(){
  if(p.manual.length>=64)throw Error('手入力できる試験は64回までです。');
  const n={...p,manual:[...p.manual,m]};p=addRound(n,m,catalog);activeDay=m.examDate.slice(5,7)==='01'?'jan':m.examDate;$('school-search').value='';$('manual-dialog').close();save();render();
  }catch(ex){$('manual-error').textContent=ex.message;$('manual-error').hidden=false}};
- $('gantt-scale').onchange=()=>{scale=$('gantt-scale').value;renderGantt(buildSchedule(p,catalog).events)};
+ $('gantt-scale').onchange=()=>{scale=$('gantt-scale').value;renderChart()};
+ $('hour-date').onchange=()=>{if($('hour-date').validity.valid&&$('hour-date').value){hourDate=$('hour-date').value;renderHourly()}};
+ $('hour-count').onchange=()=>{hourCount=Number($('hour-count').value);renderHourly()};
+ $('hour-prev').onclick=()=>{hourDate=dateShift(hourDate,-1);renderHourly()};$('hour-next').onclick=()=>{hourDate=dateShift(hourDate,1);renderHourly()};
+ $('hourly-panel').onclick=e=>{const b=e.target.closest('[data-hour-jump]');const scroll=e.target.closest('[data-hour-scroll]');if(scroll){scrollToHour(scroll.closest('.hour-day-section'),Number(scroll.dataset.hourScroll));return}if(b){hourDate=b.dataset.hourJump;renderHourly();$('hour-date').focus({preventScroll:true});$('hour-date').scrollIntoView({block:'center',behavior:'instant'})}};
+ $('hour-status-list').onchange=e=>{const select=e.target.closest('[data-hour-application]');if(select){p=setApplicationStatus(p,select.dataset.hourApplication,select.value);save();renderHourly(undefined,{preserveStatus:true})}};
  $('alternate-round').onchange=renderAlternatives;$('alternate-list').onclick=e=>{const b=e.target.closest('[data-preview-alt]');if(b)previewAlt(b.dataset.previewAlt)};
  $('alternate-preview').onclick=e=>{if(e.target.id==='close-alt'){renderAlternatives()}if(e.target.id==='apply-alt'&&altCandidate){p=altCandidate.plan;save();renderResults();$('overview').scrollIntoView({block:'start'});notice('比較した日程へ変更しました。')}};
- $('print-plan').onclick=()=>{scale='week';$('gantt-scale').value='week';renderGantt(buildSchedule(p,catalog).events);window.print()};
- $('reset-plan').onclick=()=>$('reset-dialog').showModal();$('reset-cancel').onclick=()=>$('reset-dialog').close();$('reset-confirm').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}p=createPlan();activeDay='jan';$('school-search').value='';$('reset-dialog').close();render();$('year').focus()};
+ $('print-plan').onclick=()=>beginPrint('full');$('print-chart').onclick=()=>beginPrint('chart');window.addEventListener('afterprint',endPrint);
+ $('reset-plan').onclick=()=>$('reset-dialog').showModal();$('reset-cancel').onclick=()=>$('reset-dialog').close();$('reset-confirm').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}p=createPlan();activeDay='jan';hourDate=null;scale='week';$('gantt-scale').value='week';$('school-search').value='';$('reset-dialog').close();render();$('year').focus()};
 }
 try{
  const response=await fetch(new URL('catalog.json?v=1',base));if(!response.ok)throw Error('catalog');

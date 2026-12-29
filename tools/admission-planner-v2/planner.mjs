@@ -25,7 +25,7 @@ export function validateCatalog(c){
  }
  return errors;
 }
-export function createPlan(year=2027){return{schema:1,year:YEARS.includes(year)?year:2027,gender:'all',provider:'',band:'',selected:[],ranks:[],manual:[],step:1}}
+export function createPlan(year=2027){return{schema:1,year:YEARS.includes(year)?year:2027,gender:'all',provider:'',band:'',selected:[],ranks:[],manual:[],applications:{},step:1}}
 export const selectedRounds=(p,c)=>p.selected.map(id=>knownRound(id,p,c)).filter(Boolean).sort((a,b)=>cmp(a.examDate,b.examDate)||cmp(a.slot,b.slot)||cmp(a.arrival,b.arrival));
 export const eligible=(r,p,c)=>r.year===p.year&&(p.gender==='all'||schoolFor(r,c)?.gender==='coed'||schoolFor(r,c)?.gender===p.gender);
 export function addRound(p,r,c){
@@ -37,7 +37,7 @@ export function addRound(p,r,c){
  if(r.exclusive&&choices.some(x=>x.exclusive===r.exclusive))throw Error('同じ試験の択一時間帯です。いずれか一方を選んでください。');
  return {...p,selected:[...p.selected,r.id],ranks:p.ranks.includes(r.schoolId)?[...p.ranks]:[...p.ranks,r.schoolId]};
 }
-export function removeRound(p,id,c){const selected=p.selected.filter(x=>x!==id);const next={...p,selected};const retained=new Set(selectedRounds(next,c).map(r=>r.schoolId));return{...next,ranks:p.ranks.filter(x=>retained.has(x))}}
+export function removeRound(p,id,c){const selected=p.selected.filter(x=>x!==id);const next={...p,selected};const retained=new Set(selectedRounds(next,c).map(r=>r.schoolId));const applications={...(p.applications??{})};delete applications[id];return{...next,applications,ranks:p.ranks.filter(x=>retained.has(x))}}
 export function moveRank(p,schoolId,direction){const i=p.ranks.indexOf(schoolId),j=i+direction;if(i<0||j<0||j>=p.ranks.length)return p;const ranks=[...p.ranks];[ranks[i],ranks[j]]=[ranks[j],ranks[i]];return{...p,ranks}}
 export function makeManual(p,fields){
  const name=String(fields.name??'').trim().slice(0,80),date=fields.date;
@@ -65,6 +65,7 @@ export function parseSaved(raw,c){
  }
  if(Array.isArray(o.selected))for(const id of o.selected.slice(0,64)){try{p=addRound(p,knownRound(id,p,c),c)}catch{}}
  if(Array.isArray(o.ranks)){const orders=[...new Set(o.ranks)].filter(x=>p.ranks.includes(x));p.ranks=[...orders,...p.ranks.filter(x=>!orders.includes(x))]}
+ p.applications=Object.fromEntries(p.selected.filter(id=>['entered','not-entered'].includes(o.applications?.[id])).map(id=>[id,o.applications[id]]));
  p.step=[1,2,3].includes(o.step)?o.step:1;if(!p.selected.length&&p.step===3)p.step=2;return p;
  }catch{return createPlan()}
 }

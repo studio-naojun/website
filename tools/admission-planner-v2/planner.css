@@ -199,3 +199,93 @@
 
 .planner-metric-note{grid-column:1/-1;font-size:var(--ns-fs-note);line-height:1.5;color:var(--ns-ink-2);margin:0}
 @media print{.planner-metric-note{font-size:8pt;line-height:1.3}}
+
+/* Hourly decision view: same Studio semantic tokens; one named local scroll area. */
+.planner-gantt-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:var(--ns-2);max-width:100%}
+.planner-gantt-actions button{min-height:48px;white-space:normal}
+.hourly-panel{--hour-risk:#a33123;--hour-risk-bg:#fff4f0;--hour-result:#21619c;--hour-grid:4.1666667%;min-width:0}
+.hour-intro{border-left:3px solid var(--ns-accent);padding-left:var(--ns-3);margin-bottom:var(--ns-4)}
+.hour-intro h4,.hour-day-title,.hour-decision-list h4{font-size:1rem;font-weight:700}
+.hour-controls{display:flex;align-items:end;flex-wrap:wrap;gap:var(--ns-3);padding:var(--ns-3);background:var(--ns-surface);border:1px solid var(--ns-rule)}
+.hour-controls label{display:grid;gap:4px;font-size:.85rem;font-weight:600;min-width:0}
+.hour-controls input,.hour-controls select{width:100%;min-width:0}
+.hour-date-buttons{display:flex;gap:var(--ns-2)}
+.hour-date-buttons button{min-height:48px}
+.hour-range{font-weight:700;margin:var(--ns-3) 0}
+.hour-app-status,.hour-all{border:1px solid var(--ns-rule);padding:var(--ns-3);margin:var(--ns-3) 0}
+.hour-app-status summary,.hour-all summary{cursor:pointer;font-weight:600;min-height:44px;display:list-item;padding:8px 0;overflow-wrap:anywhere}
+.hour-status-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px);align-items:center;gap:var(--ns-3);padding:var(--ns-2) 0;border-top:1px solid var(--ns-rule);font-size:.9rem;overflow-wrap:anywhere}
+.hour-decision-list{display:grid;gap:var(--ns-3);margin:var(--ns-3) 0;min-width:0;grid-template-columns:minmax(0,1fr)}
+.hour-decision-list>h4{margin:0}
+.hour-decision-card{border:1px solid var(--ns-rule);border-left:3px solid var(--ns-accent);padding:var(--ns-3);min-width:0;overflow-wrap:anywhere;background:var(--ns-paper)}
+.hour-decision-card[data-relation="late"],.hour-decision-card[data-relation="same"]{border-left-color:var(--hour-risk);background:var(--hour-risk-bg)}
+.hour-decision-card[data-relation="unknown"],.hour-decision-card[data-relation="tight"]{border-left-color:#806000}
+.hour-decision-card[data-application-status="entered"]{border-left-color:var(--ns-ink-2);background:var(--ns-surface)}
+.hour-card-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--ns-2)}
+.hour-card-title h4{margin:0;font-size:1rem;line-height:1.45}
+.hour-status{font-size:.8rem;font-weight:600;border:1px solid var(--ns-rule);padding:2px 6px;color:var(--ns-ink-2)}
+.hour-decision-times{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--ns-3);margin:var(--ns-2) 0}
+.hour-decision-times p{margin:0;min-width:0;line-height:1.4}
+.hour-decision-times span,.hour-decision-times strong{display:block;overflow-wrap:anywhere}
+.hour-decision-times p span{font-size:.78rem;color:var(--ns-ink-2)}
+.hour-decision-times strong{font-size:clamp(.85rem,2.5vw,1.1rem);font-weight:700}
+.hour-between{font-size:1.3rem;font-weight:700}
+.hour-verdict{font-weight:700;color:var(--ns-accent-2);margin:var(--ns-2) 0}
+[data-relation="late"] .hour-verdict,[data-relation="same"] .hour-verdict{color:var(--hour-risk)}
+.hour-advice{font-size:.85rem;line-height:1.6;margin:var(--ns-2) 0;color:var(--ns-ink-2)}
+.hour-card-actions{display:flex;flex-wrap:wrap;gap:var(--ns-2);margin-top:var(--ns-2)}
+.hour-card-actions button{min-height:44px;font-size:.84rem}
+.hour-legend,.hour-print-legend{font-size:.85rem;line-height:1.6;margin:var(--ns-3) 0}
+.hour-day-section{min-width:0;margin:var(--ns-4) 0}
+.hour-day-title{margin:0 0 var(--ns-2);border-bottom:2px solid var(--ns-accent);padding-bottom:4px}
+.hour-scroll{overflow:auto;max-width:100%;min-width:0;border:1px solid var(--ns-rule);overscroll-behavior-inline:contain}
+.hour-scroll:focus-visible{outline:3px solid var(--ns-accent);outline-offset:2px}
+.hour-chart{--hour-rail:232px;--hour-grid:4.1666667%;min-width:calc(var(--hour-rail) + 986px);font-variant-numeric:tabular-nums;line-height:1.4;background:var(--ns-paper)}
+.hour-row{display:grid;grid-template-columns:var(--hour-rail) minmax(0,1fr);min-height:78px;border-bottom:1px solid var(--ns-rule);align-items:stretch}
+.hour-row:last-child{border-bottom:0}
+.hour-rail{position:sticky;left:0;z-index:2;margin:0;padding:8px;min-width:0;background:var(--ns-paper);border-right:1px solid var(--ns-rule);overflow-wrap:anywhere;font-size:.82rem}
+.hour-rail strong,.hour-rail span{display:block;line-height:1.4}
+.hour-rail span{color:var(--ns-ink-2);font-size:.75rem;margin-top:3px}
+.hour-plot{position:relative;min-width:0;margin-inline:9px;background:repeating-linear-gradient(to right,transparent 0 calc(var(--hour-grid) - 1px),var(--ns-rule) calc(var(--hour-grid) - 1px) var(--hour-grid))}
+.hour-heading{min-height:44px;background:var(--ns-surface)}
+.hour-heading .hour-rail{background:var(--ns-surface)}
+.hour-tick{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:.68rem;white-space:nowrap;font-weight:600;background:var(--ns-surface)}
+.hour-tick.last{transform:translate(-100%,-50%)}
+.hour-tick.first{transform:translate(0,-50%)}
+.hour-point{--marker-top:50%;width:11px;height:11px;background:var(--ns-ink);border:2px solid var(--ns-paper);outline:1px solid currentColor;position:absolute;top:var(--marker-top);transform:translate(-50%,-50%);z-index:1;color:var(--ns-ink)}
+.hour-point.circle{border-radius:100%}.hour-point.diamond{transform:translate(-50%,-50%) rotate(45deg)}
+.hour-point[data-kind="result"]{background:#21619c;color:#21619c}
+.hour-point[data-kind="application"],.hour-point[data-kind="extension"],.hour-point[data-kind="payment"]{background:var(--ns-accent);color:var(--ns-accent)}
+.hour-bar{position:absolute;top:50%;transform:translateY(-50%);height:9px;background:var(--ns-ink);min-width:0;border:1px solid currentColor;color:var(--ns-ink)}
+.hour-bar[data-kind="application"],.hour-bar[data-kind="extension"],.hour-bar[data-kind="payment"]{background:var(--ns-accent);color:var(--ns-accent)}
+.hour-bar.conditional{background:transparent;border:2px dashed currentColor}
+.hour-bar[data-kind="decision"]{height:4px;background:var(--ns-accent);color:var(--ns-accent)}
+.hour-bar[data-kind="decision"].reverse,.hour-bar[data-kind="decision"].same{background:var(--hour-risk,#a33123);color:var(--hour-risk,#a33123)}
+.hour-bar.same{width:2px!important}.hour-bar .hour-arrow-left,.hour-bar .hour-arrow-right{position:absolute;top:50%;transform:translate(-50%,-50%);left:50%;font-size:17px;font-weight:800;background:var(--ns-paper);line-height:1}
+.hour-cont-left,.hour-cont-right{position:absolute;top:50%;font-size:14px;font-weight:700;line-height:1;transform:translateY(-50%);background:var(--ns-paper)}
+.hour-cont-left{left:0}.hour-cont-right{right:0}
+.hour-judgment-row .hour-rail{border-left:3px solid var(--ns-accent);padding-left:5px}
+.hour-judgment-row[data-relation="late"] .hour-rail,.hour-judgment-row[data-relation="same"] .hour-rail{border-left-color:var(--hour-risk,#a33123)}
+.hour-undated{display:inline-block;margin:8px;padding:5px 8px;border:1px dashed var(--ns-rule);background:var(--ns-surface);color:var(--ns-ink-2);font-size:.82rem}
+.hour-empty{padding:var(--ns-3);margin:0}
+.hour-print-sheet{display:none}
+@media(max-width:520px){.hour-chart{--hour-rail:150px}.hour-controls{gap:var(--ns-2)}.hour-controls label:first-child{width:100%}.hour-controls label:last-child{flex:1}.hour-status-row{grid-template-columns:minmax(0,1fr)}.hour-decision-times{gap:8px}.hour-rail{font-size:.8rem}.hour-decision-card{padding:10px}.planner-gantt-actions{justify-content:flex-start}.hour-card-actions button{padding:6px 9px}}
+@media print{
+ body.hour-chart-print>*:not(#planner-chart-print-sheet){display:none!important}
+ body.hour-chart-print #planner-chart-print-sheet{display:block!important;width:100%;color:#101614;background:white;font-size:9pt;font-variant-numeric:tabular-nums}
+ .hour-print-page{break-after:page;page-break-after:always;min-width:0;--hour-risk:#a33123}
+ .hour-print-page:last-child{break-after:auto;page-break-after:auto}
+ .hour-print-header{border-bottom:1px solid #4b5953;margin-bottom:8pt;padding-bottom:4pt}
+ .hour-print-header h2{font-size:16pt;margin:0;font-weight:700}.hour-print-header p{font-size:9pt;margin:2pt 0}
+ .hour-print-page .hour-day-section{margin:0}.hour-print-page .hour-day-title{font-size:11pt;margin:4pt 0}.hour-print-page .hour-scroll{overflow:visible;border:0;width:100%}
+ .hour-print-page .hour-chart{--hour-rail:205pt;min-width:0;width:100%;border:1px solid #999;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .hour-print-page .hour-row{min-height:34pt;break-inside:avoid;grid-template-columns:var(--hour-rail) minmax(0,1fr)}
+ .hour-print-page .hour-heading{min-height:24pt}.hour-print-page .hour-rail{position:static;padding:3pt;font-size:9pt;line-height:1.25}.hour-print-page .hour-rail span{font-size:8pt;line-height:1.25;margin-top:1pt}
+ .hour-print-page .hour-plot{margin-inline:5pt}.hour-print-page .hour-tick{font-size:7.5pt}.hour-print-page .hour-point{width:8px;height:8px}.hour-print-page .hour-bar{height:6px}.hour-print-page .hour-bar[data-kind="decision"]{height:3px}
+ .hour-print-page .hour-undated{font-size:8pt;margin:4pt;padding:2pt}.hour-print-page .hour-ref{font-weight:700}
+ .hour-print-legend,.hour-print-sources{font-size:8pt;line-height:1.35;margin:4pt 0}.hour-print-sources p{margin:2pt 0;overflow-wrap:anywhere;word-break:break-word}.hour-print-sources a{color:var(--ns-accent);overflow-wrap:anywhere;word-break:break-all}
+ .hour-print-page .hour-decision-card{break-inside:avoid;padding:4pt;margin:3pt 0}.hour-print-page .hour-decision-card h4{font-size:10pt}.hour-print-page .hour-decision-card p{font-size:8pt;margin:2pt 0}
+ .hour-print-page .hour-decision-times strong{font-size:9pt}.hour-print-page .hour-status{font-size:8pt}
+}
+.hour-clock-nav{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ns-2);margin:0 0 var(--ns-2);font-size:.82rem;color:var(--ns-ink-2)}
+.hour-clock-nav button{min-height:44px;padding:5px 12px;font-size:.8rem}
