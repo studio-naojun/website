@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validateCatalog, createPlan, addRound, removeRound, moveRank, selectedRounds, buildSchedule, advise, alternatives, difficultyReference, parseSaved, makeManual, validExamDate, timelineBounds, formatStamp} from '../tools/admission-planner-v2/planner-hourly.mjs';
+import {validateCatalog, createPlan, addRound, removeRound, moveRank, selectedRounds, buildSchedule, advise, alternatives, difficultyReference, parseSaved, makeManual, validExamDate, timelineBounds, formatStamp} from '../tools/admission-planner-v2/planner-ampm.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../tools/admission-planner-v2/catalog.json',import.meta.url)));
 const r=(id)=>catalog.rounds.find(x=>x.id===id);
 const add=(p,id)=>addRound(p,r(id),catalog);
@@ -45,8 +45,8 @@ test('unknown result and exact date not converted to arbitrary clock; preparatio
  assert.ok(s.unknowns.some(e=>e.label.includes('試験終了')));
 });
 test('same-day overlap flagged; non-overlap still requires travel check; lower school deadline before desired result flagged',()=>{
- let p=add(add(createPlan(2027),'chuo-1'),'futaba-1');
- assert.ok(advise(p,catalog).some(x=>x.code==='overlap'||x.code==='travel-unknown'));
+ let p=parseSaved(JSON.stringify({...createPlan(2027),selected:['chuo-1','futaba-1'],ranks:['chuo','futaba'],step:3}),catalog);
+ assert.equal(p.step,1);assert.ok(advise(p,catalog).some(x=>x.code==='selection-conflict'));assert.throws(()=>add(add(createPlan(2027),'chuo-1'),'futaba-1'),/午後面接/);
  p=add(add(createPlan(2027),'chuo-1'),'koka-2');
  assert.ok(advise(p,catalog).some(x=>x.code==='travel'));
  p=add(add(createPlan(2027),'chuo-1'),'urawa-1');
@@ -98,7 +98,8 @@ test('school-level later round restriction appears only when selected',()=>{
 });
 test('optional budget item is not an urgent payment risk and date precision unknown stays unknown',()=>{
  const custom={...catalog,rounds:catalog.rounds.map(x=>x.id==='chuo-1'?{...x,events:[{kind:'result',label:'発表',start:'2027-03-15',end:null}]}:x)};
- const p=add(add(createPlan(2027),'chuo-1'),'toin-1a');
+ const p=add(add(createPlan(2027),'chuo-1'),'toin-1p');
+ assert.ok(r('toin-1p').events.some(e=>e.label.includes('学園債')&&e.optional));
  assert.ok(!advise(p,custom).some(a=>a.code==='payment-before-result'&&a.detail.includes('学園債')));
 });
 test('mandatory document pickup before higher preference result must be warned, not only payments',()=>{

@@ -11,18 +11,25 @@
 - `difficulty` は空。学校別偏差値一覧、合格率の推定、他塾からの換算は配布しない。利用しうるのは同じ提供元・年度・回で公開許諾が確認された範囲のみ。公開JS内のデータは秘匿情報ではないため、生の第三者データ・非公開契約データを埋め込まない。利用条件を満たさない場合は日程・期限の助言のみ。
 - 毎年公表・修正された公式日程を確認して日程データを更新する場合は、学校・回・年度・出典・確認日ごとに照合し、更新日の以前/以後で不明範囲が変わることを明示します。
 
+## 2月の試験選択とチャートの開始日
+
+- 2/1〜2/5は日別に午前1回・午後1回を選びます。試験時刻の実重複、午前と午後の時刻順不整合、同時帯、両枠（午後面接含む）や時間帯未確認との併用は選択できません。科目終了だけでは退出時刻・移動時間を保証できないため、午前午後の組合せ候補は未確認点と名目時差を表示します。1月の前受けの選択は従来通りです。
+- 旧保存内容に重複があっても全試験・志望順・出願状況を復元し、自動削除はしません。選択画面で重複理由と削除操作を示し、解消してから順位・計画に進みます。2028年等の手入力でも午前・午後・終日・時間帯未確認を区別します。
+- 週/日/時間目盛りの既定は選択年度の2/1です。1月以前の準備・前受けに戻るボタンと日付移動があり、明示した表示開始日/目盛り/時間別日数をブラウザ内に保持します。2/1以降にイベントがない場合も2/1の空の目盛りを表示します。
+
 ## 時間別の判断チャートと印刷
 
 - 目盛りを「時間別」にすると、選択した1〜3日をJSTの24時間・1時間目盛り（位置は分精度）で表示。発表から次順位校の出願締切を矢印で比較し、同じ学校の後回と、さらに下位校の締切が早い場合も条件付きの枝として示します。出願済みは利用者の明示入力のみ。締切までの時間差は実際の手続完了・交通時間の保証ではありません。120分以内は準備確認の便宜的目安。日付のみ・予定/頃は正確な点にしません。
 - 中央大学附属2027年第2回は公式要項にある2つの受付期間（1/10 0時〜1/24 14時、1/25 0時〜2/3 14時）を時間チャートに分離。元カタログの集約日程は維持し、空白を受付可能と表示しません。
-- 「チャートのみ印刷・PDF」は現在の週/日/時間表示を選び、時間別は表示期間の日ごと、週/日は全期間を適切な日付範囲・行数で分割してA4横ページを作成します。凡例、必要な出典、時刻未確認を含めます。チャート専用版の表紙には入力した模試名・偏差値帯は含めません。従来の「印刷・PDF保存」は週チャートを含む全体版です。公開済みの旧HTMLがキャッシュにある場合も使えるように、旧app.mjs/planner.mjs/planner.cssは旧バイトのまま維持し、新HTMLは新しい物理URLを使います。出願操作・家庭情報の外部送信は行いません。
+- 「チャートのみ印刷・PDF」は現在の週/日/時間表示を選び、時間別は現在の表示期間の日ごと、週/日は現在の開始日から最終予定日までを適切な日付範囲・行数で分割してA4横ページを作成します。凡例、必要な出典、時刻未確認を含めます。チャート専用版の表紙には入力した模試名・偏差値帯は含めません。従来の「印刷・PDF保存」は1月以前の準備を含む全期間の週チャートと全体版で、印刷終了時は元の表示に戻ります。公開済みの旧HTMLがキャッシュにある場合も使えるように、初版・時間別版の旧物理資産を旧バイトのまま維持し、新HTMLは新しい物理URLを使います。出願操作・家庭情報の外部送信は行いません。
 
 ## 実装・検証
 
-`planner-hourly.mjs` は純粋な計画、日程、順位、日単位の2回制限、条件付き手続の比較、手入力の検証・保存復元。代替回はまず比較表示し、本人の明示選択でのみ更新。`app-hourly.mjs` は DOM とローカル保存。`planner.css` と `planner-hourly.css` は共通 NAOJUN Studios tokens と専用ガントを使用。PDF はブラウザの印刷ダイアログから A4 横で保存可能。データの追加・削除を行う外部サービスはありません。
+`planner-ampm.mjs` は純粋な計画、日程、順位、2月の日・時間帯ごとの選択制限、条件付き手続の比較、手入力の検証・保存復元。代替回はまず比較表示し、本人の明示選択でのみ更新。`app-ampm.mjs` は DOM とローカル保存。`hourly-view-ampm.mjs` は時間・専用印刷の表示、`planner.css`、`planner-hourly.css`、`planner-ampm.css` は共通 NAOJUN Studios tokens と専用ガントを使用。PDF はブラウザの印刷ダイアログから A4 横で保存可能。データの追加・削除を行う外部サービスはありません。
 
 ```
-node --test tests/admission-planner-v2.test.mjs tests/admission-planner-hourly.test.mjs
+node --test tests/admission-planner-v2.test.mjs tests/admission-planner-hourly.test.mjs tests/admission-planner-ampm.test.mjs
+PLAYWRIGHT_MODULE=/path/to/playwright PLANNER_CHROMIUM=/path/to/chrome PLANNER_EVIDENCE=/path/to/output node tests/admission-planner-ampm-browser.mjs
 PLAYWRIGHT_MODULE=/path/to/playwright PLANNER_CHROMIUM=/path/to/chrome PLANNER_EVIDENCE=/path/to/output node tests/admission-planner-hourly-browser.mjs
 PLAYWRIGHT_MODULE=/path/to/playwright PLANNER_CHROMIUM=/path/to/chrome PLANNER_EVIDENCE=/path/to/output node tests/admission-planner-v2-browser.mjs
 PLAYWRIGHT_MODULE=/path/to/playwright PLANNER_WEBKIT=1 PLANNER_EVIDENCE=/path/to/output node tests/admission-planner-v2-browser.mjs
