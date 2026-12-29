@@ -93,7 +93,7 @@ class AnalyticsCoverageTest(unittest.TestCase):
     def test_admission_planner_retains_local_only_inputs(self):
         directory = ROOT / "tools/admission-planner-v2"
         html = (directory / "index.html").read_text(encoding="utf-8")
-        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs"))
+        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs"))
         self.assertNotIn("assets/js/main.js", html)
         self.assertNotIn("naojun-metrics.pages.dev", html + script)
         self.assertNotIn("sendBeacon", script)
@@ -112,11 +112,18 @@ class AnalyticsCoverageTest(unittest.TestCase):
             "planner-hourly.css": "8ea75631eaff57038c5c4e3c1082766c446a9257d1298ba7e7339132d682de41",
             "hourly.mjs": "84c8144574da05fae9dc4fbed4fe55f91832a44acb1384c36c803714239eeba6",
             "hourly-view.mjs": "cc4ca4ef3ed252fa3fc0325a9f49ba3f0692d01185e781bfd764e45664a31b90",
+            "app-ampm.mjs": "234aa01d5b7586dba47a9b4b6baf95d36a4a29692820e37c17ccd054d42f46d2",
+            "planner-ampm.mjs": "399dfd0b87560e5ba3bed22e856d7e363e70bafb0d2c2b6003b68ea5580c7970",
+            "hourly-view-ampm.mjs": "9a3ff17a6c605760025aae014d9a4aff364c8027eb47bcd810aabea20a81b959",
+            "planner-ampm.css": "98e49b37250767d3dea66d3b5a6067102985c0b7222eb2d281f10960119108c2",
+            "catalog.json": "66fe5c99cf03d3ab2ad74c6af24d5800d68dd884c730f409bb8b316d798046fd",
         }
         for filename, expected in old.items():
             self.assertEqual(hashlib.sha256((directory / filename).read_bytes()).hexdigest(), expected)
         html = (directory / "index.html").read_text(encoding="utf-8")
-        self.assertIn("./app-ampm.mjs?v=3", html)
+        self.assertIn("./app-expanded.mjs?v=4", html)
+        self.assertNotIn("./app-ampm.mjs?v=", html)
+        self.assertIn("./planner-expanded.mjs?v=4", (directory / "app-expanded.mjs").read_text(encoding="utf-8"))
         self.assertNotIn("./app-hourly.mjs?v=", html)
         self.assertIn("./planner-ampm.css?v=", html)
         self.assertIn("./planner-ampm.mjs?v=3", (directory / "app-ampm.mjs").read_text(encoding="utf-8"))
