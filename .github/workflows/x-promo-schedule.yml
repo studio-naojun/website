@@ -1,0 +1,66 @@
+name: X Promo Schedule (Buffer)
+
+# Schedules up to 3 daily X posts for @naojun_security via Buffer GraphQL API (48h horizon, max 6 queued).
+# Kill switch: content/x-promo-config.json (enabled: false does nothing).
+# Manual runs default to dry-run. mode=clear manually removes only unsent posts created by this workflow.
+on:
+  schedule:
+    - cron: '10 21,9 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        required: true
+        default: dry-run
+        options:
+          - dry-run
+          - schedule
+          - clear
+
+permissions:
+  contents: write
+
+concurrency:
+  group: naojun-x-promo-schedule
+  cancel-in-progress: false
+
+env:
+  X_PROMO_MODE: ${{ github.event_name == 'schedule' && 'schedule' || inputs.mode }}
+
+jobs:
+  promo:
+    if: github.repository == 'studio-naojun/website' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run scheduler unit tests
+        run: node --test scripts/x_promo_schedule.test.mjs
+      - name: Dry-run without secrets
+        if: env.X_PROMO_MODE == 'dry-run'
+        run: node scripts/x_promo_schedule.mjs
+      - name: Run Buffer schedule or clear
+        if: env.X_PROMO_MODE == 'schedule' || env.X_PROMO_MODE == 'clear'
+        env:
+          NAOJUN_BUFFER_API_KEY: ${{ secrets.NAOJUN_BUFFER_API_KEY }}
+        run: node scripts/x_promo_schedule.mjs
+      - name: Persist x-promo state
+        if: always() && (env.X_PROMO_MODE == 'schedule' || env.X_PROMO_MODE == 'clear')
+        shell: bash
+        run: |
+          if git diff --quiet -- content/x-promo-state.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add content/x-promo-state.json
+          git commit -m 'chore(x-promo): update schedule state'
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*2))
+          done
+          exit 1
