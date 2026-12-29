@@ -30,6 +30,8 @@ EXCLUDED_PARTS = {
 
 NO_NETWORK_PROMISE_PAGES = {
     "ai-shiritori/index.html",
+    # Admission plans can reveal a child's educational plans. Keep this route local-only.
+    "tools/admission-planner-v2/index.html",
 }
 
 STRICT_CSP_ISOLATED_PREFIXES = (
@@ -87,6 +89,16 @@ class AnalyticsCoverageTest(unittest.TestCase):
         self.assertNotIn("assets/js/main.js", html)
         self.assertNotIn("naojun-metrics.pages.dev", html)
         self.assertIn("マイクも通信も使いません", html)
+
+    def test_admission_planner_retains_local_only_inputs(self):
+        directory = ROOT / "tools/admission-planner-v2"
+        html = (directory / "index.html").read_text(encoding="utf-8")
+        script = (directory / "app.mjs").read_text(encoding="utf-8")
+        self.assertNotIn("assets/js/main.js", html)
+        self.assertNotIn("naojun-metrics.pages.dev", html + script)
+        self.assertNotIn("sendBeacon", script)
+        self.assertIn("選択内容はこの端末内だけ", html)
+        self.assertIn("localStorage", script)
 
     def test_futurecast_and_contact_preserve_strict_meta_csp(self):
         for path in sorted((ROOT / "futurecast").rglob("index.html")):

@@ -111,6 +111,15 @@
     "featured": false
   },
   {
+    "id": "admission-planner-v2",
+    "title": "Admission Planner 受験日程・手続き",
+    "href": "/tools/admission-planner-v2/",
+    "category": "tool",
+    "status": "無料 / ブラウザ版",
+    "summary": "前受け・2月の併願校を選び、志望順と公式出願・合格発表・手続期限を予定表に。印刷・PDF対応。",
+    "featured": false
+  },
+  {
     "id": "jan",
     "title": "商品横断検索",
     "href": "/tools/jan/",
