@@ -115,13 +115,17 @@
       return r.json();
     });
   }
-  function openSet(n){
-    stopTimer();setNo=n;state=null;trail=null;write(SET_KEY,String(n));renderTabs();
+  function openSet(n,targetQ){
+    stopTimer();setNo=n;state=null;trail=null;if(!targetQ)write(SET_KEY,String(n));renderTabs();
     message("問題を読み込んでいます。");show($("workspaceView"),false);show($("reviewView"),false);show($("resultsView"),false);show($("preparing"),false);show($("tools"),false);
     (cache[n]?Promise.resolve(cache[n]):getJSON("set"+n+".json")).then(function(data){
       cache[n]=data;
       if(n!==setNo)return;
-      CASES=data.cases;BANK=data.questions;state=loadState(n);fit();activate();message("");show($("tools"),true);
+      CASES=data.cases;BANK=data.questions;state=loadState(n);fit();activate();
+      if(targetQ){
+        for(var i=0;i<QS.length;i++){if(QS[i].id===targetQ){state.currentIndex=i;break;}}
+      }
+      message("");show($("tools"),true);
       buildDomainFilter();switchView("workspace");renderAll();
       if(state.mode==="exam"&&!state.examSubmitted)startTimer();
     }).catch(function(e){
@@ -441,8 +445,12 @@
     if(typeof meta.floor==="number")FLOOR=meta.floor;
     var line=meta.pass?onGauge(meta.pass):meta.target;$("gaugeLine").style.left=$("gaugeLabel").style.left=line+"%";
     $("gaugeLabel").textContent=meta.pass?"合格ライン "+meta.pass:"目安 "+meta.target+"%";
+    var params=typeof URLSearchParams==="function"?new URLSearchParams(window.location.search):null;
+    var reqSet=params?Number(params.get("set")):NaN,reqQ=params?Number(params.get("q")):NaN;
+    var hasReqSet=Number.isInteger(reqSet)&&SETS.indexOf(reqSet)>=0;
+    var targetQ=Number.isInteger(reqQ)&&reqQ>0?reqQ:0;
     var last=+read(SET_KEY);
-    openSet(SETS.indexOf(last)>=0?last:SETS[0]);
+    openSet(hasReqSet?reqSet:(SETS.indexOf(last)>=0?last:SETS[0]),targetQ);
   }).catch(function(e){
     if(e.missing)preparing();
     else message("問題を読み込めませんでした。通信を確認して、ページを再読み込みしてください。");
