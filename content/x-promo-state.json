@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T11:41:37.284Z",
-  "lastRunAt": "2026-12-29T11:41:37.284Z",
+  "updatedAt": "2026-12-29T12:04:08.237Z",
+  "lastRunAt": "2026-12-29T12:04:08.237Z",
   "lastMode": "schedule",
   "enabled": true,
   "items": [
@@ -17,11 +17,11 @@
       "text": "AI開発・セキュリティ日報（2026年12月28日号）を公開しています。PyPI「adalflow」1.1.5〜1.1.13の悪性配布（P0）、Vim端末版・Adminer・Kerasの重大脆弱性とClaude・Cloudflare障害の確認手順を整理しました。\nhttps://naojun.jp/ai-dev/daily/2026-12-28/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_aidev",
       "textSha256": "5dc86bb742b338b37c414341d8cde69b14538bc3ea04cb21dfcd48d1af992449",
       "bufferPostId": "6b339c723dd7e557e416d8bd",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2026-12-29T12:00:21.495Z",
+      "permalink": "https://x.com/1907937807798251525/status/2137881403857535009",
       "reason": null,
-      "updatedAt": "2026-12-29T11:41:37.284Z"
+      "updatedAt": "2026-12-29T12:04:08.237Z"
     },
     {
       "id": "xp_20261230_0740_morning_works",
@@ -39,7 +39,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-29T11:41:37.284Z"
+      "updatedAt": "2026-12-29T12:04:08.237Z"
     },
     {
       "id": "xp_20261230_1215_noon_cert",
@@ -57,7 +57,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-29T11:41:37.284Z"
+      "updatedAt": "2026-12-29T12:04:08.237Z"
     },
     {
       "id": "xp_20261230_2100_night_claude",
@@ -75,7 +75,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-29T11:41:37.284Z"
+      "updatedAt": "2026-12-29T12:04:08.237Z"
     },
     {
       "id": "xp_20261231_0740_morning_works",
@@ -93,7 +93,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-29T11:41:37.284Z"
+      "updatedAt": "2026-12-29T12:04:08.237Z"
     },
     {
       "id": "xp_20261231_1215_noon_cert",
@@ -111,7 +111,25 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-29T11:41:37.284Z"
+      "updatedAt": "2026-12-29T12:04:08.237Z"
+    },
+    {
+      "id": "xp_20261231_2100_night_claude",
+      "slot": "21:00",
+      "lane": "claude",
+      "dueAt": "2026-12-31T12:00:00.000Z",
+      "url": "https://naojun.jp/claude-cert/ccar-f/?set=1&q=7&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
+      "canonicalPath": "/claude-cert/ccar-f/",
+      "sourceKey": "question:ccar-f:set1:q7",
+      "questionKey": "ccar-f:1:7",
+      "text": "【CCAR-F 非公式練習問題】\n3つのMCP serverが、注文日をUnix時刻、ISO 8601、「2=発送済」のような数値コードなど、別々の形で返します。agentは返品期限の計算を時々誤ります。2つのserverは他社製で変更できず、toolは今後も増える予定です。最も適切な対処はどれですか。\nhttps://naojun.jp/claude-cert/ccar-f/?set=1&q=7&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
+      "textSha256": "8e1ae9fa0a442150c23b5d927abe64518e63d99f94ea7c45033503b411a3cb8e",
+      "bufferPostId": "6b33a1b920d34eac6483075f",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2026-12-29T12:04:08.237Z"
     }
   ],
   "usedTextSha256": [
@@ -120,12 +138,14 @@
     "bd832c74999b2d96ec432f6893066122d24ffbb049fc318a820655b30a51d3d2",
     "f835cf6b9e04c970a20a42c17702576f48b7f6eca01744d0f4b36ca773ceb137",
     "9729b5213907e91a90c77f472f909fda5097c201abdb2378768fe382889ffa0f",
-    "441ff0a738a082cb27bc0c898392098624a53a823628bd3c2a949d8df4fc1bd6"
+    "441ff0a738a082cb27bc0c898392098624a53a823628bd3c2a949d8df4fc1bd6",
+    "8e1ae9fa0a442150c23b5d927abe64518e63d99f94ea7c45033503b411a3cb8e"
   ],
   "usedQuestionKeys": [
     "genai-leader:1:2",
     "ccao-f:1:3",
-    "genai-leader:2:1"
+    "genai-leader:2:1",
+    "ccar-f:1:7"
   ],
   "usedCatalogIds": [
     "aidev_daily_2026_12_28",
