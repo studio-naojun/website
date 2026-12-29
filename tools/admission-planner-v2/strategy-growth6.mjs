@@ -38,7 +38,7 @@ function upperGap(d){
 export function strategyDetails(g){
  const target='この試験の出願締切：'+stamp(g.deadline,g.deadlineApproximate)+'。'+statusNames[g.status];
  const a=g.upper.map(d=>{const deadlines=d.deadlines.length?d.deadlines.map(e=>stamp(e.end,e.approximate)).join('・'):'未確認';return (d.sameSchool?'同校別回：':d.fromRank+'位：')+d.fromSchool+' '+d.fromRound+' の出願締切 '+deadlines+'／発表 '+stamp(d.result,d.resultApproximate)+'（'+upperGap(d)+'）。';});
- const extra=g.windows.length>1?['この試験の受付は別窓口：'+g.windows.map(w=>stamp(w.start)+'〜'+stamp(w.end)+(w.windowNote?'（'+w.windowNote+'）':'')).join('／')+'。間の空白は受付できません。']:[];
+ const extra=g.windows.length>1?['この試験の受付期間は別窓口：'+g.windows.map(w=>stamp(w.start)+'〜'+stamp(w.end)+(w.windowNote?'（'+w.windowNote+'）':'')).join('／')+'。間の空白は受付できません。']:[];
  if(g.otherHigher.length)extra.push('ほかの上位結果も確認：'+g.otherHigher.map(x=>x.school+' '+x.round+' '+stamp(x.start,x.approximate)).join('／')+'。');
  if(g.status==='entered')extra.push('出願済みの入力です。再出願は不要、受験票・必要書類を確認してください。');
  else if(g.kind==='advance')extra.push('上位校の結果を待つと間に合いません。併願する場合はそれぞれの締切までに先に出願してください。');
