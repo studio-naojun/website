@@ -6,6 +6,10 @@ const browser=await (process.env.PLANNER_WEBKIT?webkit:chromium).launch({headles
 const name=(s,w)=>(process.env.PLANNER_WEBKIT?'webkit-':'')+s+'-'+w+'.png';
 try{for(const w of process.env.PLANNER_ONLY_WIDTH?[Number(process.env.PLANNER_ONLY_WIDTH)]:process.env.PLANNER_WEBKIT?[390,1440]:[320,390,430,768,1024,1440]){
  const ctx=await browser.newContext({viewport:{width:w,height:900},reducedMotion:'reduce'}),page=await ctx.newPage(),errors=[],outside=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',r=>{if(!r.request().url().startsWith(base)||r.request().method()!=='GET'){outside.push(r.request().url());return r.abort()}return r.continue()});
+ // The old per-day hourly UI is now a cache-compatibility regression. The current
+ // continuous hourly entry is covered by admission-planner-continuous-browser.mjs.
+ const cached249=fs.readFileSync(path.join(root,'tests/fixtures/admission-planner-pr249.html.fixture'),'utf8');
+ await page.route(url,r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:cached249}));
  const fit=async()=>{assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+w);assert.deepEqual(errors,[]);assert.deepEqual(outside,[])};
  const shot=async(s)=>{if(evidence)await page.screenshot({path:path.join(evidence,name(s,w)),fullPage:true})};
  const pick=async(day,q,id)=>{const data=JSON.parse(fs.readFileSync(path.join(root,'tools/admission-planner-v2/catalog.json'))),r=data.rounds.find(x=>x.id===id);const d=page.locator('[data-day="'+day+'"]');if((await d.count())===1)await d.click();else await page.locator('[data-day="'+day+'"][data-slot="'+r.slot+'"]').click();await page.locator('#school-search').fill(q);await page.locator('[data-round="'+id+'"]').click()};
