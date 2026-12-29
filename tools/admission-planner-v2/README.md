@@ -63,7 +63,7 @@ python scripts/design-integrity.py
 ```
 Browser tests start a local ephemeral server, prevent external requests, use synthetic plan selections and no real family data. 2028 manual entries are test fixtures only. For new content, inspect issue corrections and official source, compare existing and intended data, check both browsers, actual print PDF. Follow site promotion runbook; the release itself never sends user selections, and public searches or media actions are not performed by this tool.
 
-時間別の現行実装は `continuous-hourly-growth7.mjs`（純粋投影）と `continuous-view-growth7.mjs`（同一行プロット・詳細表示・印刷）、`app-growth8-integrated.mjs` と `planner-continuous.css` を使用します。新しいbrowser検証は `tests/admission-planner-continuous-browser.mjs`。旧日別ボタン版は `tests/fixtures/admission-planner-pr249.html.fixture` と旧物理assetのキャッシュ互換試験として保持します。
+時間別の現行実装は `continuous-hourly-growth8.mjs`（純粋投影）と `continuous-view-growth8.mjs`（同一行プロット・詳細表示・印刷）、`app-growth9-chart-detail.mjs` と `planner-continuous-v2.css` を使用します。試験の印は確認済みの開始〜終了を示し、実時間幅の横棒を文字ラベルの下に分離して両端まで可視化します。日付のみ・未確認・予定の時刻は精密な試験棒と混同しません。マウスとタップ・キーボードは白い詳細表示だけを使い、ブラウザ標準titleの二重表示を避けます。新しいbrowser検証は `tests/admission-planner-continuous-browser.mjs`。旧日別ボタン版は `tests/fixtures/admission-planner-pr249.html.fixture` と旧物理assetのキャッシュ互換試験として保持します。
 
 ## 2027年度の候補表示順（公開候補・要利用範囲確認）
 

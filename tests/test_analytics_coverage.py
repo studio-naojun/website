@@ -93,7 +93,7 @@ class AnalyticsCoverageTest(unittest.TestCase):
     def test_admission_planner_retains_local_only_inputs(self):
         directory = ROOT / "tools/admission-planner-v2"
         html = (directory / "index.html").read_text(encoding="utf-8")
-        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs", "app-growth.mjs", "app-growth2.mjs", "app-growth3.mjs", "planner-growth3.mjs", "hourly-growth2.mjs", "hourly-growth3.mjs", "planner-growth.mjs", "app-growth4.mjs", "planner-growth4.mjs", "hourly-growth4.mjs", "app-growth5.mjs", "flow-growth5.mjs", "readings-growth5.mjs", "app-growth6.mjs", "app-growth8-integrated.mjs", "continuous-hourly-growth7.mjs", "continuous-view-growth7.mjs", "slot-reference-growth7.mjs", "strategy-growth6.mjs", "hourly-view-strategy.mjs"))
+        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs", "app-growth.mjs", "app-growth2.mjs", "app-growth3.mjs", "planner-growth3.mjs", "hourly-growth2.mjs", "hourly-growth3.mjs", "planner-growth.mjs", "app-growth4.mjs", "planner-growth4.mjs", "hourly-growth4.mjs", "app-growth5.mjs", "flow-growth5.mjs", "readings-growth5.mjs", "app-growth6.mjs", "app-growth8-integrated.mjs", "app-growth9-chart-detail.mjs", "continuous-hourly-growth8.mjs", "continuous-view-growth8.mjs", "continuous-hourly-growth7.mjs", "continuous-view-growth7.mjs", "slot-reference-growth7.mjs", "strategy-growth6.mjs", "hourly-view-strategy.mjs"))
         self.assertNotIn("assets/js/main.js", html)
         self.assertNotIn("naojun-metrics.pages.dev", html + script)
         self.assertNotIn("sendBeacon", script)
@@ -128,6 +128,12 @@ class AnalyticsCoverageTest(unittest.TestCase):
             "catalog-growth2.json": "453706d73a3e68a43ce55ac832963bfec2d5c8b9f366c0abea16b10ef2442613",
             "hourly-growth2.mjs": "82dba99ec7ed68e6d0bbee248e87510ffc4876d133b1bb1ee471425707cbc386",
             "planner-expanded.mjs": "43874bb0e31790e040df0f780f89f73bc948dd201f89109647b9d160b59acc24",
+            "app-growth8-integrated.mjs": "9df103dcd87aa832e6576eec84c3895f800d83252692fa18085f1dee159f30cd",
+            "continuous-view-growth7.mjs": "40241eea1c3db7ae34962df455d952a7289b4a40e276a1f594cd8ea06c5723ff",
+            "continuous-hourly-growth7.mjs": "2ce744593a071cca03f3dab3b631db367a4cacfe2e94936bef99de6c8bc1bf05",
+            "planner-continuous.css": "829f222a45ea539f292bae750c6a66e614ddf82853d450c23b55aa2e7f2b50bc",
+            "slot-reference-growth7.mjs": "91fe2227a7e3ba9a22068507d47e57a4eb7dd831dcd3ae62036224100b1cc8ec",
+            "slot-reference-index-growth7.json": "f7c2d3c6d2f56e0f2213b66ce7c2a1703257d00e610c69abb59a6d7592845ecc",
             "app-growth6.mjs": "4f07cd1b0d248c9cc436c69420e612ef7d2caac572be53a1f125b7c38abef5e7",
             "app-growth5.mjs": "47184d5a211a2dfd2a652bd0a9525cf3b4e255d460c1755bcebdefbe2c13a66f",
             "flow-growth5.mjs": "9832e4397c28d33c79d3e405183ef1d3780b3c6737c6ac04b5f2fafc97c54f99",
@@ -136,7 +142,7 @@ class AnalyticsCoverageTest(unittest.TestCase):
         for filename, expected in old.items():
             self.assertEqual(hashlib.sha256((directory / filename).read_bytes()).hexdigest(), expected)
         html = (directory / "index.html").read_text(encoding="utf-8")
-        self.assertIn("./app-growth8-integrated.mjs?v=12", html)
+        self.assertIn("./app-growth9-chart-detail.mjs?v=13", html)
         self.assertIn("./planner-strategy.css?v=", html)
         self.assertNotIn("./app-ampm.mjs?v=", html)
         self.assertIn("./planner-growth.mjs?v=5", (directory / "app-growth.mjs").read_text(encoding="utf-8"))
