@@ -73,12 +73,13 @@
     <div class="planner-picker">
      <section class="planner-search-panel" aria-labelledby="picker-title">
       <div class="planner-sectionhead"><div><h3 class="ns-h3" id="picker-title">前受け候補</h3><p id="picker-subtitle" class="ns-meta"></p></div></div>
-      <label class="planner-search-label" for="school-search">学校名・地域で絞り込む</label>
+      <label class="planner-search-label" for="school-search">学校名・地域で絞り込む</label><p class="planner-note">未掲載の学校も追加できます。学校の募集要項で日付・時刻を確認して手入力してください。</p>
+      <details class="planner-note"><summary>公式募集要項の一覧から学校を探す</summary><p>各自治体の募集一覧は公表時点の情報です。変更がある場合は各校の最新案内を優先してください。</p><ul><li><a href="https://www.metro.tokyo.lg.jp/ja/information/press/2026/10/2026100712" target="_blank" rel="noopener noreferrer">東京都 2027年度私立中学校募集一覧</a></li><li><a href="https://www.pref.kanagawa.jp/docs/v3e/prs/r3416067.html" target="_blank" rel="noopener noreferrer">神奈川県 2027年度募集一覧</a></li><li><a href="https://www.pref.saitama.lg.jp/a0204/nyuusiyoukou.html" target="_blank" rel="noopener noreferrer">埼玉県 私立学校入試要項</a></li><li><a href="https://www.pref.chiba.lg.jp/gakuji/press/2026/r9boshuuyoukou.html" target="_blank" rel="noopener noreferrer">千葉県 2027年度募集一覧</a></li></ul></details>
       <input class="ns-input planner-search" id="school-search" type="search" placeholder="例：中央大学、共学、東京" maxlength="80" autocomplete="off">
       <div id="jan-date-row"><label for="jan-date">1月の日付</label><select id="jan-date" class="ns-input"></select></div>
       <div id="candidate-list" class="planner-list" aria-label="試験候補"></div>
       <p class="planner-note">この一覧にない学校・未発表の年度は、手元の募集要項を見て追加できます。</p>
-      <button id="manual-open" class="ns-btn ns-btn--line" type="button">学校・日程を手入力</button>
+      <button id="manual-open" class="ns-btn ns-btn--line" type="button">この日・枠の学校を手入力</button>
      </section>
      <aside class="planner-selection" aria-labelledby="selection-title">
       <div class="planner-sectionhead"><div><h3 class="ns-h3" id="selection-title">選択した試験</h3><p class="ns-meta" id="selection-count"></p></div></div>
@@ -159,6 +160,6 @@
 <div class="ns-footer__end footer-inner"><span>© <span data-year>2026</span> NAOJUN STUDIOS</span><a href="#main">ページの先頭へ</a></div>
 </div></footer>
  <script src="/assets/js/studio.js?v=20261225c" defer></script>
- <script type="module" src="./app-ampm.mjs?v=3"></script>
+ <script type="module" src="./app-expanded.mjs?v=4"></script>
 </body>
 </html>
