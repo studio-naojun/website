@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "enabled": false,
+  "enabled": true,
   "account": "naojun_security",
   "timezone": "Asia/Tokyo",
   "horizonHours": 48,
