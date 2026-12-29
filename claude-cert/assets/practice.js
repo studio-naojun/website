@@ -10,13 +10,14 @@
   var setNo=1,CASES=[],BANK=[],QS=[],state=null,cache={},timerId=null,lastTick=0,view="workspace",modalCallback=null;
   var trail=null; // 不正解だけを見直す間の {list:問の位置, domain:分野}。通常はnull
   var frozen=false;
+  var previewExam=false; // 問へのリンクから保存中の模試を変更せずに試す一時練習
   var premiseOpen=window.innerWidth>=960;
 
   function $(id){return document.getElementById(id);}
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
   function show(node,on){node.classList.toggle("hidden",!on);}
   function read(key){try{return window.localStorage.getItem(key);}catch(e){return null;}}
-  function write(key,value){if(frozen)return;try{window.localStorage.setItem(key,value);}catch(e){}}
+  function write(key,value){if(frozen||previewExam)return;try{window.localStorage.setItem(key,value);}catch(e){}}
   function storageKey(n){return SET_KEY+n+STATE_SUFFIX;}
   function setLabel(){return SETS.length>1?"第"+setNo+"回":"この問題集";}
 
@@ -93,10 +94,10 @@
     if(SETS.length<2)return;
     if(!box.children.length)SETS.forEach(function(n){
       var b=el("button","tb","第"+n+"回");b.type="button";b.dataset.set=n;b.appendChild(el("small"));
-      b.addEventListener("click",function(){openSet(n);});box.appendChild(b);
+      b.addEventListener("click",function(){if(previewExam&&n===setNo)return;openSet(n);});box.appendChild(b);
     });
     Array.prototype.forEach.call(box.children,function(b){
-      var n=+b.dataset.set,s=n===setNo&&state?state:loadState(n);
+      var n=+b.dataset.set,s=n===setNo&&state&&!previewExam?state:loadState(n);
       var count=Object.keys(s.selections).filter(function(k){return s.selections[k].length;}).length;
       b.setAttribute("aria-pressed",String(n===setNo));
       b.querySelector("small").textContent=count?count+"/"+(s.mode==="exam"?EXAM_ITEMS:TOTAL):"";
@@ -116,16 +117,22 @@
     });
   }
   function openSet(n,targetQ){
-    stopTimer();setNo=n;state=null;trail=null;if(!targetQ)write(SET_KEY,String(n));renderTabs();
+    stopTimer();setNo=n;state=null;trail=null;previewExam=false;if(!targetQ)write(SET_KEY,String(n));renderTabs();
+    $("btnModeExam").textContent="模試（"+META.minutes+"分）";
     message("問題を読み込んでいます。");show($("workspaceView"),false);show($("reviewView"),false);show($("resultsView"),false);show($("preparing"),false);show($("tools"),false);
     (cache[n]?Promise.resolve(cache[n]):getJSON("set"+n+".json")).then(function(data){
       cache[n]=data;
       if(n!==setNo)return;
-      CASES=data.cases;BANK=data.questions;state=loadState(n);fit();activate();
+      CASES=data.cases;BANK=data.questions;state=loadState(n);
+      // 問へのリンクは模試再開の意思表示ではない。先に別の一時練習を作り、タイマーと保存を止める。
+      previewExam=!!targetQ&&state.mode==="exam"&&!state.examSubmitted;
+      if(previewExam)state=blank("practice");
+      fit();activate();
       if(targetQ){
         for(var i=0;i<QS.length;i++){if(QS[i].id===targetQ){state.currentIndex=i;break;}}
       }
-      message("");show($("tools"),true);
+      message(previewExam?"保存中の模試は変更していません。リンク先を記録しない練習として表示しています。「模試を再開」で続きから再開できます。":"");show($("tools"),true);
+      if(previewExam)$("btnModeExam").textContent="模試を再開";
       buildDomainFilter();switchView("workspace");renderAll();
       if(state.mode==="exam"&&!state.examSubmitted)startTimer();
     }).catch(function(e){
@@ -179,6 +186,7 @@
 
   function setMode(mode){
     if(!state||state.mode===mode)return;
+    if(previewExam&&mode==="exam"){openSet(setNo);return;}
     var text=mode==="exam"
       ?setLabel()+"の解答をリセットして、模試（"+EXAM_ITEMS+"問・"+META.minutes+"分・一括採点）を始めます。"+(DRAW?"\n"+CASES.length+"つのシナリオから"+DRAW+"つを無作為に選びます。":"")
       :"練習モードに切り替えます。"+setLabel()+"の解答はリセットされます。";
