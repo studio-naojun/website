@@ -4,6 +4,7 @@
 試験を足すときは cert/data/<code>/meta.json と set1.json〜 を置くだけで、このfileは直さない。
 問題data の差し替えだけなら実行は不要（問数や回数が変わるときは実行する）。手順は docs/CERT-GUIDE.md。
 """
+import hashlib
 import json
 from pathlib import Path
 
@@ -66,6 +67,15 @@ def practice(c):
     if not passing:note=f'本番は合否だけが通知され、合格点は公表されていません。正答率{m["target"]}%は、このサイトで決めた目安です。'
     attrs=f' data-share-url="{URL}{c}/" data-share-name="{e(NAME)}" data-campaign="{CAMPAIGN}"'
     body=cc.practice_body(c,m,facts,details,score,note,prep=out_link(m['guideUrl'],'公式の学習ガイド',' class="btn btn--main"'),attrs=attrs)
+    # A fully published set bank can be temporarily unreachable. A 404 on that
+    # page is not proof of an unreleased exam. Preserve the shared placeholder
+    # for genuinely not-yet-published banks and every Claude page.
+    if all((SITE/'data'/c/f'set{n}.json').is_file() for n in m['sets']):
+        before=f'<h2>{code}の問題は準備中です</h2><p>公開までは、公式ガイドの出題範囲と例題から始めてください。</p>'
+        after='<h2>問題を読み込めませんでした。</h2><p>再読み込みするか、公式ガイドで出題範囲をご確認ください。</p>'
+        assert body.count(before)==1
+        body=body.replace(before,after,1)
+
     faq=[(f'{m["code"]}の練習問題は何問ありますか？',f'{sets}回分・計{n}問あります。{mock}を目安にした模試モードと、1問ずつ全選択肢の解説を読める練習モードを無料・登録不要で使えます。'),
          (f'{m["code"]}の問題は公式の試験問題ですか？',f'いいえ、NAOJUN STUDIOSによる非公式の対策教材です。{m["vendorName"]}とは関係なく、実際の試験問題ではありません。公開されている出題範囲に合わせてAIで作成し別のAIで点検していますが、人の専門家の監修は受けておらず合格を保証しません。')]
     return cc.page(c,f'{m["code"]} 練習問題{n}問と模試（無料・非公式）｜{NAME}',
@@ -101,6 +111,44 @@ def claude_card():
     return (f'<ul class="picks">{li}</ul>'
             f'<p class="vendor__more"><a class="btn" href="/claude-cert/">5つの試験の比較と学習の進め方（全{total:,}問）</a></p>')
 
+def study_resume():
+    # Derive the read-only index from the same metadata as the existing practice
+    # engine. This is a conditional landing panel; no questions/answers in its data.
+    exams=[]
+    for c,m,base in [(c,m,'cert') for c,m in EXAMS.items()]+[(c,cc.META[c],'claude-cert') for c in cc.CODES]:
+        total=sum(d['count'] for d in m['domains'])
+        draw=m['draw'] if m['mode']=='scenario-draw' else 0
+        sizes={}
+        for n in m['sets']:
+            source=ROOT/base/'data'/c/f'set{n}.json'
+            if not source.is_file():
+                sizes[n]=None  # still preparing: do not invent a resume destination
+                continue
+            questions=json.loads(source.read_text(encoding='utf-8'))['questions']
+            # Publish only structural sizes already present in the bank, never
+            # the questions/answers themselves. Missing/unfamiliar structures
+            # are not counted by the landing. The practice pages remain intact.
+            valid=len(questions)==total and all(q['id']==i and len(q['options']) in (4,5) for i,q in enumerate(questions,1))
+            if draw:
+                valid=valid and total==m['cases']*m['perCase'] and all(q['case']==1+(i-1)//m['perCase'] for i,q in enumerate(questions,1))
+            sizes[n]=''.join(str(len(q['options'])) for q in questions) if valid else None
+        exams.append({'code':c,'label':m['code'],'href':f'/{base}/{c}/','sets':m['sets'],
+                      'practiceTotal':total,'examTotal':draw*m['perCase'] if draw else total,
+                      'cases':m['cases'],'draw':draw,'seconds':m['minutes']*60,'optionSizes':sizes})
+    config=e(json.dumps(exams,ensure_ascii=False,separators=(',',':')))
+    return f'''<section id="study-resume" class="study-resume" aria-labelledby="study-resume-title" data-exams="{config}" hidden>
+<div class="study-resume__head"><div class="study-resume__heading"><h2 id="study-resume-title">このブラウザの学習の続き</h2><a href="#cert-provider-map">試験一覧へ ↓</a></div><p class="note">保存された記録から再開できます。選択のある問題数で、正答数ではありません。記録はこのブラウザ内だけに保存されます。</p></div>
+<ul class="study-resume__list" hidden></ul><p id="study-resume-status" class="note study-resume__status" role="status" hidden></p>
+</section>'''
+
+def resume_assets(page):
+    # Independent physical filenames: older HTML and shared practice assets
+    # are unchanged and cannot depend on the new landing markup.
+    def version(name):return hashlib.sha256((SITE/'assets'/name).read_bytes()).hexdigest()[:8]
+    css='study-resume-v1.css';js='study-resume-v1.js'
+    extra=f'<link rel="stylesheet" href="/cert/assets/{css}?v={version(css)}">\n<script src="/cert/assets/{js}?v={version(js)}" defer></script>\n'
+    return page.replace('</head>',extra+'</head>',1)
+
 def portal():
     claude=sum(cc.bank(c) for c in cc.CODES)
     total=claude+sum(bank(m) for m in EXAMS.values())
@@ -131,7 +179,8 @@ def portal():
 <div class="hero__text"><h1>認定試験の対策を、<em>解いて確かめる</em>。</h1>
 <p>AIの認定試験の、日本語の練習問題サイトです。いま{count}試験・{total:,}問。公開されている出題範囲に合わせて作り、すべての選択肢に解説がつきます。無料、登録不要です。試験は順次増やします。</p>
 <p class="hero__limit">非公式のサイトです。実際の試験問題は含みません。</p></div>
-<div class="map"><div class="map__head"><h2>どの試験を受けますか</h2><p class="note">提供元を選んでください。</p></div>
+{study_resume()}
+<div class="map" id="cert-provider-map"><div class="map__head"><h2>どの試験を受けますか</h2><p class="note">提供元を選んでください。</p></div>
 <div class="map__nodes">{nodes}</div></div>
 </div></section>
 {sections}<section class="sec wrap" id="study"><h2>学習の進め方</h2><ol class="steps">{ol}</ol></section>
@@ -146,10 +195,10 @@ def portal():
     faq=[('どの認定試験に対応していますか？',f'{"、".join(m["code"]+"（"+m["name"]+"）" for m in EXAMS.values())}と、Claude認定試験の5試験です。非公式の練習問題を計{total:,}問公開しています。'),
          ('無料で使えますか？','はい、無料・登録不要です。解答の履歴はお使いのブラウザ内のみに保存されます。'),
          ('公式の問題ですか？','いいえ。NAOJUN STUDIOSによる非公式の教材で、実際の試験問題は含みません。問題と解説はAI作成・別AI点検で、人の専門家の監修は受けていません。')]
-    return cc.page('',f'{NAME}｜{names}の無料練習問題{total:,}問',
+    return resume_assets(cc.page('',f'{NAME}｜{names}の無料練習問題{total:,}問',
                    f'{names}の非公式対策サイト。計{total:,}問の日本語練習問題と模試、全選択肢の解説を無料・登録不要で公開。',
-                   ['site.css','hub.css'],body,['hub.js'],faq=faq,about=['認定試験',*(m['code'] for m in EXAMS.values()),'Claude認定試験'],
-                   site=site([('all','/cert/','すべて'),*[(c,f'/cert/{c}/',m['code']) for c,m in EXAMS.items()],('claude','/claude-cert/','Claude')]))
+                   ['site.css','hub.css'],body,[],faq=faq,about=['認定試験',*(m['code'] for m in EXAMS.values()),'Claude認定試験'],
+                   site=site([('all','/cert/','すべて'),*[(c,f'/cert/{c}/',m['code']) for c,m in EXAMS.items()],('claude','/claude-cert/','Claude')])))
 
 def main():
     cc.main()

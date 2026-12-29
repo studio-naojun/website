@@ -408,6 +408,8 @@ def build_feed(entries: list[dict[str, str]], updated_at: str) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">',
         "  <title>NAOJUN STUDIOS updates</title>",
+        # RFC 4287 author metadata at feed level covers entries without an author.
+        "  <author><name>NAOJUN STUDIOS</name></author>",
         f"  <id>{SITE_URL}/feed.xml</id>",
         f'  <link rel="self" href="{SITE_URL}/feed.xml"/>',
         f'  <link rel="alternate" href="{SITE_URL}/"/>',
@@ -416,6 +418,11 @@ def build_feed(entries: list[dict[str, str]], updated_at: str) -> str:
     ]
     for item in entries[:50]:
         published = item["published_at"]
+        raw_published = item.get("first_published_at") or published
+        # Keep the original publication distinct from issue date and correction.
+        # Date-only source values use the existing JST day-start encoding; this
+        # does not assert that publication was observed at midnight.
+        first_published = raw_published if "T" in raw_published else raw_published + "T00:00:00+09:00"
         raw_updated = item.get("updated_at", "")
         updated = raw_updated if "T" in raw_updated else (raw_updated or published) + "T00:00:00+09:00"
         rows.extend(
@@ -425,7 +432,7 @@ def build_feed(entries: list[dict[str, str]], updated_at: str) -> str:
                 f"    <id>{html.escape(item['url'])}</id>",
                 f'    <link href="{html.escape(item["url"], quote=True)}"/>',
                 f"    <updated>{html.escape(updated)}</updated>",
-                f"    <published>{html.escape(updated)}</published>",
+                f"    <published>{html.escape(first_published)}</published>",
                 f'    <category term="{html.escape(item["section"])}"/>',
                 f"    <summary>{html.escape(item['summary'])}</summary>",
                 "  </entry>",
