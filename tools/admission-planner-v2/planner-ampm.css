@@ -1,0 +1,21 @@
+/* February exam slots and date navigation use the existing Studio tokens. */
+.planner-slot-days{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--ns-2);border:0;margin-bottom:var(--ns-2)}
+.planner-slot-days .planner-jan-card,.planner-slot-card{border:1px solid var(--ns-rule);min-width:0;background:var(--ns-paper)}
+.planner-slot-days .planner-jan-card{display:flex;flex-direction:column;justify-content:center;align-items:start;padding:var(--ns-3);min-height:100%}
+.planner-slot-days .planner-jan-card[aria-pressed="true"]{background:var(--ns-accent);color:var(--ns-paper)}
+.planner-slot-card{display:flex;flex-direction:column;min-width:0}
+.planner-slot-card h4{font-size:1rem;font-weight:700;padding:6px 9px;margin:0;border-bottom:1px solid var(--ns-rule);background:var(--ns-surface)}
+.planner-slot-button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;flex:1;min-width:0;min-height:64px;padding:7px 9px;font:inherit;text-align:left;color:var(--ns-ink);background:var(--ns-paper);border:0;border-top:1px solid var(--ns-rule);cursor:pointer;overflow-wrap:anywhere;line-height:1.35}
+.planner-slot-button:first-of-type{border-top:0}.planner-slot-button strong{font-weight:700;font-size:.92rem}.planner-slot-button small{font-size:.75rem;color:var(--ns-ink-2)}
+.planner-slot-button[data-slot-state="filled"]{border-left:3px solid var(--ns-accent);padding-left:6px}.planner-slot-button[data-slot-state="conflict"]{border-left:3px solid #a33123;background:#fff4f0;padding-left:6px}
+.planner-slot-button[aria-pressed="true"]{background:var(--ns-accent);color:var(--ns-paper);box-shadow:inset 0 0 0 2px var(--ns-accent-2)}.planner-slot-button[aria-pressed="true"] small{color:var(--ns-paper)}
+.planner-slot-button:focus-visible{outline:3px solid var(--ns-accent);outline-offset:2px;position:relative;z-index:1}
+.planner-selection-warning{border:1px solid #a33123;border-left:4px solid #a33123;background:#fff4f0;color:var(--ns-ink);padding:var(--ns-4);margin:var(--ns-3) 0;overflow-wrap:anywhere;line-height:1.55}
+.planner-selection-warning h3{font-weight:700;font-size:1.05rem;color:#a33123;margin:0 0 var(--ns-2)}.planner-selection-warning p{margin:0 0 var(--ns-2)}.planner-selection-warning ul{margin:0;padding-left:1.2em}
+.planner-item .planner-block-reason{color:#a33123;font-weight:600;line-height:1.5;margin-top:6px}.slot-rule{margin-top:0}
+.chart-date-controls{display:flex;flex-wrap:wrap;align-items:end;gap:var(--ns-3);padding:var(--ns-3);background:var(--ns-surface);border:1px solid var(--ns-rule);margin-bottom:var(--ns-3)}
+.chart-date-controls label{display:grid;gap:4px;font-size:.85rem;font-weight:600;min-width:0}.chart-date-controls input{width:100%;min-width:0}
+.chart-date-buttons,.hour-date-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ns-2);min-width:0}.chart-date-buttons button,.hour-date-buttons button{min-height:48px}.chart-date-controls p{width:100%;font-size:.85rem;font-weight:600;margin:0}
+@media(max-width:959px){.planner-slot-days{grid-template-columns:repeat(3,minmax(0,1fr))}.planner-slot-days .planner-jan-card{border:1px solid var(--ns-rule)}}
+@media(max-width:520px){.planner-slot-days{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.planner-slot-button{min-height:54px;padding:6px 8px}.planner-slot-card h4{padding:5px 8px}.planner-slot-button small{font-size:.75rem}.chart-date-controls label{width:100%}.chart-date-buttons button,.hour-date-buttons button{padding:6px 9px;font-size:.85rem}.planner-selection-warning{padding:var(--ns-3)}}
+.planner-travel-warning{padding:var(--ns-3);border-left:3px solid #806000;background:#fff9eb;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere;margin-bottom:var(--ns-3)}.planner-travel-warning h4{margin:0;font-weight:700;color:#674c00}.planner-travel-warning p{margin:5px 0 0;color:var(--ns-ink-2)}

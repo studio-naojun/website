@@ -28,9 +28,9 @@ try{
   async function shot(name){if(evidence)await page.screenshot({path:path.join(evidence,(process.env.PLANNER_WEBKIT?'webkit-':'')+name+'-'+width+'.png'),fullPage:true})}
   await page.goto(url);await page.locator('#planner-ready').waitFor();if(evidence)await page.screenshot({path:path.join(evidence,(process.env.PLANNER_WEBKIT?'webkit-':'')+'initial-'+width+'.png')});await page.selectOption('#provider','yotsuya');await page.selectOption('#band','50-54');
   await page.locator('[data-day="jan"]').click();await page.locator('#school-search').fill('浦和明の星');await page.locator('[data-round="urawa-1"]').click();
-  await page.locator('[data-day="2027-02-01"]').click();await page.locator('#school-search').fill('中央大学');await page.locator('[data-round="chuo-1"]').click();
-  await page.locator('#school-search').fill('晃華');await page.locator('[data-round="koka-2"]').click();
-  await page.locator('#school-search').fill('雙葉');assert.ok(await page.locator('[data-round="futaba-1"]').isDisabled());
+  await page.locator('[data-day="2027-02-01"][data-slot="AM"]').click();await page.locator('#school-search').fill('中央大学');await page.locator('[data-round="chuo-1"]').click();
+  await page.locator('[data-day="2027-02-01"][data-slot="PM"]').click();await page.locator('#school-search').fill('晃華');await page.locator('[data-round="koka-2"]').click();
+  await page.locator('[data-day="2027-02-01"][data-slot="AM"]').click();await page.locator('#school-search').fill('雙葉');assert.ok(await page.locator('[data-round="futaba-1"]').isDisabled());
   await page.locator('#school-search').fill('');await fit();await shot('selection');
   await page.locator('#choose-next').click();await page.locator('[data-rank-up="chuo"]').click();assert.match(await page.locator('#rank-list li').first().innerText(),/中央大学/);
   await fit();await shot('rank');
@@ -49,7 +49,7 @@ try{
   await page.locator('#reset-plan').click();await page.locator('#reset-confirm').click();assert.equal(await page.locator('#year').inputValue(),'2027');await fit();
   if(width===1440){
    // Three official examples with high-stakes deadlines: no synthetic dates.
-   const choose=async(day,query,id)=>{await page.locator('[data-day="'+day+'"]').click();await page.locator('#school-search').fill(query);await page.locator('[data-round="'+id+'"]').focus();await page.keyboard.press('Enter')};
+   const choose=async(day,query,id)=>{const data=JSON.parse(fs.readFileSync(path.join(root,'tools/admission-planner-v2/catalog.json')));const r=data.rounds.find(x=>x.id===id);await page.locator('[data-day="'+day+'"]'+(day==='jan'?'':'[data-slot="'+r.slot+'"]')).click();await page.locator('#school-search').fill(query);await page.locator('[data-round="'+id+'"]').focus();await page.keyboard.press('Enter')};
    await choose('2027-02-04','田園調布','denenchofu-3');
    await choose('jan','市川','ichikawa-1');
    await page.locator('#choose-next').focus();await page.keyboard.press('Enter');await page.locator('#rank-next').focus();await page.keyboard.press('Enter');
