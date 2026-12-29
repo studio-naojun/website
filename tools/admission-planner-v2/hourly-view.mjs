@@ -1,4 +1,4 @@
-import {formatStamp,dayNumber,timelineBounds} from './planner.mjs?v=2';
+import {formatStamp,dayNumber,timelineBounds} from './planner-hourly.mjs?v=2';
 import {chartDays,dateShift,hourlyDay,applicationWindows,TIGHT_MINUTES} from './hourly.mjs?v=2';
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const add=(e,...children)=>{e.append(...children.filter(Boolean));return e};
@@ -7,7 +7,7 @@ const short=s=>s?Number(s.slice(5,7))+'/'+Number(s.slice(8,10)):'日付未確認
 const stamp=(s,approximate=false)=>s?formatStamp(s)+(approximate?' 頃・予定':''):'未確認';
 const day=s=>s?.slice(0,10)??null;
 const pretty=n=>n===0?'0分':(Math.floor(Math.abs(n)/60)?Math.floor(Math.abs(n)/60)+'時間':'')+(Math.abs(n)%60?Math.abs(n)%60+'分':'');
-const typeNames={application:'出願',result:'発表',exam:'試験',payment:'納入',extension:'延納',document:'書類・来校'};
+const typeNames={prepare:'準備',application:'出願',result:'発表',exam:'試験',payment:'納入',extension:'延納',document:'書類・来校'};
 export const statusNames={entered:'出願済み（入力）','not-entered':'未出願（入力）',unknown:'出願状況 未確認'};
 const colors={application:'application',result:'result',exam:'exam',payment:'payment',extension:'extension',document:'document'};
 export function judgmentText(d){

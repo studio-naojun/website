@@ -1,6 +1,6 @@
 // Pure arithmetic on displayed JST calendar fields: UTC is used as a timezone-
 // independent civil-calendar calculation only, never as the displayed zone.
-import {dayNumber,selectedRounds,buildSchedule} from './planner.mjs?v=2';
+import {dayNumber,selectedRounds,buildSchedule} from './planner-hourly.mjs?v=2';
 export const TIGHT_MINUTES=120;
 const dayOf=s=>s?.slice(0,10)??null;
 const exact=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+':00Z'));

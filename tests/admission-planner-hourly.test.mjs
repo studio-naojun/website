@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-import {createPlan,addRound,removeRound,parseSaved,buildSchedule,makeManual} from '../tools/admission-planner-v2/planner.mjs';
+import {createPlan,addRound,removeRound,parseSaved,buildSchedule,makeManual} from '../tools/admission-planner-v2/planner-hourly.mjs';
 import {compareDeadline,applicationDecisions,hourlyDay,chartDays,setApplicationStatus} from '../tools/admission-planner-v2/hourly.mjs';
 const c=JSON.parse(readFileSync(new URL('../tools/admission-planner-v2/catalog.json',import.meta.url)));
 const plan=(...ids)=>ids.reduce((p,id)=>addRound(p,c.rounds.find(r=>r.id===id),c),createPlan());
