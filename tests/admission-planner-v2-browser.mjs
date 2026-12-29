@@ -35,7 +35,7 @@ try{
   await page.locator('#choose-next').click();await page.locator('[data-rank-up="chuo"]').click();assert.match(await page.locator('#rank-list li').first().innerText(),/中央大学/);
   await fit();await shot('rank');
   await page.locator('#rank-next').click();await page.locator('#overview').waitFor();assert.match(await page.locator('#advice').innerText(),/上位校の結果前|移動時間/);
-  assert.match(await page.locator('#schedule-list').innerText(),/延納申請|入学金/);assert.match(await page.locator('#unknowns').innerText(),/未確認/);
+  assert.match(await page.locator('#schedule-list').innerText(),/延納申請|入学金/);assert.match(await page.locator('#unknowns').innerText(),/主要未確認/);assert.match(await page.locator('#unknowns').innerText(),/入学手続書類 持参.*来校時刻/);assert.match(await page.locator('#overview').innerText(),/0件でも全項目確定を意味しません/);
   await fit();await shot('results');
   const old=await page.locator('#overview').innerText();
   await page.locator('#alternate-round').selectOption('chuo-1');await page.locator('[data-preview-alt="chuo-2"]').click();assert.match(await page.locator('#alternate-preview').innerText(),/第2回/);
@@ -44,7 +44,7 @@ try{
   if(width===1440&&!process.env.PLANNER_WEBKIT&&evidence){await page.emulateMedia({media:'print'});await page.pdf({path:path.join(evidence,'admission-plan.pdf'),preferCSSPageSize:true,printBackground:true});await page.emulateMedia({media:'screen'})}
   await page.locator('#edit-plan').click();await page.selectOption('#year','2028');await page.locator('#year-change').waitFor();await page.locator('#year-confirm').click();assert.match(await page.locator('#coverage').innerText(),/2028|未公表/);
   await page.locator('#manual-open').click();await page.locator('#manual-name').fill('検証用・非常に長い名称の学校 A B C <script>');await page.locator('#manual-date').fill('2028-02-05');await page.locator('#manual-slot').selectOption('AM');await page.locator('#manual-payment').fill('2028-02-06');await page.locator('#manual-payment-time').fill('12:00');await page.locator('#manual-application').fill('2028-01-20');await page.locator('#manual-save').click();
-  await page.locator('#choose-next').click();await page.locator('#rank-next').click();assert.match(await page.locator('#schedule-list').innerText(),/手入力/);assert.match(await page.locator('#unknowns').innerText(),/未確認/);assert.match(await page.locator('#schedule-list').innerText(),/2028\/1\/20（時刻未確認）/);await fit();await shot('2028-unknown');
+  await page.locator('#choose-next').click();await page.locator('#rank-next').click();assert.match(await page.locator('#schedule-list').innerText(),/手入力/);assert.match(await page.locator('#unknowns').innerText(),/未確認/);assert.match(await page.locator('#schedule-list').innerText(),/2028\/1\/20（日付のみ・時刻未確認）/);await fit();await shot('2028-unknown');
   await page.keyboard.press('Tab');assert.ok(await page.evaluate(()=>document.activeElement!==document.body));
   await page.locator('#reset-plan').click();await page.locator('#reset-confirm').click();assert.equal(await page.locator('#year').inputValue(),'2027');await fit();
   if(width===1440){

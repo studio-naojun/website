@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validateCatalog, createPlan, addRound, removeRound, moveRank, selectedRounds, buildSchedule, advise, alternatives, difficultyReference, parseSaved, makeManual, validExamDate, timelineBounds} from '../tools/admission-planner-v2/planner.mjs';
+import {validateCatalog, createPlan, addRound, removeRound, moveRank, selectedRounds, buildSchedule, advise, alternatives, difficultyReference, parseSaved, makeManual, validExamDate, timelineBounds, formatStamp} from '../tools/admission-planner-v2/planner.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../tools/admission-planner-v2/catalog.json',import.meta.url)));
 const r=(id)=>catalog.rounds.find(x=>x.id===id);
 const add=(p,id)=>addRound(p,r(id),catalog);
@@ -132,4 +132,13 @@ test('prior-year data never implied 2027; conditional required and optional dist
 test('missing single procedure date counted once, not duplicated as separate field',()=>{
  const p=add(createPlan(2027),'denenchofu-3');
  assert.equal(buildSchedule(p,catalog).unknowns.filter(x=>x.label.includes('手続書類ダウンロード')).length,1);
+});
+test('date precision: date-only postal deadline is not missing date; conditional visit time is a major unknown',()=>{
+ const p=add(createPlan(2027),'chuo-1');
+ const s=buildSchedule(p,catalog);
+ assert.ok(s.events.some(e=>e.end==='2027-02-08'&&e.label.includes('郵送必着')));
+ assert.ok(!s.unknowns.some(x=>x.label.includes('郵送必着')));
+ assert.ok(s.unknowns.some(x=>x.label.includes('入学手続書類 持参')&&x.label.includes('来校時刻')));
+ assert.equal(formatStamp('2027-02-08'),'2027/2/8（日付のみ・時刻未確認）');
+ assert.equal(formatStamp('2027-02-08T16:00'),'2027/2/8 16:00');
 });

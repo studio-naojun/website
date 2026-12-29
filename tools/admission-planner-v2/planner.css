@@ -125,7 +125,7 @@
  .planner-day-group{display:block;padding:5pt 0}
  .planner-day-group h4{margin-bottom:4pt}
  .planner-gantt{overflow:visible;border:1px solid #7d8a85;padding:0}
- .planner-chart{min-width:0;width:100%;--rail:150px;font-size:9pt;display:block}
+ .planner-chart{min-width:0;width:100%;--rail:175px;font-size:9pt;display:block}
  .planner-chart-label,.planner-chart-rail{display:inline-block;vertical-align:top;position:relative}
  .planner-chart-row{display:flex;break-inside:avoid}
  .planner-chart-label{width:var(--rail);flex:0 0 var(--rail);font-size:9pt;background:white}
@@ -161,7 +161,7 @@
 @media print{
  .planner-print-only{display:block!important;overflow-wrap:anywhere;word-break:break-all}
  .planner-print-notice{font-size:8pt;margin:0 0 4pt}
- .planner-chart{display:block;min-width:0;--rail:150px}
+ .planner-chart{display:block;min-width:0;--rail:175px}
  .planner-chart-row{display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
  .planner-chart-label{width:auto;font-size:9pt;padding:4pt}
  .planner-chart-rail{width:auto}
@@ -196,3 +196,6 @@
 .planner-steps{margin-block:var(--ns-4)}
 @media(max-width:480px){.planner-intro{padding-bottom:var(--ns-3)}.planner-intro .ns-lede{font-size:.9rem}.planner-steps{margin-block:var(--ns-3)}}
 @media print{.planner-page :focus,.planner-page :focus-visible{outline:0!important}.planner-main{padding:0}}
+
+.planner-metric-note{grid-column:1/-1;font-size:var(--ns-fs-note);line-height:1.5;color:var(--ns-ink-2);margin:0}
+@media print{.planner-metric-note{font-size:8pt;line-height:1.3}}

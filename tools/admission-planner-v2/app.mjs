@@ -107,7 +107,8 @@ function renderResults(){
  const advice=advise(p,catalog),priority=advice.filter(x=>x.severity==='alert').length;
  $('plan-caption').textContent=`${p.year}年度 ｜ ${providerName[p.provider]??'模試未指定'} ${p.band?p.band+'（入力値）':''} ｜ 公式要項確認日 ${catalog.checked}`;
  const met=$('overview');met.replaceChildren();
- for(const [n,l] of [[rounds.length,'受験予定'],[priority,'優先確認'],[unknowns.length,'未確認項目']])met.append(append(node('p','planner-metric'),node('strong','',n+'件'),node('span','',l)));
+ for(const [n,l] of [[rounds.length,'受験予定'],[priority,'優先確認'],[unknowns.length,'主要未確認']])met.append(append(node('p','planner-metric'),node('strong','',n+'件'),node('span','',l)));
+ met.append(node('p','planner-metric-note','主要未確認：期限日・検定料や入学金・集合／試験／発表などの必要時刻・会場。日付まで確認した一般の期限は別表示。0件でも全項目確定を意味しません。'));
  const action=$('action-list');action.replaceChildren();
  const due=e=>e.appointment?(e.start??e.end):(e.end??e.start);const relevant=events.filter(e=>due(e)&&['payment','extension','application','document'].includes(e.kind)&&!e.optional);
  // Take upcoming by current JST date; preserve all historical dates in schedule list.
@@ -132,11 +133,11 @@ function renderResults(){
  for(const [day,items] of [...groups.entries()].sort(([a],[b])=>a.localeCompare(b))){
   const group=node('div','planner-day-group'),ul=node('ul','planner-day-events');append(group,node('h4','',weekdayLabel(day)),ul);
   for(const {e,when,tag} of items.sort((a,b)=>a.when.localeCompare(b.when)||a.e.rank-b.e.rank)){
-   const li=node('li');append(li,node('strong','',clockLabel(when).trim()?(clockLabel(when).trim()+'　'):'時刻未確認　'),node('strong','',kinds[e.kind]+' '+eventTitle(e)+(tag?'（'+tag+'）':'')),node('p','',eventDetail(e)));ul.append(li)
+   const li=node('li');append(li,node('strong','',clockLabel(when).trim()?(clockLabel(when).trim()+'　'):'日付のみ　'),node('strong','',kinds[e.kind]+' '+eventTitle(e)+(tag?'（'+tag+'）':'')),node('p','',eventDetail(e)));ul.append(li)
   }days.append(group)
  }
  if(!groups.size)days.append(node('p','planner-note','日付が未確認のため、日別予定を表示できません。'));
- const un=$('unknowns');un.replaceChildren(node('p','planner-note','未確認 '+unknowns.length+'項目。空欄は期限なしを意味しません。'));
+ const un=$('unknowns');un.replaceChildren(node('p','planner-note','主要未確認 '+unknowns.length+'項目。日付だけ確認した一般の期限は日別表に表示し、この件数に含めません。集合・来校、試験、発表の必要時刻が未確認の場合は含みます。空欄は期限なしを意味せず、0件も全項目確定の保証ではありません。'));
  const ul=node('ul','planner-unknown-list');for(const x of unknowns)ul.append(node('li','',x.school+' '+x.round+' ｜ '+x.label+(x.status==='user-entered'?'（手入力）':'')));if(unknowns.length)un.append(ul);
  const src=$('source-list');src.replaceChildren();
  for(const r of rounds){const li=node('li'),s=school(r);append(li,node('strong','',s.name+' '+r.name),link(r.source.url,r.status==='official'?'学校公式募集要項 ↗':r.source.url?'入力した参照先 ↗':'手入力・出典未設定'),node('span','',[r.source.section,r.source.checked?'確認 '+r.source.checked:'公式未確認'].filter(Boolean).join(' ｜ ')));if(r.source.url)li.append(node('span','planner-print-only',r.source.url));for(const a of r.source.additional??[]){append(li,link(a.url,'追加公式資料 ↗'),node('span','',a.section),node('span','planner-print-only',a.url))}src.append(li)}

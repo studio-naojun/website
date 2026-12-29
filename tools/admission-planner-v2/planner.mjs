@@ -87,6 +87,13 @@ export function buildSchedule(p,c){
   if(e.kind==='result'&&e.start&&!e.start.includes('T'))unknowns.push({...shared,label:'発表時刻'});
   if(e.kind==='payment'&&e.amount==null&&!e.optional)unknowns.push({...shared,label:e.label+' 金額'});
   if(['payment','document','extension'].includes(e.kind)&&!e.start&&!e.end&&!e.optional)unknowns.push({...shared,label:e.label+' 期限'});
+  // A known calendar date is not a missing deadline. Arrival appointments
+  // need a clock or service window to plan feasible attendance, however.
+  const attendance=e.kind==='document'&&(e.appointment||/来校|持参|窓口|受取|集合|説明会|登校|ガイダンス|オリエンテーション|採寸/.test(e.label));
+  const appointmentDate=e.start??e.end;
+  const examBound=appointmentDate?.slice(0,10)===r.examDate&&r.arrival&&/試験日|当日/.test(e.label);
+  if(attendance&&!e.optional&&!examBound&&appointmentDate&&!e.start?.includes('T')&&!e.end?.includes('T'))unknowns.push({...shared,label:e.label+' 来校時刻'+(e.condition?'（条件付き）':'')});
+  if(e.kind==='extension'&&!e.optional&&e.amount==null&&/費用.*未確認/.test(e.note??''))unknowns.push({...shared,label:e.label+' 費用（条件付き）'});
  }
  }
  // Schedule actions by deadline, not hidden application opening. Result announcements by start.
@@ -138,7 +145,7 @@ export function advise(p,c){
   }
  }
  // Official or manual uncertainty never becomes an invented precise recommendation.
- if(s.unknowns.length)add('missing','check','未確認の項目 '+s.unknowns.length+'件','空欄は期限なし・受験可能を意味しません。下の未確認一覧と学校要項を確認してください。',[]);
+ if(s.unknowns.length)add('missing','check','主要項目の未確認 '+s.unknowns.length+'件','期限日、金額、試験・来校・発表などの必要時刻、会場を確認してください。日付だけ確認できた一般の期限は、時刻未確認でも期限日ありとして扱います。',[]);
  if(p.provider&&p.band){const refs=rounds.map(r=>difficultyReference(p,r,c.difficulty??[])).filter(Boolean);if(!refs.length)add('difficulty','check','学校別の参考難度は未確認','入力した模試・偏差値帯は端末内に保存されます。同じ塾・年度・回の公開許諾済み資料が未配備のため、学校別難度・合格可能性は判定しません。',[]);else for(const x of refs)add('difficulty','check','同じ模試の参考情報',x.relation==='below'?'入力帯より参考範囲が上です。日程と併願先を確認してください。':'参考範囲との比較情報です。合格確率ではありません。',[x.roundId]);}
  return [...new Map(out.map(x=>[x.code+'|'+x.detail,x])).values()].sort((a,b)=>(a.severity==='alert'?0:1)-(b.severity==='alert'?0:1));
 }
@@ -159,4 +166,4 @@ export function difficultyReference(p,r,records){
  return {roundId:r.id,relation:b[1]<entry.range[0]?'below':b[0]>entry.range[1]?'above':'overlap'};
 }
 export function timelineBounds(events){const values=events.flatMap(e=>[e.start,e.end]).filter(Boolean).map(dayPart).sort();if(!values.length)return null;return{start:values[0],end:values.at(-1),days:dayNumber(values.at(-1))-dayNumber(values[0])+1}}
-export function formatStamp(x){if(!x)return '未確認';const [y,m,d]=x.slice(0,10).split('-');return `${y}/${Number(m)}/${Number(d)}`+(x.length>10?' '+x.slice(11):'（時刻未確認）')}
+export function formatStamp(x){if(!x)return '未確認';const [y,m,d]=x.slice(0,10).split('-');return `${y}/${Number(m)}/${Number(d)}`+(x.length>10?' '+x.slice(11):'（日付のみ・時刻未確認）')}
