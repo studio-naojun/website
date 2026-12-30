@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T01:50:34.410Z",
-  "lastRunAt": "2026-12-30T01:50:34.410Z",
+  "updatedAt": "2026-12-30T16:56:50.803Z",
+  "lastRunAt": "2026-12-30T16:56:50.803Z",
   "lastMode": "schedule",
   "enabled": true,
   "items": [
@@ -53,11 +53,11 @@
       "text": "【Gen AI Leader 非公式練習問題】\n需要予測の学習dataを点検すると、店舗Aは「欠品」を0、店舗Bは空欄、店舗Cは「-」と記録していました。行数は十分で、最近の売上も入っています。学習の前に最も優先して直すべき点はどれですか。\nhttps://naojun.jp/cert/genai-leader/?set=1&q=2&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert",
       "textSha256": "bd832c74999b2d96ec432f6893066122d24ffbb049fc318a820655b30a51d3d2",
       "bufferPostId": "6b339c7208b98c8bb3f869bb",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2026-12-30T03:15:23.526Z",
+      "permalink": "https://x.com/1907937807798251525/status/2138111679699296633",
       "reason": null,
-      "updatedAt": "2026-12-30T01:50:34.410Z"
+      "updatedAt": "2026-12-30T16:56:50.803Z"
     },
     {
       "id": "xp_20261230_2100_night_claude",
@@ -71,11 +71,11 @@
       "text": "【CCAO-F 非公式練習問題】\n毎月末に、1,800社分の利用ログCSVからプラン別の利用率と解約リスク件数を正確に集計し、その結果を経営会議向けに2ページの資料へまとめ、関係者の指摘を受けながら何度か直します。この作業に最も合う機能の組み合わせはどれですか？\nhttps://naojun.jp/claude-cert/ccao-f/?set=1&q=3&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
       "textSha256": "f835cf6b9e04c970a20a42c17702576f48b7f6eca01744d0f4b36ca773ceb137",
       "bufferPostId": "6b339c73bb8c93633811db8e",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2026-12-30T12:03:02.646Z",
+      "permalink": "https://x.com/1907937807798251525/status/2138244467488350277",
       "reason": null,
-      "updatedAt": "2026-12-30T01:50:34.410Z"
+      "updatedAt": "2026-12-30T16:56:50.803Z"
     },
     {
       "id": "xp_20261231_0740_morning_works",
@@ -93,7 +93,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-30T01:50:34.410Z"
+      "updatedAt": "2026-12-30T16:56:50.803Z"
     },
     {
       "id": "xp_20261231_1215_noon_cert",
@@ -111,7 +111,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-30T01:50:34.410Z"
+      "updatedAt": "2026-12-30T16:56:50.803Z"
     },
     {
       "id": "xp_20261231_2100_night_claude",
@@ -129,7 +129,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-30T01:50:34.410Z"
+      "updatedAt": "2026-12-30T16:56:50.803Z"
     },
     {
       "id": "xp_20270101_0740_morning_works",
@@ -147,7 +147,43 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-30T01:50:34.410Z"
+      "updatedAt": "2026-12-30T16:56:50.803Z"
+    },
+    {
+      "id": "xp_20270101_1215_noon_cert",
+      "slot": "12:15",
+      "lane": "cert",
+      "dueAt": "2027-01-01T03:15:00.000Z",
+      "url": "https://naojun.jp/cert/ai-901/?set=1&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert",
+      "canonicalPath": "/cert/ai-901/",
+      "sourceKey": "question:ai-901:set1:q1",
+      "questionKey": "ai-901:1:1",
+      "text": "【AI-901 非公式練習問題】\n献立相談チャットで、アレルギーの質問にmodelが自信ありげに答えてしまいます。どの利用者のどの会話でも、アレルギーの相談にはサービスカウンターを案内させたいと考えています。最初に行う変更として最も適切なものはどれですか。\nhttps://naojun.jp/cert/ai-901/?set=1&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert",
+      "textSha256": "216947a8fe09093ae27ff13018baec771ff1dc53c2fa7354874d994430a71c73",
+      "bufferPostId": "6b3537d42d966fc1e3b71459",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2026-12-30T16:56:50.803Z"
+    },
+    {
+      "id": "xp_20270101_2100_night_claude",
+      "slot": "21:00",
+      "lane": "claude",
+      "dueAt": "2027-01-01T12:00:00.000Z",
+      "url": "https://naojun.jp/claude-cert/ccdv-f/?set=1&q=47&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
+      "canonicalPath": "/claude-cert/ccdv-f/",
+      "sourceKey": "question:ccdv-f:set1:q47",
+      "questionKey": "ccdv-f:1:47",
+      "text": "【CCDV-F 非公式練習問題】\n学習appの試作版では、API keyをapp内に暗号化して埋め込み、iOSとAndroidから直接Claude APIを呼んでいます。来月、一般公開します。利用者ごとの回数制限と、keyの入替えをappの更新なしで行うことが必要です。最も適切な構成はどれですか。\nhttps://naojun.jp/claude-cert/ccdv-f/?set=1&q=47&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
+      "textSha256": "a72a7651cfcb862f29bc9dbd957a6707869b82d4e633e003ee1f6cb04d562f61",
+      "bufferPostId": "6b3537d41ce30ac4b7ffebad",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2026-12-30T16:56:50.803Z"
     }
   ],
   "usedTextSha256": [
@@ -158,13 +194,17 @@
     "9729b5213907e91a90c77f472f909fda5097c201abdb2378768fe382889ffa0f",
     "441ff0a738a082cb27bc0c898392098624a53a823628bd3c2a949d8df4fc1bd6",
     "8e1ae9fa0a442150c23b5d927abe64518e63d99f94ea7c45033503b411a3cb8e",
-    "fb22230e00f06da3c1cb6e167215cac8ed38a3d18ebd8113350bc88eee6bc4a2"
+    "fb22230e00f06da3c1cb6e167215cac8ed38a3d18ebd8113350bc88eee6bc4a2",
+    "216947a8fe09093ae27ff13018baec771ff1dc53c2fa7354874d994430a71c73",
+    "a72a7651cfcb862f29bc9dbd957a6707869b82d4e633e003ee1f6cb04d562f61"
   ],
   "usedQuestionKeys": [
     "genai-leader:1:2",
     "ccao-f:1:3",
     "genai-leader:2:1",
-    "ccar-f:1:7"
+    "ccar-f:1:7",
+    "ai-901:1:1",
+    "ccdv-f:1:47"
   ],
   "usedCatalogIds": [
     "aidev_daily_2026_12_28",
