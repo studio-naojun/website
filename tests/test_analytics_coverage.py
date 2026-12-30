@@ -93,7 +93,7 @@ class AnalyticsCoverageTest(unittest.TestCase):
     def test_admission_planner_retains_local_only_inputs(self):
         directory = ROOT / "tools/admission-planner-v2"
         html = (directory / "index.html").read_text(encoding="utf-8")
-        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs", "app-growth.mjs", "app-growth2.mjs", "app-growth3.mjs", "planner-growth3.mjs", "hourly-growth2.mjs", "hourly-growth3.mjs", "planner-growth.mjs", "app-growth4.mjs", "planner-growth4.mjs", "hourly-growth4.mjs", "app-growth5.mjs", "flow-growth5.mjs", "readings-growth5.mjs", "app-growth6.mjs", "app-growth8-integrated.mjs", "app-growth9-chart-detail.mjs", "app-growth10-guidance.mjs", "planner-growth5.mjs", "continuous-hourly-growth8.mjs", "continuous-view-growth8.mjs", "continuous-hourly-growth9-precision.mjs", "continuous-view-growth9-precision.mjs", "hourly-view-strategy-growth2.mjs", "continuous-hourly-growth7.mjs", "continuous-view-growth7.mjs", "slot-reference-growth7.mjs", "strategy-growth6.mjs", "hourly-view-strategy.mjs"))
+        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs", "app-growth.mjs", "app-growth2.mjs", "app-growth3.mjs", "planner-growth3.mjs", "hourly-growth2.mjs", "hourly-growth3.mjs", "planner-growth.mjs", "app-growth4.mjs", "planner-growth4.mjs", "hourly-growth4.mjs", "app-growth5.mjs", "flow-growth5.mjs", "readings-growth5.mjs", "app-growth6.mjs", "app-growth8-integrated.mjs", "app-growth9-chart-detail.mjs", "app-growth10-guidance.mjs", "app-growth11-mobile.mjs", "date-overview-growth11.mjs", "planner-growth5.mjs", "continuous-hourly-growth8.mjs", "continuous-view-growth8.mjs", "continuous-hourly-growth9-precision.mjs", "continuous-view-growth9-precision.mjs", "hourly-view-strategy-growth2.mjs", "continuous-hourly-growth7.mjs", "continuous-view-growth7.mjs", "slot-reference-growth7.mjs", "strategy-growth6.mjs", "hourly-view-strategy.mjs"))
         self.assertNotIn("assets/js/main.js", html)
         self.assertNotIn("naojun-metrics.pages.dev", html + script)
         self.assertNotIn("sendBeacon", script)
@@ -139,6 +139,7 @@ class AnalyticsCoverageTest(unittest.TestCase):
             "planner-continuous.css": "829f222a45ea539f292bae750c6a66e614ddf82853d450c23b55aa2e7f2b50bc",
             "slot-reference-growth7.mjs": "91fe2227a7e3ba9a22068507d47e57a4eb7dd831dcd3ae62036224100b1cc8ec",
             "slot-reference-index-growth7.json": "f7c2d3c6d2f56e0f2213b66ce7c2a1703257d00e610c69abb59a6d7592845ecc",
+            "app-growth10-guidance.mjs": "48d83b4a57dc4e5a2cb39c8cf5b14cb08c497164147c70c248b03f53a94f5366",
             "app-growth6.mjs": "4f07cd1b0d248c9cc436c69420e612ef7d2caac572be53a1f125b7c38abef5e7",
             "app-growth5.mjs": "47184d5a211a2dfd2a652bd0a9525cf3b4e255d460c1755bcebdefbe2c13a66f",
             "flow-growth5.mjs": "9832e4397c28d33c79d3e405183ef1d3780b3c6737c6ac04b5f2fafc97c54f99",
@@ -147,10 +148,13 @@ class AnalyticsCoverageTest(unittest.TestCase):
         for filename, expected in old.items():
             self.assertEqual(hashlib.sha256((directory / filename).read_bytes()).hexdigest(), expected)
         html = (directory / "index.html").read_text(encoding="utf-8")
-        self.assertIn("./app-growth10-guidance.mjs?v=14", html)
+        self.assertIn("./app-growth11-mobile.mjs?v=15", html)
+        self.assertIn("./planner-mobile-growth11.css?v=", html)
+        self.assertNotIn("./app-growth10-guidance.mjs?v=", html)
         self.assertNotIn("./app-growth9-chart-detail.mjs?v=", html)
-        self.assertIn("./planner-growth5.mjs?v=14", (directory / "app-growth10-guidance.mjs").read_text(encoding="utf-8"))
-        current = (directory / "app-growth10-guidance.mjs").read_text(encoding="utf-8")
+        self.assertIn("./planner-growth5.mjs?v=14", (directory / "app-growth11-mobile.mjs").read_text(encoding="utf-8"))
+        current = (directory / "app-growth11-mobile.mjs").read_text(encoding="utf-8")
+        self.assertIn("./date-overview-growth11.mjs?v=15", current)
         for module in ("continuous-hourly-growth9-precision.mjs", "continuous-view-growth9-precision.mjs", "hourly-view-strategy-growth2.mjs"):
             self.assertIn("./" + module + "?v=14", current)
         self.assertIn("./continuous-hourly-growth9-precision.mjs?v=14", (directory / "continuous-view-growth9-precision.mjs").read_text(encoding="utf-8"))
