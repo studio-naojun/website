@@ -349,5 +349,14 @@
         }
       }
     ]
+  },
+  {
+    "id": "kakomon",
+    "title": "過去問ホーム",
+    "href": "/works/kakomon/",
+    "category": "tool",
+    "status": "無料デモ / iPhone",
+    "summary": "中学受験の過去問で、合格最低点まであと何点かと解き直しの予定を、iPhoneで記録します。",
+    "featured": false
   }
 ]
