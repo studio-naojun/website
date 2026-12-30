@@ -7,7 +7,7 @@ import {applicationStrategies,attachHourlyStrategies} from './strategy-growth6.m
 import {strategyAlert,statusNames,buildDatePrint} from './hourly-view-strategy-growth2.mjs?v=14';
 import {buildContinuousTimeline,continuousLegend} from './continuous-hourly-growth9-precision.mjs?v=14';
 import {continuousChart,buildContinuousPrint} from './continuous-view-growth9-precision.mjs?v=14';
-import {buildDateOverview,renderDateOverview,buildDateOverviewPrint} from './date-overview-growth11.mjs?v=15';
+import {buildDateOverview,renderDateOverview,buildDateOverviewPrint,appendDatePrintNotes} from './date-overview-growth11.mjs?v=15';
 const $=id=>document.getElementById(id);
 const node=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x};
 const append=(el,...kids)=>{el.append(...kids.filter(Boolean));return el};
@@ -316,17 +316,18 @@ function renderHourly(events=buildSchedule(p,catalog).events,{preserveStatus=fal
  const missing=model.rows.reduce((n,r)=>n+r.marks.filter(m=>m.offset==null).length,0);
  $('hour-unknown').textContent=missing?'日時未確認で軸に表示できない項目 '+missing+'件。各試験の左欄と日別表・学校公式要項で確認してください。':'日付のみ、予定時刻、条件付きの期限は、学校公式要項で確認してください。';
 }
-function endPrint(){if(!printState)return;for(const [el,was] of printState.disclosures??[])el.open=was;document.body.classList.remove('hour-chart-print');$('planner-chart-print-sheet').replaceChildren();const prior=printState;printState=null;if(prior.mode==='full'){scale=prior.scale;hourDate=prior.date;$('gantt-scale').value=scale;renderChart();if(prior.scroll&&scale==='hour'){const sc=$('hour-charts').querySelector('.ct-scroll');sc.scrollLeft=prior.scroll.left;sc.scrollTop=prior.scroll.top}}}
+function endPrint(){if(!printState)return;for(const [el,was] of printState.disclosures??[])el.open=was;document.body.classList.remove('hour-chart-print','planner-full-print');$('planner-chart-print-sheet').replaceChildren();const prior=printState;printState=null;if(prior.mode==='full'){scale=prior.scale;hourDate=prior.date;$('gantt-scale').value=scale;renderChart();if(prior.scroll&&scale==='hour'){const sc=$('hour-charts').querySelector('.ct-scroll');sc.scrollLeft=prior.scroll.left;sc.scrollTop=prior.scroll.top}}}
 function beginPrint(mode){
  if(printState)endPrint();const sc=$('hour-charts').querySelector('.ct-scroll');printState={mode,scale,date:hourDate,scroll:scale==='hour'&&sc?{left:sc.scrollLeft,top:sc.scrollTop}:null};const events=buildSchedule(p,catalog).events;
+ try{
  if(mode==='chart'){
   const sheet=$('planner-chart-print-sheet'),caption=`${p.year}年度 ｜ 日本時間（JST） ｜ 公式要項確認日 ${catalog.checked} ｜ 時刻・条件は学校の公式要項で最終確認${selectedRounds(p,catalog).some(isPref)?' ｜ 自治体公表・学校詳細未照合を含む（最新要項を確認）':''}`;
   if(scale==='hour'){
    buildContinuousPrint(sheet,buildContinuousTimeline(p,catalog),caption);
   }else buildDateOverviewPrint(sheet,buildDateOverview(events,buildContinuousTimeline(p,catalog),navigationBounds(events),scale),caption,eventDetail);
   document.body.classList.add('hour-chart-print');
- }else{printState.disclosures=[...document.querySelectorAll('details[data-print-open]')].map(el=>[el,el.open]);for(const [el] of printState.disclosures)el.open=true;scale='week';hourDate=timelineBounds(events)?.start??p.year+'-02-01';$('gantt-scale').value='week';renderChart(events);}
- try{window.print()}catch{endPrint()}
+ }else{printState.disclosures=[...document.querySelectorAll('details[data-print-open]')].map(el=>[el,el.open]);for(const [el] of printState.disclosures)el.open=true;scale='week';hourDate=timelineBounds(events)?.start??p.year+'-02-01';$('gantt-scale').value='week';renderChart(events);const sheet=$('planner-chart-print-sheet');sheet.replaceChildren();appendDatePrintNotes(sheet,buildDateOverview(events,buildContinuousTimeline(p,catalog),navigationBounds(events),scale),eventDetail);document.body.classList.add('planner-full-print');}
+ window.print()}catch{endPrint()}
 }
 function renderGantt(events,bounds=navigationBounds(events)){
  dateChartDispose=renderDateOverview($('gantt'),buildDateOverview(events,buildContinuousTimeline(p,catalog),bounds,scale),eventDetail);
