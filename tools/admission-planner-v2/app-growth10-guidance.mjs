@@ -1,12 +1,12 @@
 import {scopeKey,validateGroup,validateIndex,orderedVisible,CATALOG_SHA,PROVIDER_INFO} from './slot-reference-growth7.mjs?v=11';
 import {slotSequence,nextSlot,makeShare,decodeShare,materializeShare,parseReferenceInput,restoreReference,referenceFor,rankCandidates} from './flow-growth5.mjs?v=9';
 import {readings} from './readings-growth5.mjs?v=9';
-import {validateCatalog,createPlan,addRound,removeRound,moveRank,selectedRounds,buildSchedule,advise,alternatives,parseSaved,makeManual,eligible,timelineBounds,dayNumber,clockLabel,formatStamp,examSlot,occupiesSlot,mandatoryExamDates,occupiesSlotOn,candidateIssue,selectionConflicts,confirmPriorStage,chartViewport} from './planner-growth5.mjs?v=14';
+import {validateCatalog,createPlan,addRound,removeRound,moveRank,selectedRounds,buildSchedule,advise,alternatives,parseSaved,makeManual,eligible,timelineBounds,dayNumber,endpointApproximate,clockLabel,formatStamp,examSlot,occupiesSlot,mandatoryExamDates,occupiesSlotOn,candidateIssue,selectionConflicts,confirmPriorStage,chartViewport} from './planner-growth5.mjs?v=14';
 import {hourlyDay,chartDays,dateShift,setApplicationStatus} from './hourly-growth4.mjs?v=8';
 import {applicationStrategies,attachHourlyStrategies} from './strategy-growth6.mjs?v=10';
-import {strategyAlert,statusNames,buildDatePrint} from './hourly-view-strategy.mjs?v=10';
-import {buildContinuousTimeline,continuousLegend} from './continuous-hourly-growth8.mjs?v=13';
-import {continuousChart,buildContinuousPrint} from './continuous-view-growth8.mjs?v=13';
+import {strategyAlert,statusNames,buildDatePrint} from './hourly-view-strategy-growth2.mjs?v=14';
+import {buildContinuousTimeline,continuousLegend} from './continuous-hourly-growth9-precision.mjs?v=14';
+import {continuousChart,buildContinuousPrint} from './continuous-view-growth9-precision.mjs?v=14';
 const $=id=>document.getElementById(id);
 const node=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x};
 const append=(el,...kids)=>{el.append(...kids.filter(Boolean));return el};
@@ -231,10 +231,11 @@ function eventTitle(e){return e.school+' '+e.round+' ｜ '+e.label}
 function eventDetail(e){
  const pieces=[];
  if(e.kind==='payment')pieces.push(yen(e.amount));else if(e.kind==='application')pieces.push(e.amount==null?'検定料未確認':yen(e.amount)+'（単回・複数回条件は原典）');
- if(e.start&&e.end)pieces.push(formatStamp(e.start,e.approximate)+' 〜 '+formatStamp(e.end,e.approximate));
- else if(e.start||e.end)pieces.push(formatStamp(e.start??e.end,e.approximate));
+ const startApprox=endpointApproximate(e,'start'),endApprox=endpointApproximate(e,'end');
+ if(e.start&&e.end)pieces.push(formatStamp(e.start,startApprox)+' 〜 '+formatStamp(e.end,endApprox));
+ else if(e.start||e.end)pieces.push(formatStamp(e.start??e.end,e.start?startApprox:endApprox));
  else pieces.push('日付未確認');
- if(e.approximate)pieces.push('予定・前後の可能性');
+ if(e.approximate)pieces.push(e.kind==='result'&&e.start&&e.end&&startApprox&&!endApprox?'発表開始は予定・閲覧終了は公式要項の時刻':'予定・前後の可能性');
  if(e.optional)pieces.push('任意');if(e.appointment)pieces.push('開始時刻までに集合');
  if(e.condition)pieces.push('条件：'+e.condition);
  if(e.status==='user-entered')pieces.push('手入力・公式未確認');else if(isPref(e))pieces.push('自治体公表・学校詳細未照合');
@@ -258,7 +259,7 @@ function renderResults(){
  const first=(upcoming.length?upcoming:relevant).slice(0,5);
  if(!first.length)action.append(node('p','planner-note','確認済みの締切がありません。公式要項を確認してください。'));
  if(!upcoming.length&&relevant.length)action.append(node('p','planner-note','掲載の締切は過去日付です。日付は下の全予定で確認できます。'));
- for(const e of first){const time=node('time','',[dateLabel(due(e)),clockLabel(due(e),e.approximate)].filter(Boolean).join(' '));time.dateTime=e.approximate?due(e).slice(0,10):due(e);append(action,append(node('div','planner-action-item'),time,append(node('div'),node('strong','',eventTitle(e)),node('p','',eventDetail(e)))))}
+ for(const e of first){const approx=endpointApproximate(e,e.appointment&&e.start||!e.end?'start':'end');const time=node('time','',[dateLabel(due(e)),clockLabel(due(e),approx)].filter(Boolean).join(' '));time.dateTime=approx?due(e).slice(0,10):due(e);append(action,append(node('div','planner-action-item'),time,append(node('div'),node('strong','',eventTitle(e)),node('p','',eventDetail(e)))))}
  const ad=$('advice');ad.replaceChildren();if(!advice.length)ad.append(node('p','planner-note','確認済みの範囲で大きな日程衝突は見つかりませんでした。必ず各校の要項を確認してください。'));
  for(const a of advice){const box=node('div','planner-advice-item');box.dataset.severity=a.severity;append(box,node('span','planner-risk-tag',a.severity==='alert'?'優先確認':'要確認'),append(node('div'),node('strong','',a.title),node('p','',a.detail)));ad.append(box)}
  renderChart(events);
@@ -266,15 +267,16 @@ function renderResults(){
  // Put deadline and opening/result in distinct dated rows. Never assign an artificial date to unknowns.
  for(const e of events){
   const targets=[];
-  if(e.start&&e.end&&e.start.slice(0,10)!==e.end.slice(0,10)&&['application','document'].includes(e.kind))targets.push([e.start,'開始']);
-  if(e.start&&e.end&&e.kind==='result'&&e.start.slice(0,10)!==e.end.slice(0,10))targets.push([e.end,'閲覧終了']);
-  targets.push([actionDate(e),e.kind==='application'?'締切':'']);
-  for(const [when,tag] of targets){if(!when)continue;const key=when.slice(0,10);if(!groups.has(key))groups.set(key,[]);groups.get(key).push({e,when,tag})}
+  if(e.start&&e.end&&e.start.slice(0,10)!==e.end.slice(0,10)&&['application','document'].includes(e.kind))targets.push([e.start,'開始','start']);
+  if(e.start&&e.end&&e.kind==='result'&&e.start.slice(0,10)!==e.end.slice(0,10))targets.push([e.end,'閲覧終了','end']);
+  const useStart=(['result','exam','prepare'].includes(e.kind)||e.appointment)&&e.start||!e.end;
+  targets.push([actionDate(e),e.kind==='application'?'締切':'',useStart?'start':'end']);
+  for(const [when,tag,endpoint] of targets){if(!when)continue;const key=when.slice(0,10);if(!groups.has(key))groups.set(key,[]);groups.get(key).push({e,when,tag,endpoint})}
  }
  for(const [day,items] of [...groups.entries()].sort(([a],[b])=>a.localeCompare(b))){
   const group=node('div','planner-day-group'),ul=node('ul','planner-day-events');append(group,node('h4','',weekdayLabel(day)),ul);
-  for(const {e,when,tag} of items.sort((a,b)=>a.when.localeCompare(b.when)||a.e.rank-b.e.rank)){
-   const li=node('li');append(li,node('strong','',(clockLabel(when,e.approximate)||'日付のみ')+'　'),node('strong','',kinds[e.kind]+' '+eventTitle(e)+(tag?'（'+tag+'）':'')),node('p','',eventDetail(e)));ul.append(li)
+  for(const {e,when,tag,endpoint} of items.sort((a,b)=>a.when.localeCompare(b.when)||a.e.rank-b.e.rank)){
+   const li=node('li');append(li,node('strong','',(clockLabel(when,endpointApproximate(e,endpoint))||'日付のみ')+'　'),node('strong','',kinds[e.kind]+' '+eventTitle(e)+(tag?'（'+tag+'）':'')),node('p','',eventDetail(e)));ul.append(li)
   }days.append(group)
  }
  if(!groups.size)days.append(node('p','planner-note','日付が未確認のため、日別予定を表示できません。'));
@@ -364,7 +366,7 @@ function previewAlt(id){
  const newRisk=advise(item.plan,catalog).filter(x=>x.ids.includes(r.id));
  const card=node('div','planner-alt-preview');
  append(card,node('h4','',old.name+' '+dateLabel(old.examDate)+' → '+r.name+' '+dateLabel(r.examDate)),node('p','','この比較では現在の選択は変わりません。変更後も、試験日・出願・発表・手続期限を確認してください。'));
- const e=r.events.filter(x=>['application','result','payment','extension'].includes(x.kind));for(const x of e)card.append(node('p','',x.label+'：'+eventDetail(x)));
+ const e=r.events.filter(x=>['application','result','payment','extension'].includes(x.kind));for(const x of e)card.append(node('p','',x.label+'：'+eventDetail({...x,roundId:r.id,schoolId:r.schoolId,status:r.status,source:r.source})));
  for(const x of newRisk)card.append(node('p','',x.title+'：'+x.detail));
  append(card,button('この日程に変更する',{'id':'apply-alt'},'ns-btn'),button('比較を閉じる',{'id':'close-alt'}));$('alternate-preview').replaceChildren(card);
 }

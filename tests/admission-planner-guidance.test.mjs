@@ -64,3 +64,35 @@ test('cached and current plans round-trip without exporting local fields', async
   assert.deepEqual(model.parseSaved(JSON.stringify(only),catalog),only);
   assert.throws(()=>flow.makeShare(only,catalog),/手入力/);
 });
+
+const continuous = await import(new URL(app.match(/from '(\.\/continuous-hourly-[^']+)'/)[1],dir));
+test('official Toshima announcements start around 19:00 but viewing ends at exact 12:00', () => {
+ for (const id of ['toshima-1','toshima-2','toshima-3']) {
+  const p=plan(id,'ichikawa-1');
+  const e=model.buildSchedule(p,catalog).events.find(x=>x.kind==='result'&&x.roundId===id);
+  assert.equal(model.endpointApproximate(e,'start'),true);
+  assert.equal(model.endpointApproximate(e,'end'),false);
+  assert.match(model.formatStamp(e.start,model.endpointApproximate(e,'start')),/19:00頃$/);
+  assert.match(model.formatStamp(e.end,model.endpointApproximate(e,'end')),/12:00$/);
+  const m=continuous.buildContinuousTimeline(p,catalog).rows.find(x=>x.id===id).marks.find(x=>x.kind==='result');
+  assert.equal(m.precision,'approximate','the announcement stays off the exact-hour axis');
+  assert.ok(m.details.some(x=>/19:00（頃・予定）/.test(x)));
+  assert.ok(m.details.some(x=>/閲覧終了：.*12:00（発表開始とは別）/.test(x)));
+  assert.ok(m.details.every(x=>!/12:00（頃・予定）/.test(x)));
+  assert.ok(m.details.some(x=>x==='発表開始は予定時刻・確定ではありません。閲覧終了は公式要項の時刻です。'));
+ }
+ const p=plan('toshima-2','ichikawa-1');
+ const m=continuous.buildContinuousTimeline(p,catalog).rows.find(x=>x.id==='ichikawa-1').marks.find(x=>x.kind==='payment'&&x.end==='2027-02-03T17:30');
+ assert.equal(m.risk,'check');assert.ok(m.details.some(x=>/順序を断定できません/.test(x)));
+});
+test('unverified endpoints remain conservative, including changed official dates and date-only data',()=>{
+ const p=plan('hosei2-1');const both=model.buildSchedule(p,catalog).events.find(x=>x.kind==='result');
+ assert.equal(model.endpointApproximate(both,'start'),true);assert.equal(model.endpointApproximate(both,'end'),true);
+ const m=continuous.buildContinuousTimeline(p,catalog).rows[0].marks.find(x=>x.kind==='result');
+ assert.ok(m.details.some(x=>/22:00（頃・予定）/.test(x)));assert.ok(m.details.some(x=>/16:00（頃・予定）/.test(x)));
+ const known=model.buildSchedule(plan('toshima-2'),catalog).events.find(x=>x.kind==='result');
+ for(const changed of [{...known,end:'2027-02-04T12:05'},{...known,status:'user-entered'},{...known,source:{url:'https://example.invalid/unknown.pdf'}},{...known,roundId:'unverified'}])assert.equal(model.endpointApproximate(changed,'end'),true);
+ assert.equal(model.clockLabel('2027-02-04',model.endpointApproximate({...both,end:'2027-02-04'},'end')),'');
+ assert.match(model.formatStamp('2027-02-04',true),/日付のみ・時刻未確認/);
+ assert.equal(model.formatStamp(null,true),'未確認');
+});

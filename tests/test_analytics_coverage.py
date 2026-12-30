@@ -93,7 +93,7 @@ class AnalyticsCoverageTest(unittest.TestCase):
     def test_admission_planner_retains_local_only_inputs(self):
         directory = ROOT / "tools/admission-planner-v2"
         html = (directory / "index.html").read_text(encoding="utf-8")
-        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs", "app-growth.mjs", "app-growth2.mjs", "app-growth3.mjs", "planner-growth3.mjs", "hourly-growth2.mjs", "hourly-growth3.mjs", "planner-growth.mjs", "app-growth4.mjs", "planner-growth4.mjs", "hourly-growth4.mjs", "app-growth5.mjs", "flow-growth5.mjs", "readings-growth5.mjs", "app-growth6.mjs", "app-growth8-integrated.mjs", "app-growth9-chart-detail.mjs", "app-growth10-guidance.mjs", "planner-growth5.mjs", "continuous-hourly-growth8.mjs", "continuous-view-growth8.mjs", "continuous-hourly-growth7.mjs", "continuous-view-growth7.mjs", "slot-reference-growth7.mjs", "strategy-growth6.mjs", "hourly-view-strategy.mjs"))
+        script = "\n".join((directory / name).read_text(encoding="utf-8") for name in ("app.mjs", "app-hourly.mjs", "planner-hourly.mjs", "hourly.mjs", "hourly-view.mjs", "app-ampm.mjs", "planner-ampm.mjs", "hourly-view-ampm.mjs", "app-expanded.mjs", "planner-expanded.mjs", "app-growth.mjs", "app-growth2.mjs", "app-growth3.mjs", "planner-growth3.mjs", "hourly-growth2.mjs", "hourly-growth3.mjs", "planner-growth.mjs", "app-growth4.mjs", "planner-growth4.mjs", "hourly-growth4.mjs", "app-growth5.mjs", "flow-growth5.mjs", "readings-growth5.mjs", "app-growth6.mjs", "app-growth8-integrated.mjs", "app-growth9-chart-detail.mjs", "app-growth10-guidance.mjs", "planner-growth5.mjs", "continuous-hourly-growth8.mjs", "continuous-view-growth8.mjs", "continuous-hourly-growth9-precision.mjs", "continuous-view-growth9-precision.mjs", "hourly-view-strategy-growth2.mjs", "continuous-hourly-growth7.mjs", "continuous-view-growth7.mjs", "slot-reference-growth7.mjs", "strategy-growth6.mjs", "hourly-view-strategy.mjs"))
         self.assertNotIn("assets/js/main.js", html)
         self.assertNotIn("naojun-metrics.pages.dev", html + script)
         self.assertNotIn("sendBeacon", script)
@@ -133,6 +133,9 @@ class AnalyticsCoverageTest(unittest.TestCase):
             "planner-growth4.mjs": "3222d1a78ed26228b933f31b3f8b90f51544b4b5a9c1af32ce2ed64450b23bea",
             "continuous-view-growth7.mjs": "40241eea1c3db7ae34962df455d952a7289b4a40e276a1f594cd8ea06c5723ff",
             "continuous-hourly-growth7.mjs": "2ce744593a071cca03f3dab3b631db367a4cacfe2e94936bef99de6c8bc1bf05",
+            "continuous-hourly-growth8.mjs": "87b5e2ba8833a30756a99be73d5c44041505206e7b4647cd8caa1e0fa6d017b4",
+            "continuous-view-growth8.mjs": "b0c6403fcec58be5500e02785913e0c1977387dba065f6ca39d2f7db2594a14f",
+            "hourly-view-strategy.mjs": "9fbcaea4e91c27376783814b618f2c50e4da424bbfd13d1bf38093e611186b72",
             "planner-continuous.css": "829f222a45ea539f292bae750c6a66e614ddf82853d450c23b55aa2e7f2b50bc",
             "slot-reference-growth7.mjs": "91fe2227a7e3ba9a22068507d47e57a4eb7dd831dcd3ae62036224100b1cc8ec",
             "slot-reference-index-growth7.json": "f7c2d3c6d2f56e0f2213b66ce7c2a1703257d00e610c69abb59a6d7592845ecc",
@@ -147,6 +150,10 @@ class AnalyticsCoverageTest(unittest.TestCase):
         self.assertIn("./app-growth10-guidance.mjs?v=14", html)
         self.assertNotIn("./app-growth9-chart-detail.mjs?v=", html)
         self.assertIn("./planner-growth5.mjs?v=14", (directory / "app-growth10-guidance.mjs").read_text(encoding="utf-8"))
+        current = (directory / "app-growth10-guidance.mjs").read_text(encoding="utf-8")
+        for module in ("continuous-hourly-growth9-precision.mjs", "continuous-view-growth9-precision.mjs", "hourly-view-strategy-growth2.mjs"):
+            self.assertIn("./" + module + "?v=14", current)
+        self.assertIn("./continuous-hourly-growth9-precision.mjs?v=14", (directory / "continuous-view-growth9-precision.mjs").read_text(encoding="utf-8"))
         self.assertIn("./planner-growth4.mjs?v=8", (directory / "app-growth9-chart-detail.mjs").read_text(encoding="utf-8"))
         self.assertIn("./planner-strategy.css?v=", html)
         self.assertNotIn("./app-ampm.mjs?v=", html)

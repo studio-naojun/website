@@ -244,6 +244,23 @@ export function chartViewport(events,year,requested=null){
  const earliest=[bounds?.start,defaultDate,start].filter(Boolean).sort()[0],end=[bounds?.end,start].filter(Boolean).sort().at(-1),max=[bounds?.end,defaultDate,start].filter(Boolean).sort().at(-1);
  return{start,end,days:dayNumber(end)-dayNumber(start)+1,min:earliest,max,earliest:bounds?.start??defaultDate};
 }
+// Endpoint precision is independent of the event-wide legacy approximate flag.
+// Verified 2027 Toshima 4-subject rounds only: current official November PDF p.2
+// https://www.toshimagaoka.ed.jp/wp/wp-content/uploads/2026/11/81e74eeeadf7a8ea09f033b7cb44ad6b-1.pdf
+// states announcement at 19:00 頃 and an exact viewing end the next day at 12:00.
+// Match the old catalog's explicit source, status, identity AND both timestamps;
+// if any fact changes, use the original conservative flag pending fresh review.
+const toshimaResultSource='https://www.toshimagaoka.ed.jp/wp/wp-content/uploads/2026/09/2d18576f23c6894918990b0a9e74e267.pdf';
+const toshimaResultEndpoints=Object.freeze({
+ 'toshima-1':Object.freeze(['2027-02-02T19:00','2027-02-03T12:00']),
+ 'toshima-2':Object.freeze(['2027-02-03T19:00','2027-02-04T12:00']),
+ 'toshima-3':Object.freeze(['2027-02-04T19:00','2027-02-05T12:00'])
+});
+export function endpointApproximate(e,endpoint){
+ const verified=Object.hasOwn(toshimaResultEndpoints,e.roundId)?toshimaResultEndpoints[e.roundId]:null;
+ if(endpoint==='end'&&verified&&e.schoolId==='toshima'&&e.kind==='result'&&e.status==='official'&&e.source?.url===toshimaResultSource&&e.start===verified[0]&&e.end===verified[1])return false;
+ return !!e.approximate;
+}
 export function clockLabel(x,approximate=false){
  return x?.includes('T')?x.slice(11)+(approximate?'頃':''):'';
 }
