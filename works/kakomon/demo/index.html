@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>過去問ホーム デモ | NAOJUN STUDIOS</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://naojun.jp/works/kakomon/">
+<style>
+:root{--navy:#1e3a5f;--ink:#1c2733;--sub:#6b7a8c;--line:#e3e8ef;--bg:#eef1f6;--card:#fff;--teal:#12877d;--teal2:#17a193;--red:#c93c3c;--green:#1c8a4c;--amber:#b7791f;--soft:#f2f5fa}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:var(--ink);font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:480px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}
+.top h1{font-size:20px;color:var(--navy);letter-spacing:.02em}
+.tag{font-size:11px;font-weight:700;color:var(--teal);background:#dff3f0;border-radius:99px;padding:3px 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:40px;padding:8px 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:600;color:var(--sub);white-space:nowrap}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-top:12px}
+.card h2{font-size:14px;color:var(--navy);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.card h2 small{font-weight:400;color:var(--sub);font-size:12px}
+.hero{background:linear-gradient(160deg,#24507f,#16304d);color:#fff}
+.hero .lbl{font-size:12px;opacity:.8}
+.hero .big{font-size:52px;font-weight:800;line-height:1.1;margin:4px 0 2px}
+.hero .big span{font-size:18px;font-weight:700;margin-right:6px}
+.hero .big em{font-style:normal;font-size:22px;margin-left:2px}
+.bar{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.18);margin:12px 0 4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#ffb454}
+.bar i.ok{background:#4ed08a}
+.bar b{position:absolute;top:-5px;width:3px;height:24px;background:#fff;border-radius:2px}
+.barlbl{display:flex;justify-content:space-between;font-size:12px;opacity:.85}
+.note{margin-top:12px;background:rgba(255,255,255,.12);border-radius:12px;padding:9px 12px;font-size:13px}
+.stats{display:flex;gap:8px;margin-top:10px}
+.stat{flex:1;background:var(--card);border-radius:14px;padding:10px 6px;text-align:center}
+.stat p{font-size:11px;color:var(--sub)}
+.stat strong{font-size:21px;color:var(--navy)}
+.stat strong small{font-size:12px;margin-left:1px}
+.plus{color:var(--green)!important}.minus{color:var(--red)!important}
+svg{display:block;max-width:100%}
+.rings{display:flex;justify-content:space-around}
+.ring{text-align:center}
+.ring p{font-size:12px;font-weight:700;margin-top:2px}
+.ring small{font-size:11px;color:var(--sub)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{flex:1;min-width:0}
+.row .t p{font-weight:600;font-size:14px}
+.row .t small{color:var(--sub);font-size:12px}
+.mini{min-height:38px;padding:6px 14px;border-radius:99px;background:var(--soft);color:var(--teal);font-weight:700;font-size:13px;white-space:nowrap}
+.check{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:2px solid #b8c3d1;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:17px}
+.check.on{background:var(--teal);border-color:var(--teal)}
+.done .t p{color:var(--sub);text-decoration:line-through}
+.empty{color:var(--sub);font-size:13px;padding:8px 0;text-align:center}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.nav button{flex:1;min-height:48px;font-size:11px;font-weight:700;color:#8a97a8;text-align:center}
+.nav button svg{margin:0 auto 2px}
+.nav button.on{color:var(--navy)}
+.nav .add{flex:1.3;background:var(--teal);color:#fff;border-radius:16px;margin:0 6px;font-size:14px}
+.nav .add svg{margin-bottom:0}
+table.heat{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.heat th{font-size:11px;color:var(--sub);font-weight:700;padding:2px}
+.heat th:first-child{width:46px}
+.heat td button{width:100%;height:40px;border-radius:9px;background:var(--soft);font-weight:800;font-size:13px;color:var(--sub)}
+.heat .g button{background:#c9ead6;color:#146c3b}
+.heat .y button{background:#fbe7b5;color:#8a5a0c}
+.heat .r button{background:#f7cccc;color:#a32929}
+.heat .p button{background:#d9e6f6;color:#35557c}
+.key{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--sub);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.demo{font-size:12px;color:#7a5b12;background:#fdf0c8;border-radius:10px;padding:7px 10px;margin-bottom:8px}
+/* 記録画面 */
+.sheet{position:fixed;left:0;right:0;top:0;bottom:0;background:var(--bg);z-index:10;display:flex;flex-direction:column}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:calc(6px + env(safe-area-inset-top)) 10px 4px;max-width:480px;width:100%;margin:0 auto}
+.sheet header h2{font-size:16px;color:var(--navy);white-space:nowrap}
+.sheet header button{min-height:42px;min-width:64px;color:var(--teal);font-weight:700}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px 12px;max-width:480px;width:100%;margin:0 auto}
+.pick{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.pick>span{flex:0 0 36px;font-size:12px;color:var(--sub);font-weight:700}
+.pick .chips{flex:1;gap:6px}
+.pick .chip{min-height:36px;padding:5px 11px;font-size:14px}
+.sep{flex:0 0 1px;background:#c3ccd8;margin:6px 2px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tile{flex:1 1 calc(50% - 8px);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:7px 12px;text-align:left;min-height:62px}
+.tile.on{border-color:var(--teal);background:#eafaf7}
+.tile p{font-size:12px;color:var(--sub);font-weight:700}
+.tile strong{font-size:27px;color:var(--navy);line-height:1.2}
+.tile strong.none{color:#c3ccd8}
+.tile small{font-size:12px;color:var(--sub);margin-left:4px}
+.tile.cut{flex-basis:100%;min-height:42px;padding:4px 12px;display:flex;justify-content:space-between;align-items:center}
+.tile.cut strong{font-size:22px}
+.live{margin:0 auto 6px;max-width:468px;min-height:44px;border-radius:12px;padding:6px 14px;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.live b{font-size:22px}
+.live.g{background:var(--green)}.live.r{background:#a93535}
+.pad{background:#dde2ea;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+.keys{display:flex;flex-wrap:wrap;gap:6px;max-width:468px;margin:0 auto}
+.keys button{flex:1 1 calc(33.3% - 6px);height:44px;background:#fff;border-radius:10px;font-size:23px;font-weight:600}
+.keys button.fn{font-size:15px;background:#c9d1dd;font-weight:700}
+.save{display:block;width:100%;min-height:48px;border-radius:14px;background:var(--teal);color:#fff;font-weight:800;font-size:16px;margin-top:8px;max-width:468px;margin-left:auto;margin-right:auto}
+.save.off{background:#aab6c4}
+.save.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.grid{display:flex;flex-wrap:wrap;gap:8px}
+.opt{flex:1 1 calc(25% - 8px);min-height:42px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:14px;color:var(--sub)}
+.opt.half{flex-basis:calc(50% - 8px)}
+.opt.on{border-color:var(--teal);background:#eafaf7;color:var(--teal)}
+.q{font-size:12px;font-weight:700;color:var(--sub);margin:8px 0 5px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--sub);margin:10px 0 4px}
+input.f,textarea.f{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:#fff;min-height:44px}
+.cols{display:flex;gap:8px}.cols>div{flex:1;min-width:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:#1c2733;color:#fff;border-radius:99px;padding:9px 18px;font-size:13px;z-index:20;white-space:nowrap}
+.list li{margin:0 0 6px 18px;font-size:14px}
+.del{display:block;margin:14px auto 0;min-height:40px;padding:6px 16px;color:var(--red);font-size:13px;font-weight:700}
+.warn{font-size:13px;color:#7a2e12;background:#fde6da;border-radius:12px;padding:10px 12px;margin-top:10px}
+.steps li{margin:0 0 8px 20px}
+.err{color:var(--red);font-size:13px;font-weight:700;margin-top:6px}
+p.s{font-size:13px;color:var(--sub);margin-top:6px}
+.note.act{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.note.act b{font-size:17px}
+.mini.fill{background:var(--teal);color:#fff}
+.mini.sub{background:transparent;color:var(--sub);padding:6px 4px;font-weight:600}
+.row small.due{color:var(--red);font-weight:700}
+.prog{height:12px;border-radius:99px;background:#e3e8ef;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal)}
+.progl{font-size:12px;color:var(--sub);margin:4px 0 4px;text-align:right}
+.progl b{font-size:18px;color:var(--navy)}
+.opt.day{min-height:58px;line-height:1.3}
+.opt.day b{display:block;font-size:15px}
+.opt.day small{font-size:12px;font-weight:600}
+.heat td small{font-size:11px}
+</style></head><body><a class="ns-back" href="/works/kakomon/" style="display:block;max-width:480px;margin:0 auto;padding:12px 16px 0;color:#006b4f;font-size:14px;font-weight:600">← 過去問ホームの紹介へ</a><div id="app"></div>
+<script>
+'use strict';
+/* 共通部分：計算・画面・記録入力。保存や学校登録は demo.js / full.js 側 */
+const SUBJ = ['国語', '算数', '理科', '社会'];
+const SC = ['#d9534f', '#2f6fb0', '#2a9d6f', '#c98a1b'];
+const KAI = ['第1回', '第2回', '第3回'];
+
+let S = null;          // 保存対象のデータ
+const UI = { tab: 'home', sheet: null, showDone: false, toast: '' };
+let APP = null;        // { demo, today(), save(), settings(), act() }
+
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const has = v => v !== null && v !== undefined && v !== '';
+const day = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 86400000; };
+const iso = n => new Date(n * 86400000).toISOString().slice(0, 10);
+const md = s => s ? `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))}` : '';
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
+
+/* ---- 計算 ---- */
+const school = id => S.schools.find(s => s.id === id) || S.schools[0];
+const subjects = sc => [0, 1, 2, 3].filter(i => sc.max[i] > 0);
+const fullMarks = sc => subjects(sc).reduce((a, i) => a + sc.max[i], 0);
+const ckey = (s, y, k) => `${s}|${y}|${k}`;
+function info(r) {
+  const sc = school(r.s), need = subjects(sc);
+  const filled = need.filter(i => has(r.sc[i]));
+  const total = filled.reduce((a, i) => a + Number(r.sc[i]), 0);
+  const cut = S.cutoffs[ckey(r.s, r.y, r.k)];
+  const status = filled.length === 0 ? 'plan' : filled.length === need.length ? 'done' : 'part';
+  const diff = status === 'done' && has(cut) ? total - cut : null;
+  return { status, total, cut: has(cut) ? Number(cut) : null, diff };
+}
+const byDate = (a, b) => (a.date || '').localeCompare(b.date || '') || a.y - b.y || a.lap - b.lap;
+const solved = sid => S.records.filter(r => r.s === sid && info(r).status !== 'plan').sort(byDate);
+const planned = sid => S.records.filter(r => r.s === sid && info(r).status === 'plan')
+  .sort((a, b) => (a.plan || '9').localeCompare(b.plan || '9'));
+/* 解き直し：redo は予定日か 'none'（解き直しなし）、redone は完了した日 */
+const solvedAll = () => S.records.filter(r => info(r).status !== 'plan');
+const redoPending = () => solvedAll().filter(r => !r.redone && r.redo && r.redo !== 'none').sort((a, b) => a.redo.localeCompare(b.redo));
+const redoDone = () => solvedAll().filter(r => r.redone).sort((a, b) => b.redone.localeCompare(a.redone));
+const redoUnset = () => solvedAll().filter(r => !r.redone && !r.redo).sort((a, b) => byDate(b, a));
+const roundName = r => `${r.y}年度 ${r.k}${r.lap > 1 ? `（${r.lap}周目）` : ''}`;
+const WD = '日月火水木金土';
+const mdw = s => `${md(s)}（${WD[(day(s) + 4) % 7]}）`;
+const nextExamYear = () => { const t = iso(APP.today()); return Number(t.slice(0, 4)) + (Number(t.slice(5, 7)) >= 3 ? 1 : 0); };
+const years = () => Array.from({ length: 10 }, (_, i) => nextExamYear() - 1 - i);
+
+/* ---- 部品 ---- */
+const chip = (act, val, label, on) => `<button class="chip${on ? ' on' : ''}" data-act="${act}" data-v="${esc(val)}" aria-pressed="${!!on}">${esc(label)}</button>`;
+const schoolChips = () => `<div class="chips">${S.schools.map(s => chip('school', s.id, s.name, s.id === S.sel)).join('')}</div>`;
+
+function trend(list) {
+  const pts = list.map(r => ({ r, d: info(r).diff })).filter(p => p.d !== null).slice(-8);
+  if (!pts.length) return '<p class="empty">合格最低点を入れた回があると、ここに推移が出ます</p>';
+  const W = 330, H = 170, L = 16, R = 16, T = 22, B = 26;
+  const hi = Math.max(8, ...pts.map(p => p.d)), lo = Math.min(-8, ...pts.map(p => p.d));
+  const x = i => pts.length === 1 ? W / 2 : L + i * (W - L - R) / (pts.length - 1);
+  const y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const col = v => v >= 0 ? '#1c8a4c' : '#c93c3c';
+  let g = `<rect x="0" y="0" width="${W}" height="${y(0).toFixed(1)}" fill="#eaf7ef"/>`;
+  g += `<line x1="0" x2="${W}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="#1c8a4c" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  g += `<text x="4" y="11" font-size="10" fill="#1c8a4c">上の緑が合格最低点以上</text>`;
+  if (pts.length > 1) g += `<polyline fill="none" stroke="#24507f" stroke-width="2.5" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p.d).toFixed(1)}`).join(' ')}"/>`;
+  pts.forEach((p, i) => {
+    const up = p.d >= 0 || y(p.d) > H - B - 14;
+    g += `<circle cx="${x(i).toFixed(1)}" cy="${y(p.d).toFixed(1)}" r="${i === pts.length - 1 ? 6.5 : 4.5}" fill="${col(p.d)}" stroke="#fff" stroke-width="2"/>`;
+    g += `<text x="${x(i).toFixed(1)}" y="${(y(p.d) + (up ? -10 : 18)).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${col(p.d)}">${signed(p.d)}</text>`;
+    g += `<text x="${x(i).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#6b7a8c">${String(p.r.y).slice(2)}年${p.r.lap > 1 ? '②' : ''}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="合格最低点との差の推移">${g}</svg>`;
+}
+
+function arc(cx, cy, r, from, to, color, w) {
+  if (to - from >= 0.999) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
+  const p = t => [cx + r * Math.sin(2 * Math.PI * t), cy - r * Math.cos(2 * Math.PI * t)].map(n => n.toFixed(2)).join(' ');
+  return `<path d="M ${p(from)} A ${r} ${r} 0 ${to - from > 0.5 ? 1 : 0} 1 ${p(to)}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
+}
+
+function rings(sc, list) {
+  const done = list.filter(r => info(r).status === 'done');
+  if (!done.length) return '<p class="empty">点数を入れると出ます</p>';
+  const last = done[done.length - 1], prev = done[done.length - 2];
+  return `<div class="rings">${subjects(sc).map(i => {
+    const p = Number(last.sc[i]) / sc.max[i];
+    const d = prev ? Math.round(p * 100) - Math.round(Number(prev.sc[i]) / sc.max[i] * 100) : null;
+    return `<div class="ring"><svg viewBox="0 0 76 76" width="72" height="72">${arc(38, 38, 31, 0, 1, '#e8ecf2', 9)}${p > 0 ? arc(38, 38, 31, 0, p, SC[i], 9) : ''}
+      <text x="38" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2733">${Math.round(p * 100)}</text></svg>
+      <p>${SUBJ[i]}</p><small class="${d > 0 ? 'plus' : d < 0 ? 'minus' : ''}">${d === null ? '' : d === 0 ? '前回と同じ' : `前回${signed(d)}`}</small></div>`;
+  }).join('')}</div>`;
+}
+
+const redoRow = r => {
+  const late = day(r.redo) < APP.today(), now = day(r.redo) === APP.today();
+  return `<div class="row"><div class="t"><p>${roundName(r)}</p><small class="${late || now ? 'due' : ''}">${esc(school(r.s).name)}・${now ? '今日' : mdw(r.redo)}の予定</small></div>
+    <button class="mini sub" data-act="when" data-v="${r.id}">日を変える</button><button class="mini fill" data-act="done" data-v="${r.id}">完了</button></div>`;
+};
+const doneRow = r => `<div class="row done"><button class="check on" data-act="undo" data-v="${r.id}" aria-label="完了を取り消す">✓</button>
+  <div class="t"><p>${roundName(r)}</p><small>${esc(school(r.s).name)}・${mdw(r.redone)}に完了</small></div></div>`;
+const unsetRow = r => `<div class="row"><div class="t"><p>${roundName(r)}</p><small>${esc(school(r.s).name)}・予定日がまだです</small></div>
+  <button class="mini" data-act="when" data-v="${r.id}">日を決める</button></div>`;
+function progress() {
+  const done = redoDone().length, all = done + redoPending().length + redoUnset().length;
+  if (!all) return '';
+  return `<div class="prog"><i style="width:${(done / all * 100).toFixed(1)}%"></i></div><p class="progl">解き直し完了 <b>${done}</b> / ${all}回</p>`;
+}
+
+/* ---- 画面 ---- */
+function vHome() {
+  const sc = school(S.sel), list = solved(sc.id);
+  const withDiff = list.filter(r => info(r).diff !== null);
+  const last = withDiff[withDiff.length - 1];
+  const left = sc.exam ? day(sc.exam) - APP.today() : null;
+  let hero;
+  if (last) {
+    const i = info(last), max = fullMarks(sc);
+    const redo = last.redone ? `<p class="note">この回の解き直しは完了 ✓</p>`
+      : last.redo === 'none' ? ''
+      : last.redo ? `<div class="note act"><span>この回の解き直し<br><b>${day(last.redo) === APP.today() ? '今日' : mdw(last.redo)}</b></span><button class="mini fill" data-act="done" data-v="${last.id}">完了にする</button></div>`
+      : `<div class="note act"><span>この回の解き直し<br><b>日がまだです</b></span><button class="mini fill" data-act="when" data-v="${last.id}">日を決める</button></div>`;
+    hero = `<div class="card hero"><p class="lbl">直近の回　${last.y}年度 ${last.k}${last.lap > 1 ? `（${last.lap}周目）` : ''}・${md(last.date)}</p>
+      <p class="big">${i.diff < 0 ? `<span>合格最低点まであと</span><br>${-i.diff}<em>点</em>` : `<span>合格最低点より</span><br>${signed(i.diff)}<em>点</em>`}</p>
+      <div class="bar"><i class="${i.diff >= 0 ? 'ok' : ''}" style="width:${(i.total / max * 100).toFixed(1)}%"></i><b style="left:${(i.cut / max * 100).toFixed(1)}%"></b></div>
+      <div class="barlbl"><span>得点 ${i.total}</span><span>最低点 ${i.cut}</span><span>満点 ${max}</span></div>
+      ${redo}</div>`;
+  } else {
+    hero = `<div class="card hero"><p class="lbl">${esc(sc.name)}</p><p class="big"><span>下の「記録」から</span><br>1回分</p><p class="lbl">点数と合格最低点を入れると、あと何点かが出ます</p></div>`;
+  }
+  const best = withDiff.length ? Math.max(...withDiff.map(r => info(r).diff)) : null;
+  const over = withDiff.filter(r => info(r).diff >= 0).length;
+  const next = planned(sc.id).slice(0, 2), pend = redoPending();
+  const due = S.schools.flatMap(s => [[s.deadline, '出願締切', s], [s.exam, '入試日', s]])
+    .filter(e => e[0] && day(e[0]) >= APP.today()).sort((a, b) => a[0].localeCompare(b[0])).slice(0, 3);
+  return `${schoolChips()}${hero}
+  <div class="stats">
+    <div class="stat"><p>入試まで</p><strong>${left === null ? '—' : left < 0 ? '終了' : `${left}<small>日</small>`}</strong></div>
+    <div class="stat"><p>いちばん良い差</p><strong class="${best === null ? '' : best >= 0 ? 'plus' : 'minus'}">${best === null ? '—' : `${signed(best)}<small>点</small>`}</strong></div>
+    <div class="stat"><p>最低点を超えた</p><strong>${over}<small>/${withDiff.length}回</small></strong></div>
+  </div>
+  <div class="card"><h2>合格最低点との差<small>解いた順・直近8回</small></h2>${trend(list)}</div>
+  <div class="card"><h2>直近の回の得点率<small>％</small></h2>${rings(sc, list)}</div>
+  <div class="card"><h2>解き直し<small>全部の学校・日が近い順</small></h2>${progress()}
+    ${pend.slice(0, 4).map(redoRow).join('') || '<p class="empty">予定している解き直しはありません</p>'}
+    ${pend.length > 4 || redoUnset().length ? `<button class="save ghost" data-act="tab" data-v="redo">すべて見る</button>` : ''}
+  </div>
+  <div class="card"><h2>次に解く過去問</h2>
+    ${next.map(r => `<div class="row"><div class="t"><p>${roundName(r)}</p><small>${r.plan ? `予定 ${mdw(r.plan)}` : '予定日なし'}</small></div><button class="mini" data-act="open" data-v="${r.id}">点数を入れる</button></div>`).join('') || '<p class="empty">予定はありません</p>'}
+  </div>
+  ${due.length ? `<div class="card"><h2>締切と入試日<small>全部の学校</small></h2>${due.map(e => `<div class="row"><div class="t"><p>${esc(e[2].name)}　${e[1]}</p><small>${md(e[0])}</small></div><b>あと${day(e[0]) - APP.today()}日</b></div>`).join('')}</div>` : ''}`;
+}
+
+function cellFor(sid, y) {
+  const recs = S.records.filter(r => r.s === sid && r.y === y), rs = recs.map(info);
+  const diffs = rs.filter(i => i.diff !== null).map(i => i.diff);
+  const solvedRecs = recs.filter(r => info(r).status !== 'plan');
+  const mark = solvedRecs.some(r => r.redone) && solvedRecs.every(r => r.redone || r.redo === 'none') ? '<small> ✓</small>' : '';
+  if (diffs.length) { const b = Math.max(...diffs); return [b >= 0 ? 'g' : b >= -20 ? 'y' : 'r', signed(b) + mark]; }
+  if (rs.some(i => i.status !== 'plan')) return ['p', '済'];
+  if (rs.length) return ['p', '予定'];
+  return ['', '＋'];
+}
+const vGrid = () => `<div class="card"><h2>学校 × 年度<small>その年度でいちばん良い差</small></h2>
+  <table class="heat"><tr><th></th>${S.schools.map(s => `<th>${esc(s.name)}</th>`).join('')}</tr>
+  ${years().map(y => `<tr><th>${y}</th>${S.schools.map(s => { const [c, t] = cellFor(s.id, y); return `<td class="${c}"><button data-act="cell" data-v="${s.id}|${y}">${t}</button></td>`; }).join('')}</tr>`).join('')}</table>
+  <div class="key"><span><i style="background:#c9ead6"></i>最低点以上</span><span><i style="background:#fbe7b5"></i>あと20点以内</span><span><i style="background:#f7cccc"></i>あと21点以上</span><span><i style="background:#d9e6f6"></i>予定・点数のみ</span><span>✓ 解き直し完了</span></div>
+  <p class="empty">マスを押すと、その回の記録が開きます</p></div>`;
+
+function vRedo() {
+  const pend = redoPending(), unset = redoUnset(), done = redoDone();
+  return `<div class="card"><h2>これからの解き直し<small>${pend.length}件</small></h2>${progress()}${pend.map(redoRow).join('') || '<p class="empty">予定している解き直しはありません</p>'}</div>
+  ${unset.length ? `<div class="card"><h2>日がまだの回<small>${unset.length}件</small></h2>${unset.map(unsetRow).join('')}</div>` : ''}
+  <div class="card"><h2>完了した解き直し<small>${done.length}件</small></h2>${UI.showDone ? done.map(doneRow).join('') || '<p class="empty">まだありません</p>' : ''}
+  <button class="save ghost" data-act="showDone">${UI.showDone ? '隠す' : '完了した回を見る'}</button></div>`;
+}
+
+/* ---- 記録入力 ---- */
+function newDraft(sid, y, k, lap) {
+  const sc = school(sid);
+  const r = S.records.find(r => r.s === sid && r.y === y && r.k === k && r.lap === lap);
+  const cut = S.cutoffs[ckey(sid, y, k)];
+  const d = { s: sid, y, k, lap, rid: r ? r.id : null, step: 1, fresh: true, solved: !!r && info(r).status !== 'plan',
+    sc: [0, 1, 2, 3].map(i => r && has(r.sc[i]) ? String(r.sc[i]) : ''),
+    cut: has(cut) ? String(cut) : '', date: (r && r.date) || iso(APP.today()), plan: (r && r.plan) || '' };
+  d.active = subjects(sc).find(i => d.sc[i] === '');
+  if (d.active === undefined) d.active = subjects(sc)[0];
+  return d;
+}
+function openDefault() {
+  const sc = school(S.sel), n = planned(sc.id)[0];
+  if (n) return newDraft(sc.id, n.y, n.k, n.lap);
+  const y = years().find(y => !S.records.some(r => r.s === sc.id && r.y === y)) || years()[0];
+  return newDraft(sc.id, y, KAI[0], 1);
+}
+const order = d => [...subjects(school(d.s)), 'cut'];
+const fieldVal = (d, f) => f === 'cut' ? d.cut : d.sc[f];
+function setField(d, f, v) { if (f === 'cut') d.cut = v; else d.sc[f] = v; }
+function advance(d) {
+  const o = order(d), at = o.indexOf(d.active);
+  const rest = [...o.slice(at + 1), ...o.slice(0, at)];
+  const n = rest.find(f => fieldVal(d, f) === '');
+  if (n !== undefined) { d.active = n; d.fresh = true; }
+}
+function press(d, key) {
+  const sc = school(d.s), max = d.active === 'cut' ? fullMarks(sc) : sc.max[d.active];
+  const cur = d.fresh ? '' : fieldVal(d, d.active);
+  if (key === 'del') { setField(d, d.active, fieldVal(d, d.active).slice(0, -1)); d.fresh = false; return; }
+  if (key === 'next') { const o = order(d); d.active = o[(o.indexOf(d.active) + 1) % o.length]; d.fresh = true; return; }
+  const v = Number(cur + key);
+  if (v > max) return;
+  setField(d, d.active, String(v)); d.fresh = false;
+  if (v * 10 > max || v === 0) advance(d);
+}
+
+function liveLine(d) {
+  const sc = school(d.s), need = subjects(sc), filled = need.filter(i => d.sc[i] !== '');
+  const total = filled.reduce((a, i) => a + Number(d.sc[i]), 0);
+  if (!filled.length) return `<div class="live"><span>点数を入れると、ここで合計が出ます</span></div>`;
+  if (filled.length < need.length) return `<div class="live"><span>ここまでの合計</span><b>${total}点</b></div>`;
+  if (d.cut === '') return `<div class="live"><span>合計 ${total}点</span><span>最低点を入れると差が出ます</span></div>`;
+  const diff = total - Number(d.cut);
+  return `<div class="live ${diff >= 0 ? 'g' : 'r'}"><span>合計 ${total}点</span><b>${diff >= 0 ? signed(diff) + '点 超え' : 'あと ' + -diff + '点'}</b></div>`;
+}
+
+function vSheet() {
+  const d = UI.sheet, sc = school(d.s);
+  const pick = (label, html) => `<div class="pick"><span>${label}</span><div class="chips">${html}</div></div>`;
+  if (d.step === 2) return vWhen(d);
+  const empty = subjects(sc).every(i => d.sc[i] === '');
+  const tile = i => `<button class="tile${d.active === i ? ' on' : ''}" data-act="field" data-v="${i}"><p>${SUBJ[i]}</p><strong class="${d.sc[i] === '' ? 'none' : ''}">${d.sc[i] === '' ? '—' : d.sc[i]}</strong><small>/ ${sc.max[i]}</small></button>`;
+  return `<div class="sheet" role="dialog" aria-label="点数を記録"><header><button data-act="close">閉じる</button><h2>点数を記録</h2><button data-act="redoStep">${d.solved ? '解き直し' : ''}</button></header>
+  <div class="scroll" id="sc">
+    ${pick('学校', S.schools.map(s => chip('d-s', s.id, s.name, s.id === d.s)).join(''))}
+    ${pick('年度', years().map(y => chip('d-y', y, y, y === d.y)).join(''))}
+    ${pick('回・周', KAI.map((k, i) => chip('d-k', k, `${i + 1}回`, k === d.k)).join('') + '<span class="sep"></span>' + [1, 2, 3].map(n => chip('d-lap', n, `${n}周`, n === d.lap)).join(''))}
+    <div class="tiles">${subjects(sc).map(tile).join('')}
+      <button class="tile cut${d.active === 'cut' ? ' on' : ''}" data-act="field" data-v="cut"><p>合格最低点（学校の公表値）</p><strong class="${d.cut === '' ? 'none' : ''}">${d.cut === '' ? '—' : d.cut}</strong></button></div>
+    <div class="cols"><div><label class="f" for="d-date">解いた日</label><input class="f" id="d-date" type="date" data-f="date" value="${d.date}"></div>
+      <div><label class="f" for="d-plan">これから解くなら予定日</label><input class="f" id="d-plan" type="date" data-f="plan" value="${d.plan}"></div></div>
+    ${d.rid ? `<button class="del" data-act="delRec">${d.confirm ? 'もう一度押すと消します' : 'この回の記録を消す'}</button>` : ''}
+  </div>
+  <div class="pad">${liveLine(d)}<div class="keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(n => `<button data-act="key" data-v="${n}">${n}</button>`).join('')}<button class="fn" data-act="key" data-v="del">消す</button><button data-act="key" data-v="0">0</button><button class="fn" data-act="key" data-v="next">次の欄</button></div>
+    <button class="save${empty && !d.plan ? ' off' : ''}" data-act="save">${empty ? '解く予定として保存' : '保存して、解き直しの日を決める'}</button></div></div>`;
+}
+
+function quickDays() {
+  const t = APP.today(), wd = (t + 4) % 7;
+  return [['今日', t], ['明日', t + 1], ['次の土曜', t + ((6 - wd + 7) % 7 || 7)], ['次の日曜', t + ((7 - wd) % 7 || 7)], ['3日後', t + 3], ['1週間後', t + 7]]
+    .map(([label, n]) => [label, iso(n)]);
+}
+function vWhen(d) {
+  const r = S.records.find(r => r.id === d.rid);
+  const opt = ([label, date]) => `<button class="opt half day${r.redo === date ? ' on' : ''}" data-act="redo" data-v="${date}"><b>${label}</b><small>${mdw(date)}</small></button>`;
+  return `<div class="sheet" role="dialog" aria-label="解き直しの日"><header><button data-act="back">点数へ</button><h2>解き直しの日</h2><button data-act="close">閉じる</button></header>
+  <div class="scroll" id="sc">
+    ${liveLine(d)}
+    <p class="q">${esc(school(r.s).name)}・${roundName(r)}。間違えた所をいつ解き直しますか</p>
+    ${r.redone ? `<p class="warn">${mdw(r.redone)}に完了しています。日を選び直すと、未完了に戻ります。</p>` : ''}
+    <div class="grid">${quickDays().map(opt).join('')}</div>
+    <label class="f" for="d-redo">ほかの日を選ぶ</label><input class="f" id="d-redo" type="date" data-redo="1" value="${r.redo && r.redo !== 'none' ? r.redo : ''}">
+    <button class="save ghost" data-act="redo" data-v="none">${r.redo === 'none' ? '✓ ' : ''}解き直しなし</button>
+  </div></div>`;
+}
+function setRedo(value) {
+  const r = S.records.find(r => r.id === UI.sheet.rid);
+  if (!r) return;
+  r.redo = value; r.redone = null; APP.save(); UI.sheet = null;
+  toast(value === 'none' ? '解き直しなしにしました' : `${mdw(value)}に解き直し`);
+}
+
+function saveScores() {
+  const d = UI.sheet, sc = school(d.s);
+  const empty = subjects(sc).every(i => d.sc[i] === '');
+  if (empty && !d.plan) { toast('点数か予定日を入れてください'); return; }
+  let r = S.records.find(r => r.s === d.s && r.y === d.y && r.k === d.k && r.lap === d.lap);
+  if (!r) { r = { id: uid(), s: d.s, y: d.y, k: d.k, lap: d.lap }; S.records.push(r); }
+  r.sc = [0, 1, 2, 3].map(i => sc.max[i] > 0 && d.sc[i] !== '' ? Number(d.sc[i]) : null);
+  r.date = empty ? null : d.date || iso(APP.today());
+  r.plan = d.plan || null;
+  if (d.cut !== '') S.cutoffs[ckey(d.s, d.y, d.k)] = Number(d.cut);
+  d.rid = r.id; S.sel = d.s; APP.save();
+  if (empty) { UI.sheet = null; toast('予定を保存しました'); } else { d.step = 2; d.solved = true; toast('保存しました'); }
+}
+
+/* ---- 描画と操作 ---- */
+const ICON = {
+  home: 'M3 11 12 4l9 7v9h-6v-6H9v6H3z', grid: 'M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z',
+  redo: 'M9.5 17.5 4 12l2-2 3.5 3.5L18 5l2 2z', set: 'M4 6h16v2.5H4zm0 5h16v2.5H4zm0 5h16v2.5H4z', add: 'M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z' };
+const icon = n => `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="${ICON[n]}"/></svg>`;
+const navBtn = (t, label) => `<button class="${UI.tab === t ? 'on' : ''}" data-act="tab" data-v="${t}">${icon(t)}${label}</button>`;
+
+function view() {
+  if (APP.gate) { const g = APP.gate(); if (g) return g; }
+  const body = UI.tab === 'home' ? vHome() : UI.tab === 'grid' ? vGrid() : UI.tab === 'redo' ? vRedo() : APP.settings();
+  return `<div class="wrap">${APP.demo ? '<p class="demo">デモ版：学校も点数も架空です。入力は試せますが、保存されません。</p>' : ''}
+    <div class="top"><h1>過去問ホーム</h1>${APP.demo ? '<span class="tag">デモ</span>' : ''}</div>${body}</div>
+    <nav class="nav">${navBtn('home', 'ホーム')}${navBtn('grid', '一覧')}<button class="add" data-act="add">${icon('add')}記録</button>${navBtn('redo', '解き直し')}${navBtn('set', '設定')}</nav>
+    ${UI.sheet ? vSheet() : ''}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}</div>` : ''}`;
+}
+
+let toastTimer = null;
+function toast(msg) { UI.toast = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { UI.toast = ''; const t = document.querySelector('.toast'); if (t) t.remove(); }, 1800); }
+function render() {
+  const root = document.getElementById('app');
+  const sc = document.getElementById('sc'), top = sc ? sc.scrollTop : 0;
+  const rows = [...root.querySelectorAll('.chips')].map(e => e.scrollLeft);
+  root.innerHTML = view();
+  const s2 = document.getElementById('sc'); if (s2) s2.scrollTop = top;
+  root.querySelectorAll('.chips').forEach((e, i) => {
+    if (rows[i]) e.scrollLeft = rows[i];
+    const on = e.querySelector('.chip.on');   // 選んだ項目が画面外なら見える位置へ
+    if (on && e.clientWidth && (on.offsetLeft - e.offsetLeft + on.offsetWidth > e.scrollLeft + e.clientWidth || on.offsetLeft - e.offsetLeft < e.scrollLeft))
+      e.scrollLeft = on.offsetLeft - e.offsetLeft - 8;
+  });
+  if (document.body) document.body.style.overflow = UI.sheet ? 'hidden' : '';
+}
+
+function act(name, v) {
+  const d = UI.sheet;
+  switch (name) {
+    case 'tab': UI.tab = v; if (window.scrollTo) window.scrollTo(0, 0); break;
+    case 'school': S.sel = v; APP.save(); break;
+    case 'showDone': UI.showDone = !UI.showDone; break;
+    case 'done': { const r = S.records.find(r => r.id === v); if (r) { r.redone = iso(APP.today()); APP.save(); toast('解き直し完了！'); } break; }
+    case 'undo': { const r = S.records.find(r => r.id === v); if (r) { r.redone = null; if (!r.redo || r.redo === 'none') r.redo = iso(APP.today()); APP.save(); toast('予定に戻しました'); } break; }
+    case 'when': { const r = S.records.find(r => r.id === v); if (r) { UI.sheet = newDraft(r.s, r.y, r.k, r.lap); UI.sheet.step = 2; } break; }
+    case 'add': UI.sheet = openDefault(); break;
+    case 'open': { const r = S.records.find(r => r.id === v); if (r) UI.sheet = newDraft(r.s, r.y, r.k, r.lap); break; }
+    case 'cell': { const [sid, y] = v.split('|'); const r = S.records.filter(r => r.s === sid && r.y === Number(y)).sort(byDate).pop();
+      UI.sheet = r ? newDraft(sid, r.y, r.k, r.lap) : newDraft(sid, Number(y), KAI[0], 1); break; }
+    case 'close': UI.sheet = null; break;
+    case 'd-s': UI.sheet = newDraft(v, d.y, d.k, d.lap); break;
+    case 'd-y': UI.sheet = newDraft(d.s, Number(v), d.k, d.lap); break;
+    case 'd-k': UI.sheet = newDraft(d.s, d.y, v, d.lap); break;
+    case 'd-lap': UI.sheet = newDraft(d.s, d.y, d.k, Number(v)); break;
+    case 'field': d.active = v === 'cut' ? 'cut' : Number(v); d.fresh = true; break;
+    case 'key': press(d, v); break;
+    case 'save': saveScores(); break;
+    case 'delRec': {
+      if (!d.confirm) { d.confirm = true; break; }
+      S.records = S.records.filter(r => r.id !== d.rid);
+      APP.save(); UI.sheet = null; toast('消しました'); break;
+    }
+    case 'redoStep': if (d.solved) d.step = 2; break;
+    case 'back': d.step = 1; break;
+    case 'redo': setRedo(v); break;
+    default: if (APP.act) APP.act(name, v);
+  }
+  render();
+}
+
+function boot(app) {
+  APP = app;
+  document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) act(b.getAttribute('data-act'), b.getAttribute('data-v')); });
+  document.addEventListener('change', e => {
+    if (e.target.getAttribute && e.target.getAttribute('data-redo')) { if (UI.sheet && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) { setRedo(e.target.value); render(); } return; }
+    const f = e.target.getAttribute && e.target.getAttribute('data-f');
+    if (f && UI.sheet) { UI.sheet[f] = e.target.value; render(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (!UI.sheet || UI.sheet.step !== 1 || (e.target.tagName === 'INPUT')) return;
+    if (/^[0-9]$/.test(e.key)) act('key', e.key); else if (e.key === 'Backspace') act('key', 'del'); else if (e.key === 'Tab') { e.preventDefault(); act('key', 'next'); }
+  });
+  render();
+}
+
+/* デモ版：架空データ。保存しない。学校の登録やバックアップのコードは入れない */
+(function () {
+  const realToday = () => { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000; };
+  const shift = realToday() - day('2026-12-29');   // 見本の日付を「今日」に合わせてずらす
+  const sd = s => s ? iso(day(s) + shift) : null;
+  const sch = (id, name, exam, deadline, max) => ({ id, name, exam: sd(exam), deadline: sd(deadline), max });
+  const R = [ // 学校, 年度, 周, 予定日, 解いた日, 国, 算, 理, 社, 最低点
+    ['a', 2020, 1, , '2026-09-13', 82, 70, 52, 58, 300], ['a', 2021, 1, , '2026-09-27', 86, 74, 55, 57, 295],
+    ['b', 2022, 1, , '2026-10-04', 66, 55, 54, 60, 240], ['a', 2022, 1, , '2026-10-11', 88, 79, 56, 62, 301],
+    ['c', 2023, 1, , '2026-10-18', 62, 58, , , 118], ['a', 2023, 1, , '2026-10-25', 91, 88, 58, 61, 312],
+    ['b', 2023, 1, , '2026-11-01', 68, 63, 57, 63, 248], ['a', 2024, 1, , '2026-11-08', 90, 82, 56, 60, 298],
+    ['c', 2024, 1, , '2026-11-15', 68, 66, , , 124], ['a', 2025, 1, , '2026-11-29', 90, 85, 58, 63, 305],
+    ['b', 2024, 1, , '2026-12-06', 70, 66, 60, 65, 242], ['a', 2020, 2, , '2026-12-13', 94, 88, 60, 65, 300],
+    ['a', 2021, 2, , '2026-12-27', 90, 78, 56, 62, 295],
+    ['a', 2022, 2, '2027-01-04'], ['a', 2023, 2, '2027-01-11'], ['b', 2025, 1, '2027-01-07'], ['c', 2025, 1, '2027-01-09'], ['a', 2025, 2, '2027-01-18']];
+  // 解き直し：[予定日, 完了日]。指定のない回は完了済みにする
+  const RD = { 'a2021-2': ['2027-01-02'], 'a2025-1': ['2026-12-29'], 'b2024-1': ['2027-01-03'], 'a2020-2': [] };
+  const data = {
+    sel: 'a',
+    schools: [sch('a', 'サンプルA中', '2027-02-01', '2027-01-20', [150, 150, 100, 100]),
+      sch('b', 'サンプルB中', '2027-02-02', '2027-01-25', [100, 100, 100, 100]),
+      sch('c', 'サンプルC中', '2027-02-04', '2027-01-12', [100, 100, 0, 0])],
+    records: [], cutoffs: { 'a|2025|第1回': 305, 'b|2025|第1回': 238, 'c|2025|第1回': 121 }
+  };
+  R.forEach((r, n) => {
+    const [s, y, lap, plan, date, a, b, c, d, cut] = r;
+    const rd = RD[`${s}${y}-${lap}`] || (date ? [date, iso(day(date) + 3)] : []);
+    data.records.push({ id: 'r' + n, s, y, k: '第1回', lap, plan: sd(plan), date: sd(date), sc: [a, b, c, d].map(v => v === undefined ? null : v), redo: sd(rd[0]), redone: sd(rd[1]) });
+    if (cut !== undefined) data.cutoffs[ckey(s, y, '第1回')] = cut;
+  });
+  S = data;
+  boot({
+    demo: true, today: realToday, save() {},
+    settings: () => `<div class="card"><h2>有料版でできること</h2><ul class="list">
+      <li>自分の志望校を登録（入試日・出願締切・教科ごとの満点）</li>
+      <li>記録と解き直しの予定をiPhoneの中に保存（通信なしでも開けます）</li>
+      <li>記録の書き出しと読み込み（機種変更の備え）</li></ul></div>
+      <div class="card"><h2>このデモについて</h2><p>学校名、点数、合格最低点はすべて架空です。合格の予測や保証をするものではありません。入力した内容は、画面を閉じると消えます。</p></div>`
+  });
+})();
+</script></body></html>
