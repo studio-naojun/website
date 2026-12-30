@@ -1,0 +1,65 @@
+name: Growth Posts (stage 1)
+
+# Fixed texts in content/growth-posts.json. Kill switch: enabled:false. Manual runs default to dry-run.
+on:
+  schedule:
+    - cron: '37 3,4,9,10,11 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        required: true
+        default: dry-run
+        options:
+          - dry-run
+          - run
+          - clear
+
+permissions:
+  contents: write
+
+concurrency:
+  group: naojun-growth-posts
+  cancel-in-progress: false
+
+env:
+  GROWTH_MODE: ${{ github.event_name == 'schedule' && 'run' || inputs.mode }}
+
+jobs:
+  posts:
+    if: github.repository == 'studio-naojun/website' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/growth_posts.test.mjs
+      - name: Dry-run without secrets
+        if: env.GROWTH_MODE == 'dry-run'
+        run: node scripts/growth_posts.mjs
+      - name: Schedule, publish or clear
+        if: env.GROWTH_MODE != 'dry-run'
+        env:
+          NAOJUN_BUFFER_API_KEY: ${{ secrets.NAOJUN_BUFFER_API_KEY }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+        run: node scripts/growth_posts.mjs
+      - name: Persist state
+        if: always() && env.GROWTH_MODE != 'dry-run'
+        shell: bash
+        run: |
+          if git diff --quiet -- content/growth-state.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add content/growth-state.json
+          git commit -m 'chore(growth-posts): update state'
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*2))
+          done
+          exit 1
