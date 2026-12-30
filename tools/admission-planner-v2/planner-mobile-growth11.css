@@ -1,0 +1,159 @@
+/* Same Studio Editorial palette and type. Keep the action hierarchy compact
+   without reducing controls below a 44 CSS pixel target. */
+.planner-main{padding-top:var(--ns-3)}
+.planner-intro{padding-bottom:var(--ns-3)}
+.planner-intro .ns-crumbs{margin:0 0 var(--ns-2)}
+.planner-product-label{margin:var(--ns-2) 0 var(--ns-1)}
+.planner-title{font-size:clamp(1.625rem,4vw,2.75rem);line-height:1.28;gap:var(--ns-2)}
+.planner-version{border:0;padding:0;font-size:.8rem;color:var(--ns-ink-2)}
+.planner-intro .ns-lede{margin:var(--ns-2) 0;max-width:48em}
+.planner-intro .ns-meta{margin:var(--ns-1) 0}
+.planner-steps{margin-block:var(--ns-3)}
+.planner-step{min-height:48px}
+.planner-sectionhead{margin-bottom:var(--ns-2);gap:var(--ns-2)}
+.planner-sectionhead p{margin-top:4px}
+.planner-settings{gap:var(--ns-2) var(--ns-3);padding:var(--ns-2) var(--ns-3)}
+.planner-settings select{margin-top:4px}
+.planner-inline-note{font-size:.85rem;line-height:1.55;color:var(--ns-ink-2);margin:var(--ns-2) 0;overflow-wrap:anywhere}
+.planner-disclosure{min-width:0}
+.planner-disclosure>summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px;cursor:pointer;min-height:44px;color:var(--ns-ink);font-size:.9rem;font-weight:600;line-height:1.4;padding:6px 0;list-style:none;overflow-wrap:anywhere}
+.planner-disclosure>summary::-webkit-details-marker{display:none}
+.planner-disclosure>summary:before{content:'＋';font-size:1rem;color:var(--ns-accent);font-weight:600;flex:0 0 auto}
+.planner-disclosure[open]>summary:before{content:'−'}
+.planner-disclosure>summary:hover{color:var(--ns-accent)}
+.planner-disclosure>summary h2,.planner-disclosure>summary h3{font-size:1rem;margin:0;flex:1 1 auto}
+.planner-disclosure>summary>span{color:var(--ns-ink-2);font-size:.8rem;font-weight:400}
+.planner-conditions,.planner-picker-help{border-bottom:1px solid var(--ns-rule)}
+.planner-item-provenance>summary{font-size:.78rem;font-weight:500;color:var(--ns-ink-2)}
+.planner-order-detail>summary{font-size:.8rem;font-weight:500;color:var(--ns-ink-2)}
+.planner-list{margin-top:var(--ns-1)}
+.planner-item{padding:var(--ns-2) 0;gap:var(--ns-2)}
+.planner-item p{margin:3px 0}
+.planner-metric strong{font-size:clamp(1.4rem,3.5vw,2rem)}
+.planner-overview{padding:var(--ns-3);gap:var(--ns-2);border-top-width:2px}
+.planner-metric span{line-height:1.45;display:block;overflow-wrap:anywhere}
+.planner-result-part{margin-top:var(--ns-4);padding-top:var(--ns-3)}
+.planner-result-part.planner-disclosure{padding:0;margin-top:var(--ns-2)}
+.planner-result-part.planner-disclosure>summary{min-height:52px;padding:8px 0}
+.planner-print-notice{margin:var(--ns-2) 0;line-height:1.45}
+.planner-print-title .planner-actions{gap:var(--ns-2)}
+.planner-gantt-actions{gap:var(--ns-2)}
+.planner-gantt-actions .ns-btn{min-height:44px;white-space:normal}
+.chart-date-controls{gap:var(--ns-2);padding:var(--ns-2);margin-bottom:var(--ns-2)}
+.chart-date-buttons{gap:6px}
+.chart-date-buttons button{min-height:44px}
+.chart-date-controls p{font-size:.8rem}
+
+/* One uninterrupted grid row per selected exam, with date bins and a
+   sticky school rail. Each interactive date cell has a real button. */
+.date-compact-chart{--date-rail:180px;--date-bin:60px;display:block;width:100%;min-width:calc(var(--date-rail) + var(--date-cols) * var(--date-bin));font-size:.85rem}
+.date-compact-chart[data-scale="week"]{--date-bin:92px}
+.date-compact-chart .date-compact-head,.date-compact-chart .date-compact-row{display:grid;grid-template-columns:var(--date-rail) minmax(0,1fr);break-inside:avoid}
+.date-compact-head{background:var(--ns-surface)}
+.date-axis,.date-lane{display:grid;grid-template-columns:repeat(var(--date-cols),minmax(0,1fr));min-width:0}
+.date-rail-head,.date-school{position:sticky;left:0;z-index:3;background:var(--ns-paper)}
+.date-rail-head{background:var(--ns-surface);font-weight:600;align-content:center}
+.date-axis-bin{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:2px;border-right:1px solid var(--ns-rule);border-bottom:1px solid var(--ns-rule);color:var(--ns-ink-2);line-height:1.3}
+.date-axis-bin small{font-size:.72rem}
+.date-axis-bin .planner-tick{position:static;font-size:.8rem}
+.date-school{padding:7px 6px;display:flex;flex-direction:column;justify-content:center;gap:3px;border-bottom:1px solid var(--ns-edge);overflow-wrap:anywhere}
+.date-rank{font-weight:600;color:var(--ns-accent);font-size:.78rem}
+.date-school strong{font-size:.87rem;line-height:1.35}
+.date-school .date-round{font-size:.76rem;line-height:1.35;margin:0}
+.date-plot{position:relative;border-bottom:1px solid var(--ns-edge);min-width:0;display:flex;flex-direction:column;justify-content:center}
+.date-lane{flex:1 0 auto}
+.date-cell{min-height:44px;border-right:1px solid var(--ns-rule);border-bottom:1px dotted var(--ns-rule);display:flex;align-items:stretch;min-width:0;padding:1px}
+.date-lane:last-child .date-cell{border-bottom:0}
+.date-marker,.date-warning{font:inherit;font-weight:600;line-height:1.25;min-height:44px;cursor:pointer;white-space:normal;overflow-wrap:anywhere;min-width:0;border:1px solid var(--ns-edge);border-radius:var(--ns-radius,4px);background:var(--ns-surface);color:var(--ns-ink)}
+.date-marker{width:100%;font-size:.75rem;padding:3px 2px}
+.date-marker[data-kind="application"],.date-marker[data-kind="prepare"]{color:var(--ns-accent);background:var(--ns-surface)}
+.date-marker[data-kind="exam"]{background:var(--ns-accent);color:white;border-color:var(--ns-accent)}
+.date-marker[data-kind="result"]{background:#e8f2ee;color:#184f41;border-color:#648278}
+.date-warning{font-size:.75rem;width:100%;text-align:left;padding:4px 5px;margin-top:3px}
+.date-marker.date-urgent,.date-warning.date-urgent{border-color:#a33123;color:#8b271c;background:#fff1ed}
+.date-marker.date-check,.date-warning.date-check{border-color:#987132;color:#67470d;background:#fff5de}
+.date-noevent{position:absolute;top:50%;left:6px;transform:translateY(-50%);font-size:.8rem;color:var(--ns-ink-2);padding:3px 5px;background:var(--ns-paper)}
+.date-chart-legend{position:sticky;left:0;max-width:100%;font-size:.8rem;line-height:1.45;margin:0;padding:6px 8px;color:var(--ns-ink-2);overflow-wrap:anywhere}
+.date-event-tip{max-height:min(70vh,460px);background:white}
+.date-event-tip .ct-tip-close{min-height:44px;min-width:68px}
+.planner-disclosure>summary:focus-visible,.date-marker:focus-visible,.date-warning:focus-visible,.date-event-tip button:focus-visible{outline:3px solid var(--ns-accent);outline-offset:-2px;position:relative;z-index:4}
+.date-school:focus-within{z-index:5}
+@media(max-width:620px){
+ .planner-main{padding-top:var(--ns-2)}
+ .planner-intro .ns-meta{font-size:.8rem}
+ .planner-intro .ns-lede{font-size:.9rem}
+ .planner-steps{margin-block:var(--ns-2)}
+ .planner-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .planner-sectionhead{gap:4px}
+ .planner-print-title .planner-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+ .planner-print-title .planner-actions button{padding:5px 6px;font-size:.78rem;min-height:44px;white-space:normal}
+ .planner-gantt-actions{width:100%;display:grid;grid-template-columns:auto minmax(70px,1fr) minmax(110px,1.7fr);gap:6px}
+ .planner-gantt-actions .ns-btn{padding:4px 6px;font-size:.78rem;line-height:1.3}
+ .chart-date-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+ .chart-date-controls label{width:auto;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px}
+ .chart-date-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .chart-date-buttons button{font-size:.78rem;padding:4px;white-space:normal}
+ .planner-list{max-height:420px}
+ .planner-metric span{font-size:.78rem}
+ .date-compact-chart{--date-rail:122px;--date-bin:60px}
+ .date-compact-chart[data-scale="week"]{--date-bin:84px}
+ .date-school strong{font-size:.82rem}
+ .date-event-tip{font-size:.85rem;max-height:65vh}
+ .planner-result-part.planner-disclosure>summary>span{flex:0 1 auto}
+}
+@media(max-width:350px){.date-compact-chart{--date-rail:112px;--date-bin:56px}.planner-overview{padding:8px}.planner-metric span{font-size:.75rem}.planner-title{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){.date-marker,.date-warning,.date-event-tip{transition:none;animation:none}}
+@media print{
+ .planner-main{padding:0}
+ .planner-result-part.planner-disclosure>summary{padding:0;min-height:0;break-after:avoid}
+ .planner-disclosure>summary:before{display:none}
+ .date-event-tip{display:none!important}
+ .date-compact-chart{--date-rail:103pt;min-width:0!important;width:100%;font-size:8pt}
+ .date-school,.date-rail-head{position:static;width:auto;font-size:8pt;padding:3pt}
+ .date-axis-bin{min-height:24pt}.date-cell,.date-marker,.date-warning{min-height:22pt;font-size:7pt;padding:1pt}
+ .date-marker,.date-warning{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .date-chart-legend{font-size:7pt;position:static}
+ .date-print-table{width:100%;table-layout:fixed;border-collapse:collapse;line-height:1.3;font-size:8pt;color:#182521}
+ .date-print-table th,.date-print-table td{border:1px solid #8b9892;padding:4pt;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+ .date-print-table th:first-child{width:19%}
+ .date-print-table thead{background:#f0f4f1;display:table-header-group}
+ .date-print-table tr{break-inside:avoid}
+ .date-print-table p{margin:2pt 0}
+ .date-print-risk{font-weight:700;color:#8b271c}
+ .date-print-period{color:#46574f}
+ .date-print-warning-note{break-inside:avoid;padding:4pt 0;border-bottom:1px solid #9ba7a1}
+ .date-print-warning-note h3{font-size:10pt;margin:0 0 3pt}
+ .date-print-warning-note p,.date-print-appendix .hour-print-sources{font-size:8pt;line-height:1.35;margin:2pt 0;overflow-wrap:anywhere}
+}
+.planner-ref-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.planner-ref-fields label{font-size:.85rem;font-weight:600;min-width:0}
+.planner-ref-fields select{display:block;width:100%;margin-top:4px}
+.planner-entry-heading{align-items:center;flex-wrap:nowrap}
+.planner-entry-heading h2{font-size:clamp(1.15rem,3.5vw,1.65rem)}
+.planner-entry-heading button{flex:0 0 auto;font-size:.8rem;padding:6px 9px;min-height:44px}
+.date-chart-legend{padding:4px 6px}
+@media(max-width:620px){
+ .planner-main #panel-3 .planner-print-title h2{font-size:1.35rem}
+ .planner-main #panel-3 .planner-print-title p{font-size:.78rem}
+ .planner-main #panel-3 .planner-print-notice{font-size:.78rem;margin:4px 0 6px}
+ .planner-main #panel-3 .planner-result-part{margin-top:12px;padding-top:8px}
+ .planner-main #panel-3 .planner-result-part.planner-disclosure{padding:0;margin:6px 0 0}
+ .planner-main #panel-3 .planner-sectionhead h3{font-size:1.05rem;margin-bottom:0}
+ .planner-main #panel-3 .planner-sectionhead p{margin-top:2px}
+ .chart-date-controls{padding:5px;gap:5px}
+ .planner-main #panel-3 .planner-overview{padding:8px}
+}
+@media screen and (max-width:620px){
+ .planner-product-label{display:none}
+ .planner-main[data-planner-step="2"] .planner-intro .ns-lede,.planner-main[data-planner-step="2"] .planner-intro .ns-meta,
+ .planner-main[data-planner-step="3"] .planner-intro .ns-lede,.planner-main[data-planner-step="3"] .planner-intro .ns-meta{display:none}
+ .planner-main[data-planner-step="3"] .planner-intro{padding-bottom:6px}
+ .planner-step{font-size:.85rem;min-height:44px}
+ .planner-entry-heading p{font-size:.8rem}
+}
+@media print{
+ .date-print-event-notes{padding:4pt 0;border-bottom:1px solid #9ba7a1}
+ .date-print-event-notes h3{font-size:10pt;margin:0 0 3pt;break-after:avoid}
+ .date-print-event-notes p{font-size:8pt;line-height:1.35;margin:2pt 0;overflow-wrap:anywhere;break-inside:avoid}
+}
+.planner-metric .planner-metric-break{font-size:.75rem;line-height:1.3;overflow-wrap:normal}
