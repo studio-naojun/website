@@ -11,7 +11,15 @@ try{for(const width of widths){
  const fit=async()=>{const x=await p.evaluate(()=>{const d=document.documentElement,f=document.querySelector('footer');return {wide:d.scrollWidth-innerWidth,doc:d.scrollHeight,footer:Math.round(f.getBoundingClientRect().bottom+scrollY),height:innerHeight}});assert.ok(x.wide<=1,JSON.stringify(x));assert.ok(x.doc<=Math.max(x.footer,x.height)+8,JSON.stringify(x));assert.deepEqual(err,[]);assert.deepEqual(outside,[])};
  const slot=async(day,s)=>p.locator('[data-day="'+day+'"][data-slot="'+s+'"]').click();
  await p.goto(url);await p.locator('#planner-ready').waitFor();const keys=await p.locator('#day-strip [data-flow-slot]').evaluateAll(x=>x.map(y=>y.dataset.flowSlot));assert.deepEqual(keys,['jan','2027-02-01-AM','2027-02-01-PM','2027-02-02-AM','2027-02-02-PM','2027-02-03-AM','2027-02-03-PM','2027-02-04-AM','2027-02-04-PM','2027-02-05-AM','2027-02-05-PM']);
- assert.equal(await p.locator('[data-flow-slot="jan"] #picker-panel').count(),1);await shot('initial');await p.locator('#next-slot').click();assert.equal(await p.locator('[data-flow-slot="2027-02-01-AM"] #picker-panel').count(),1);
+ assert.equal(await p.locator('[data-flow-slot="jan"] #picker-panel').count(),1);await shot('initial');
+ await p.locator('#search-jump').press('Enter');
+ assert.ok(await p.locator('#school-search').evaluate(e=>{
+  const rect=e.getBoundingClientRect();
+  return document.activeElement===e && rect.top>=0 && rect.bottom<=innerHeight;
+ }));
+ await fit();
+ if(evidence)await p.screenshot({path:path.join(evidence,'search-focus-'+width+'.png')});
+ await p.locator('#next-slot').click();assert.equal(await p.locator('[data-flow-slot="2027-02-01-AM"] #picker-panel').count(),1);
  assert.match(await p.locator('#rank-order-note').innerText(),/偏差値順ではありません/);
  await p.locator('#school-search').fill('中央大学附属');await p.locator('[data-round="chuo-1"]').click();assert.equal(await p.locator('[data-flow-slot="2027-02-01-PM"] #picker-panel').count(),1);assert.ok(await p.locator('[data-remove="chuo-1"]').isVisible());
  await p.locator('#school-search').fill('晃華');await p.locator('[data-round="koka-2"]').click();assert.equal(await p.locator('[data-flow-slot="2027-02-02-AM"] #picker-panel').count(),1);await fit();await shot('after-selection');
@@ -35,5 +43,50 @@ try{for(const width of widths){
   const saved=await r.evaluate(k=>localStorage.getItem(k),KEY);await r.goto(url+'#plan=v1.bad');assert.match(await r.locator('#planner-alert').innerText(),/無効/);assert.equal(await r.evaluate(k=>localStorage.getItem(k),KEY),saved);
   assert.deepEqual(errors,[]);await receiver.close();
  }
+ // Manual-only plans explain the disabled controls through selection, restore and edit.
+ const reset=async()=>{await p.locator('#reset-plan').click();await p.locator('#reset-confirm').click()};
+ await reset();
+ await p.selectOption('#year','2028');
+ assert.equal(await p.locator('[data-round]').count(),0);
+ await slot('2028-02-01','AM');
+ await p.locator('#school-search').fill('架空の学校法人附属中学校国際日本語教育特別選抜'.repeat(3));
+ await p.locator('[data-manual-missing]').click();
+ await p.locator('#manual-save').click();
+ const checkReason=async()=>{
+  const buttons=p.locator('[data-share-open]:visible');
+  assert.equal(await buttons.count(),2);
+  for(const b of await buttons.all()){
+   assert.ok(await b.isDisabled());
+   const reason=p.locator('#'+await b.getAttribute('aria-describedby'));
+   assert.ok(await reason.isVisible());
+   assert.match(await reason.innerText(),/手入力.*共有URL.*PDF/);
+  }
+  await fit();
+ };
+ await checkReason();
+ await shot('manual-only','.planner-next');
+ await p.locator('#choose-next').click();
+ await p.locator('#rank-next').click();
+ await p.reload();
+ await p.locator('#overview').waitFor();
+ await checkReason();
+ await p.locator('#edit-plan').click();
+ await checkReason();
+ await reset();
+ await p.locator('#search-jump').click();
+ await p.locator('#school-search').fill('豊島岡');
+ await p.locator('[data-related-date="2027-02-02"]').first().click();
+ await p.locator('[data-round="toshima-1"]').click();
+ await slot('jan','AM');
+ await p.locator('#school-search').fill('浦和明の星');
+ await p.locator('[data-round="urawa-1"]').click();
+ assert.equal(await p.locator('[data-share-open][aria-describedby]').count(),0);
+ await p.locator('#choose-next').click();
+ await p.locator('#rank-next').click();
+ assert.match(await p.locator('#advice').innerText(),/発表 .*19:00頃/);
+ const clocks=p.locator('#schedule-list li strong:first-child');
+ assert.ok((await clocks.allTextContents()).some(s=>s.trim()==='19:00頃'));
+ await shot('approximate','#advice');
+ await fit();
  await ctx.close();console.log('PASS',width);
 }}finally{await browser.close();server.close()}
