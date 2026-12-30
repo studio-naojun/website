@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T12:04:08.237Z",
-  "lastRunAt": "2026-12-29T12:04:08.237Z",
+  "updatedAt": "2026-12-30T01:50:34.410Z",
+  "lastRunAt": "2026-12-30T01:50:34.410Z",
   "lastMode": "schedule",
   "enabled": true,
   "items": [
@@ -35,11 +35,11 @@
       "text": "押してツタを伸ばし、離して葉へ倒すだけの無料ブラウザゲーム「アメツタ」。スマホでもPCでも登録なしですぐ遊べます。\nhttps://naojun.jp/works/ametsuta/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
       "textSha256": "288ec972f6563b6eaceece3ec98604abb96a3e391ae7e284156650c3c21a246e",
       "bufferPostId": "6b339c7208b98c8bb3f869b9",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2026-12-29T22:40:04.856Z",
+      "permalink": "https://x.com/1907937807798251525/status/2138042395698606566",
       "reason": null,
-      "updatedAt": "2026-12-29T12:04:08.237Z"
+      "updatedAt": "2026-12-30T01:50:34.410Z"
     },
     {
       "id": "xp_20261230_1215_noon_cert",
@@ -57,7 +57,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-29T12:04:08.237Z"
+      "updatedAt": "2026-12-30T01:50:34.410Z"
     },
     {
       "id": "xp_20261230_2100_night_claude",
@@ -75,7 +75,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-29T12:04:08.237Z"
+      "updatedAt": "2026-12-30T01:50:34.410Z"
     },
     {
       "id": "xp_20261231_0740_morning_works",
@@ -93,7 +93,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-29T12:04:08.237Z"
+      "updatedAt": "2026-12-30T01:50:34.410Z"
     },
     {
       "id": "xp_20261231_1215_noon_cert",
@@ -111,7 +111,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-29T12:04:08.237Z"
+      "updatedAt": "2026-12-30T01:50:34.410Z"
     },
     {
       "id": "xp_20261231_2100_night_claude",
@@ -129,7 +129,25 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-29T12:04:08.237Z"
+      "updatedAt": "2026-12-30T01:50:34.410Z"
+    },
+    {
+      "id": "xp_20270101_0740_morning_works",
+      "slot": "07:40",
+      "lane": "works",
+      "dueAt": "2026-12-31T22:40:00.000Z",
+      "url": "https://naojun.jp/works/flock-runner/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
+      "canonicalPath": "/works/flock-runner/",
+      "sourceKey": "catalog:works_flock_runner_intro",
+      "catalogId": "works_flock_runner_intro",
+      "text": "長押しで小鳥の群れを導き、弾や門をすれすれでよけて得点を伸ばす無料ブラウザゲーム「FLOCK RUNNER」。五つの空と五体の主に挑めます。\nhttps://naojun.jp/works/flock-runner/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
+      "textSha256": "fb22230e00f06da3c1cb6e167215cac8ed38a3d18ebd8113350bc88eee6bc4a2",
+      "bufferPostId": "6b34636bee76f8b08e3f3101",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2026-12-30T01:50:34.410Z"
     }
   ],
   "usedTextSha256": [
@@ -139,7 +157,8 @@
     "f835cf6b9e04c970a20a42c17702576f48b7f6eca01744d0f4b36ca773ceb137",
     "9729b5213907e91a90c77f472f909fda5097c201abdb2378768fe382889ffa0f",
     "441ff0a738a082cb27bc0c898392098624a53a823628bd3c2a949d8df4fc1bd6",
-    "8e1ae9fa0a442150c23b5d927abe64518e63d99f94ea7c45033503b411a3cb8e"
+    "8e1ae9fa0a442150c23b5d927abe64518e63d99f94ea7c45033503b411a3cb8e",
+    "fb22230e00f06da3c1cb6e167215cac8ed38a3d18ebd8113350bc88eee6bc4a2"
   ],
   "usedQuestionKeys": [
     "genai-leader:1:2",
@@ -150,6 +169,7 @@
   "usedCatalogIds": [
     "aidev_daily_2026_12_28",
     "works_ametsuta_intro",
-    "works_3lines_intro"
+    "works_3lines_intro",
+    "works_flock_runner_intro"
   ]
 }

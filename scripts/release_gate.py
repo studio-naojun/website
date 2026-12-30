@@ -8,6 +8,7 @@ must still byte-match both trees and the live site. No untrusted checkout.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import html.parser
 import json
 import os
@@ -218,13 +219,56 @@ def get_bytes(url,*,limit=MAX_BYTES):
         return exc.code,exc.url,b''
 
 
+def metadata_unavailable(endpoint,category,*,status=None,headers=None):
+    # Receipt.reason remains a string. Only internal labels, numeric status
+    # and strictly numeric rate metadata are included: no URL, response body,
+    # header values of other kinds, exception text, credential, or redirect target.
+    fields=['official deployment metadata unavailable',f'endpoint={endpoint}',f'category={category}']
+    if type(status) is int and 100<=status<=599:fields.append(f'http_status={status}')
+    if headers is not None:
+        for header,label,limit in (('X-RateLimit-Remaining','rate_remaining',10),('X-RateLimit-Reset','rate_reset',12)):
+            value=headers.get(header)
+            if isinstance(value,str) and re.fullmatch(r'[0-9]{1,'+str(limit)+r'}',value):
+                fields.append(f'{label}={int(value)}')
+    return PendingLive('; '.join(fields))
+
+
 def github_api(path):
     # All endpoints below are public read-only metadata; no new token/scopes.
-    if not path.startswith(('/deployments?','/deployments/','/actions/runs/')):raise PendingLive('unexpected metadata endpoint')
-    status,url,data=get_bytes(API+path,limit=1024*1024)
-    if status!=200 or url!=API+path:raise PendingLive('official deployment metadata unavailable')
+    # The only callers are the three exact Page-evidence lookups. Classify the
+    # failing lookup without exposing IDs/URLs, following redirects or
+    # replaying requests. The existing natural slot is the next attempt.
+    if path=='/deployments?environment=github-pages&per_page=1':endpoint='deployment_list'
+    elif re.fullmatch(r'/deployments/[0-9]+/statuses',path):endpoint='deployment_status'
+    elif re.fullmatch(r'/actions/runs/[0-9]+',path):endpoint='pages_run'
+    else:raise PendingLive('unexpected metadata endpoint')
+    url=API+path
+    opener=urllib.request.build_opener(NoRedirect())
+    req=urllib.request.Request(url,headers={'User-Agent':'NaoJun-Release-Verification/1.0','Accept-Encoding':'identity','Cache-Control':'no-cache'})
+    status=None;headers=None
+    try:
+        with opener.open(req,timeout=12) as r:
+            status=r.status;headers=r.headers
+            if r.url!=url or 300<=status<400:
+                raise metadata_unavailable(endpoint,'redirect',status=status,headers=headers)
+            if status!=200:
+                raise metadata_unavailable(endpoint,'http_status',status=status,headers=headers)
+            data=r.read(1024*1024+1)
+            if len(data)>1024*1024:
+                raise metadata_unavailable(endpoint,'oversize_response',status=status,headers=headers)
+    except urllib.error.HTTPError as exc:
+        error=metadata_unavailable(endpoint,'redirect' if 300<=exc.code<400 else 'http_status',status=exc.code,headers=exc.headers)
+        exc.close()
+        raise error from None
+    except urllib.error.URLError as exc:
+        category='timeout' if isinstance(exc.reason,TimeoutError) else 'network_error'
+        raise metadata_unavailable(endpoint,category,status=status,headers=headers) from None
+    except TimeoutError:
+        raise metadata_unavailable(endpoint,'timeout',status=status,headers=headers) from None
+    except (OSError,http.client.HTTPException):
+        raise metadata_unavailable(endpoint,'network_error',status=status,headers=headers) from None
     try:return json.loads(data)
-    except ValueError as exc:raise PendingLive('invalid deployment metadata') from exc
+    except ValueError:raise metadata_unavailable(endpoint,'invalid_json',status=status,headers=headers) from None
 
 
 def delivery_only(path):
@@ -251,8 +295,13 @@ class Gate:
             if not isinstance(deployments,list) or len(deployments)!=1:raise PendingLive('no latest official Pages deployment')
             dep=deployments[0];deployed=dep['sha'];dep_id=dep['id']
             if (type(dep_id) is not int or not SHA.fullmatch(deployed) or dep['ref']!='main' or dep['environment']!='github-pages'
-                or dep.get('performed_via_github_app',{}).get('slug')!='github-pages' or not repo.ancestor(deployed,current)):
+                or not repo.ancestor(deployed,current)):
                 raise PendingLive('untrusted Pages deployment')
+            app=dep.get('performed_via_github_app')
+            if app is None or isinstance(app,dict) and not app.get('slug'):
+                raise metadata_unavailable('deployment_list','app_identity_missing')
+            if not isinstance(app,dict) or app.get('slug')!='github-pages':
+                raise metadata_unavailable('deployment_list','app_identity_untrusted')
             states=api(f'/deployments/{dep_id}/statuses')
             state=states[0] if isinstance(states,list) and states else {}
             if state.get('state')!='success' or state.get('environment')!='github-pages' or state.get('environment_url')!=SITE+'/':

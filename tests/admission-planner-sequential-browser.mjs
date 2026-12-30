@@ -11,18 +11,26 @@ try{for(const width of widths){
  const fit=async()=>{const x=await p.evaluate(()=>{const d=document.documentElement,f=document.querySelector('footer');return {wide:d.scrollWidth-innerWidth,doc:d.scrollHeight,footer:Math.round(f.getBoundingClientRect().bottom+scrollY),height:innerHeight}});assert.ok(x.wide<=1,JSON.stringify(x));assert.ok(x.doc<=Math.max(x.footer,x.height)+8,JSON.stringify(x));assert.deepEqual(err,[]);assert.deepEqual(outside,[])};
  const slot=async(day,s)=>p.locator('[data-day="'+day+'"][data-slot="'+s+'"]').click();
  await p.goto(url);await p.locator('#planner-ready').waitFor();const keys=await p.locator('#day-strip [data-flow-slot]').evaluateAll(x=>x.map(y=>y.dataset.flowSlot));assert.deepEqual(keys,['jan','2027-02-01-AM','2027-02-01-PM','2027-02-02-AM','2027-02-02-PM','2027-02-03-AM','2027-02-03-PM','2027-02-04-AM','2027-02-04-PM','2027-02-05-AM','2027-02-05-PM']);
- assert.equal(await p.locator('[data-flow-slot="jan"] #picker-panel').count(),1);await shot('initial');await p.locator('#next-slot').click();assert.equal(await p.locator('[data-flow-slot="2027-02-01-AM"] #picker-panel').count(),1);
- assert.match(await p.locator('#rank-order-note').innerText(),/偏差値順ではありません/);
+ assert.equal(await p.locator('[data-flow-slot="jan"] #picker-panel').count(),1);await shot('initial');
+ await p.locator('#search-jump').press('Enter');
+ assert.ok(await p.locator('#school-search').evaluate(e=>{
+  const rect=e.getBoundingClientRect();
+  return document.activeElement===e && rect.top>=0 && rect.bottom<=innerHeight;
+ }));
+ await fit();
+ if(evidence)await p.screenshot({path:path.join(evidence,'search-focus-'+width+'.png')});
+ await p.locator('#next-slot').click();assert.equal(await p.locator('[data-flow-slot="2027-02-01-AM"] #picker-panel').count(),1);
+ if(await p.locator('#rank-order-disclosure:not([open])').count())await p.locator('#rank-order-disclosure summary').click();assert.match(await p.locator('#rank-order-note').innerText(),/偏差値順ではありません/);
  await p.locator('#school-search').fill('中央大学附属');await p.locator('[data-round="chuo-1"]').click();assert.equal(await p.locator('[data-flow-slot="2027-02-01-PM"] #picker-panel').count(),1);assert.ok(await p.locator('[data-remove="chuo-1"]').isVisible());
  await p.locator('#school-search').fill('晃華');await p.locator('[data-round="koka-2"]').click();assert.equal(await p.locator('[data-flow-slot="2027-02-02-AM"] #picker-panel').count(),1);await fit();await shot('after-selection');
  // Return and change an earlier slot; no silent replacement, empty slot allowed.
  await slot('2027-02-01','AM');await p.locator('#school-search').fill('雙葉');assert.ok(await p.locator('[data-round="futaba-1"]').isDisabled());await p.locator('#next-slot').click();assert.equal(await p.locator('[data-flow-slot="2027-02-01-PM"] #picker-panel').count(),1);
  await p.locator('#share-open').click();assert.ok(await p.locator('#share-dialog').isVisible());const shared=await p.locator('#share-link').inputValue();assert.match(shared,/^https:\/\/naojun.jp\/tools\/admission-planner-v2\/#plan=v1\./);await shot('share','#share-dialog');await p.locator('#share-close').click();await fit();
  if(width===390||width===1440){
-  await p.locator('#reset-plan').click();await p.locator('#reset-confirm').click();await p.locator('#gender').selectOption('girls');await p.locator('#provider').selectOption('yotsuya');await p.locator('#band').selectOption('55-59');await slot('2027-02-01','AM');
+  await p.locator('#reset-plan').click();await p.locator('#reset-confirm').click();await p.locator('#gender').selectOption('girls');if(await p.locator('#planner-options:not([open])').count())await p.locator('#planner-options > summary').click();await p.locator('#provider').selectOption('yotsuya');if(await p.locator('#planner-options:not([open])').count())await p.locator('#planner-options > summary').click();await p.locator('#band').selectOption('55-59');await slot('2027-02-01','AM');
   await p.locator('#reference-open').click();await p.locator('#reference-edition').fill('架空資料・第6回');await p.locator('#reference-dialog details summary').click();await p.locator('#reference-csv').fill('futaba-1,88.77\nchuo-1,73.42\nkoka-1,73.42');await p.locator('#reference-rights').check();await p.locator('#reference-form button[type=submit]').click();
-  const sorted=await p.locator('#candidate-list [data-round]').evaluateAll(x=>x.slice(0,3).map(y=>y.dataset.round));assert.deepEqual(sorted,['futaba-1','koka-1','chuo-1']);assert.doesNotMatch(await p.locator('#candidate-list').innerText(),/88\.77|73\.42/);assert.match(await p.locator('#reference-status').innerText(),/登録済み 3試験/);await shot('reference-sorted','#candidate-list');
-  await p.locator('#provider').selectOption('sapix');assert.match(await p.locator('#rank-order-note').innerText(),/偏差値順ではありません/);await p.locator('#provider').selectOption('yotsuya');assert.deepEqual(await p.locator('#candidate-list [data-round]').evaluateAll(x=>x.slice(0,3).map(y=>y.dataset.round)),sorted);
+  const sorted=await p.locator('#candidate-list [data-round]').evaluateAll(x=>x.slice(0,3).map(y=>y.dataset.round));assert.deepEqual(sorted,['futaba-1','koka-1','chuo-1']);assert.doesNotMatch(await p.locator('#candidate-list').innerText(),/88\.77|73\.42/);if(await p.locator('#planner-options:not([open])').count())await p.locator('#planner-options > summary').click();assert.match(await p.locator('#reference-status').innerText(),/登録済み 3試験/);await shot('reference-sorted','#candidate-list');
+  if(await p.locator('#planner-options:not([open])').count())await p.locator('#planner-options > summary').click();await p.locator('#provider').selectOption('sapix');if(await p.locator('#rank-order-disclosure:not([open])').count())await p.locator('#rank-order-disclosure summary').click();assert.match(await p.locator('#rank-order-note').innerText(),/偏差値順ではありません/);if(await p.locator('#planner-options:not([open])').count())await p.locator('#planner-options > summary').click();await p.locator('#provider').selectOption('yotsuya');assert.deepEqual(await p.locator('#candidate-list [data-round]').evaluateAll(x=>x.slice(0,3).map(y=>y.dataset.round)),sorted);
   await p.locator('#school-search').fill('中央大学附属');await p.locator('[data-round="chuo-1"]').click();await p.locator('#school-search').fill('晃華');await p.locator('[data-round="koka-2"]').click();
   await slot('2027-02-04','PM');await p.locator('#school-search').fill('架空手入力');await p.locator('[data-manual-missing]').click();await p.locator('#manual-save').click();
   await p.locator('#choose-next').click();await p.locator('[data-rank-up="koka"]').click();await p.locator('#rank-next').click();assert.equal(await p.locator('#chart-date').inputValue(),'2027-02-01');await p.locator('#panel-3 [data-share-open]').click();
@@ -35,5 +43,50 @@ try{for(const width of widths){
   const saved=await r.evaluate(k=>localStorage.getItem(k),KEY);await r.goto(url+'#plan=v1.bad');assert.match(await r.locator('#planner-alert').innerText(),/無効/);assert.equal(await r.evaluate(k=>localStorage.getItem(k),KEY),saved);
   assert.deepEqual(errors,[]);await receiver.close();
  }
+ // Manual-only plans explain the disabled controls through selection, restore and edit.
+ const reset=async()=>{await p.locator('#reset-plan').click();await p.locator('#reset-confirm').click()};
+ await reset();
+ await p.selectOption('#year','2028');
+ assert.equal(await p.locator('[data-round]').count(),0);
+ await slot('2028-02-01','AM');
+ await p.locator('#school-search').fill('架空の学校法人附属中学校国際日本語教育特別選抜'.repeat(3));
+ await p.locator('[data-manual-missing]').click();
+ await p.locator('#manual-save').click();
+ const checkReason=async()=>{
+  const buttons=p.locator('[data-share-open]:visible');
+  assert.equal(await buttons.count(),2);
+  for(const b of await buttons.all()){
+   assert.ok(await b.isDisabled());
+   const reason=p.locator('#'+await b.getAttribute('aria-describedby'));
+   assert.ok(await reason.isVisible());
+   assert.match(await reason.innerText(),/手入力.*共有URL.*PDF/);
+  }
+  await fit();
+ };
+ await checkReason();
+ await shot('manual-only','.planner-next');
+ await p.locator('#choose-next').click();
+ await p.locator('#rank-next').click();
+ await p.reload();
+ await p.locator('#overview').waitFor();
+ await checkReason();
+ await p.locator('#edit-plan').click();
+ await checkReason();
+ await reset();
+ await p.locator('#search-jump').click();
+ await p.locator('#school-search').fill('豊島岡');
+ await p.locator('[data-related-date="2027-02-02"]').first().click();
+ await p.locator('[data-round="toshima-1"]').click();
+ await slot('jan','AM');
+ await p.locator('#school-search').fill('浦和明の星');
+ await p.locator('[data-round="urawa-1"]').click();
+ assert.equal(await p.locator('[data-share-open][aria-describedby]').count(),0);
+ await p.locator('#choose-next').click();
+ await p.locator('#rank-next').click();
+ if(await p.locator('#detail-advice:not([open])').count())await p.locator('#detail-advice summary').click();assert.match(await p.locator('#advice').innerText(),/発表 .*19:00頃/);
+ if(await p.locator('#detail-schedule:not([open])').count())await p.locator('#detail-schedule summary').click();const clocks=p.locator('#schedule-list li strong:first-child');
+ assert.ok((await clocks.allTextContents()).some(s=>s.trim()==='19:00頃'));
+ if(await p.locator('#detail-advice:not([open])').count())await p.locator('#detail-advice summary').click();await shot('approximate','#advice');
+ await fit();
  await ctx.close();console.log('PASS',width);
 }}finally{await browser.close();server.close()}
