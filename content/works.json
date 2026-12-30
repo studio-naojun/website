@@ -326,6 +326,27 @@
           "alt": "公式YouTubeサムネイル。暖かい照明の車内と窓の外に広がる暗い夜景、夜の電車・1時間の文字。",
           "focus": "50% 50%"
         }
+      },
+      {
+        "youtube_id": "WuX6YaaHEas",
+        "visibility": "public",
+        "published_at": "2026-12-30T07:00:07+09:00",
+        "duration_seconds": 3600,
+        "visual_format": "朝の光と白いコスモス（AI生成映像）",
+        "uses": [
+          "ひと仕事終えたときに。",
+          "お茶や読書の時間に。",
+          "川のせせらぎや小鳥のさえずりと重ねるときに。"
+        ],
+        "title": "気分転換の音楽 60分",
+        "summary": "朝の光に透ける白いコスモスの風景と、やさしいギター・エレピの旋律を60分。歌・ナレーション・環境音なし。ひと仕事の合間やお茶の時間に。音楽と映像はAI生成・編集したもので、実写撮影・現地録音はありません。",
+        "specimen": {
+          "src": "/works/ambient-sounds/assets/gentle-reset-1h.jpg",
+          "width": 1280,
+          "height": 720,
+          "alt": "公式YouTubeサムネイル。朝の光を浴びる白いコスモスと緑の丘、気分転換の音楽・Guitar & Keys・60 MINの文字。",
+          "focus": "50% 50%"
+        }
       }
     ]
   }
