@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T01:39:47.277Z",
-  "lastRunAt": "2026-12-31T01:39:47.277Z",
+  "updatedAt": "2026-12-31T17:07:09.770Z",
+  "lastRunAt": "2026-12-31T17:07:09.770Z",
   "lastMode": "schedule",
   "enabled": true,
   "items": [
@@ -107,11 +107,11 @@
       "text": "【Gen AI Leader 非公式練習問題】\n販売店向けの説明文で、modelは商品の内容を正しく書きますが、対象の読者に合わない専門用語が多くなります。来週までに直したく、学習に使える例は手元にほとんどありません。最初に取る方法として最も適切なものはどれですか。\nhttps://naojun.jp/cert/genai-leader/?set=2&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert",
       "textSha256": "441ff0a738a082cb27bc0c898392098624a53a823628bd3c2a949d8df4fc1bd6",
       "bufferPostId": "6b339c730b119a85eac674f1",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2026-12-31T03:15:28.542Z",
+      "permalink": "https://x.com/1907937807798251525/status/2138474088456769938",
       "reason": null,
-      "updatedAt": "2026-12-31T01:39:47.277Z"
+      "updatedAt": "2026-12-31T17:07:09.770Z"
     },
     {
       "id": "xp_20261231_2100_night_claude",
@@ -125,11 +125,11 @@
       "text": "【CCAR-F 非公式練習問題】\n3つのMCP serverが、注文日をUnix時刻、ISO 8601、「2=発送済」のような数値コードなど、別々の形で返します。agentは返品期限の計算を時々誤ります。2つのserverは他社製で変更できず、toolは今後も増える予定です。最も適切な対処はどれですか。\nhttps://naojun.jp/claude-cert/ccar-f/?set=1&q=7&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
       "textSha256": "8e1ae9fa0a442150c23b5d927abe64518e63d99f94ea7c45033503b411a3cb8e",
       "bufferPostId": "6b33a1b920d34eac6483075f",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2026-12-31T12:04:26.266Z",
+      "permalink": "https://x.com/1907937807798251525/status/2138607206534709558",
       "reason": null,
-      "updatedAt": "2026-12-31T01:39:47.277Z"
+      "updatedAt": "2026-12-31T17:07:09.770Z"
     },
     {
       "id": "xp_20270101_0740_morning_works",
@@ -147,7 +147,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-31T01:39:47.277Z"
+      "updatedAt": "2026-12-31T17:07:09.770Z"
     },
     {
       "id": "xp_20270101_1215_noon_cert",
@@ -165,7 +165,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-31T01:39:47.277Z"
+      "updatedAt": "2026-12-31T17:07:09.770Z"
     },
     {
       "id": "xp_20270101_2100_night_claude",
@@ -183,7 +183,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-31T01:39:47.277Z"
+      "updatedAt": "2026-12-31T17:07:09.770Z"
     },
     {
       "id": "xp_20270102_0740_morning_works",
@@ -201,7 +201,43 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-31T01:39:47.277Z"
+      "updatedAt": "2026-12-31T17:07:09.770Z"
+    },
+    {
+      "id": "xp_20270102_1215_noon_cert",
+      "slot": "12:15",
+      "lane": "cert",
+      "dueAt": "2027-01-02T03:15:00.000Z",
+      "url": "https://naojun.jp/cert/ai-901/?set=2&q=2&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert",
+      "canonicalPath": "/cert/ai-901/",
+      "sourceKey": "question:ai-901:set2:q2",
+      "questionKey": "ai-901:2:2",
+      "text": "【AI-901 非公式練習問題】\nagentを試したところ、社内の組立説明書に答えがある質問でも、公開webの古い情報を使うことがあります。file searchとweb searchの両方のtoolは必要です。最初に行う改善として最も適切なものはどれですか。\nhttps://naojun.jp/cert/ai-901/?set=2&q=2&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert",
+      "textSha256": "a7c870fbf7c974482532001abec30615adeaf3ea656d6d6f96f590b4db5fdc20",
+      "bufferPostId": "6b368bbe1ce30ac4b794ce03",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2026-12-31T17:07:09.770Z"
+    },
+    {
+      "id": "xp_20270102_2100_night_claude",
+      "slot": "21:00",
+      "lane": "claude",
+      "dueAt": "2027-01-02T12:00:00.000Z",
+      "url": "https://naojun.jp/claude-cert/ccdv-p/?set=1&q=15&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
+      "canonicalPath": "/claude-cert/ccdv-p/",
+      "sourceKey": "question:ccdv-p:set1:q15",
+      "questionKey": "ccdv-p:1:15",
+      "text": "【CCDV-P 非公式練習問題】\n一斉移行の完了後、CIの所要時間が平均で12%延びました。4,000件のagentのtraceがあり、無作為に30件を読みましたが、異常は見つかりませんでした。延びはpackageの約5%に集中しています。原因を探す分析として、最も適切なものはどれですか。\nhttps://naojun.jp/claude-cert/ccdv-p/?set=1&q=15&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
+      "textSha256": "5dd8dc24884c8cc00b66db91c0bbac798d16fb3fd3a6fde8936c6018373e1c90",
+      "bufferPostId": "6b368bbf57624d7ef74ba0ec",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2026-12-31T17:07:09.770Z"
     }
   ],
   "usedTextSha256": [
@@ -215,7 +251,9 @@
     "fb22230e00f06da3c1cb6e167215cac8ed38a3d18ebd8113350bc88eee6bc4a2",
     "216947a8fe09093ae27ff13018baec771ff1dc53c2fa7354874d994430a71c73",
     "a72a7651cfcb862f29bc9dbd957a6707869b82d4e633e003ee1f6cb04d562f61",
-    "b48995edc30c08e976455f377042f4f31b3befd054bbd3af537da22c3e39d7c3"
+    "b48995edc30c08e976455f377042f4f31b3befd054bbd3af537da22c3e39d7c3",
+    "a7c870fbf7c974482532001abec30615adeaf3ea656d6d6f96f590b4db5fdc20",
+    "5dd8dc24884c8cc00b66db91c0bbac798d16fb3fd3a6fde8936c6018373e1c90"
   ],
   "usedQuestionKeys": [
     "genai-leader:1:2",
@@ -223,7 +261,9 @@
     "genai-leader:2:1",
     "ccar-f:1:7",
     "ai-901:1:1",
-    "ccdv-f:1:47"
+    "ccdv-f:1:47",
+    "ai-901:2:2",
+    "ccdv-p:1:15"
   ],
   "usedCatalogIds": [
     "aidev_daily_2026_12_28",
