@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {asUrl,xWeight} from './x_social_publish.mjs';
 import {loadAccountCredentials} from './x_account_runtime.mjs';
 import {xRequest} from './x_markets_post.mjs';
+import {makeReceipt} from './x_agy_receipt.mjs';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const HANDLE='naojun_security';
@@ -86,7 +87,7 @@ export async function run({mode=process.env.X_AGY_MODE||'dry-run',queueFile=proc
       state.rejected=[...state.rejected,{fileSha256:fileSha,id:ID.test(id||'')?id:null,problems,at:now.toISOString()}].slice(-30);
       await save();
     }
-    return {status:'rejected',problems};
+    return {status:'rejected',problems,id:ID.test(id||'')?id:null};
   };
   const {problems,post,postText}=checkPost(raw,now);
   if(post&&state.published.some(r=>r.id===post.id))return {status:'already-published',id:post.id};
@@ -143,11 +144,23 @@ export async function run({mode=process.env.X_AGY_MODE||'dry-run',queueFile=proc
   return {status,receipt};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){
+  const receiptPath=process.env.X_AGY_RECEIPT;
+  const record=async result=>{
+    if(receiptPath)await writeFile(receiptPath,JSON.stringify(makeReceipt(result,{
+      runId:process.env.GITHUB_RUN_ID,runAttempt:process.env.GITHUB_RUN_ATTEMPT,
+      headSha:process.env.X_AGY_CHECKOUT_SHA,mode:process.env.X_AGY_MODE||'dry-run',
+    }),null,2)+'\n','utf8');
+  };
   run().then(async result=>{
     console.log(JSON.stringify(result));
-    if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,
-      '## X AGY queue\n\n```json\n'+JSON.stringify(result,null,2)+'\n```\n');
     if(result.status==='rejected')process.exitCode=1;
     if(result.status==='uncertain')process.exitCode=2;
-  }).catch(e=>{console.error('X AGY publisher: '+e.message);process.exitCode=1;});
+    // Write only after the existing state-save path returns. A receipt failure never retries X.
+    try{await record(result);}catch{console.error('X AGY receipt write failed');process.exitCode=1;}
+    if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,
+      '## X AGY queue\n\n```json\n'+JSON.stringify(result,null,2)+'\n```\n');
+  },async e=>{
+    console.error('X AGY publisher: '+e.message);process.exitCode=1;
+    try{await record({status:'publisher-error'});}catch{console.error('X AGY receipt write failed');}
+  }).catch(()=>{console.error('X AGY summary write failed');process.exitCode=1;});
 }
