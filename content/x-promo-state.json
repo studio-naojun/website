@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T16:56:50.803Z",
-  "lastRunAt": "2026-12-30T16:56:50.803Z",
+  "updatedAt": "2026-12-31T01:39:47.277Z",
+  "lastRunAt": "2026-12-31T01:39:47.277Z",
   "lastMode": "schedule",
   "enabled": true,
   "items": [
@@ -89,11 +89,11 @@
       "text": "長い日本語の文章を3つの要点にまとめる無料ブラウザツール「究極の3行」。読む時間を減らし、確認すべき点を整理できます。\nhttps://naojun.jp/tools/3lines/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
       "textSha256": "9729b5213907e91a90c77f472f909fda5097c201abdb2378768fe382889ffa0f",
       "bufferPostId": "6b339c73fca14a42e2e59737",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2026-12-30T22:40:02.216Z",
+      "permalink": "https://x.com/1907937807798251525/status/2138404772478697483",
       "reason": null,
-      "updatedAt": "2026-12-30T16:56:50.803Z"
+      "updatedAt": "2026-12-31T01:39:47.277Z"
     },
     {
       "id": "xp_20261231_1215_noon_cert",
@@ -111,7 +111,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-30T16:56:50.803Z"
+      "updatedAt": "2026-12-31T01:39:47.277Z"
     },
     {
       "id": "xp_20261231_2100_night_claude",
@@ -129,7 +129,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-30T16:56:50.803Z"
+      "updatedAt": "2026-12-31T01:39:47.277Z"
     },
     {
       "id": "xp_20270101_0740_morning_works",
@@ -147,7 +147,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-30T16:56:50.803Z"
+      "updatedAt": "2026-12-31T01:39:47.277Z"
     },
     {
       "id": "xp_20270101_1215_noon_cert",
@@ -165,7 +165,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-30T16:56:50.803Z"
+      "updatedAt": "2026-12-31T01:39:47.277Z"
     },
     {
       "id": "xp_20270101_2100_night_claude",
@@ -183,7 +183,25 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-30T16:56:50.803Z"
+      "updatedAt": "2026-12-31T01:39:47.277Z"
+    },
+    {
+      "id": "xp_20270102_0740_morning_works",
+      "slot": "07:40",
+      "lane": "works",
+      "dueAt": "2027-01-01T22:40:00.000Z",
+      "url": "https://naojun.jp/tools/jan/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
+      "canonicalPath": "/tools/jan/",
+      "sourceKey": "catalog:works_jan_intro",
+      "catalogId": "works_jan_intro",
+      "text": "JANコード（13桁・8桁）、型番、商品名から14の販売店をまとめて探せる無料ツール「商品横断検索」。スマホのカメラでバーコード読取にも対応しています。\nhttps://naojun.jp/tools/jan/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
+      "textSha256": "b48995edc30c08e976455f377042f4f31b3befd054bbd3af537da22c3e39d7c3",
+      "bufferPostId": "6b35b2645871fb99d59cf699",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2026-12-31T01:39:47.277Z"
     }
   ],
   "usedTextSha256": [
@@ -196,7 +214,8 @@
     "8e1ae9fa0a442150c23b5d927abe64518e63d99f94ea7c45033503b411a3cb8e",
     "fb22230e00f06da3c1cb6e167215cac8ed38a3d18ebd8113350bc88eee6bc4a2",
     "216947a8fe09093ae27ff13018baec771ff1dc53c2fa7354874d994430a71c73",
-    "a72a7651cfcb862f29bc9dbd957a6707869b82d4e633e003ee1f6cb04d562f61"
+    "a72a7651cfcb862f29bc9dbd957a6707869b82d4e633e003ee1f6cb04d562f61",
+    "b48995edc30c08e976455f377042f4f31b3befd054bbd3af537da22c3e39d7c3"
   ],
   "usedQuestionKeys": [
     "genai-leader:1:2",
@@ -210,6 +229,7 @@
     "aidev_daily_2026_12_28",
     "works_ametsuta_intro",
     "works_3lines_intro",
-    "works_flock_runner_intro"
+    "works_flock_runner_intro",
+    "works_jan_intro"
   ]
 }
