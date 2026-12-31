@@ -147,7 +147,7 @@ if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){
   const receiptPath=process.env.X_AGY_RECEIPT;
   const record=async result=>{
     if(receiptPath)await writeFile(receiptPath,JSON.stringify(makeReceipt(result,{
-      runId:process.env.GITHUB_RUN_ID,runAttempt:process.env.GITHUB_RUN_ATTEMPT,
+      runId:process.env.GITHUB_RUN_ID,runAttempt:process.env.GITHUB_RUN_ATTEMPT,triggerSha:process.env.GITHUB_SHA,
       headSha:process.env.X_AGY_CHECKOUT_SHA,mode:process.env.X_AGY_MODE||'dry-run',
     }),null,2)+'\n','utf8');
   };
