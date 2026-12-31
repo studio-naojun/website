@@ -49,6 +49,11 @@ try {
     const count = async () => Number(await page.locator('#resultCount').innerText());
     await page.waitForFunction(() => Number(document.querySelector('#resultCount')?.textContent || 0) > 100);
     const initialResults = await count();
+    const expectedActive = await page.evaluate(async () => {
+      const data = await (await fetch('./data/hotels.json')).json();
+      return data.hotels.filter(h => ['open', 'planned'].includes(h.status || 'open')).length;
+    });
+    assert(initialResults === expectedActive, `Active inventory mismatch: ${initialResults} vs ${expectedActive}`);
 
     // Verification state is internal: it must never reach visitors.
     const publicText = await page.locator('body').innerText();
@@ -94,6 +99,20 @@ try {
       await page.setViewportSize({ width, height: 900 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert(overflow <= 0, `Public page scrolls sideways by ${overflow}px at ${width}px`);
+    }
+  });
+
+  await openPage('/stay/guide/', async page => {
+    const data = await page.evaluate(async () => (await (await fetch('/stay/data/hotels.json')).json()).hotels);
+    const active = data.filter(h => ['open', 'planned'].includes(h.status || 'open'));
+    const inactive = data.filter(h => !['open', 'planned'].includes(h.status || 'open'));
+    const rows = page.locator('tbody tr');
+    assert(await rows.count() === active.length, 'Static guide inventory differs from active Atlas inventory');
+    for (const h of inactive) {
+      assert(await rows.filter({ hasText: h.name_ja }).count() === 0, `Inactive record appears in guide: ${h.name_ja}`);
+      if (h.status === 'closed' && h.brand_exit) {
+        assert(await page.getByText(h.opening_note, {exact: false}).count() === 1, 'Brand-exit notice missing');
+      }
     }
   });
 

@@ -1,5 +1,5 @@
 {
- "generated_on": "2026-12-25",
+ "generated_on": "2026-12-31",
  "hotels": [
   {
    "id": "フェアフィールドバイマリオット三重おおだい",
@@ -4487,13 +4487,13 @@
    "name_en": "DoubleTree by Hilton Naha Shuri Castle",
    "chain": "Hilton Honors",
    "brand": "DoubleTree by Hilton",
-   "status": "open",
-   "opening_note": "「ダブルツリーbyヒルトン」としての営業は2026年12月31日の宿泊まで",
+   "status": "closed",
+   "opening_note": "2026年12月31日宿泊分でダブルツリーbyヒルトンとしての運営を終了。2027年1月1日よりザ グランドキャッスル 那覇 首里城 by ヒューイットリゾートへリブランド予定。ホテル施設の閉館ではないため、旧Hilton掲載記録のみ終了。",
    "region": "九州・沖縄",
    "prefecture": "沖縄県",
    "city": "那覇市",
    "official_url": "https://www.hilton.com/ja/hotels/okanjdi-doubletree-naha-shuri-castle/",
-   "checked_on": "2026-10-16",
+   "checked_on": "2026-12-31",
    "child": {
     "text": "6歳未満（未就学児）は添い寝無料",
     "max_age": 5
@@ -4519,6 +4519,16 @@
    },
    "parking": {
     "text": "1泊 1,500円"
+   },
+   "brand_exit": {
+    "effective_on": "2027-01-01",
+    "last_hilton_stay": "2026-12-31",
+    "source_url": "https://doubletree-shuri.hiltonjapan.co.jp/news/detail/7232",
+    "successor_name_ja": "ザ グランドキャッスル 那覇 首里城 by ヒューイットリゾート",
+    "successor_official_url": "https://grandcastle.jp/",
+    "successor_announced_start": "2027-01-01",
+    "successor_announcement_url": "https://cgman.jp/newstopics/14128/",
+    "verified_on": "2026-12-31"
    }
   },
   {
