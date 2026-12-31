@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T11:31:40.118Z",
+  "updatedAt": "2026-12-31T18:59:03.389Z",
   "posts": {
     "x:g1_rl_q": {
       "status": "scheduled",
@@ -11,7 +11,8 @@
     "x:g1_rl_a": {
       "status": "scheduled",
       "bufferPostId": "6b363d1dbb0f54f22dd3bd98",
-      "at": "2027-01-02T09:30:00.000Z"
+      "at": "2027-01-02T09:30:00.000Z",
+      "permalink": null
     }
   },
   "errors": []
