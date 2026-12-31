@@ -1,5 +1,5 @@
 {
- "generated_on": "2026-12-25",
+ "generated_on": "2026-12-31",
  "about": "内部確認用。公開ページは読み込まない。status: verified=公式ページで確認 / unconfirmed=公式で確認できず画面に出さない / conflicting=公式内で不一致。previous_values は旧表の値（未確認のものを含む）。",
  "hotels": [
   {
@@ -1633,6 +1633,17 @@
     "parking": {
      "status": "verified",
      "source_url": "https://doubletree-shuri.hiltonjapan.co.jp/news/detail/7058"
+    },
+    "status": {
+     "status": "verified",
+     "source_url": "https://doubletree-shuri.hiltonjapan.co.jp/news/detail/7232",
+     "checked_on": "2026-12-31"
+    },
+    "brand_exit": {
+     "status": "verified",
+     "source_url": "https://cgman.jp/newstopics/14128/",
+     "checked_on": "2026-12-31",
+     "note": "旧ブランド最終宿泊2026-12-31。2027-01-01より同じ所在地で新名称・新運営開始予定。施設閉館の意味ではない。公式新サイト https://grandcastle.jp/。従来の設備・料金確認とは別。"
     }
    },
    "previous_values": {
@@ -1645,7 +1656,7 @@
     "pool": "〇野外",
     "parking": ""
    },
-   "note": "重要: 公式お知らせ https://doubletree-shuri.hiltonjapan.co.jp/news/detail/7232 によりヒルトンとしての運営は2026年12月31日の宿泊で終了。2027年1月1日以降はヒルトン・オナーズ対象外になる見込みで、一覧の扱いを変える必要あり。運営終了後の新ホテル名は公式ページで確認できず(報道にはリブランド情報あり、未採用)。駐車料金は2026/7/1に1,200円→1,500円へ改定。エグゼクティブラウンジの記載は公式ページになし。温泉の記載なし。英語名は公式ページの表題を直接は確認していない(標準表記)。"
+   "note": "重要: 公式お知らせ https://doubletree-shuri.hiltonjapan.co.jp/news/detail/7232 によりヒルトンとしての運営は2026年12月31日の宿泊で終了。2027年1月1日以降はヒルトン・オナーズ対象外になる見込みで、一覧の扱いを変える必要あり。運営終了後の新ホテル名は公式ページで確認できず(報道にはリブランド情報あり、未採用)。駐車料金は2026/7/1に1,200円→1,500円へ改定。エグゼクティブラウンジの記載は公式ページになし。温泉の記載なし。英語名は公式ページの表題を直接は確認していない(標準表記)。\n2026-12-31追記: 後継運営会社の公式発表(2026-12-16)により新名称・開始予定日を確認: https://cgman.jp/newstopics/14128/ 。新ブランドは一覧のHilton/Marriott対象外。旧情報と旧記録を保持。"
   },
   {
    "id": "ヒルトン沖縄北谷リゾート",

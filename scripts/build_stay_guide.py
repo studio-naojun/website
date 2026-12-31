@@ -56,10 +56,22 @@ def facility_summary(hotel: dict) -> str:
 
 
 def render_html(payload: dict) -> str:
-    hotels: list[dict] = payload.get("hotels") or []
+    # Match stay/atlas.js: retired/hidden records are retained in the dataset, not active inventory.
+    all_hotels: list[dict] = payload.get("hotels") or []
+    hotels = [h for h in all_hotels if (h.get("status") or "open") in ("open", "planned")]
     generated_on = str(payload.get("generated_on") or "")
-    open_count = sum(1 for h in hotels if h.get("status") == "open")
-    planned_count = sum(1 for h in hotels if h.get("status") != "open")
+    open_count = sum(1 for h in hotels if (h.get("status") or "open") == "open")
+    planned_count = sum(1 for h in hotels if h.get("status") == "planned")
+    # Keep a dated rebranding notice separate from the active chain directory.
+    exit_notices = []
+    for h in all_hotels:
+        if h.get("status") != "closed" or not isinstance(h.get("brand_exit"), dict):
+            continue
+        exit_info = h["brand_exit"]
+        official = str(exit_info.get("successor_official_url") or "")
+        link = f' <a href="{esc(official)}" rel="noopener noreferrer">新ホテルの公式サイト</a>' if official.startswith("https://") else ""
+        exit_notices.append(f'<li>{esc(h.get("name_ja"))}：{esc(h.get("opening_note"))}{link}</li>')
+    exit_html = '<h2>掲載終了のお知らせ</h2><ul>' + "".join(exit_notices) + "</ul>" if exit_notices else ""
 
     by_region: dict[str, list[dict]] = {r: [] for r in REGION_ORDER}
     for h in hotels:
@@ -85,7 +97,7 @@ def render_html(payload: dict) -> str:
             child = short_text(h.get("child"))
             breakfast = short_text(h.get("breakfast"))
             fac = facility_summary(h)
-            status_note = f'（{esc(h.get("opening_note") or "開業予定")}）' if h.get("status") != "open" else ""
+            status_note = f'（{esc(h.get("opening_note") or "開業予定")}）' if h.get("status") == "planned" else ""
             atlas_href = f"/stay/?q={quote(name_ja)}"
             official_url = str(h.get("official_url") or "")
             official_link = (
@@ -164,6 +176,8 @@ def render_html(payload: dict) -> str:
 </ol>
 <p class="ns-meta">データ基準日：{esc(generated_on)}。料金や宿泊条件は改定されるため、予約前に必ず各ホテルの公式サイトで最新条件をご確認ください。</p>
 
+{exit_html}
+
 <h2 id="quick-search">条件からすぐ探す</h2>
 <ul aria-label="条件別の絞り込みリンク">{quick_html}</ul>
 
@@ -218,12 +232,12 @@ def main() -> int:
         if not OUT_PATH.exists() or OUT_PATH.read_text(encoding="utf-8") != final:
             print("stay/guide/index.html is stale; run python3 scripts/build_stay_guide.py", file=sys.stderr)
             return 1
-        print(f"PASS stay/guide/index.html ({len(payload.get('hotels', []))} hotels in sync)")
+        print(f"PASS stay/guide/index.html ({len(payload.get('hotels', []))} stored records in sync)")
         return 0
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(final, encoding="utf-8", newline="\n")
-    print(f"Generated {OUT_PATH.relative_to(ROOT).as_posix()} ({len(payload.get('hotels', []))} hotels)")
+    print(f"Generated {OUT_PATH.relative_to(ROOT).as_posix()} ({len(payload.get('hotels', []))} stored records)")
     return 0
 
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -129,9 +130,14 @@ def render_card(
     return out_path
 
 
+def stay_hotel_count() -> int:
+    dataset = json.loads((ROOT / "stay" / "data" / "hotels.json").read_text(encoding="utf-8"))
+    return sum((h.get("status") or "open") in ("open", "planned") for h in dataset["hotels"])
+
+
 CARDS = [
     ("studio.png", "NAOJUN STUDIOS", ["日々に、小さな発明を。"], "ゲーム・アプリ・無料ツールと、一次資料に基づく調査レポート。", ACCENT, None),
-    ("stay.png", "TOOL / FAMILY TRAVEL ATLAS", ["ヒルトン・マリオットの", "子連れホテル検索"], "日本の133ホテルを添い寝年齢・朝食・プール・温泉で比較。", "#0f5e56", None),
+    ("stay.png", "TOOL / FAMILY TRAVEL ATLAS", ["ヒルトン・マリオットの", "子連れホテル検索"], f"日本の{stay_hotel_count()}ホテルを添い寝年齢・朝食・プール・温泉で比較。", "#0f5e56", None),
     ("ametsuta.png", "FREE BROWSER GAME", ["アメツタ"], "押して伸ばし、離して倒す。葉から葉へ登るワンタッチゲーム。", "#1c6b4a", "works/ametsuta/assets/ametsuta-play-2026-12d.webp"),
     ("flock-runner.png", "FREE BROWSER GAME", ["FLOCK RUNNER", "ことりの渡り"], "すれすれでよけて、五つの空と五体の主を越える。", "#2f4a7a", "works/flock-runner/assets/flock-runner-play-2026-12b.webp"),
     ("tools.png", "FREE BROWSER TOOLS", ["調べる、比べる、", "まとめる無料ツール"], "商品横断検索・究極の3行・AIしりとり。登録不要ですぐ使えます。", "#1d4e89", None),
