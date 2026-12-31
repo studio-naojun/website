@@ -38,17 +38,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/x_agy_publish.test.mjs scripts/x_account_runtime.test.mjs
+      - run: node --test scripts/x_agy_publish.test.mjs scripts/x_account_runtime.test.mjs scripts/x_agy_receipt.test.mjs
       - name: Read the queued post from the fork, as data only
         shell: bash
+        env:
+          X_AGY_RECEIPT: ${{ runner.temp }}/x-agy-receipt.json
         run: |
+          enabled=$(node --input-type=module -e 'import {readFileSync} from "node:fs"; let config={}; try { config=JSON.parse(readFileSync("content/x-agy-config.json","utf8")); } catch(e) { if(e.code!=="ENOENT") throw e; } console.log(config.enabled===true?"yes":"no");')
+          if [ "$enabled" != yes ]; then echo 'AGY disabled; no queue request.'; exit 0; fi
+          queue_failed() {
+            X_AGY_CHECKOUT_SHA=$(git rev-parse HEAD) node scripts/x_agy_receipt.mjs queue-fetch-error
+            exit 1
+          }
           file="$RUNNER_TEMP/x-agy-post.json"
           url='https://raw.githubusercontent.com/ffz2bpjyj4/website/refs/heads/agy/x-post/content/x-agy-post.json'
-          code=$(curl -sS --proto '=https' --max-filesize 8192 --max-time 20 -o "$file" -w '%{http_code}' "$url")
+          if ! code=$(curl -sS --proto '=https' --max-filesize 8192 --max-time 20 -o "$file" -w '%{http_code}' "$url"); then queue_failed; fi
           case "$code" in
             200) echo "X_AGY_FILE=$file" >> "$GITHUB_ENV" ;;
             404) echo 'No queued post.' ;;
-            *) echo "Queue fetch failed: HTTP $code"; exit 1 ;;
+            *) echo "Queue fetch failed: HTTP $code"; queue_failed ;;
           esac
       - name: Preview without secrets
         if: env.X_AGY_MODE != 'publish-one'
@@ -56,9 +64,10 @@ jobs:
       - name: Publish the queued post once
         if: env.X_AGY_MODE == 'publish-one'
         env:
+          X_AGY_RECEIPT: ${{ runner.temp }}/x-agy-receipt.json
           NAOJUN_X_API_KEY: ${{ secrets.NAOJUN_X_API_KEY }}
           NAOJUN_X_API_SECRET: ${{ secrets.NAOJUN_X_API_SECRET }}
-        run: node scripts/x_agy_publish.mjs
+        run: X_AGY_CHECKOUT_SHA=$(git rev-parse HEAD) node scripts/x_agy_publish.mjs
       - name: Persist the result
         if: always() && env.X_AGY_MODE == 'publish-one'
         shell: bash
@@ -73,3 +82,11 @@ jobs:
             sleep $((attempt*2))
           done
           exit 1
+      - name: Keep sanitized AGY publication receipt
+        if: always() && env.X_AGY_MODE == 'publish-one'
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-agy-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/x-agy-receipt.json
+          retention-days: 14
+          if-no-files-found: warn
