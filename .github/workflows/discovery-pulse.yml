@@ -109,9 +109,11 @@ jobs:
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
         run: python scripts/bluesky_profile.py --refresh-handle
   social:
+    # This explicitly approved free preview cannot trigger a social send. Scheduled and other events remain unchanged.
     if: >-
       github.repository == 'studio-naojun/website' && github.ref == 'refs/heads/main' &&
       (github.event_name != 'push' || (github.event.head_commit.message != 'Publish AI Shiritori [site-only]' && !startsWith(github.event.head_commit.message, fromJSON('"Publish AI Shiritori [site-only]\n"')))) &&
+      (github.event_name != 'push' || (github.event.head_commit.message != 'Publish Ametsuta V5 free preview [site-only]' && !startsWith(github.event.head_commit.message, fromJSON('"Publish Ametsuta V5 free preview [site-only]\n"')))) &&
       (github.event_name != 'workflow_dispatch' || (inputs.discovery_recovery == '' && inputs.publish_latest_bluesky))
     runs-on: ubuntu-latest
     timeout-minutes: 6

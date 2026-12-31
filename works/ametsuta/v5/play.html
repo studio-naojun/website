@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="canonical" href="https://naojun.jp/works/ametsuta/v5/play.html"><title>アメツタ 五代・無料試遊版 | 空へのぼる</title><link rel="stylesheet" href="./engine/style.css"><link rel="stylesheet" href="./game.css"></head><body><main data-state="title">
+<a id="home-link" class="game-nav" href="./index.html">← 衣装帖</a><button id="pause-button" class="game-nav" type="button">一時停止</button>
+<canvas tabindex="0" aria-label="アメツタ。てるこの足もとのツタを、押して伸ばし、離して次の葉へ渡します。スペースキーでも操作できます。"></canvas>
+<button id="sound-button" type="button" aria-pressed="true" aria-label="音を消す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z"/><path class="on" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
+<div id="score"><strong id="height">0.0</strong><small id="pb"></small></div><p id="zone" aria-hidden="true"></p><p id="reward-pulse" role="status" hidden></p>
+<section id="title"><div class="name"><h1>アメツタ 五代</h1><p>雨のむこうで、きみに。</p><p id="title-best" hidden></p></div><div class="foot"><p class="how"><b>押す</b>と伸びて、<b>離す</b>とわたる</p><p class="go">タップで空へ</p></div></section>
+<p id="coach" hidden>長押しして、葉のまんなかに届く長さで離す</p>
+<section id="gameover" hidden aria-live="polite"><p id="record-status"></p><p class="run"><strong id="run-result">0.0</strong><i>m</i></p><p id="record-gap" hidden></p><div id="meter" aria-hidden="true"><i id="meter-fill"></i></div><div class="ending"><h2 id="ending-title"></h2><p id="ending-copy"></p></div>
+<p id="run-rewards" class="run-rewards" role="status"></p><p id="next-goal" hidden></p>
+<div class="result-links"><a href="./index.html?view=wardrobe">おきがえ</a><a href="./index.html?view=album">空の写真帖</a></div>
+<button id="retry-button" type="button">もう一度</button>
+</section>
+<section id="pause-panel" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden><div><h2 id="pause-title">ひとやすみ</h2><p>ツタの時間を止めています。</p><button id="resume-button" type="button">つづける</button><a href="./index.html">衣装帖へ戻る</a></div></section>
+<div class="save-area"><p id="save-warning" role="status" hidden></p><button id="memory-export" hidden>バックアップを保存</button></div>
+</main><script type="module" src="./game.mjs"></script></body></html>
