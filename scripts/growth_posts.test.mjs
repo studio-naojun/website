@@ -92,3 +92,13 @@ test('Bluesky: respects the 4h gap and drops a post after the window',async()=>{
   await go(root,f,'2027-01-02T01:00:00+09:00');
   assert.equal((await state(root))['bluesky:g1_rl_q'].status,'missed');
 });
+
+test('frequent idle runs make no API call and write nothing',async()=>{
+  const root=await sandbox(), f=fake();
+  await go(root,f,'2026-12-31T19:00:00+09:00');
+  const before=await readFile(join(root,'content/growth-state.json'),'utf8');
+  const res=await run({mode:'run',root,env:{},fetchImpl:()=>{throw new Error('network');},now:new Date('2026-12-31T19:15:00+09:00'),sleep:async()=>{}});
+  assert.equal(res.status,'ok');
+  assert.deepEqual(res.errors,[]);
+  assert.equal(await readFile(join(root,'content/growth-state.json'),'utf8'),before);
+});

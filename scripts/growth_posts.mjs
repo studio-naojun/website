@@ -72,7 +72,9 @@ async function runX({items,state,env,fetchImpl,now,horizonHours,account}){
   const nowMs=now.getTime();
   const mine=items.filter(i=>i.channels.includes('x'));
   const open=mine.some(i=>{const s=state.posts[`x:${i.id}`];const d=dueMs(i);
-    return s?.status==='scheduled'||s?.status==='unknown'||(!DONE.has(s?.status)&&d>nowMs+60000&&d<=nowMs+horizonHours*HOUR);});
+    // A queued post needs a look only after its time (to record it as sent): runs are frequent and
+    // the Buffer key is shared with the other schedulers.
+    return s?.status==='unknown'||(s?.status==='scheduled'&&d<=nowMs)||(!DONE.has(s?.status)&&d>nowMs+60000&&d<=nowMs+horizonHours*HOUR);});
   if(!open)return;
   const client=createBufferClient({apiKey:env.NAOJUN_BUFFER_API_KEY,fetchImpl});
   const channel=await client.resolveChannel(account);
