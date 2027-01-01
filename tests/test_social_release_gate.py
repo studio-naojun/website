@@ -49,6 +49,45 @@ def api(deploy=A, state='success', *, slug='github-pages', workflow_path='dynami
 def response(url):
     return 200,url,{URL:HTML,OG:b'png','https://naojun.jp/content/social.json':QUEUE,'https://naojun.jp/feed.xml':FEED,'https://naojun.jp/sitemap.xml':SITEMAP}[url]
 
+PAGES_BOT={'login':'github-pages[bot]','id':52472962,'type':'Bot'}
+ACTIONS_BOT={'login':'github-actions[bot]','id':41898282,'type':'Bot'}
+HUMAN={'login':'someone','id':1,'type':'User'}
+LOOKALIKES=(ACTIONS_BOT,HUMAN,{**PAGES_BOT,'id':1},{**PAGES_BOT,'type':'User'},{**PAGES_BOT,'login':'github-pages'},None)
+
+def bot_api(*, creator=PAGES_BOT, status_creator=PAGES_BOT, app=None, omit_app=False, **kw):
+    base=api(B,**kw)
+    def request(path):
+        value=base(path)
+        if path.startswith('/deployments?'):
+            value[0]['performed_via_github_app']=app;value[0]['creator']=creator
+            if omit_app:del value[0]['performed_via_github_app']
+        elif path.endswith('/statuses'):value[0]['creator']=status_creator
+        return value
+    return request
+
+class PagesBotDeploymentTests(unittest.TestCase):
+    """A bot-pushed commit yields a Pages deployment with a null app."""
+    def blocked(self,request,text):
+        with self.assertRaisesRegex(g.PendingLive,text):g.Gate.open(Repo(),ENV,request,response)
+    def test_pages_bot_deployment_with_null_app_is_verified(self):
+        p=g.Gate.open(Repo(),ENV,bot_api(),response)
+        self.assertEqual(p.verify_page(URL)['sha256'],g.digest(HTML))
+    def test_null_app_from_any_other_creator_stays_blocked(self):
+        for creator in LOOKALIKES:
+            with self.subTest(creator=creator):self.blocked(bot_api(creator=creator),'app_identity_missing')
+    def test_absent_app_field_and_foreign_app_stay_blocked(self):
+        self.blocked(bot_api(omit_app=True),'app_identity_missing')
+        self.blocked(bot_api(app={}),'app_identity_missing')
+        self.blocked(bot_api(app={'slug':'github-actions'}),'app_identity_untrusted')
+    def test_status_added_by_another_actor_is_rejected(self):
+        for creator in LOOKALIKES:
+            with self.subTest(creator=creator):self.blocked(bot_api(status_creator=creator),'app_identity_untrusted')
+    def test_run_evidence_is_still_required(self):
+        self.blocked(bot_api(workflow_path='.github/workflows/fake.yml'),'Pages run')
+        self.blocked(bot_api(head_repo='fork/website'),'Pages run')
+        self.blocked(bot_api(event='push'),'Pages run')
+        self.blocked(bot_api(state='failure'),'not successful')
+
 class ReleaseGateTests(unittest.TestCase):
     def test_exact_source_live_and_official_deploy(self):
         p=g.Gate.open(Repo(),ENV,api(B),response)
