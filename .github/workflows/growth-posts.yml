@@ -2,8 +2,14 @@ name: Growth Posts (stage 1)
 
 # Fixed texts in content/growth-posts.json. Kill switch: enabled:false. Manual runs default to dry-run.
 on:
+  # GitHub delays and drops scheduled runs (measured here: 3 of 10 fired, hours late), so ask often
+  # and also run after the other scheduled workflows. An idle run writes nothing and calls no API.
   schedule:
-    - cron: '37 3,4,9,10,11 * * *'
+    - cron: '7,22,37,52 * * * *'
+  workflow_run:
+    workflows: ['NaoJun Discovery Pulse', 'X AGY Queue Publisher', 'X Promo Schedule (Buffer)']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -23,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  GROWTH_MODE: ${{ github.event_name == 'schedule' && 'run' || inputs.mode }}
+  GROWTH_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'run' }}
 
 jobs:
   posts:
