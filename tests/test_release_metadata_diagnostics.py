@@ -37,6 +37,24 @@ def headers(**kwargs):
 def http_error(path,status,h=None):
     return urllib.error.HTTPError(g.API+path,status,SECRET,h or Message(),io.BytesIO(SECRET.encode()))
 
+class ReleaseMetadataAuthentication(unittest.TestCase):
+    def sent(self,env):
+        with patch.dict(g.os.environ,env,clear=True),patch.object(g.urllib.request,'build_opener') as opener:
+            opener.return_value.open.return_value=Response(g.API+LIST,b'[]')
+            self.assertEqual(g.github_api(LIST),[])
+            return opener.call_args[0],opener.return_value.open.call_args[0][0]
+    def test_job_token_is_sent_only_to_the_api_and_never_redirected(self):
+        handlers,request=self.sent({'GITHUB_TOKEN':SECRET})
+        self.assertEqual(request.full_url,g.API+LIST)
+        self.assertTrue(request.full_url.startswith('https://api.github.com/'))
+        self.assertEqual(request.unredirected_hdrs.get('Authorization'),'Bearer '+SECRET)
+        self.assertNotIn('Authorization',request.headers)
+        self.assertIsInstance(handlers[0],g.NoRedirect)
+    def test_without_token_reads_stay_anonymous(self):
+        for env in ({},{'GITHUB_TOKEN':''}):
+            _,request=self.sent(env)
+            self.assertIsNone(request.get_header('Authorization'))
+
 class ReleaseMetadataDiagnostics(unittest.TestCase):
     def issue(self,path,side_effect,expect,not_expected=()):
         with patch.object(g.urllib.request,'build_opener') as opener:

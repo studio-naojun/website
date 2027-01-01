@@ -66,4 +66,10 @@ exit 99
         self.assertEqual(WORKFLOW.count('contents: write'),1)
         self.assertIn('group: naojun-discovery-checkpoint',WORKFLOW)
 
+    def test_gate_token_is_read_only_evidence_access_on_the_two_delivery_steps(self):
+        self.assertEqual(WORKFLOW.count('GITHUB_TOKEN: ${{ github.token }}'),2)
+        self.assertEqual(WORKFLOW.count('      deployments: read\n      actions: read\n'),2)
+        self.assertNotIn('deployments: write',WORKFLOW)
+        self.assertNotIn('actions: write',WORKFLOW)
+
 if __name__=='__main__':unittest.main()

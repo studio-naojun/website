@@ -234,10 +234,12 @@ def metadata_unavailable(endpoint,category,*,status=None,headers=None):
 
 
 def github_api(path):
-    # All endpoints below are public read-only metadata; no new token/scopes.
-    # The only callers are the three exact Page-evidence lookups. Classify the
-    # failing lookup without exposing IDs/URLs, following redirects or
-    # replaying requests. The existing natural slot is the next attempt.
+    # All endpoints below are public read-only metadata. The job's own
+    # short-lived GITHUB_TOKEN, when provided, only moves these reads off the
+    # anonymous per-IP quota shared by hosted runners. The only callers are
+    # the three exact Page-evidence lookups. Classify the failing lookup
+    # without exposing IDs/URLs, following redirects or replaying requests.
+    # The existing natural slot is the next attempt.
     if path=='/deployments?environment=github-pages&per_page=1':endpoint='deployment_list'
     elif re.fullmatch(r'/deployments/[0-9]+/statuses',path):endpoint='deployment_status'
     elif re.fullmatch(r'/actions/runs/[0-9]+',path):endpoint='pages_run'
@@ -245,6 +247,10 @@ def github_api(path):
     url=API+path
     opener=urllib.request.build_opener(NoRedirect())
     req=urllib.request.Request(url,headers={'User-Agent':'NaoJun-Release-Verification/1.0','Accept-Encoding':'identity','Cache-Control':'no-cache'})
+    token=os.environ.get('GITHUB_TOKEN')
+    # url is always the fixed API origin; unredirected headers are never
+    # forwarded to another location.
+    if token:req.add_unredirected_header('Authorization','Bearer '+token)
     status=None;headers=None
     try:
         with opener.open(req,timeout=12) as r:
