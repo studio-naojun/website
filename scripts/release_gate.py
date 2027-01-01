@@ -271,6 +271,13 @@ def github_api(path):
     except ValueError:raise metadata_unavailable(endpoint,'invalid_json',status=status,headers=headers) from None
 
 
+def pages_bot_actor(actor):
+    """The GitHub-owned Pages bot account. Workflow tokens act as
+    github-actions[bot] and users as themselves, so neither matches."""
+    return (isinstance(actor,dict) and actor.get('login')=='github-pages[bot]' and actor.get('type')=='Bot'
+            and type(actor.get('id')) is int and actor['id']==52472962)
+
+
 def delivery_only(path):
     return (path in ('AGENTS.md','README.md') or path.endswith('/PUBLISHER.md')
             or path.startswith(('docs/','scripts/','tests/','.github/')))
@@ -298,12 +305,18 @@ class Gate:
                 or not repo.ancestor(deployed,current)):
                 raise PendingLive('untrusted Pages deployment')
             app=dep.get('performed_via_github_app')
-            if app is None or isinstance(app,dict) and not app.get('slug'):
-                raise metadata_unavailable('deployment_list','app_identity_missing')
-            if not isinstance(app,dict) or app.get('slug')!='github-pages':
-                raise metadata_unavailable('deployment_list','app_identity_untrusted')
+            # Pages builds triggered by a bot-pushed commit report an explicit
+            # null app; GitHub still records its own Pages bot as the creator.
+            pages_bot=('performed_via_github_app' in dep and app is None and pages_bot_actor(dep.get('creator')))
+            if not pages_bot:
+                if app is None or isinstance(app,dict) and not app.get('slug'):
+                    raise metadata_unavailable('deployment_list','app_identity_missing')
+                if not isinstance(app,dict) or app.get('slug')!='github-pages':
+                    raise metadata_unavailable('deployment_list','app_identity_untrusted')
             states=api(f'/deployments/{dep_id}/statuses')
             state=states[0] if isinstance(states,list) and states else {}
+            if pages_bot and state and not pages_bot_actor(state.get('creator')):
+                raise metadata_unavailable('deployment_status','app_identity_untrusted')
             if state.get('state')!='success' or state.get('environment')!='github-pages' or state.get('environment_url')!=SITE+'/':
                 # A verified official deployment can be in its natural build
                 # wait. A failure, absent metadata, or wrong environment is
