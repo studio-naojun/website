@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T01:52:18.762Z",
-  "lastRunAt": "2027-01-01T01:52:18.762Z",
+  "updatedAt": "2027-01-01T17:17:30.141Z",
+  "lastRunAt": "2027-01-01T17:17:30.141Z",
   "lastMode": "schedule",
   "enabled": true,
   "items": [
@@ -161,11 +161,11 @@
       "text": "【AI-901 非公式練習問題】\n献立相談チャットで、アレルギーの質問にmodelが自信ありげに答えてしまいます。どの利用者のどの会話でも、アレルギーの相談にはサービスカウンターを案内させたいと考えています。最初に行う変更として最も適切なものはどれですか。\nhttps://naojun.jp/cert/ai-901/?set=1&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert",
       "textSha256": "216947a8fe09093ae27ff13018baec771ff1dc53c2fa7354874d994430a71c73",
       "bufferPostId": "6b3537d42d966fc1e3b71459",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2027-01-01T03:15:24.316Z",
+      "permalink": "https://x.com/1907937807798251525/status/2138836458903400748",
       "reason": null,
-      "updatedAt": "2027-01-01T01:52:18.762Z"
+      "updatedAt": "2027-01-01T17:17:30.141Z"
     },
     {
       "id": "xp_20270101_2100_night_claude",
@@ -179,11 +179,11 @@
       "text": "【CCDV-F 非公式練習問題】\n学習appの試作版では、API keyをapp内に暗号化して埋め込み、iOSとAndroidから直接Claude APIを呼んでいます。来月、一般公開します。利用者ごとの回数制限と、keyの入替えをappの更新なしで行うことが必要です。最も適切な構成はどれですか。\nhttps://naojun.jp/claude-cert/ccdv-f/?set=1&q=47&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
       "textSha256": "a72a7651cfcb862f29bc9dbd957a6707869b82d4e633e003ee1f6cb04d562f61",
       "bufferPostId": "6b3537d41ce30ac4b7ffebad",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2027-01-01T12:03:32.400Z",
+      "permalink": "https://x.com/1907937807798251525/status/2138969368377573628",
       "reason": null,
-      "updatedAt": "2027-01-01T01:52:18.762Z"
+      "updatedAt": "2027-01-01T17:17:30.141Z"
     },
     {
       "id": "xp_20270102_0740_morning_works",
@@ -201,7 +201,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2027-01-01T01:52:18.762Z"
+      "updatedAt": "2027-01-01T17:17:30.141Z"
     },
     {
       "id": "xp_20270102_1215_noon_cert",
@@ -219,7 +219,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2027-01-01T01:52:18.762Z"
+      "updatedAt": "2027-01-01T17:17:30.141Z"
     },
     {
       "id": "xp_20270102_2100_night_claude",
@@ -237,7 +237,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2027-01-01T01:52:18.762Z"
+      "updatedAt": "2027-01-01T17:17:30.141Z"
     },
     {
       "id": "xp_20270103_0740_morning_works",
@@ -255,7 +255,43 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2027-01-01T01:52:18.762Z"
+      "updatedAt": "2027-01-01T17:17:30.141Z"
+    },
+    {
+      "id": "xp_20270103_1215_noon_cert",
+      "slot": "12:15",
+      "lane": "cert",
+      "dueAt": "2027-01-03T03:15:00.000Z",
+      "url": "https://naojun.jp/cert/ai-901/?set=3&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert",
+      "canonicalPath": "/cert/ai-901/",
+      "sourceKey": "question:ai-901:set3:q1",
+      "questionKey": "ai-901:3:1",
+      "text": "【AI-901 非公式練習問題】\n試験運用で、問診文に書かれていない症状が要約に加わる例が、まれに見つかりました。生成AIの出力は誤ることがあるという前提で、「信頼性と安全性」の原則に沿って最初に行うべき対応はどれですか。\nhttps://naojun.jp/cert/ai-901/?set=3&q=1&utm_source=x&utm_medium=organic_social&utm_campaign=xp_cert",
+      "textSha256": "b9cd8f308c496924bbd69a0eef1e3e19c4a3b31426a7adc629623c7d12de9917",
+      "bufferPostId": "6b37dfab4ded4d9c910e1048",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2027-01-01T17:17:30.141Z"
+    },
+    {
+      "id": "xp_20270103_2100_night_claude",
+      "slot": "21:00",
+      "lane": "claude",
+      "dueAt": "2027-01-03T12:00:00.000Z",
+      "url": "https://naojun.jp/claude-cert/ccar-f/?set=2&q=4&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
+      "canonicalPath": "/claude-cert/ccar-f/",
+      "sourceKey": "question:ccar-f:set2:q4",
+      "questionKey": "ccar-f:2:4",
+      "text": "【CCAR-F 非公式練習問題】\nprocess_refundは決済会社を呼びます。応答が30秒ないと「timeout, isRetryable: true」を返し、agentは再実行します。先月、二重返金が11件ありました。決済会社の記録では、1回目の返金はどれも成功していました。最も適切な修正はどれですか。\nhttps://naojun.jp/claude-cert/ccar-f/?set=2&q=4&utm_source=x&utm_medium=organic_social&utm_campaign=xp_claude",
+      "textSha256": "dd1282f59d95b0b31224272e6c85a1b44990dc60e07c759917ecfad0fe013c8a",
+      "bufferPostId": "6b37dfab5871fb99d5865a1f",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2027-01-01T17:17:30.141Z"
     }
   ],
   "usedTextSha256": [
@@ -272,7 +308,9 @@
     "b48995edc30c08e976455f377042f4f31b3befd054bbd3af537da22c3e39d7c3",
     "a7c870fbf7c974482532001abec30615adeaf3ea656d6d6f96f590b4db5fdc20",
     "5dd8dc24884c8cc00b66db91c0bbac798d16fb3fd3a6fde8936c6018373e1c90",
-    "7ef3d335523f0b5ddfeb5a35251dde1fc4e9ca5de23fd908b428fc514df62825"
+    "7ef3d335523f0b5ddfeb5a35251dde1fc4e9ca5de23fd908b428fc514df62825",
+    "b9cd8f308c496924bbd69a0eef1e3e19c4a3b31426a7adc629623c7d12de9917",
+    "dd1282f59d95b0b31224272e6c85a1b44990dc60e07c759917ecfad0fe013c8a"
   ],
   "usedQuestionKeys": [
     "genai-leader:1:2",
@@ -282,7 +320,9 @@
     "ai-901:1:1",
     "ccdv-f:1:47",
     "ai-901:2:2",
-    "ccdv-p:1:15"
+    "ccdv-p:1:15",
+    "ai-901:3:1",
+    "ccar-f:2:4"
   ],
   "usedCatalogIds": [
     "aidev_daily_2026_12_28",
