@@ -60,6 +60,8 @@ jobs:
       NAOJUN_DISCOVERY_RECOVERY: ${{ inputs.discovery_recovery || '' }}
     permissions:
       contents: write
+      deployments: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,6 +82,8 @@ jobs:
           fi
       - name: Notify only verified differential IndexNow and WebSub targets
         if: steps.metadata.outputs.ready == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           code=0
           python scripts/notify_discovery.py || code=$?
@@ -117,6 +121,10 @@ jobs:
       (github.event_name != 'workflow_dispatch' || (inputs.discovery_recovery == '' && inputs.publish_latest_bluesky))
     runs-on: ubuntu-latest
     timeout-minutes: 6
+    permissions:
+      contents: read
+      deployments: read
+      actions: read
     concurrency:
       group: naojun-owned-bluesky-publisher
       cancel-in-progress: false
@@ -138,6 +146,7 @@ jobs:
         env:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$(dirname "$NAOJUN_SOCIAL_RECEIPT")"
           if ! python scripts/build_discovery.py --check; then
