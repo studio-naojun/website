@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T17:07:09.770Z",
-  "lastRunAt": "2026-12-31T17:07:09.770Z",
+  "updatedAt": "2027-01-01T01:52:18.762Z",
+  "lastRunAt": "2027-01-01T01:52:18.762Z",
   "lastMode": "schedule",
   "enabled": true,
   "items": [
@@ -143,11 +143,11 @@
       "text": "長押しで小鳥の群れを導き、弾や門をすれすれでよけて得点を伸ばす無料ブラウザゲーム「FLOCK RUNNER」。五つの空と五体の主に挑めます。\nhttps://naojun.jp/works/flock-runner/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
       "textSha256": "fb22230e00f06da3c1cb6e167215cac8ed38a3d18ebd8113350bc88eee6bc4a2",
       "bufferPostId": "6b34636bee76f8b08e3f3101",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2026-12-31T22:40:07.496Z",
+      "permalink": "https://x.com/1907937807798251525/status/2138767182443983355",
       "reason": null,
-      "updatedAt": "2026-12-31T17:07:09.770Z"
+      "updatedAt": "2027-01-01T01:52:18.762Z"
     },
     {
       "id": "xp_20270101_1215_noon_cert",
@@ -165,7 +165,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-31T17:07:09.770Z"
+      "updatedAt": "2027-01-01T01:52:18.762Z"
     },
     {
       "id": "xp_20270101_2100_night_claude",
@@ -183,7 +183,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-31T17:07:09.770Z"
+      "updatedAt": "2027-01-01T01:52:18.762Z"
     },
     {
       "id": "xp_20270102_0740_morning_works",
@@ -201,7 +201,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-31T17:07:09.770Z"
+      "updatedAt": "2027-01-01T01:52:18.762Z"
     },
     {
       "id": "xp_20270102_1215_noon_cert",
@@ -219,7 +219,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-31T17:07:09.770Z"
+      "updatedAt": "2027-01-01T01:52:18.762Z"
     },
     {
       "id": "xp_20270102_2100_night_claude",
@@ -237,7 +237,25 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2026-12-31T17:07:09.770Z"
+      "updatedAt": "2027-01-01T01:52:18.762Z"
+    },
+    {
+      "id": "xp_20270103_0740_morning_works",
+      "slot": "07:40",
+      "lane": "works",
+      "dueAt": "2027-01-02T22:40:00.000Z",
+      "url": "https://naojun.jp/works/ambient-sounds/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
+      "canonicalPath": "/works/ambient-sounds/",
+      "sourceKey": "catalog:works_ambient_white_noise",
+      "catalogId": "works_ambient_white_noise",
+      "text": "高音を抑えたやわらかなホワイトノイズを黒画面で2時間流せる公開映像を紹介しています。作業や読書、就寝前のBGMに。\nhttps://naojun.jp/works/ambient-sounds/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
+      "textSha256": "7ef3d335523f0b5ddfeb5a35251dde1fc4e9ca5de23fd908b428fc514df62825",
+      "bufferPostId": "6b3706d35871fb99d52dde58",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2027-01-01T01:52:18.762Z"
     }
   ],
   "usedTextSha256": [
@@ -253,7 +271,8 @@
     "a72a7651cfcb862f29bc9dbd957a6707869b82d4e633e003ee1f6cb04d562f61",
     "b48995edc30c08e976455f377042f4f31b3befd054bbd3af537da22c3e39d7c3",
     "a7c870fbf7c974482532001abec30615adeaf3ea656d6d6f96f590b4db5fdc20",
-    "5dd8dc24884c8cc00b66db91c0bbac798d16fb3fd3a6fde8936c6018373e1c90"
+    "5dd8dc24884c8cc00b66db91c0bbac798d16fb3fd3a6fde8936c6018373e1c90",
+    "7ef3d335523f0b5ddfeb5a35251dde1fc4e9ca5de23fd908b428fc514df62825"
   ],
   "usedQuestionKeys": [
     "genai-leader:1:2",
@@ -270,6 +289,7 @@
     "works_ametsuta_intro",
     "works_3lines_intro",
     "works_flock_runner_intro",
-    "works_jan_intro"
+    "works_jan_intro",
+    "works_ambient_white_noise"
   ]
 }
