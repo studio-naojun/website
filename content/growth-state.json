@@ -1,18 +1,27 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T18:59:03.389Z",
+  "updatedAt": "2027-01-01T11:47:19.084Z",
   "posts": {
     "x:g1_rl_q": {
-      "status": "scheduled",
+      "status": "sent",
       "bufferPostId": "6b3598c1897ea29066c7553f",
-      "at": "2027-01-01T09:30:00.000Z",
-      "permalink": null
+      "at": "2027-01-01T09:30:21.091Z",
+      "permalink": "https://x.com/1907937807798251525/status/2138930816700874894"
     },
     "x:g1_rl_a": {
       "status": "scheduled",
       "bufferPostId": "6b363d1dbb0f54f22dd3bd98",
       "at": "2027-01-02T09:30:00.000Z",
       "permalink": null
+    },
+    "x:g1_rag_q": {
+      "status": "scheduled",
+      "bufferPostId": "6b379247392b2fb2d3a8ff22",
+      "at": "2027-01-03T09:30:00.000Z"
+    },
+    "bluesky:g1_rl_q": {
+      "status": "sent",
+      "permalink": "https://bsky.app/profile/naojun.jp/post/3n5zv6ft3dx55"
     }
   },
   "errors": []
