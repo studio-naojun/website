@@ -293,6 +293,14 @@ class NotifyTests(unittest.TestCase):
                 outcome=n.post('https://api.indexnow.org/indexnow','application/json',b'{}')
                 self.assertEqual((outcome.status,outcome.error_code),(403,expected))
                 self.assertNotIn(secret,repr(outcome))
+    def test_indexnow_posts_once_to_the_approved_endpoint_without_fallback(self):
+        for status in (200,403):
+            with self.subTest(status=status),patch.object(n,'post',return_value=n.Outcome(status)) as sent:
+                self.assertEqual(n.indexnow_post([U]).status,status)
+                self.assertEqual([c.args[0] for c in sent.call_args_list],['https://yandex.com/indexnow'])
+                payload=json.loads(sent.call_args.args[2])
+                self.assertEqual((payload['host'],payload['urlList']),('naojun.jp',[U]))
+                self.assertEqual(payload['keyLocation'],f'{g.SITE}/{n.INDEXNOW_KEY}.txt')
     def test_refusal_receipt_carries_code_without_changing_the_checkpoint(self):
         self.go(A);result=self.go(B,index=lambda urls:n.Outcome(403,error_code='SiteNotVerified'))
         self.assertEqual(result['indexnow']['provider_error'],'SiteNotVerified')
