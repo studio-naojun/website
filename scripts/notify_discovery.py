@@ -709,11 +709,16 @@ def post(url,content_type,data):
     except (OSError,urllib.error.URLError,TimeoutError):return Outcome(None)
 
 
+# One participating endpoint, chosen by the owner after api.indexnow.org refused
+# the site (403 UserForbiddedToAccessSite). Never a fallback between endpoints.
+INDEXNOW_ENDPOINT='https://yandex.com/indexnow'
+
+
 def indexnow_post(urls):
     if not urls or len(urls)>MAX_BATCH or len(set(urls))!=len(urls) or not all(valid_url(x) and x not in SITE_ONLY for x in urls):
         raise CheckpointError('invalid differential submission')
     payload={'host':'naojun.jp','key':INDEXNOW_KEY,'keyLocation':f'{SITE}/{INDEXNOW_KEY}.txt','urlList':urls}
-    return post('https://api.indexnow.org/indexnow','application/json; charset=utf-8',json.dumps(payload).encode('utf-8'))
+    return post(INDEXNOW_ENDPOINT,'application/json; charset=utf-8',json.dumps(payload).encode('utf-8'))
 
 
 def websub_post():
