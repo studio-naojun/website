@@ -47,8 +47,29 @@
         "tag": "5HDB8b1l3GRuPEvzhVdRQQ==",
         "ciphertext": "+duQmz8IdsHdkgF4AiLxmz3ip2SckTG9LT3xPa4B6dkdTw3nZXeD+xKj/Daj+AkC0ca46Odn3Vha9MkGxC+B1rHR8EiEz+pIX80ksGVtzYmYscARPUhMwNjmoqXPLIoiema+/ExBcydETqMZhiTWAU/FGZGd01LKyRRpfgowVCT0qaqm7o5g9WSMZTyx7Vv//g7t5a5h5s1tDHKkpLlUbvtoOGm/uMZyJ+iGLktcQhS+V5mEFr1SKvc7NUsPihHDDACUuT6Sk2GDj52T7P5+/x4="
       }
+    },
+    {
+      "id": "social_b435551a8f0a02c1387bba763fd4",
+      "selectionId": "gpt_20270102_0904",
+      "account": "security",
+      "topicId": "halopsa-auth-bypass-kev-20261231",
+      "campaignId": "sg_b435551a8f0a02c1",
+      "textSha256": "d78b755afa2af96943fb241256794598b846792cdc3380a5602f317f330faadb",
+      "canonicalUrl": "https://naojun.jp/ai-dev/daily/2027-01-02/",
+      "xId": "2139286768298107203",
+      "xUrl": "https://x.com/naojun_security/status/2139286768298107203",
+      "publishedAt": "2027-01-02T09:04:45.832Z",
+      "status": "posted",
+      "billingEnvelope": {
+        "schemaVersion": 1,
+        "alg": "RSA-OAEP-SHA256+A256GCM",
+        "wrappedKey": "gWbzmqGYYFHdE+28i7djW8OaKzPKp0u8txVMO0YFLcSlbBwqqzMsT6hNEU6pEDxno4TSOBtXf+6eduMnSmcH4P8l3HYB6l5D+1xAzF0GHlEW+ahmfyyTyU70546t3PJ+2BoOWILAAV8nDXuctEqGNCdNLxW8sudIMpcD+fNaPDQ1645Mjqm2zpIIGNPZKbed1nvdk4K5nLXqUFu7q9tbXx9o7PITiMgmbG7LkbSDQ6G4ZU4o5mzqH4mny8WgHAL2/1vYONRSOX8nPN1l5bB5bJ+v/BgU5Yul602jMwW51C/GT0hKXHb2MSJeV7cnYrIPy/mPQgUC7dlLh8BS4tF5u6zkRqAN1zm72pm+Bo5KP1YK304LM+q9TsnxUDLVNFC4pABfJ/PC7LDGrJji5qvxUQ/PYh8tVZ7SqQIbqmm0yYLnYqjJkGSitLQdW+NWCiO5keaD237iHNh7Bs5jwTSF3SnkTarU0XMFiuLHr+rCwGKGzjYjrgloVCfZTniMktbJ",
+        "iv": "itTRhXixn3TUGUdX",
+        "tag": "dEn3ERWhavK2ALvHi1pHug==",
+        "ciphertext": "sjvEIqHtyQLSRJkvRa9wT8MPYJo5cUDqcd5zfUbN6t/2pSHRGz6SrYfSWH9WaPZR0ZAPgqRRgKQuU2L6BoaxJeM9j4QPJ4WXj0msqiuYA603I99ceIMkaNqw6TuuRZCYf1qD8dmqhJrRVQWQFFSuVYEvvlqGH1iXPLGPULdeZiEP0GLokJRnV6onpGsXeFAfYnHMiZRVRFwshrdsqGoo58dtufaaKl88eveDm8xEIoq1NgmDXH/l1EL+mn1JLcJi4XpI8v863sWlDpImf6Fg+BU="
+      }
     }
   ],
   "uncertain": [],
-  "updatedAt": "2026-12-15T13:06:31.597Z"
+  "updatedAt": "2027-01-02T09:04:45.832Z"
 }
