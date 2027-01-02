@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "status": "approved",
   "candidate": {
-    "id": "social_f2176b096fbe2142a44780794449",
-    "selectionId": "gpt_20261215_1305",
-    "account": "juken",
-    "topicId": "tokyo-jhs-web-application-preentry-payment-december-20261215",
-    "campaignId": "sg_f2176b096fbe2142",
-    "canonicalUrl": "https://naojun.jp/tools/3lines/school-notices/",
+    "id": "social_b435551a8f0a02c1387bba763fd4",
+    "selectionId": "gpt_20270102_0904",
+    "account": "security",
+    "topicId": "halopsa-auth-bypass-kev-20261231",
+    "campaignId": "sg_b435551a8f0a02c1",
+    "canonicalUrl": "https://naojun.jp/ai-dev/daily/2027-01-02/",
     "approvedBy": "NINA",
-    "approvedAt": "2026-12-15T13:06:05Z",
+    "approvedAt": "2027-01-02T09:04:15Z",
     "platform": "x",
-    "text": "中学受験のWeb出願は事前入力と決済を分けて管理。東京の明星中は12/20 10時から事前入力、1/10から決済・受験票印刷が可能。日大二中は12/20 0時から入力、1/10 0時から出願開始です。学校ごとに入力開始・決済開始・締切を整理し、最後は必ず募集要項で確認を。\n\nhttps://naojun.jp/tools/3lines/school-notices/?utm_source=x&utm_medium=organic_social&utm_campaign=sg_f2176b096fbe2142",
-    "textSha256": "08d6642a8499124b02437519497dc6b40ae618529cc6b83b9bd319568848522e"
+    "text": "HaloPSAの認証回避脆弱性（CVE-2026-160777）は実悪用が確認され、米CISAのKEVに12月31日追加。通常版2.250.115未満、β版2.264.9未満が対象です。自社運用環境は更新状況を確認し、公開していた場合は侵害の有無も別途点検を。米政府機関の対応期限は1月3日です。\n\nhttps://naojun.jp/ai-dev/daily/2027-01-02/?utm_source=x&utm_medium=organic_social&utm_campaign=sg_b435551a8f0a02c1",
+    "textSha256": "d78b755afa2af96943fb241256794598b846792cdc3380a5602f317f330faadb"
   }
 }
