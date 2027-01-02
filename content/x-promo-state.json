@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T17:17:30.141Z",
-  "lastRunAt": "2027-01-01T17:17:30.141Z",
+  "updatedAt": "2027-01-02T01:56:26.439Z",
+  "lastRunAt": "2027-01-02T01:56:26.439Z",
   "lastMode": "schedule",
   "enabled": true,
   "items": [
@@ -197,11 +197,11 @@
       "text": "JANコード（13桁・8桁）、型番、商品名から14の販売店をまとめて探せる無料ツール「商品横断検索」。スマホのカメラでバーコード読取にも対応しています。\nhttps://naojun.jp/tools/jan/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
       "textSha256": "b48995edc30c08e976455f377042f4f31b3befd054bbd3af537da22c3e39d7c3",
       "bufferPostId": "6b35b2645871fb99d59cf699",
-      "status": "scheduled",
-      "sentAt": null,
-      "permalink": null,
+      "status": "sent",
+      "sentAt": "2027-01-01T22:40:04.077Z",
+      "permalink": "https://x.com/1907937807798251525/status/2139129556074152146",
       "reason": null,
-      "updatedAt": "2027-01-01T17:17:30.141Z"
+      "updatedAt": "2027-01-02T01:56:26.439Z"
     },
     {
       "id": "xp_20270102_1215_noon_cert",
@@ -219,7 +219,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2027-01-01T17:17:30.141Z"
+      "updatedAt": "2027-01-02T01:56:26.439Z"
     },
     {
       "id": "xp_20270102_2100_night_claude",
@@ -237,7 +237,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2027-01-01T17:17:30.141Z"
+      "updatedAt": "2027-01-02T01:56:26.439Z"
     },
     {
       "id": "xp_20270103_0740_morning_works",
@@ -255,7 +255,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2027-01-01T17:17:30.141Z"
+      "updatedAt": "2027-01-02T01:56:26.439Z"
     },
     {
       "id": "xp_20270103_1215_noon_cert",
@@ -273,7 +273,7 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2027-01-01T17:17:30.141Z"
+      "updatedAt": "2027-01-02T01:56:26.439Z"
     },
     {
       "id": "xp_20270103_2100_night_claude",
@@ -291,7 +291,25 @@
       "sentAt": null,
       "permalink": null,
       "reason": null,
-      "updatedAt": "2027-01-01T17:17:30.141Z"
+      "updatedAt": "2027-01-02T01:56:26.439Z"
+    },
+    {
+      "id": "xp_20270104_0740_morning_works",
+      "slot": "07:40",
+      "lane": "works",
+      "dueAt": "2027-01-03T22:40:00.000Z",
+      "url": "https://naojun.jp/stay/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
+      "canonicalPath": "/stay/",
+      "sourceKey": "catalog:works_stay_intro",
+      "catalogId": "works_stay_intro",
+      "text": "日本国内のヒルトン・マリオット系133ホテルを、添い寝の年齢上限・朝食・プール・温泉・ラウンジで比べられる無料検索「NaoJun Stay Atlas」。地図から地域で絞れます。\nhttps://naojun.jp/stay/?utm_source=x&utm_medium=organic_social&utm_campaign=xp_works",
+      "textSha256": "35f53a5a25a329846b76ba51c666024af6b95d5224db82f6d2a8521a2f0fedd6",
+      "bufferPostId": "6b38594b7dc5efb2738dca85",
+      "status": "scheduled",
+      "sentAt": null,
+      "permalink": null,
+      "reason": null,
+      "updatedAt": "2027-01-02T01:56:26.439Z"
     }
   ],
   "usedTextSha256": [
@@ -310,7 +328,8 @@
     "5dd8dc24884c8cc00b66db91c0bbac798d16fb3fd3a6fde8936c6018373e1c90",
     "7ef3d335523f0b5ddfeb5a35251dde1fc4e9ca5de23fd908b428fc514df62825",
     "b9cd8f308c496924bbd69a0eef1e3e19c4a3b31426a7adc629623c7d12de9917",
-    "dd1282f59d95b0b31224272e6c85a1b44990dc60e07c759917ecfad0fe013c8a"
+    "dd1282f59d95b0b31224272e6c85a1b44990dc60e07c759917ecfad0fe013c8a",
+    "35f53a5a25a329846b76ba51c666024af6b95d5224db82f6d2a8521a2f0fedd6"
   ],
   "usedQuestionKeys": [
     "genai-leader:1:2",
@@ -330,6 +349,7 @@
     "works_3lines_intro",
     "works_flock_runner_intro",
     "works_jan_intro",
-    "works_ambient_white_noise"
+    "works_ambient_white_noise",
+    "works_stay_intro"
   ]
 }
