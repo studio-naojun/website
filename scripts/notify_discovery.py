@@ -11,6 +11,7 @@ import datetime as dt
 import email.utils
 import json
 import os
+import re
 import subprocess
 import time
 import urllib.error
@@ -46,6 +47,14 @@ class Outcome:
     # Only a documented, exact per-target provider rejection may qualify. The
     # current HTTP adapters report aggregate status and never populate this.
     target_rejection: str | None=None
+    # Bounded diagnostic label from an HTTP error body. Reporting only: it
+    # never changes classification, holds or the checkpoint.
+    error_code: str | None=None
+
+
+BATCH_ACTIONS=('retry_batch','release_batch')
+# Ledgers written by one refused POST are settled within this window.
+SAME_POST=dt.timedelta(seconds=5)
 
 
 @dataclass(frozen=True)
@@ -74,8 +83,9 @@ def recovery_request(environ):
 
 
 def validate_recovery(request):
-    if (not isinstance(request,Recovery) or request.action not in ('release','retry_once')
+    if (not isinstance(request,Recovery) or request.action not in ('release','retry_once')+BATCH_ACTIONS
             or request.channel not in ('indexnow','websub')
+            or request.action in BATCH_ACTIONS and request.channel!='indexnow'
             or not hash_ok(request.checkpoint,SHA)
             or not (hash_ok(request.signature) or request.channel=='indexnow' and request.signature=='deleted')
             or not (request.url==FEED_URL if request.channel=='websub' else valid_url(request.url) and request.url not in SITE_ONLY)):
@@ -498,6 +508,7 @@ def deliver(gate,store,version,state,targets,sender,channel,clock,manual=False):
 def recovery_once(request,gate,store,version,state,changed,feed,send_index,send_feed,clock):
     validate_recovery(request)
     if request.checkpoint!=version:raise CheckpointError('recovery checkpoint has changed')
+    if request.action in BATCH_ACTIONS:return recovery_batch(request,gate,store,version,state,changed,send_index,clock)
     entries=state['attempts'].get(request.url,{}) if request.channel=='indexnow' else state['feed_attempt']
     ledger=entries.get(request.signature)
     if (not ledger or ledger['released_at'] is not None or (latest(ledger)['record']['status'] not in ('inflight','unknown','blocked','retry') and not (request.action=='release' and ledger['retry_used'] and latest(ledger)['record']['status']=='pending'))):
@@ -527,6 +538,66 @@ def recovery_once(request,gate,store,version,state,changed,feed,send_index,send_
     accepted=events[request.url]['record']['status']=='accepted'
     result.update(status='accepted' if accepted else 'delivery_pending',post_count=1,http_status=outcome.status,
                   delivery_complete=accepted,attention_required=not accepted,retry_used=True)
+    if outcome.error_code:result['provider_error']=outcome.error_code
+    return result
+
+
+def refused_post(state,url,signature):
+    """Unreleased channel refusals created by the same POST as this ledger."""
+    def refusal(ledger):
+        if ledger is None or ledger['released_at'] is not None:return None
+        event=latest(ledger)
+        return event['record'] if event['record']['status']=='blocked' and event['scope']=='channel' else None
+    anchor=refusal(state['attempts'].get(url,{}).get(signature))
+    if anchor is None:raise CheckpointError('recovery target is not an unresolved channel refusal')
+    batch=[]
+    for u,entries in sorted(state['attempts'].items()):
+        for sig,ledger in sorted(entries.items()):
+            a=refusal(ledger)
+            if (a is not None and all(a[k]==anchor[k] for k in ('main_sha','deployment_sha','http_status'))
+                    and abs(time_value(a['observed_at'])-time_value(anchor['observed_at']))<=SAME_POST):
+                batch.append((u,sig,ledger))
+    return anchor,batch
+
+
+def recovery_batch(request,gate,store,version,state,changed,send_index,clock):
+    """Owner-approved recovery of one refused request as a whole.
+
+    release_batch abandons those exact signatures without sending. retry_batch
+    sends the still-current ones once, in one POST, and abandons only versions
+    that newer content has already replaced.
+    """
+    anchor,batch=refused_post(state,request.url,request.signature)
+    now=clock()
+    result={'status':'released','action':request.action,'channel':'indexnow','url':request.url,'signature':request.signature,
+            'main_sha':gate.main_sha,'deployment_sha':gate.deployed_sha,'previous_http_status':anchor['http_status'],'post_count':0,
+            'scope':'one_refused_request','refused':len(batch),'retried':0,'abandoned':0,'delivery_complete':False,'attention_required':False}
+    if request.action=='release_batch':
+        gate.ensure_current()
+        for _,_,ledger in batch:ledger['released_at']=iso(now)
+        version=store.save(version,state);result['abandoned']=len(batch)
+    else:
+        if channel_cooldown(all_index_ledgers(state),now):raise CheckpointError('provider cooldown remains active')
+        targets=[];superseded=[]
+        for url,signature,ledger in batch:
+            e=changed.get(url)
+            if (e is None or (e['semantic'] or 'deleted')!=signature
+                    or prior_accepted_signature(state['legacy_accepted_pages'].get(url),signature)):
+                superseded.append(ledger);continue
+            if ledger['retry_used']:raise CheckpointError('one-shot retry already consumed')
+            targets.append((url,e,verify_index_target(gate,state,url,e)))
+        if not targets:raise CheckpointError('no current refused version to retry')
+        if len(targets)>MAX_BATCH:raise CheckpointError('refused request exceeds one batch')
+        verify_index_key(gate)
+        for ledger in superseded:ledger['released_at']=iso(now)
+        version,events,outcome=deliver(gate,store,version,state,targets,send_index,'indexnow',clock,manual=True)
+        accepted=all(event['record']['status']=='accepted' for event in events.values())
+        result.update(status='accepted' if accepted else 'delivery_pending',post_count=1,http_status=outcome.status,
+                      retried=len(targets),abandoned=len(superseded),retry_used=True,attention_required=not accepted)
+        if outcome.error_code:result['provider_error']=outcome.error_code
+    reason,event=channel_hold(all_index_ledgers(state),clock())
+    result['remaining_channel_holds']=[{'channel':'indexnow',**hold_evidence(reason,event)}] if reason else []
+    result['attention_required']|=reason=='http_rejected'
     return result
 
 
@@ -575,6 +646,7 @@ def process(gate,store,*,seed=SEED_COMMIT,now=None,send_index=None,send_feed=Non
     if ready:
         version,events,outcome=deliver(gate,store,version,state,ready,send_index,'indexnow',clock)
         idx['http_status']=outcome.status
+        if outcome.error_code:idx['provider_error']=outcome.error_code
         if outcome_status(outcome,'indexnow')!='accepted':result['new_delivery_failure']=True
         for u,event in events.items():
             a=event['record']
@@ -596,6 +668,7 @@ def process(gate,store,*,seed=SEED_COMMIT,now=None,send_index=None,send_feed=Non
                     _,events,outcome=deliver(gate,store,version,state,[(FEED_URL,feed,http)],send_feed,'websub',clock)
                     event=events[FEED_URL];a=event['record']
                     result['websub']={'status':a['status'],**hold_evidence(a['status'],event)}
+                    if outcome.error_code:result['websub']['provider_error']=outcome.error_code
                     if a['status']!='accepted':result['new_delivery_failure']=True
     # An unresolved aggregate refusal remains visible even when the source
     # reverts to its accepted/baseline signature and no target is currently due.
@@ -613,13 +686,26 @@ def retry_after(value,now):
         except (ValueError,TypeError,OverflowError):return None
 
 
+def provider_error(exc):
+    """A short machine code from an HTTP error body, never its free text."""
+    try:raw=exc.read(4097)
+    except Exception:return 'unreadable_body'
+    if not raw:return 'empty_body'
+    try:
+        body=json.loads(raw)
+        code=body.get('code') or body.get('errorCode') or (body.get('error') or {}).get('code')
+    except (ValueError,TypeError,AttributeError,RecursionError):code=None
+    return code if isinstance(code,str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]{0,63}',code) else 'unrecognized_body'
+
+
 def post(url,content_type,data):
     req=urllib.request.Request(url,data=data,headers={'Content-Type':content_type,'User-Agent':'NaoJun-Discovery/2.0'},method='POST')
     try:
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=30) as response:
             return Outcome(int(response.status))
     except urllib.error.HTTPError as exc:
-        return Outcome(int(exc.code),retry_after(exc.headers.get('Retry-After') if exc.headers else None,dt.datetime.now(dt.timezone.utc)))
+        return Outcome(int(exc.code),retry_after(exc.headers.get('Retry-After') if exc.headers else None,dt.datetime.now(dt.timezone.utc)),
+                       error_code=provider_error(exc))
     except (OSError,urllib.error.URLError,TimeoutError):return Outcome(None)
 
 

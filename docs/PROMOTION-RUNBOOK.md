@@ -60,13 +60,14 @@ python docs/promotion/validate_plan.py /path/to/private-distribution-plan.json
 
 #### 個別の復旧（通常の配信とは別、Jun承認が必要）
 
-既存の正規 `Discovery Pulse` の **workflow_dispatch** で、Jun本人のアカウントによる実際の個別承認・実対象とcheckpoint最新SHAを照合してから `discovery_recovery` を入力する。通常実行時は空欄。承認記録/秘密は公開workflow入力には置かず、private承認記録で確認する。入力欄には公開checkpoint SHA、channel (`indexnow`/`websub`)、正規対象URL（WebSubは `https://naojun.jp/feed.xml`）、HTTP送信時の意味内容signature（削除は `deleted`）、action (`release`/`retry_once`) のみ。実値は直前に既存checkpointから読み、例示値で実行しない。次は**形式のみ**：
+既存の正規 `Discovery Pulse` の **workflow_dispatch** で、Jun本人のアカウントによる実際の個別承認・実対象とcheckpoint最新SHAを照合してから `discovery_recovery` を入力する。通常実行時は空欄。承認記録/秘密は公開workflow入力には置かず、private承認記録で確認する。入力欄には公開checkpoint SHA、channel (`indexnow`/`websub`)、正規対象URL（WebSubは `https://naojun.jp/feed.xml`）、HTTP送信時の意味内容signature（削除は `deleted`）、action (`release`/`retry_once`/`release_batch`/`retry_batch`) のみ。実値は直前に既存checkpointから読み、例示値で実行しない。次は**形式のみ**：
 
 ```json
 {"action":"release","channel":"indexnow","url":"https://naojun.jp/","signature":"<exact 64hex>","checkpoint":"<exact 40hex>"}
 ```
 
 - `release` が安全な既定：旧未確定/拒否signatureを `abandoned` として保持し永久に自動再送しない。実送信0、accepted偽造なし、他の保留・feed・SNSも発行しない。全channelの拒否が複数あれば1件ずつ実確認し、他の拒否は勝手に解除しない。拒否に対する一回のretryがtimeout/5xx/別の失敗でも元の集約拒否は継続し、そのsignatureの実成功受領か明示releaseだけで解除する。429のRetry-Afterはreleaseでも短縮しない。記録を消去・reset・reseedしない。
+- `release_batch` / `retry_batch`（IndexNowのみ）は、指定した1件と同じ1回のPOSTで拒否された集約分だけをまとめて扱う（main/Pages SHA・HTTP statusが同じで受領時刻が5秒以内）。別のPOSTの拒否は解除しない。`release_batch` は実送信0で `abandoned`。`retry_batch` は現在の版だけを1回のPOSTで再送して各signatureの一回の再送枠を消費し、更新済みで置き換わった旧版は `abandoned` にする。拒否が続けば保留のまま。HTTP拒否応答は短いエラーコードだけを `provider_error` としてreceiptに残し、本文は残さない。checkpointと判定は変えない。
 - `retry_once` は同一signatureを一度だけ再送する明示承認（releaseと別の選択）。追加実行前にprovider拒否の根拠とリスクを確認し、同一endpointのexact current main/Pages/公開hash・key公開実体・全体cooldownを再照合。未受領の同一signature以外は不可。CASで `retry_used` とinflightをPOST前に永続確定、所有権を再照合。CAS競合・応答喪失・前提変化なら再送0/または未確定のまま追加送信0。一回の許可を自然runやdispatchの再実行で復活させない（手動429も自動再試行0）。成功/失敗は実HTTPと別CAS受領に基づく。旧signatureのrelease後は同じsignatureへのretry不可。復旧dispatchで通常SNS・profile変更・他targetを実行しない。今回の復旧コードを公開する承認は、実際のrelease/retryを承認するものではない。
 - Xの別ワークフロー/Buffer・note/Zenn・YouTube接続はこのPulseの実装対象外で変更しない。Xの承認済み単発投稿はNINA/担当者が実LIVE・同一canonical・期限・既存費用枠を照合する責務を維持し、追加の自動LIVEゲートが必要なら別途規約と承認範囲内で検証する。
 

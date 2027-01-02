@@ -1,13 +1,15 @@
 """Offline checkpoint and differential notification acceptance tests."""
 import copy
 import datetime as dt
+import io
 import json
-from unittest.mock import patch
 import pathlib
 import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
+from unittest.mock import patch
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import release_gate as g
@@ -233,6 +235,68 @@ class NotifyTests(unittest.TestCase):
         with self.assertRaises(n.CheckpointError):self.recover(C,'retry_once',url)
         self.recover(C,'release',url);self.go(C)
         self.assertEqual(self.calls,[('one_feed',None)])
+    def refuse_three(self):
+        self.go(A);self.go(C,index=lambda urls:n.Outcome(403,error_code='UserForbiddedToAccessSite'));self.calls=[]
+    def test_retry_batch_sends_one_refused_post_once_and_clears_the_hold(self):
+        self.refuse_three()
+        result=self.recover(C,'retry_batch')
+        self.assertEqual(self.calls,[('index',[U,V,W])])
+        self.assertEqual((result['status'],result['post_count'],result['retried'],result['abandoned']),('accepted',1,3,0))
+        self.assertEqual(result['remaining_channel_holds'],[]);self.assertEqual(n.result_exit_code(result),0)
+        self.calls=[];self.go(C);self.assertEqual(self.calls,[])
+    def test_retry_batch_refused_again_keeps_hold_reports_code_and_is_one_shot(self):
+        self.refuse_three()
+        result=self.recover(C,'retry_batch',index=lambda urls:n.Outcome(403,error_code='SiteNotVerified'))
+        self.assertEqual((result['status'],result['http_status'],result['provider_error']),('delivery_pending',403,'SiteNotVerified'))
+        self.assertEqual(n.result_exit_code(result),1)
+        self.assertNotIn('SiteNotVerified',str(self.store.value))
+        self.go(C);self.assertEqual(self.calls,[])
+        with self.assertRaises(n.CheckpointError):self.recover(C,'retry_batch')
+        released=self.recover(C,'release_batch')
+        self.assertEqual((released['status'],released['abandoned'],released['post_count']),('released',3,0))
+        self.assertEqual(released['remaining_channel_holds'],[]);self.assertEqual(self.calls,[])
+        self.go(C);self.assertEqual(self.calls,[])
+        self.go(D);self.assertEqual(self.calls,[('index',[U]),('web',None)])
+    def test_retry_batch_abandons_only_superseded_versions(self):
+        self.refuse_three()
+        req=n.Recovery('retry_batch','indexnow',V,self.signature(C,V),self.store.load()[0])
+        old=self.signature(C)
+        result=self.go(D,recovery=req)
+        self.assertEqual(self.calls,[('index',[V,W])])
+        self.assertEqual((result['retried'],result['abandoned']),(2,1))
+        self.assertIsNotNone(self.store.value['attempts'][U][old]['released_at'])
+        self.calls=[];self.go(D);self.assertEqual(self.calls[0],('index',[U]))
+    def test_batch_recovery_never_touches_another_refused_post(self):
+        self.refuse_three()
+        other=self.store.value['attempts'][U][self.signature(C)]['events'][-1]['record']
+        other['observed_at']=n.iso(NOW-dt.timedelta(hours=1))
+        result=self.recover(C,'release_batch',V)
+        self.assertEqual(result['abandoned'],2)
+        self.assertIsNone(self.store.value['attempts'][U][self.signature(C)]['released_at'])
+        self.assertEqual(result['remaining_channel_holds'][0]['reason'],'http_rejected')
+        self.go(C);self.assertEqual(self.calls,[])
+    def test_batch_recovery_requires_an_indexnow_channel_refusal(self):
+        self.go(A);self.go(B,index=lambda urls:n.Outcome(500));self.calls=[]
+        with self.assertRaises(n.CheckpointError):self.recover(B,'retry_batch')
+        with self.assertRaises(n.CheckpointError):self.recover(B,'release_batch',g.SITE+'/feed.xml')
+        self.assertEqual(self.calls,[])
+    def test_http_error_keeps_only_a_bounded_code(self):
+        secret='free text that must not be kept'
+        cases=[(json.dumps({'code':'UserForbiddedToAccessSite','message':secret}).encode(),'UserForbiddedToAccessSite'),
+               (json.dumps({'error':{'code':'KeyNotFound'}}).encode(),'KeyNotFound'),
+               (b'<html>'+secret.encode()+b'</html>','unrecognized_body'),
+               (json.dumps({'code':secret}).encode(),'unrecognized_body'),
+               (json.dumps({'code':'x'*65}).encode(),'unrecognized_body'),(b'[1]','unrecognized_body'),(b'','empty_body')]
+        for raw,expected in cases:
+            with self.subTest(expected=expected,raw=raw[:20]),patch.object(n.urllib.request,'build_opener') as opener:
+                opener.return_value.open.side_effect=urllib.error.HTTPError('https://api.indexnow.org/indexnow',403,'x',{},io.BytesIO(raw))
+                outcome=n.post('https://api.indexnow.org/indexnow','application/json',b'{}')
+                self.assertEqual((outcome.status,outcome.error_code),(403,expected))
+                self.assertNotIn(secret,repr(outcome))
+    def test_refusal_receipt_carries_code_without_changing_the_checkpoint(self):
+        self.go(A);result=self.go(B,index=lambda urls:n.Outcome(403,error_code='SiteNotVerified'))
+        self.assertEqual(result['indexnow']['provider_error'],'SiteNotVerified')
+        self.assertNotIn('SiteNotVerified',str(self.store.value))
     def test_schema1_migration_preserves_exact_old_receipt_and_baseline(self):
         self.go(A)
         pages,feed=n.snapshot(self.repo,A);current,_=n.snapshot(self.repo,B)
